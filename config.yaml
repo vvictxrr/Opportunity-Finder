@@ -1,80 +1,175 @@
-# Poland Opportunity Finder configuration.
-# Everything a non-programmer is likely to change lives here: feeds, keywords,
-# scoring weights and briefing settings.
+# CMM Deal Finder configuration (core, country-agnostic).
+# Country-specific settings (sources, language, keywords, watchlist, policy,
+# map view, briefing wording) live in country packs: config/countries/<pack>/.
+# Everything a non-programmer is likely to change lives here or in a pack.
+
+app_name: "CMM Deal Finder"
 
 paths:
-  db: data/pof.sqlite
+  db: data/cmm.sqlite
   cache_dir: data/cache
   inbox_dir: data/inbox
-  watchlist: data/watchlist.yaml
-  policy: data/policy.yaml
+  countries_dir: config/countries
+  global_watchlist: config/global/watchlist_global.csv
+  global_evidence: config/global/watchlist_global_evidence.csv
+  region_centroids: config/global/region_centroids.csv
+  world_geojson: config/global/ne_110m_admin_0_countries.geojson
   output_dir: output
 
+# Which packs to load. An empty list means every folder in countries_dir whose
+# pack.yaml says enabled: true.
+packs: []
+default_mode: global            # `scan` with no options: global = every enabled source and pack
+
 http:
-  user_agent: "PolandOpportunityFinder/1.0 (research tool; respects robots.txt)"
+  user_agent: "CMMDealFinder/1.0 (research tool; respects robots.txt)"
+  # SEC EDGAR asks automated clients to name a contact in the User-Agent.
+  # Put your own email here if you want to (it is sent only to sec.gov).
+  contact_email: ""
   min_seconds_between_requests_per_host: 5
+  # Hosts whose published fair-access policy allows faster polling. SEC: up to
+  # 10 requests a second; one a second is used here.
+  host_min_seconds: {www.sec.gov: 1, data.sec.gov: 1}
+  respect_crawl_delay: true       # a robots.txt Crawl-delay longer than the above wins
+  # Documents may be sent to an AI model, so a site that bars AI agents in its
+  # robots.txt is skipped too, even though our own user agent is not named.
+  respect_ai_agent_rules: true
+  ai_agent_tokens: [ClaudeBot, Claude-User, Claude-SearchBot, Claude-Web, anthropic-ai]
   timeout_seconds: 25
   cache_hours: 24          # re-use a cached response for this long
   max_items_per_feed: 40
 
 # ---------------------------------------------------------------------------
-# Sources. One module per source type (pof/sources/*.py).
-# `verified: false` means the URL is a best guess that has not yet been fetched
-# successfully from a machine with network access. The scan logs a failure and
-# moves on if it is wrong; fix the URL here.
+# Global sources. One module each (cmm/sources/<module>.py); switch any of
+# them off with enabled: false. `verified` records whether the URL was fetched
+# successfully from a machine with network access, and what happened.
 # ---------------------------------------------------------------------------
-sources:
-  polish_news_rss:
-    - {name: "PAP Biznes", url: "https://biznes.pap.pl/rss", lang: pl, verified: false}
-    - {name: "Bankier.pl", url: "https://www.bankier.pl/rss/wiadomosci.xml", lang: pl, verified: false}
-    - {name: "Puls Biznesu", url: "https://www.pb.pl/rss/najnowsze.xml", lang: pl, verified: false}
-    - {name: "Rzeczpospolita Ekonomia", url: "https://www.rp.pl/rss/ekonomia", lang: pl, verified: false}
-    - {name: "Notes from Poland", url: "https://notesfrompoland.com/feed/", lang: en, verified: false}
-    - {name: "xyz.pl", url: "https://xyz.pl/feed/", lang: pl, verified: false}
-    - {name: "wnp.pl", url: "https://www.wnp.pl/rss/serwis_rss.xml", lang: pl, verified: false}
+global_sources:
+- id: asx
+  module: asx
+  enabled: false
+  label: "ASX company announcements (Australia)"
+  # ASX's General Conditions allow free access for private, personal use only;
+  # commercial use needs ASX's express written authority. Leave this module off
+  # unless that authority (or a licensed data feed) is in place, then set
+  # commercial_use_authorised: true. Even then the module reads only the
+  # per-company announcement lists (headline + date) and never clicks through
+  # the terms page that guards the PDFs.
+  commercial_use_authorised: false
+  listing_url: "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode={ticker}&timeframe=D&period=M6"
+  max_companies_per_run: 20
+  verified: "listing page reachable 2026-12-12; PDFs sit behind a terms page"
 
-  international_mining_rss:
-    # Only items that mention Poland (see poland_terms below) are kept.
-    - {name: "Mining.com", url: "https://www.mining.com/feed/", lang: en, verified: false}
-    - {name: "Mining Weekly", url: "https://www.miningweekly.com/page/rss", lang: en, verified: false}
-    - {name: "Recycling Today", url: "https://www.recyclingtoday.com/rss/", lang: en, verified: false}
+- id: lse
+  module: lse
+  enabled: true
+  label: "LSE / AIM regulatory news (UK)"
+  pages:
+  - {name: "LSE news", url: "https://www.londonstockexchange.com/en/news", verified: "reachable 2026-12-12, but announcements load client-side"}
+  link_pattern: "news-article"
+  max_items_per_run: 30
 
-  espi_ebi:
-    # Public listing pages of current ESPI/EBI reports. Links whose text or URL
-    # matches link_pattern are followed (rate limited) and stored as documents.
-    listing_pages:
-      - {name: "PAP ESPI/EBI", url: "https://espiebi.pap.pl/", verified: false}
-    link_pattern: "(espi|ebi|raport|komunikat)"
-    max_reports_per_run: 60
+- id: canada
+  module: canada
+  enabled: true
+  label: "TSX, TSX-V and CSE companies (company news pages and newswire tags)"
+  # Company news pages come from the `news_url` column of the global watchlist.
+  exchanges: [TSX, TSX-V, CSE]
+  max_items_per_company: 5
 
-  crma_strategic_projects:
-    pages:
-      - {name: "EC CRMA strategic projects", url: "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en", verified: false}
+- id: jse
+  module: jse
+  enabled: true
+  label: "JSE SENS announcements (South Africa)"
+  pages:
+  - {name: "JSE SENS", url: "https://www.jse.co.za/sens", verified: "HTTP 403 challenge 2026-12-12; robots.txt also bars AI agents"}
+  link_pattern: "sens"
+  max_items_per_run: 30
 
-  grants_and_funding:
-    # Press pages and feeds; items are kept only if they pass the metals /
-    # recycling / mining keyword filter.
-    pages:
-      - {name: "NFOŚiGW aktualności", url: "https://www.gov.pl/web/nfosigw/aktualnosci", lang: pl, verified: false}
-      - {name: "Ministry of Climate news (EN)", url: "https://www.gov.pl/web/climate/news", lang: en, verified: false}
-      - {name: "Ministry of State Assets", url: "https://www.gov.pl/web/aktywa-panstwowe/wiadomosci", lang: pl, verified: false}
-      - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: false}
-      - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: false}
-    max_items_per_page: 30
+- id: sec_edgar
+  module: sec_edgar
+  enabled: true
+  label: "SEC EDGAR (US): official submissions API"
+  # data.sec.gov submissions API for watchlist companies with a `sec_cik`,
+  # plus the EDGAR "latest filings" Atom feed for the forms below.
+  forms: ["8-K", "6-K", "10-K", "10-Q", "20-F", "40-F", "S-1", "F-1"]
+  lookback_days: 120
+  max_filings_per_company: 4
+  latest_feed: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom&count=100"
+  latest_feed_requires_terms: true     # only filings whose title/summary passes the keyword filter are fetched
+  verified: "submissions API and Atom feed reachable 2026-12-12"
 
-poland_terms: ["Poland", "Polish", "Polska", "Polsce", "Polski", "Silesia", "Śląsk", "Warsaw", "KGHM", "Zawiercie", "Wrocław", "Legnica", "Katowice", "Gdańsk", "Kraków"]
+- id: newswires
+  module: newswires
+  enabled: true
+  label: "Newswires (mining and metals)"
+  feeds:
+  - {name: "PR Newswire: mining and metals", url: "https://www.prnewswire.com/rss/energy-latest-news/mining-and-metals-list.rss", lang: en, verified: "RSS reachable 2026-12-12"}
+  - {name: "Newsfile: mining and metals", url: "https://www.newsfilecorp.com/feed/industry/mining-metals", lang: en, verified: "HTTP 202 bot challenge 2026-12-12"}
+  - {name: "GlobeNewswire: mining and metals", url: "https://www.globenewswire.com/RssFeed/industry/1753-General%20Mining/feedTitle/GlobeNewswire%20-%20Industry%20News%20on%20General%20Mining", lang: en, verified: "www.globenewswire.com refused (HTTP 403) 2026-12-12; feed URL unverified"}
+  - {name: "Business Wire: mining", url: "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFpRWQ==", lang: en, verified: "www.businesswire.com refused (HTTP 403) 2026-12-12; feed URL unverified"}
+
+- id: intl_news
+  module: intl_news
+  enabled: true
+  label: "International mining and recycling news"
+  feeds:
+  - {name: "Mining.com", url: "https://www.mining.com/feed/", lang: en, verified: "HTTP 403 2026-12-12"}
+  - {name: "Mining Weekly", url: "https://www.miningweekly.com/page/rss", lang: en, verified: "HTTP 403 challenge 2026-12-12"}
+  - {name: "MiningNews.net", url: "https://www.miningnews.net/feeds/rss", lang: en, verified: "HTTP 403 2026-12-12; robots.txt asks for a 120 s crawl delay"}
+  - {name: "Recycling Today", url: "https://www.recyclingtoday.com/rss/", lang: en, verified: "RSS reachable, but robots.txt bars AI agents"}
+
+- id: dev_finance
+  module: dev_finance
+  enabled: true
+  label: "Development bank and export credit funding news"
+  max_items_per_page: 25
+  pages:
+  - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: "reachable 2026-12-12"}
+  - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: "reachable 2026-12-12"}
+  - {name: "US DFC newsroom", url: "https://www.dfc.gov/media/newsroom", lang: en, verified: "reachable, but robots.txt bars ClaudeBot"}
+  - {name: "US EXIM news", url: "https://www.exim.gov/news", lang: en, verified: "reachable 2026-12-12"}
+  - {name: "Export Development Canada news", url: "https://www.edc.ca/en/about-us/news.html", lang: en, verified: "reachable 2026-12-12"}
+  feeds:
+  - {name: "UK Export Finance (GOV.UK)", url: "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=uk-export-finance", lang: en, verified: "Atom feed reachable 2026-12-12"}
+
+- id: inbox
+  module: inbox
+  enabled: true
+  label: "Inbox drop folder"
 
 # ---------------------------------------------------------------------------
-# Keyword pre-filter. A document must hit at least `min_hits` distinct terms
-# before it is sent to the AI. Matching is case-insensitive and accent-aware.
+# English is the default language. Packs add their own language's terms.
+# A document must hit at least `min_hits` distinct terms (any language) before
+# it is sent to the AI. Matching is case-insensitive and accent-aware.
 # ---------------------------------------------------------------------------
 prefilter:
   min_hits: 2
-  terms_pl: [finansowanie, "emisja akcji", emisji akcji, dotacja, dotacji, dofinansowanie, grant, recykling, odzysk, "metale krytyczne", "surowce krytyczne", "czarna masa", "czarnej masy", hałda, hałdy, "odpady poflotacyjne", odpadów poflotacyjnych, odbiorca, odbiorcy, "umowa offtake", inwestor strategiczny, inwestora strategicznego, "studium wykonalności", moce produkcyjne, "mocy produkcyjnych", żelazostopy, żelazostopów, ruda chromu, chromit, mangan, wanad, antymon, magnez, litu, "litowo-jonow", grafit, nikiel, "ziem rzadkich", koncentrat, huta, odlewnia, materiały ogniotrwałe]
-  terms_en: [financing, offtake, "off-take", "black mass", tailings, feasibility, capacity, grant, "critical raw materials", "critical minerals", recycling, "strategic investor", "share issue", "capital raise", prepayment, royalty, stream, ferroalloy, chromite, "chrome ore", manganese, vanadium, antimony, magnesium, lithium, graphite, nickel, "rare earth", concentrate, smelter, foundry, refractory]
+  terms_en: [financing, offtake, "off-take", "black mass", tailings, feasibility, capacity, grant, "critical raw materials", "critical minerals", recycling, "strategic investor", "share issue", "capital raise", prepayment, royalty, stream, ferroalloy, chromite, "chrome ore", manganese, vanadium, antimony, magnesium, lithium, graphite, nickel, "rare earth", concentrate, smelter, foundry, refractory, tungsten, molybdenum, niobium, tantalum, bismuth, "tin concentrate", "definitive feasibility", "pre-feasibility", "loan facility", "project finance"]
+
+# On-topic words for funding pages and link lists (English; packs add theirs).
+topic_terms_en: [recycl, metal, "raw material", mining, smelter, battery, batteries, lithium, copper, waste, critical, "rare earth", mineral, graphite, nickel, cobalt, vanadium, antimony, tungsten, manganese]
+
+# Rule-based extractor patterns in English (regular expressions,
+# case-insensitive). Packs add patterns in their own language.
+rule_patterns_en:
+  raising_capital: ["share issue", "capital raise", "raised? (?:us\\$|\\$|€|a\\$|c\\$|£)?\\s?\\d", "private placement", "\\bipo\\b", "bond issue", "placement of", "(?:entitlement|rights) offer", "bought deal", "flow-through"]
+  funding_gap: ["funding gap", "remaining financing", "yet to secure (?:the )?financ", "seeking (?:project )?financ", "fully fund\\w* .{0,40}(?:require|need)"]
+  grant_received: ["\\bgrant\\w*", "subsid\\w*", "awarded .{0,40}(?:funding|grant)", "(?:doe|department of energy|dpa|defense production act) .{0,40}award"]
+  seeking_offtake: ["offtake (?:deal|agreement|partner)s? .{0,30}(?:discussions?|negotiations?|talks)", "seeking (?:off-?take|buyers)", "marketing partner", "non-binding .{0,20}off-?take", "letter of intent .{0,40}off-?take", "off-?take (?:discussions|negotiations|talks)"]
+  seeking_feedstock: ["seeking feedstock", "feedstock suppl", "shortage of (?:feedstock|batteries|scrap)"]
+  seeking_investor: ["strategic investor", "strategic options", "strategic review", "seeking (?:a )?(?:strategic )?partner", "strategic partner"]
+  buys_target_commodity: ["chrome ore", "chromite", "manganese ore", "ferroalloy\\w*", "coking coal", "antimony", "vanadium", "magnesium"]
+  production_within_24m: []     # needs date reasoning; rules never set it
+  feasibility_study_completed: ["(?:complet\\w*|results? of|deliver\\w*|announce\\w*|releas\\w*|publish\\w*)\\b[^.]{0,80}(?:feasibility study|\\bDFS\\b|\\bPFS\\b|\\bBFS\\b)", "(?:definitive|bankable|pre-?)\\s*feasibility study[^.]{0,80}(?:complet\\w*|confirm\\w*|demonstrat\\w*|outlin\\w*|deliver\\w*)"]
+  offtake_signed: ["(?:sign\\w*|execut\\w*|enter\\w* into|enters|conclud\\w*)\\b[^.]{0,60}\\bbinding\\b[^.]{0,40}off-?take", "(?:sign\\w*|execut\\w*|enter\\w* into|enters)\\b[^.]{0,40}off-?take (?:agreement|contract)", "binding off-?take agreement"]
+  existing_debt_or_prepayment: ["(?:loan|debt|credit|term) facilit\\w*", "prepayment (?:agreement|facility|financing)", "senior secured", "convertible (?:note|debenture|loan)", "stream(?:ing)? agreement", "royalty (?:agreement|financing)", "draw-?down"]
 
 # ---------------------------------------------------------------------------
-# AI extraction (Anthropic API). The key is read from ANTHROPIC_API_KEY in .env.
+# AI extraction (Anthropic API). The key is read from the ANTHROPIC_API_KEY
+# environment variable or a local .env file. Without a key, AI extraction is
+# skipped (with instructions printed) and everything else still runs; run
+# `python -m cmm.pipeline extract` later to process the cached documents.
 # ---------------------------------------------------------------------------
 ai:
   model: claude-sonnet-5-5
@@ -84,7 +179,9 @@ ai:
   max_document_chars: 60000        # longer documents are split, never silently cut
   price_per_mtok_input: 2.00       # USD, claude-sonnet-5-5 list price
   price_per_mtok_output: 10.00
-  max_cost_per_run_usd: 5.00       # the scan stops calling the API past this
+  max_cost_per_run_usd: 5.00       # extraction stops before a call that could take the run past this
+  est_output_tokens_per_call: 2000 # used to estimate the next call's cost against the cap
+  rules_when_no_key: true          # without a key, still run the free rule-based matcher on watchlist companies
 
 # ---------------------------------------------------------------------------
 # Scoring. Points are additive; every rule that fires is shown in the breakdown.
@@ -110,12 +207,17 @@ scoring:
       signal_seeking_offtake: 25
       signal_seeking_investor: 15
       signal_production_24m: 10
+      signal_feasibility_completed: 15   # PFS/DFS done: bankable numbers exist
+      signal_existing_debt: -5           # existing lenders or prepayment rank ahead
       type_financing: 15
       type_offtake: 15
       stage_planned: 10
       stage_construction: 15
       stage_operating: 5
       stage_idea: 0
+      stage_exploration: 0
+      stage_pfs: 10
+      stage_dfs: 15
     trading:
       commodity_match: 10
       commodity_cap: 20
@@ -134,6 +236,7 @@ scoring:
       stage_operating: 5
   penalties:
     named_partner: -15               # already has a trading/offtake partner
+    offtake_signed_unnamed: -15      # offtake signed, buyer not named
     context_only: -100               # peers/competitors never rank as leads
     confidence_low: -15
     confidence_medium: -5
@@ -146,7 +249,11 @@ scoring:
 # Briefing
 # ---------------------------------------------------------------------------
 briefing:
-  title: "Poland: Critical Minerals and Metals Opportunities"
+  # Titles and file names come from the country pack ("[Country]: Critical
+  # Minerals and Metals Opportunities" by default).
+  title_template: "{country}: Critical Minerals and Metals Opportunities"
+  file_stem_template: "{country_file}_Critical_Minerals_Briefing"
+  top10_title: "Global Top 10 Leads: Critical Minerals and Metals"
   draft_watermark: true            # set to false to remove "Draft, verify before sending"
   draft_text: "Draft, verify before sending"
   footer: "Prepared by Wiktor Wiśniewicz, MSc Responsible Mining and Metals Finance, Imperial College London"

@@ -34,9 +34,12 @@ leads:
   parent: "Elemental Group (Elemental Holding)"
   listing: private
   listing_confirmed: true
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "Parent Elemental Holding was delisted from the Warsaw Stock Exchange (Intellinews; year not given in the captured summary). A 2023 legal note places the group's headquarters in Luxembourg."
   location: Zawiercie
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.487
   lon: 19.418
   what_it_does: "Planned hub in Zawiercie to recover gold, silver, copper and battery metals (nickel, lithium, cobalt) from e-waste, catalysts and EV batteries."
@@ -71,9 +74,12 @@ leads:
   aliases: ["Grupa Virtus", "Virtus", "Raen", "RAEN"]
   listing: "GPW or NewConnect (segment unconfirmed)"
   listing_confirmed: false
+  country: PL
+  exchange: "GPW (segment unconfirmed)"
+  ticker: "GVT"
   listing_note: "Quoted in Warsaw under ticker GVT (Bankier quote page); renamed from Raen, registered 4 Feb 2026. Main market vs NewConnect not confirmed."
   location: "Śląsk (heap sites not disclosed)"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.26
   lon: 19.02
   coords_note: "Approximate; heap locations not disclosed."
@@ -105,9 +111,12 @@ leads:
   aliases: ["Eneris", "Eneris Surowce"]
   listing: private
   listing_confirmed: false
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "Registry data show Eneris Surowce S.A. (Kielce) and a separate Eneris Surowce Sp. z o.o. (Warsaw); group structure unclear. No listing found."
   location: Kielce
-  voivodeship: świętokrzyskie
+  region: świętokrzyskie
   lat: 50.866
   lon: 20.628
   coords_note: "Registered address; battery plant location not captured."
@@ -136,9 +145,12 @@ leads:
   aliases: ["Kinterra", "Kinterra Capital", "Ascend Elements"]
   listing: private
   listing_confirmed: true
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "Kinterra Capital is a Canadian private investment firm."
   location: "Wałbrzych Special Economic Zone"
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 50.771
   lon: 16.284
   what_it_does: "Planned lithium carbonate and precursor cathode active material (pCAM) plant, acquired from Ascend Elements after Ascend's Chapter 11 filing."
@@ -165,9 +177,12 @@ leads:
   aliases: ["KGHM", "KGHM Polska Miedź", "KGHM Polska Miedz"]
   listing: GPW
   listing_confirmed: false
+  country: PL
+  exchange: "GPW"
+  ticker: ""
   listing_note: "Widely known to be GPW-listed and state-controlled; not confirmed in this run's captured sources."
   location: Lubin
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 51.401
   lon: 16.201
   what_it_does: "Poland's copper and silver producer. Two projects received CRMA strategic status in October 2026: the Retków-Grodziszcze deposit and conversion of the Legnica smelter to recycling (about 135,000 t/yr electrolytic copper and 250 t/yr nickel from scrap)."
@@ -194,9 +209,12 @@ leads:
   aliases: ["Lumina Metals", "Lumina"]
   listing: "foreign-listed (TSX) and GPW"
   listing_confirmed: true
+  country: PL
+  exchange: "TSX; GPW"
+  ticker: "LMCU"
   listing_note: "IPO on the TSX (LMCU) in April 2026, then listed on the Warsaw Stock Exchange."
   location: "Nowa Sól (Northern Copper Belt)"
-  voivodeship: lubuskie
+  region: lubuskie
   lat: 51.803
   lon: 15.708
   what_it_does: "Copper-silver developer (Nowa Sól, Sulmierzyce, Mozów projects) in Poland's Northern Copper Belt."
@@ -225,9 +243,12 @@ leads:
   aliases: ["Mkango", "Puławy", "Pulawy", "Grupa Azoty Puławy"]
   listing: foreign-listed
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Promoted by Mkango Resources (parent listing not confirmed in captured sources) with Grupa Azoty Puławy as site partner."
   location: Puławy
-  voivodeship: lubelskie
+  region: lubelskie
   lat: 51.416
   lon: 21.969
   what_it_does: "Planned rare earth separation refinery at the Grupa Azoty Puławy site, fed by purified mixed rare-earth carbonate from Mkango's Songwe Hill project in Malawi."
@@ -254,9 +275,12 @@ leads:
   aliases: ["TDM Electronics", "Urban mining"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Commission factsheet names the promoter as 'TDM Electronics Inc.'; listing and Polish site not captured."
   location: "Poland (site not captured)"
-  voivodeship: ""
+  region: ""
   lat: null
   lon: null
   what_it_does: "Expansion of an existing waste electrical and electronic equipment (WEEE) processing facility with added raw-material recovery capacity; CRMA strategic project (second call, October 2026)."
@@ -282,9 +306,12 @@ leads:
   aliases: ["Wastes Service Group", "Wastes Service"]
   listing: private
   listing_confirmed: false
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "No listing found."
   location: "near Wrocław"
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 51.11
   lon: 17.03
   coords_note: "Approximate (Wrocław)."
@@ -312,9 +339,12 @@ leads:
   aliases: ["SungEel", "SungEel Hitech"]
   listing: foreign-listed
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Subsidiary of Korean SungEel Hitech; parent listing not confirmed."
   location: "Bukowice (Wołów county)"
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 51.27
   lon: 16.72
   what_it_does: "EV battery recycling plant in Bukowice, SungEel Hitech's first investment in Poland, located near LG Energy Solution's battery factory."
@@ -339,9 +369,12 @@ leads:
   aliases: ["AE Elemental"]
   listing: private
   listing_confirmed: true
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "Joint venture of Elemental group and Ascend Elements."
   location: Zawiercie
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.495
   lon: 19.43
   what_it_does: "Commercial-scale lithium-ion battery recycling plant in Zawiercie (opened 2024), with lithium extraction from black mass planned."
@@ -367,8 +400,11 @@ leads:
   aliases: ["Umicore", "IONWAY", "Ionway"]
   listing: foreign-listed
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: Nysa
-  voivodeship: opolskie
+  region: opolskie
   lat: 50.474
   lon: 17.334
   what_it_does: "Umicore's cathode active materials plant in Nysa; the Umicore/PowerCo JV IONWAY chose Nysa for its first plant."
@@ -395,8 +431,11 @@ leads:
   aliases: ["Alventa", "Alwernia", "Zakłady Chemiczne Alwernia"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: Alwernia
-  voivodeship: małopolskie
+  region: małopolskie
   lat: 50.06
   lon: 19.54
   what_it_does: "Chemical producer with three production profiles: phosphorus compounds, agricultural fertilisers and chromium compounds."
@@ -422,9 +461,12 @@ leads:
   aliases: ["ROPCZYCE", "Ropczyce", "ZM Ropczyce", "Zakłady Magnezytowe"]
   listing: GPW
   listing_confirmed: true
+  country: PL
+  exchange: "GPW"
+  ticker: "RPC"
   listing_note: "WSE ticker RPC."
   location: Ropczyce
-  voivodeship: podkarpackie
+  region: podkarpackie
   lat: 50.052
   lon: 21.608
   what_it_does: "Refractories maker: magnesia, magnesia-chrome, magnesia-spinel, alumina-chrome, magnesia-carbon and other shaped refractories."
@@ -449,9 +491,12 @@ leads:
   aliases: ["Huta Łaziska", "Huta Laziska"]
   listing: private
   listing_confirmed: false
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   listing_note: "Huta Łaziska S.A. in the national court register (KRS 0000067503); no listing found."
   location: "Łaziska Górne"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.149
   lon: 18.846
   what_it_does: "Ferroalloy producer (ferrosilicon, ferrochrome, ferrosilicon-manganese) for steelmaking and foundries."
@@ -478,9 +523,12 @@ leads:
   aliases: ["ArcelorMittal Poland", "ArcelorMittal"]
   listing: foreign-listed
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Subsidiary of ArcelorMittal (parent listing not confirmed in captured sources)."
   location: "Dąbrowa Górnicza"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.33
   lon: 19.19
   what_it_does: "Poland's largest steel producer (Dąbrowa Górnicza 5 Mt/yr; also Kraków, Warsaw)."
@@ -505,8 +553,11 @@ leads:
   aliases: ["CMC Poland", "CMC Zawiercie"]
   listing: foreign-listed
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: Zawiercie
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.48
   lon: 19.40
   what_it_does: "Steel mill in Zawiercie (listed among Poland's six steel enterprises)."
@@ -530,8 +581,11 @@ leads:
   aliases: ["Celsa Huta Ostrowiec", "Celsa"]
   listing: private
   listing_confirmed: false
+  country: PL
+  exchange: "unlisted"
+  ticker: ""
   location: "Ostrowiec Świętokrzyski"
-  voivodeship: świętokrzyskie
+  region: świętokrzyskie
   lat: 50.929
   lon: 21.386
   what_it_does: "Steel mill in Ostrowiec Świętokrzyski."
@@ -555,9 +609,12 @@ leads:
   aliases: ["Cognor", "Cognor Holding", "Ferrostal Łabędy", "HSJ"]
   listing: GPW
   listing_confirmed: true
+  country: PL
+  exchange: "GPW"
+  ticker: "COG"
   listing_note: "WSE ticker COG."
   location: "Gliwice / Stalowa Wola"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.336
   lon: 18.597
   what_it_does: "Steel group: Ferrostal (Gliwice, electric arc furnace), HSJ (Stalowa Wola, quality steels, defence demand), and a JAP segment producing graphite electrodes and ferroalloys."
@@ -582,9 +639,12 @@ leads:
   aliases: ["Huta Częstochowa", "Huta Czestochowa"]
   listing: "state-owned"
   listing_confirmed: true
+  country: PL
+  exchange: "unlisted (state-owned)"
+  ticker: ""
   listing_note: "Acquired by Poland's Ministry of National Defence for PLN 253.8m (December 2025)."
   location: Częstochowa
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.811
   lon: 19.12
   what_it_does: "Plate steel mill restarted in January 2025; focusing on specialty and defence steel."
@@ -608,8 +668,11 @@ leads:
   aliases: ["Huta Małapanew", "Malapanew", "Małapanew"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: Ozimek
-  voivodeship: opolskie
+  region: opolskie
   lat: 50.676
   lon: 18.213
   what_it_does: "Steel castings foundry; co-authored 2024 research on quality-testing fresh chromite sand delivered by various suppliers."
@@ -636,9 +699,12 @@ leads:
   aliases: ["Odlewnie Polskie"]
   listing: GPW
   listing_confirmed: true
+  country: PL
+  exchange: "GPW"
+  ticker: ""
   listing_note: "Quoted on the Warsaw Stock Exchange since 1998."
   location: Starachowice
-  voivodeship: świętokrzyskie
+  region: świętokrzyskie
   lat: 51.038
   lon: 21.071
   what_it_does: "Foundry producing mostly nodular cast iron castings with machining."
@@ -662,9 +728,12 @@ leads:
   aliases: ["Orzeł Biały", "Orzel Bialy"]
   listing: GPW
   listing_confirmed: true
+  country: PL
+  exchange: "GPW"
+  ticker: "OBL"
   listing_note: "Quoted in Warsaw (ticker OBL)."
   location: "Piekary Śląskie"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.382
   lon: 18.946
   coords_note: "Location not in captured sources; Piekary Śląskie is the company's widely reported base. Verify."
@@ -693,9 +762,12 @@ leads:
   aliases: ["Żelazny Most", "Zelazny Most"]
   listing: GPW
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Owned by KGHM."
   location: "Rudna / Gilów area"
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 51.51
   lon: 16.20
   what_it_does: "One of Europe's largest tailings facilities, storing flotation tailings from all Polish Copper Belt mines."
@@ -721,9 +793,12 @@ leads:
   aliases: ["ZGH Bolesław", "Bolesław", "Boleslaw", "Bukowno"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   listing_note: "Ownership not captured in this run's sources."
   location: Bukowno
-  voivodeship: małopolskie
+  region: małopolskie
   lat: 50.265
   lon: 19.457
   what_it_does: "Above-ground flotation tailings facility next to the Bukowno zinc smelter, from Zn-Pb ore processing in the Olkusz district."
@@ -748,8 +823,11 @@ leads:
   aliases: ["hałdy", "coal waste heaps"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: "Upper Silesian Coal Basin (e.g. Ruda Śląska)"
-  voivodeship: śląskie
+  region: śląskie
   lat: 50.29
   lon: 18.87
   coords_note: "Representative point (Ruda Śląska); 226 facilities across the voivodeship."
@@ -775,8 +853,11 @@ leads:
   aliases: ["Wizów", "Wizow", "fosfogips"]
   listing: unknown
   listing_confirmed: false
+  country: PL
+  exchange: ""
+  ticker: ""
   location: "Wizów (Bolesławiec county)"
-  voivodeship: dolnośląskie
+  region: dolnośląskie
   lat: 51.18
   lon: 15.62
   what_it_does: "Phosphogypsum waste heap studied for rare earth recovery; Poland has no REE ore deposits."

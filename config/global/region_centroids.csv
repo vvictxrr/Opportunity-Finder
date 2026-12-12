@@ -1,0 +1,50 @@
+country,region,lat,lon,note
+PL,,51.9,19.1,approximate country centre
+AU,,-25.3,134.0,approximate country centre
+AU,New South Wales,-32.2,147.0,approximate state centre
+AU,Western Australia,-25.5,121.5,approximate state centre
+AU,Queensland,-22.5,144.5,approximate state centre
+AU,South Australia,-30.0,135.8,approximate state centre
+AU,Northern Territory,-19.5,133.4,approximate territory centre
+AU,Victoria,-36.9,144.3,approximate state centre
+US,,39.8,-98.6,approximate country centre (contiguous US)
+US,Idaho,44.4,-114.6,approximate state centre
+US,Alaska,64.0,-152.0,approximate state centre
+US,Nevada,39.3,-116.6,approximate state centre
+US,Alabama,32.8,-86.8,approximate state centre
+US,Louisiana,31.0,-92.0,approximate state centre
+US,Nebraska,41.5,-99.8,approximate state centre
+US,Minnesota,46.3,-94.3,approximate state centre
+US,Montana,47.0,-109.6,approximate state centre
+CA,,56.1,-106.3,approximate country centre
+CA,Yukon,63.6,-135.5,approximate territory centre
+CA,Quebec,52.5,-71.5,approximate province centre
+CA,Northwest Territories,64.8,-119.2,approximate territory centre
+CA,Ontario,50.0,-85.0,approximate province centre
+CA,British Columbia,53.7,-127.6,approximate province centre
+GB,,54.0,-2.5,approximate country centre
+GB,Devon,50.7,-3.8,approximate county centre
+GB,Cornwall,50.4,-4.9,approximate county centre
+BR,,-10.8,-52.9,approximate country centre
+BR,Bahia,-12.6,-41.7,approximate state centre
+BR,Minas Gerais,-18.5,-44.6,approximate state centre
+ZA,,-29.0,24.7,approximate country centre
+ZA,Limpopo,-23.8,29.4,approximate province centre
+ZA,North West,-26.0,25.6,approximate province centre
+ZA,Northern Cape,-29.5,21.9,approximate province centre
+ZA,Mpumalanga,-25.6,30.0,approximate province centre
+KR,,36.5,127.9,approximate country centre
+KZ,,48.0,67.0,approximate country centre
+MZ,,-18.7,35.5,approximate country centre
+TZ,,-6.4,34.9,approximate country centre
+CZ,,49.8,15.5,approximate country centre
+AO,,-11.2,17.9,approximate country centre
+MW,,-13.3,34.3,approximate country centre
+NA,,-22.6,17.1,approximate country centre
+CD,,-2.9,23.7,approximate country centre
+ML,,17.6,-4.0,approximate country centre
+ZW,,-19.0,29.9,approximate country centre
+SE,,62.0,15.0,approximate country centre
+FI,,64.5,26.0,approximate country centre
+DE,,51.2,10.4,approximate country centre
+ES,,40.2,-3.7,approximate country centre

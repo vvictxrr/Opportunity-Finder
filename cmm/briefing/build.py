@@ -1,7 +1,12 @@
-"""Builds the briefing content once, as a list of blocks, and hands it to the
-PDF and Word renderers. Every factual sentence carries a numbered citation
-that resolves to the Sources list. Narrative text is assembled from the
-watchlist / policy / extraction data; it does not add facts of its own."""
+"""Builds a country briefing ("[Country]: Critical Minerals and Metals
+Opportunities") once, as a list of blocks, and hands it to the PDF and Word
+renderers. Works for any country: wording specific to a country comes from its
+pack (config/countries/<pack>/pack.yaml -> briefing); anything a pack leaves
+out falls back to the generic text here.
+
+Every factual sentence carries a numbered citation that resolves to the
+Sources list. Narrative text is assembled from the watchlist / policy /
+extraction data; it does not add facts of its own."""
 from __future__ import annotations
 
 from datetime import date
@@ -9,8 +14,8 @@ from pathlib import Path
 
 from .. import db
 from ..calculator import DealInputs, breakeven_shortfall, run_deal, sensitivity
-from ..config import load_config, resolve
-from ..extract_schema import OPPORTUNITY_LABELS, SIGNALS
+from ..config import country_code, country_name, load_config, pack_for, resolve
+from ..extract_schema import OPPORTUNITY_LABELS, SIGNALS, STAGE_LABELS
 from ..leads import build_leads, load_policy
 
 PART_LABEL = {"financing": "Financing arm", "trading": "Trading JV", "processing": "Processing business"}
@@ -19,6 +24,16 @@ SIGNAL_LABEL = {
     "seeking_offtake": "Seeking offtake / trading partner", "seeking_feedstock": "Seeking feedstock",
     "seeking_investor": "Seeking investor / partner", "buys_target_commodity": "Buys the JV's commodities",
     "production_within_24m": "Production within 24 months",
+    "feasibility_study_completed": "Feasibility study (PFS/DFS) completed",
+    "offtake_signed": "Offtake already signed", "existing_debt_or_prepayment": "Existing debt or prepayment",
+}
+
+GENERIC_FIT_INTROS = {
+    "financing": "Producers or future producers of metals on the financing arm's list that need capital, or will need buyers.",
+    "trading": "Users of chrome ore or chromite, manganese, ferroalloys, coal, antimony and magnesium, and producers whose "
+               "output the JV could buy. Purchasing signals inferred from what a plant makes are labelled as such.",
+    "processing": "All entries are 'to assess': fit with ultra-fine oxide recovery and ore sorting depends on mineralogy, "
+                  "which is rarely published.",
 }
 
 
@@ -67,6 +82,8 @@ def _signal_lines(lead, src: Sources) -> list[str]:
             continue
         tag = src.tag(s.get("evidence", []))
         amt = f" ({s['amount']})" if s.get("amount") else ""
+        if s.get("counterparty") and key in ("offtake_signed", "existing_debt_or_prepayment"):
+            amt = f" ({s['counterparty']}{', ' + s['amount'] if s.get('amount') else ''})"
         inf = " (inferred from the evidence, not stated)" if s.get("inferred") else ""
         out.append(f"{SIGNAL_LABEL[key]}{amt}{inf} {tag}")
     return out
@@ -110,13 +127,64 @@ def _pct(x):
     return "n/a" if x is None else f"{x * 100:.1f}%"
 
 
-def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
+def _cite_evs(item: dict, leads: list[dict], policy: dict) -> list[dict]:
+    """Resolve a pack risk item's `cite` list to evidence dicts, in a stable order."""
+    evs = []
+    for c in item.get("cite") or []:
+        if "policy" in c:
+            sec = next((s for s in policy.get("sections", []) if s.get("id") == c["policy"]), None)
+            if sec:
+                a, b = (c.get("points") or [None, None]) + [None] * (2 - len(c.get("points") or []))
+                evs += sec["points"][slice(a, b)]
+    lead_cites = {c["lead"]: c.get("evidence", "last") for c in item.get("cite") or [] if "lead" in c}
+    for l in leads:  # lead order, as the briefing lists them
+        if l["id"] not in lead_cites:
+            continue
+        want = lead_cites[l["id"]]
+        evs += l["evidence"][-1:] if want == "last" else [e for e in l["evidence"] if e.get("id") == want]
+    return evs
+
+
+def _builtin_risk(name, leads, candidates, policy, src) -> str | None:
+    if name == "data_gaps":
+        low = [l["name"] for l in candidates if l.get("confidence") == "low"]
+        return ("Data gaps: facts were captured from search summaries; capacities, volumes and purchasing data are missing "
+                f"for most buyers. Low-confidence entries: {', '.join(low) or 'none'}.")
+    if name == "inferred":
+        inferred = [l["name"] for l in candidates if any(s.get("inferred") for s in l["signals"].values() if s.get("value"))]
+        return (f"Inferred purchasing: for {len(inferred)} buyers the purchase of the JV's commodities is inferred from what the "
+                "plant makes (e.g. magnesia-chrome refractories need chrome ore), not from a stated contract.")
+    if name == "offtake_tied":
+        tied = [l for l in candidates if l["signals"].get("offtake_signed", {}).get("value")]
+        if not tied:
+            return None
+        names = "; ".join(f"{l['name']}{' (' + l['named_partner'] + ')' if l.get('named_partner') else ''}" for l in tied)
+        evs = [e for l in tied for e in l["signals"]["offtake_signed"]["evidence"]]
+        return f"Offtake already committed: {names}. Any offer must fit around these contracts. {src.tag(evs)}"
+    if name == "existing_debt":
+        lent = [l for l in candidates if l["signals"].get("existing_debt_or_prepayment", {}).get("value")]
+        if not lent:
+            return None
+        evs = [e for l in lent for e in l["signals"]["existing_debt_or_prepayment"]["evidence"]]
+        return (f"Existing lenders: {', '.join(l['name'] for l in lent)} already carry debt, prepayment, stream or royalty "
+                f"financing that would rank ahead of new money. {src.tag(evs)}")
+    return None
+
+
+DEFAULT_RISKS = [{"builtin": "data_gaps"}, {"builtin": "inferred"}, {"builtin": "offtake_tied"}, {"builtin": "existing_debt"}]
+
+
+def build_blocks(leads=None, cfg=None, country: str = "PL") -> tuple[list, Sources, dict]:
     cfg = cfg or load_config()
     bc = cfg["briefing"]
+    code = country_code(cfg, country)
+    cname = country_name(cfg, code)
+    pack = pack_for(cfg, code) or {}
+    bp = pack.get("briefing") or {}
     if leads is None:
         con = db.connect()
-        leads = build_leads(con, cfg)
-    policy = load_policy(cfg)
+        leads = build_leads(con, cfg, country=code)
+    policy = load_policy(cfg, code) or {"sections": []}
     src = Sources()
     B: list = []
     candidates = [l for l in leads if not l.get("context_only")]
@@ -124,12 +192,14 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
     profiles = candidates[: bc["top_n_profiles"]]
     methods = {d.get("method") for l in leads for d in l.get("documents", [])}
     n_doc_leads = sum(1 for l in leads if l.get("documents"))
+    captured = (policy.get("defaults") or {}).get("captured") or max(
+        (e.get("captured", "") for l in leads for e in l.get("evidence", [])), default="")
 
     # ---- Title + summary -------------------------------------------------
-    B.append(("title", bc["title"]))
+    B.append(("title", bp.get("title") or bc["title_template"].format(country=cname)))
     B.append(("subtitle", f"Briefing note, {date.today():%d %B %Y}"))
     B.append(("h1", "1. Summary"))
-    B.append(("p", "This note screens Poland for commercial openings for the group's three businesses: financing of "
+    B.append(("p", f"This note screens {cname} for commercial openings for the group's three businesses: financing of "
                    "critical-metal producers against long-term offtake, trading of chrome ore, manganese ore, coal, vanadium, "
                    "antimony and magnesium, and recovery of fine oxide minerals from tailings and fines. "
                    f"It covers {len(leads)} companies, projects and sites, each scored separately for the three businesses "
@@ -142,23 +212,23 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
         fits = sorted([l for l in candidates if l["scores"][part]["total"] >= 30],
                       key=lambda l: l["scores"][part]["total"], reverse=True)
         names = ", ".join(l["name"].split(" (")[0] for l in fits[:4]) or "none"
-        extra = {"financing": " Grant-backed recyclers and the Puławy rare earth refinery lead; most need co-finance on top "
-                              "of public money rather than a whole capital stack.",
-                 "trading": " Most are buyers. Direct evidence of chromite purchasing exists for one foundry; for the "
-                            "others it is inferred from their products.",
-                 "processing": " All are 'to assess': none of the tailings found is a chromite tailing."}[part]
+        extra = (bp.get("part_notes") or {}).get(part, "")
         B.append(("p", f"{blurb}: {len(fits)} fits. Strongest: {names}.{extra}"))
     B.append(("note", "Evidence status: every fact in this draft comes from public web sources captured on "
-                      f"{policy.get('defaults', {}).get('captured', '')}. Most were read as search-result summaries, not full "
+                      f"{captured}. Most were read as search-result summaries, not full "
                       "articles, because the build machine could not reach the publishers directly. Sources marked † were "
                       "matched to a claim by the researcher rather than pinned by the search tool. "
                       + ("No document was processed by the AI extractor in this run. " if "ai" not in methods else "")
                       + "Verify each point against its source before sending."))
 
-    # ---- Why Poland now --------------------------------------------------
+    # ---- Why <country> now ------------------------------------------------
     B.append(("pagebreak",))
-    B.append(("h1", "2. Why Poland now"))
-    for sec in policy["sections"]:
+    B.append(("h1", f"2. Why {cname} now"))
+    if not policy.get("sections"):
+        where = f"config/countries/{pack['slug']}/policy.yaml" if pack else "a country pack's policy.yaml"
+        B.append(("p", f"No sourced policy or funding points have been captured for {cname} yet. Add them to {where} "
+                       "and regenerate this note."))
+    for sec in policy.get("sections", []):
         B.append(("h3", sec["title"]))
         B.append(("bullets", [f"{p['text']} {src.tag([p])}" for p in sec["points"]]))
 
@@ -169,6 +239,7 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
                    "opportunity type and project stage, and subtract points for an existing trading partner, low confidence "
                    "or context-only status. Inferred signals count half. Weights are in config.yaml; the dashboard shows the "
                    "full breakdown for every lead. A score of 30 or more for a business counts as a fit."))
+    intros = {**GENERIC_FIT_INTROS, **(bp.get("fit_intros") or {})}
 
     def fit_table(part, title, intro, keep):
         sel = [l for l in candidates if keep(l)]
@@ -179,22 +250,17 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
         for l in sel:
             sig = "; ".join(s.split(" [")[0] for s in _signal_lines(l, src)) or "none stated"
             flag = " Has named partner." if l.get("named_partner") else ""
-            rows.append([l["name"], f"{l.get('location', '')}", l.get("stage", ""),
+            loc = l.get("location", "") if l.get("pack") != "global" else ", ".join(
+                x for x in (l.get("location"), l.get("region"), l.get("country_name")) if x)
+            rows.append([l["name"], f"{loc}", STAGE_LABELS.get(l.get("stage", ""), l.get("stage", "")),
                          f"{l['scores'][part]['total']:.0f}", sig + flag])
         B.append(("table", ["Lead", "Location", "Stage", "Score", "Signals"], rows, [0.30, 0.18, 0.11, 0.07, 0.34]))
 
-    fit_table("financing", "3.1 Financing and offtake",
-              "Producers or future producers of metals on the financing arm's list that need capital, or will need buyers.",
+    fit_table("financing", "3.1 Financing and offtake", intros["financing"],
               lambda l: l["scores"]["financing"]["total"] >= 30)
-    fit_table("trading", "3.2 Trading: buyers and sellers",
-              "Polish users of chrome ore or chromite, manganese, ferroalloys, coal, antimony and magnesium, and Polish "
-              "producers whose output the JV could buy. Several purchasing signals are inferred from what the plant makes "
-              "and are labelled as such.",
+    fit_table("trading", "3.2 Trading: buyers and sellers", intros["trading"],
               lambda l: l["scores"]["trading"]["total"] >= 30)
-    fit_table("processing", "3.3 Processing: waste heaps, tailings and plants (to assess)",
-              "All entries are 'to assess'. Most Polish tailings are sulphide copper or zinc-lead, or coal waste, so fit "
-              "with ultra-fine chromite recovery is uncertain; sensor-based sorting is the more likely angle. The one "
-              "genuinely chromite-bearing stream found is spent foundry moulding sand.",
+    fit_table("processing", "3.3 Processing: waste heaps, tailings and plants (to assess)", intros["processing"],
               lambda l: "feedstock" in l.get("opportunity_types", []))
     context = [l for l in leads if l.get("context_only")]
     if context:
@@ -208,15 +274,17 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
     deal_shown = False
     for i, l in enumerate(profiles, 1):
         B.append(("h2", f"4.{i} {l['name']}"))
-        facts = [["Location", f"{l.get('location', '')} ({l.get('voivodeship', '')})"],
+        facts = [["Location", f"{l.get('location', '')} ({l.get('region', '')})"],
                  ["Listing", _listing_text(l)],
-                 ["Stage", l.get("stage", "")],
+                 ["Stage", STAGE_LABELS.get(l.get("stage", ""), l.get("stage", ""))],
                  ["Outputs / inputs", ", ".join(l.get("commodities", []))],
                  ["Capacity", l.get("capacity", "") or "not found"],
                  ["Opportunity type", _types_text(l)],
                  ["Scores", f"overall {l['scores']['overall']['total']:.0f}; financing {l['scores']['financing']['total']:.0f}, "
                             f"trading {l['scores']['trading']['total']:.0f}, processing {l['scores']['processing']['total']:.0f}"],
                  ["Confidence", l.get("confidence", "")]]
+        if l.get("pack") == "global" and l.get("project"):
+            facts.insert(0, ["Project", l["project"]])
         if l.get("named_partner"):
             facts.append(["Named partner", l["named_partner"]])
         B.append(("kv", facts))
@@ -255,26 +323,18 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
 
     # ---- Risks -----------------------------------------------------------
     B.append(("h1", "5. Risks and unknowns"))
-    low = [l["name"] for l in candidates if l.get("confidence") == "low"]
-    inferred = [l["name"] for l in candidates if any(s.get("inferred") for s in l["signals"].values() if s.get("value"))]
-    B.append(("bullets", [
-        "Data gaps: facts were captured from search summaries; capacities, volumes and purchasing data are missing for "
-        f"most buyers. Low-confidence entries: {', '.join(low) or 'none'}.",
-        f"Inferred purchasing: for {len(inferred)} buyers the purchase of the JV's commodities is inferred from what the "
-        "plant makes (e.g. magnesia-chrome refractories need chrome ore), not from a stated contract.",
-        "Permitting: CRMA strategic status caps permitting at 27 months for extraction and 15 months for processing and "
-        f"recycling, but projects without it face standard Polish timelines. {src.tag(policy['sections'][0]['points'][-1:])}",
-        "Competition: development banks (EBRD, IFC, PFR) and grant programmes already fund the largest projects, and "
-        f"Kinterra Capital is an active critical-minerals investor in Poland. {src.tag([e for l in leads if l['id'] in ('elemental-battery-metals', 'kinterra-walbrzych') for e in l['evidence'][-1:]])}",
-        "Battery recycling overcapacity: European processing capacity is forecast to exceed spent-battery supply until 2032, "
-        f"which weakens recyclers' cash flow and feedstock security. {src.tag(policy['sections'][-1]['points'][2:3])}",
-        "Grant risk: one report says the Polish government grant to Elemental was withheld; the company says its "
-        "agreements remain in force. " + src.tag([e for l in leads if l['id'] == 'elemental-battery-metals' for e in l['evidence'] if e.get('id') == 'ebm7']),
-        "Mineralogy: Polish tailings found are copper, zinc-lead, coal waste or phosphogypsum; none is a chromite tailing. "
-        "The processing business's fit is unproven everywhere except possibly spent foundry chromite sand.",
-        "Steel demand: Polish steel output is under pressure (idled blast furnace, plant closures), which caps ferroalloy "
-        f"and ore demand. {src.tag(policy['sections'][3]['points'][2:3])}",
-    ]))
+    risk_lines = []
+    for item in bp.get("risks") or DEFAULT_RISKS:
+        if "builtin" in item:
+            line = _builtin_risk(item["builtin"], leads, candidates, policy, src)
+            if line:
+                risk_lines.append(line)
+            continue
+        if item.get("cite"):
+            risk_lines.append(f"{item['text']} {src.tag(_cite_evs(item, leads, policy))}")
+        else:
+            risk_lines.append(item["text"])
+    B.append(("bullets", risk_lines))
 
     # ---- Next steps ------------------------------------------------------
     B.append(("h1", "6. Suggested next steps"))
@@ -282,29 +342,43 @@ def build_blocks(leads=None, cfg=None) -> tuple[list, Sources, dict]:
     research = [l["name"] for l in candidates if l.get("confidence") == "low" or not l.get("capacity")][:8]
     steps.append("Verify every source in this draft against the full article, and capture key pages into the tool's inbox "
                  "folder so the extractor can quote them directly.")
-    steps.append("Run the tool with an Anthropic API key and network access to scan ESPI/EBI filings and Polish news for "
-                 "new leads and fresh signals.")
-    steps.append("Research further: " + ", ".join(research) + ".")
+    steps.append(bp.get("scan_step") or f"Run the tool with an Anthropic API key and network access to scan {cname} "
+                                        "filings and news for new leads and fresh signals.")
+    if research:
+        steps.append("Research further: " + ", ".join(research) + ".")
     B.append(("numbered", steps))
 
     # ---- Sources ---------------------------------------------------------
     B.append(("h1", "7. Sources"))
     B.append(("sources", src.items))
-    meta = {"leads": len(leads), "candidates": len(candidates), "doc_leads": n_doc_leads, "methods": sorted(m for m in methods if m)}
+    meta = {"leads": len(leads), "candidates": len(candidates), "doc_leads": n_doc_leads,
+            "methods": sorted(m for m in methods if m), "country": code, "country_name": cname,
+            "title": B[0][1]}
     return B, src, meta
 
 
-def generate(draft: bool | None = None, out_dir: str | None = None) -> list[Path]:
+def file_stem(cfg: dict, code: str) -> str:
+    pack = pack_for(cfg, code) or {}
+    bp = pack.get("briefing") or {}
+    cname = country_name(cfg, code)
+    return bp.get("file_stem") or cfg["briefing"]["file_stem_template"].format(
+        country=cname, country_file=cname.replace(" ", "_"))
+
+
+def generate(country: str = "poland", draft: bool | None = None, out_dir: str | None = None) -> list[Path]:
     from .render_docx import render_docx
     from .render_pdf import render_pdf
 
     cfg = load_config()
     bc = cfg["briefing"]
     draft = bc["draft_watermark"] if draft is None else draft
-    blocks, src, meta = build_blocks(cfg=cfg)
+    code = country_code(cfg, country)
+    blocks, src, meta = build_blocks(cfg=cfg, country=code)
+    if meta["leads"] == 0:
+        raise SystemExit(f"No leads for {meta['country_name']} ({code}): nothing to brief on.")
     out = resolve(out_dir or cfg["paths"]["output_dir"])
     out.mkdir(parents=True, exist_ok=True)
-    stem = f"Poland_Critical_Minerals_Briefing_{date.today():%Y-%m-%d}"
-    pdf = render_pdf(blocks, out / f"{stem}.pdf", cfg, draft)
-    docx = render_docx(blocks, out / f"{stem}.docx", cfg, draft)
+    stem = f"{file_stem(cfg, code)}_{date.today():%Y-%m-%d}"
+    pdf = render_pdf(blocks, out / f"{stem}.pdf", cfg, draft, title=meta["title"])
+    docx = render_docx(blocks, out / f"{stem}.docx", cfg, draft, title=meta["title"])
     return [pdf, docx]

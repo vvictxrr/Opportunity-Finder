@@ -42,7 +42,9 @@ def score_part(lead: dict, part: str, cfg: dict) -> dict:
                       ("grant_received", "signal_grant_received", "Grant received (co-finance needed)"),
                       ("seeking_offtake", "signal_seeking_offtake", "Seeking offtake/trading partner"),
                       ("seeking_investor", "signal_seeking_investor", "Seeking strategic investor/partner"),
-                      ("production_within_24m", "signal_production_24m", "Production within 24 months")],
+                      ("production_within_24m", "signal_production_24m", "Production within 24 months"),
+                      ("feasibility_study_completed", "signal_feasibility_completed", "Feasibility study (PFS/DFS) completed"),
+                      ("existing_debt_or_prepayment", "signal_existing_debt", "Existing debt/prepayment ranks ahead")],
         "trading": [("buys_target_commodity", "signal_buys_target_commodity", "Buys JV commodities"),
                     ("seeking_offtake", "signal_seeking_offtake", "Seeking offtake/trading partner")],
         "processing": [("seeking_feedstock", "signal_seeking_feedstock", "Seeking feedstock")],
@@ -53,8 +55,10 @@ def score_part(lead: dict, part: str, cfg: dict) -> dict:
             pts = w[wkey] * (factor if inferred else 1)
             rows.append((label + (" (inferred, half weight)" if inferred else ""), pts))
 
-    types = set(lead.get("opportunity_types") or [])
-    for t in types:
+    have = set(lead.get("opportunity_types") or [])
+    for t in ("financing", "offtake", "supply", "feedstock", "peer"):  # fixed order for the breakdown
+        if t not in have:
+            continue
         k = f"type_{t}"
         if k in w:
             rows.append((f"Opportunity type: {t}", w[k]))
@@ -82,6 +86,8 @@ def _penalties(lead: dict, sc: dict) -> list[tuple[str, float]]:
     rows = []
     if lead.get("named_partner"):
         rows.append((f"Named trading/offtake partner: {lead['named_partner']}", pen["named_partner"]))
+    elif ((lead.get("signals") or {}).get("offtake_signed") or {}).get("value") and "offtake_signed_unnamed" in pen:
+        rows.append(("Offtake already signed (buyer not named)", pen["offtake_signed_unnamed"]))
     if lead.get("context_only"):
         rows.append(("Context/peer only, not a lead", pen["context_only"]))
     conf = lead.get("confidence", "medium")
@@ -104,5 +110,6 @@ def score_lead(lead: dict, cfg: dict | None = None) -> dict:
                     "breakdown": [(f"Best part: {cfg['scoring']['group_parts'][best]}", totals[best]),
                                   (f"Breadth: {breadth} x other parts' positive scores", round(breadth * others, 1))]},
         "fits": [p for p in PARTS if totals[p] >= 30],
-        "named_partner_flag": bool(lead.get("named_partner")),
+        "named_partner_flag": bool(lead.get("named_partner"))
+        or bool(((lead.get("signals") or {}).get("offtake_signed") or {}).get("value")),
     }

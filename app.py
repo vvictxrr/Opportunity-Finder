@@ -7,11 +7,11 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from pof import db
-from pof.calculator import DealInputs, breakeven_shortfall, run_deal, sensitivity
-from pof.config import api_key, load_config
-from pof.extract_schema import OPPORTUNITY_LABELS, SIGNALS
-from pof.leads import build_leads, load_policy
+from cmm import db
+from cmm.calculator import DealInputs, breakeven_shortfall, run_deal, sensitivity
+from cmm.config import api_key, load_config
+from cmm.extract_schema import OPPORTUNITY_LABELS, SIGNALS
+from cmm.leads import build_leads, load_policy
 
 st.set_page_config(page_title="Poland Opportunity Finder", layout="wide")
 cfg = load_config()
@@ -238,7 +238,7 @@ with tabs[5]:
     st.subheader("Briefing")
     draft = st.checkbox("Mark pages 'Draft, verify before sending'", value=cfg["briefing"]["draft_watermark"])
     if st.button("Generate briefing (PDF + Word)"):
-        from pof.briefing.build import generate
+        from cmm.briefing.build import generate
 
         with st.spinner("Building..."):
             paths = generate(draft=draft)

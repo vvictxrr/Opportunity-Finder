@@ -1,4 +1,4 @@
-from pof.evaluate import precision_recall
+from cmm.evaluate import precision_recall
 
 
 def test_precision_recall_counts():

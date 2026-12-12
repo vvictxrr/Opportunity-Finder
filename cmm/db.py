@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS source_log (
     at TEXT,
     source TEXT,
     url TEXT,
-    status TEXT,              -- ok | cached | robots_disallowed | blocked | network_refused | http_error | parse_error
+    status TEXT,              -- ok | cached | robots_disallowed | robots_disallowed_ai | blocked | network_refused
+                              -- | http_error | parse_error | skipped_terms | skipped_disabled | no_items | error
     detail TEXT
 );
 CREATE TABLE IF NOT EXISTS runs (
@@ -62,6 +63,29 @@ CREATE TABLE IF NOT EXISTS runs (
 """
 
 
+# Columns added after the first release. Added in place to existing databases,
+# so cached documents and extractions are kept.
+MIGRATIONS = [
+    ("documents", "country", "TEXT DEFAULT ''"),
+    ("documents", "exchange", "TEXT DEFAULT ''"),
+    ("documents", "ticker", "TEXT DEFAULT ''"),
+    ("source_log", "source_id", "TEXT DEFAULT ''"),
+    ("runs", "mode", "TEXT DEFAULT ''"),
+    ("runs", "scope", "TEXT DEFAULT ''"),
+    ("runs", "extraction_method", "TEXT DEFAULT ''"),
+    ("runs", "documents_extracted", "INTEGER DEFAULT 0"),
+    ("runs", "stopped_reason", "TEXT DEFAULT ''"),
+]
+
+
+def _migrate(con) -> None:
+    for table, col, decl in MIGRATIONS:
+        cols = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        if col not in cols:
+            con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+    con.commit()
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -73,18 +97,25 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    _migrate(con)
     return con
 
 
-def log_source(con, run_id, source, url, status, detail=""):
+def log_source(con, run_id, source, url, status, detail="", source_id=""):
     con.execute(
-        "INSERT INTO source_log(run_id, at, source, url, status, detail) VALUES (?,?,?,?,?,?)",
-        (run_id, now(), source, url, status, str(detail)[:500]),
+        "INSERT INTO source_log(run_id, at, source, url, status, detail, source_id) VALUES (?,?,?,?,?,?,?)",
+        (run_id, now(), source, url, status, str(detail)[:500], source_id or CURRENT_SOURCE.get("id", "")),
     )
     con.commit()
 
 
-def upsert_document(con, *, url, source, source_type, title, published, lang, text, sha256) -> tuple[int, bool]:
+# The source instance being collected (set by the pipeline) so every log line
+# and document can be traced to its configured source.
+CURRENT_SOURCE: dict = {}
+
+
+def upsert_document(con, *, url, source, source_type, title, published, lang, text, sha256,
+                    country="", exchange="", ticker="") -> tuple[int, bool]:
     row = con.execute("SELECT id, sha256 FROM documents WHERE url=?", (url,)).fetchone()
     if row:
         if row["sha256"] != sha256:
@@ -95,10 +126,11 @@ def upsert_document(con, *, url, source, source_type, title, published, lang, te
             con.commit()
             return row["id"], True
         return row["id"], False
+    country = country or CURRENT_SOURCE.get("country", "")
     cur = con.execute(
-        "INSERT INTO documents(url, source, source_type, title, published, lang, fetched_at, text, sha256)"
-        " VALUES (?,?,?,?,?,?,?,?,?)",
-        (url, source, source_type, title, published, lang, now(), text, sha256),
+        "INSERT INTO documents(url, source, source_type, title, published, lang, fetched_at, text, sha256,"
+        " country, exchange, ticker) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        (url, source, source_type, title, published, lang, now(), text, sha256, country, exchange, ticker),
     )
     con.commit()
     return cur.lastrowid, True

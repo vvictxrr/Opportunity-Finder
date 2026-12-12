@@ -1,7 +1,7 @@
 import pytest
 from dataclasses import replace
 
-from pof.calculator import DealInputs, breakeven_shortfall, irr, npv, run_deal, sensitivity
+from cmm.calculator import DealInputs, breakeven_shortfall, irr, npv, run_deal, sensitivity
 
 BASE = DealInputs(advance=20_000_000, interest_rate=0.10, arrangement_fee=0.02, production_tpy=(60_000,),
                   offtake_share=0.5, base_price_usd_t=250, trading_margin_usd_t=8, offtake_years=5,

@@ -23,7 +23,7 @@ BLOCK_MARKERS = ("captcha", "cf-chl", "are you a robot", "access denied", "reque
 @dataclass
 class FetchResult:
     url: str
-    status: str            # ok | cached | robots_disallowed | blocked | network_refused | http_error
+    status: str            # ok | cached | robots_disallowed | robots_disallowed_ai | blocked | network_refused | http_error
     http_status: int | None = None
     content: bytes = b""
     content_type: str = ""
@@ -48,6 +48,11 @@ class PoliteFetcher:
         self.cfg = cfg or load_config()
         h = self.cfg["http"]
         self.ua = h["user_agent"]
+        if h.get("contact_email"):
+            self.ua = f"{self.ua} {h['contact_email']}"
+        self.respect_crawl_delay = bool(h.get("respect_crawl_delay", True))
+        self.respect_ai = bool(h.get("respect_ai_agent_rules", True))
+        self.ai_tokens = list(h.get("ai_agent_tokens") or [])
         self.delay = float(h["min_seconds_between_requests_per_host"])
         self.timeout = float(h["timeout_seconds"])
         self.cache_hours = float(h["cache_hours"])
@@ -58,6 +63,9 @@ class PoliteFetcher:
         self.session.headers["User-Agent"] = self.ua
         self._last_hit: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots_lower: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._host_delay: dict[str, float] = {}      # robots.txt crawl-delay per host
+        self._host_min = {k: float(v) for k, v in (h.get("host_min_seconds") or {}).items()}
         self._blocked_hosts: set[str] = set()
 
     # -- cache -----------------------------------------------------------
@@ -83,10 +91,11 @@ class PoliteFetcher:
     # -- politeness ------------------------------------------------------
     def _wait(self, host: str) -> None:
         last = self._last_hit.get(host)
+        delay = max(self._host_min.get(host, self.delay), self._host_delay.get(host, 0.0))
         if last is not None:
             gap = time.time() - last
-            if gap < self.delay:
-                time.sleep(self.delay - gap)
+            if gap < delay:
+                time.sleep(delay - gap)
         self._last_hit[host] = time.time()
 
     def _robots_for(self, url: str):
@@ -95,20 +104,49 @@ class PoliteFetcher:
         if base in self._robots:
             return self._robots[base]
         rp = urllib.robotparser.RobotFileParser()
+        low = urllib.robotparser.RobotFileParser()
         robots_url = base + "/robots.txt"
         try:
             self._wait(p.netloc)
             r = self.session.get(robots_url, timeout=self.timeout)
             if r.status_code in (401, 403):
-                rp.disallow_all = True
+                rp.disallow_all = low.disallow_all = True
+            elif r.status_code == 202 and not r.content:
+                rp.disallow_all = low.disallow_all = True     # bot challenge instead of robots.txt
             elif r.status_code >= 400:
-                rp.allow_all = True        # no robots.txt: crawling permitted
+                rp.allow_all = low.allow_all = True        # no robots.txt: crawling permitted
             else:
-                rp.parse(r.text.splitlines())
+                lines = r.text.splitlines()
+                rp.parse(lines)
+                # Second copy with paths lower-cased: a rule written as
+                # /EN/News-Room/ is read as also covering /en/news-room/.
+                low.parse([ln.lower() for ln in lines])
+                if self.respect_crawl_delay:
+                    cd = rp.crawl_delay(self.ua) or rp.crawl_delay("*")
+                    if cd:
+                        self._host_delay[p.netloc] = float(cd)
         except requests.RequestException:
-            rp = None                      # unknown; the page fetch will fail too
+            rp = low = None                      # unknown; the page fetch will fail too
         self._robots[base] = rp
+        self._robots_lower[base] = low
         return rp
+
+    def robots_verdict(self, url: str) -> tuple[bool, str, str]:
+        """(allowed, status, detail) under robots.txt, including AI-agent rules."""
+        rp = self._robots_for(url)
+        if rp is None:
+            return True, "", ""
+        p = urlparse(url)
+        base = f"{p.scheme}://{p.netloc}"
+        low = self._robots_lower.get(base)
+        if not rp.can_fetch(self.ua, url) or (low is not None and not low.can_fetch(self.ua.lower(), url.lower())):
+            return False, "robots_disallowed", "robots.txt disallows this path"
+        if self.respect_ai:
+            for tok in self.ai_tokens:
+                if (getattr(rp, "disallow_all", False) or rp.entries or rp.default_entry) and not rp.can_fetch(tok, url):
+                    return False, "robots_disallowed_ai", (f"robots.txt bars AI agents ({tok}) from this path; documents "
+                                                           "would be sent to an AI model, so the source is skipped")
+        return True, "", ""
 
     # -- main ------------------------------------------------------------
     def get(self, url: str) -> FetchResult:
@@ -121,9 +159,9 @@ class PoliteFetcher:
             return stale or FetchResult(url, "network_refused", detail="offline mode, not cached")
         if host in self._blocked_hosts:
             return FetchResult(url, "blocked", detail="host blocked earlier in this run; skipped")
-        rp = self._robots_for(url)
-        if rp is not None and not rp.can_fetch(self.ua, url):
-            return FetchResult(url, "robots_disallowed", detail="robots.txt disallows this path")
+        allowed, status, detail = self.robots_verdict(url)
+        if not allowed:
+            return FetchResult(url, status, detail=detail)
         self._wait(host)
         try:
             r = self.session.get(url, timeout=self.timeout)
@@ -138,6 +176,9 @@ class PoliteFetcher:
             return FetchResult(url, "blocked", r.status_code, detail=f"HTTP {r.status_code}: site refused automated access; skipped")
         if r.status_code >= 400:
             return FetchResult(url, "http_error", r.status_code, detail=f"HTTP {r.status_code}")
+        if r.status_code == 202 and not r.content:
+            self._blocked_hosts.add(host)
+            return FetchResult(url, "blocked", r.status_code, detail="HTTP 202 with empty body (bot challenge); skipped")
         if any(m in head for m in ("captcha", "cf-chl")):
             self._blocked_hosts.add(host)
             return FetchResult(url, "blocked", r.status_code, detail="challenge page detected; skipped")

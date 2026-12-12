@@ -38,12 +38,19 @@ def _page_field(paragraph):
         run._r.append(el)
 
 
-def render_docx(blocks, path: Path, cfg: dict, draft: bool) -> Path:
+def render_docx(blocks, path: Path, cfg: dict, draft: bool, title: str = "", landscape: bool = False,
+                compact: bool = False) -> Path:
     bc = cfg["briefing"]
     accent = _rgb(bc["accent_colour"])
     doc = Document()
     sec = doc.sections[0]
-    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    if landscape:
+        from docx.enum.section import WD_ORIENT
+        sec.orientation = WD_ORIENT.LANDSCAPE
+        sec.page_width, sec.page_height = Mm(297), Mm(210)
+    else:
+        sec.page_width, sec.page_height = Mm(210), Mm(297)
+    doc.core_properties.title = title
     sec.left_margin = sec.right_margin = Mm(18)
     sec.top_margin, sec.bottom_margin = Mm(16), Mm(18)
     base = doc.styles["Normal"]
@@ -78,7 +85,7 @@ def render_docx(blocks, path: Path, cfg: dict, draft: bool) -> Path:
     def table(header, rows, widths):
         t = doc.add_table(rows=1, cols=len(header))
         t.style = "Table Grid"
-        total = Mm(174)
+        total = Mm(261 if landscape else 174)
         for i, h in enumerate(header):
             c = t.rows[0].cells[i]
             c.text = ""
@@ -90,7 +97,7 @@ def render_docx(blocks, path: Path, cfg: dict, draft: bool) -> Path:
             for i, v in enumerate(row):
                 cells[i].text = ""
                 run = cells[i].paragraphs[0].add_run(str(v))
-                run.font.size = Pt(7.5)
+                run.font.size = Pt(6.5 if compact else 7.5)
                 if ri % 2 == 1:
                     _shade(cells[i], "#EEF3F8")
         for row in t.rows:
