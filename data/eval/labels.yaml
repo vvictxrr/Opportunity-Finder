@@ -1,0 +1,34 @@
+# Hand-labelled evaluation set (target: 15 real documents, Polish and English).
+#
+# STATUS: the documents below are chosen but NOT yet captured or labelled. The
+# build machine could not reach these sites, and labels must be made by reading
+# the full document, not a search summary. To complete:
+#   1. Open each URL, save the article text to data/eval/docs/<file> (use the
+#      .txt header: URL:, TITLE:, DATE:, LANG: then the body), or save the PDF.
+#   2. Read it and fill `expected` with the signals that are TRUE for each
+#      company discussed (omit false ones). Signal names:
+#      raising_capital, funding_gap, grant_received, seeking_offtake,
+#      seeking_feedstock, seeking_investor, buys_target_commodity, production_within_24m
+#   3. Run: python -m pof.pipeline eval --method rules   (free)
+#           python -m pof.pipeline eval --method ai      (uses the API, ~$0.10)
+#
+# Example of a filled entry:
+#   expected:
+#     Elemental Battery Metals: {grant_received: true}
+
+documents:
+- {file: 01_bankier_polvolt_ke_grant.txt, lang: pl, url: "https://www.bankier.pl/wiadomosc/Spolka-z-Grupy-Elemental-podpisala-z-KE-umowe-o-dofinansowanie-projektu-Polvolt-9103457.html", note: "Elemental Polvolt EU Innovation Fund grant (required)", expected: null}
+- {file: 02_pap_elemental_1bln_grant.txt, lang: en, url: "https://biznes.pap.pl/wiadomosci/firmy/elemental-metals-secures-pln-1-bln-government-grant", note: "Polish government grant", expected: null}
+- {file: 03_xyz_elemental_600mln.txt, lang: pl, url: "https://xyz.pl/dzieje-sie/elemental-z-duzym-finansowaniem-od-komisji-europejskiej-ponad-600-mln-zl-na-odzysk-surowcow-1624", note: "grant share of capex", expected: null}
+- {file: 04_nfp_polvolt_240m.txt, lang: en, url: "https://notesfrompoland.com/2025/10/06/polish-battery-metals-firm-awarded-e240m-for-battery-recycling-plant/", note: "", expected: null}
+- {file: 05_xyz_virtus_15mln.txt, lang: pl, url: "https://xyz.pl/?p=198954", note: "Grupa Virtus capital raise", expected: null}
+- {file: 06_xyz_virtus_haldy.txt, lang: pl, url: "https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/", note: "heaps project", expected: null}
+- {file: 07_xyz_wroclaw_recycling.txt, lang: pl, url: "https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/", note: "feedstock shortage", expected: null}
+- {file: 08_batteries_intl_kinterra.txt, lang: en, url: "https://www.batteriesinternational.com/news/kinterra-capital-enters-european-market-with-poland-pcam-project-deal/", note: "seeking offtake + grant pledge", expected: null}
+- {file: 09_newsfile_lumina_kghm_loi.txt, lang: en, url: "https://www.newsfilecorp.com/release/295969/Lumina-Metals-and-KGHM-Sign-Letter-of-Intent-for-Strategic-Cooperation-and-Copper-Concentrate-Supply", note: "named offtake partner", expected: null}
+- {file: 10_miningweekly_pulawy_2026.txt, lang: en, url: "https://www.miningweekly.com/article/puawy-rare-earth-separation-plant-poland-2026-05-29", note: "capex, stage", expected: null}
+- {file: 11_bankier_pulawy_refinery.txt, lang: pl, url: "https://www.bankier.pl/wiadomosc/Metale-ziem-rzadkich-kluczowe-dla-UE-Rafineria-w-Pulawach-zatwierdzona-8913688.html", note: "construction 2027-2028", expected: null}
+- {file: 12_govpl_crma_four_projects.txt, lang: en, url: "https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals", note: "multi-company", expected: null}
+- {file: 13_parkiet_kghm_crma.txt, lang: pl, url: "https://www.parkiet.com/surowce-i-paliwa/art45309651-ke-nadala-status-projektow-strategicznych-dwom-inwestycjom-kghm", note: "KGHM scrap feedstock", expected: null}
+- {file: 14_recyclingtoday_ae_elemental.txt, lang: en, url: "https://www.recyclingtoday.com/news/ae-elemental-opens-lithium-ion-battery-recycling-facility-in-poland", note: "capacity, timing", expected: null}
+- {file: 15_afe_chromite_sand_malapanew.pdf, lang: en, url: "https://library.kab.ac.ug/Record/doaj-art-47547d5e5373498b9017755ac73288ab", note: "foundry buys chromite sand", expected: null}

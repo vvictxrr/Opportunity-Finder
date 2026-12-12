@@ -1,0 +1,52 @@
+# Policy and funding points for the "Policy and funding" tab and the
+# "Why Poland now" section of the briefing. Same evidence rules as
+# watchlist.yaml: every point has a source; basis says how it was captured.
+
+defaults: &cap
+  captured: "2026-12-12"
+  basis: search_summary
+
+sections:
+- id: crma
+  title: "EU Critical Raw Materials Act: Polish strategic projects"
+  points:
+  - {<<: *cap, text: "Six projects located in Poland now hold EU strategic project status across the first and second CRMA calls; four were added in the second call (announced October 2026), covering extraction and recycling.", url: "https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals", source: "Ministry of Climate and Environment"}
+  - {<<: *cap, text: "Second call: the Commission selected 46 new strategic projects in 16 Member States from 102 applications, 19 of them recycling projects (decision of 9 October 2026).", url: "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2113/IP_26_2113_EN.pdf", source: "European Commission IP/26/2113"}
+  - {<<: *cap, text: "Polish second-call projects include KGHM's Retków-Grodziszcze deposit and Legnica smelter recycling conversion, and TDM Electronics' 'Urban mining' WEEE recycling expansion.", url: "https://www.miningweekly.com/article/eu-grants-strategic-status-to-24bn-kghm-copper-projects-2026-10-09", source: "Mining Weekly"}
+  - {<<: *cap, text: "First call (March 2025): Polish projects included Polvolt (Elemental, recycling) and the Puławy rare earth separation plant (Mkango with Grupa Azoty).", url: "https://www.iea.org/policies/26758-strategic-projects-of-the-crma", source: "IEA policy database"}
+  - {<<: *cap, text: "Strategic status caps permitting at 27 months for extraction and 15 months for processing and recycling, and gives facilitated access to financing; it does not itself provide EU subsidies.", url: "https://www.northernminer.com/news/eu-fast-tracks-kghms-3-46b-polish-copper-projects/1003895652/", source: "The Northern Miner", url_uncertain: true}
+
+- id: national
+  title: "Polish national policy"
+  points:
+  - {<<: *cap, text: "On 2 September 2026 the Council of Ministers adopted the National Programme for the Exploration of Critical Raw Materials (KPPSK), required of every Member State under the CRMA.", url: "https://www.intellinews.com/poland-approves-critical-raw-materials-exploration-programme-465354/", source: "Intellinews"}
+  - {<<: *cap, text: "The exploration programme is funded with about PLN 185.7m (EUR 42.9m) from NFOŚiGW and implemented by the Polish Geological Institute (PIG-PIB).", url: "https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDUFJAV/i16846-o1.pdf", source: "Sejm interpellation reply"}
+  - {<<: *cap, text: "The State Raw Materials Policy to 2050 (PSP2050), adopted in March 2022, is Poland's mineral security strategy.", url: "https://www.iea.org/policies/14008", source: "IEA policy database"}
+  - {<<: *cap, text: "Poland signed a critical raw materials memorandum with the United States on 30 April 2026 covering extraction, processing and recycling, including rare earths; talks with Canada followed in August 2026.", url: "https://www.gov.pl/web/climate/poland-and-the-us-are-strengthening-their-cooperation-ministers-have-signed-an-agreement-on-critical-raw-materials", source: "Ministry of Climate and Environment"}
+
+- id: funding
+  title: "Public money flowing into metals and recycling"
+  points:
+  - {<<: *cap, text: "Elemental's Polvolt project: EUR 150.7m EU Innovation Fund grant (agreement reported March 2026) and a PLN 1.038bn Polish government grant (September 2025).", url: "https://www.bankier.pl/wiadomosc/Spolka-z-Grupy-Elemental-podpisala-z-KE-umowe-o-dofinansowanie-projektu-Polvolt-9103457.html", source: "Bankier.pl"}
+  - {<<: *cap, text: "Poland pledged grant aid equivalent to about USD 340m for the Wałbrzych lithium carbonate / pCAM project now owned by Kinterra Capital.", url: "https://www.batteriesinternational.com/news/kinterra-capital-enters-european-market-with-poland-pcam-project-deal/", source: "Batteries International"}
+  - {<<: *cap, text: "The government offered IONWAY (Umicore/PowerCo) EUR 350m in cash grants for an investment of up to EUR 1.7bn in Nysa.", url: "https://www.umicore.com/en/media/newsroom/ionway-first-production-plant-in-nysa/", source: "Umicore"}
+  - {<<: *cap, text: "EBRD has backed Elemental repeatedly: up to EUR 25m loan (2021), USD 75m equity in a USD 290m placement with IFC and PFR (2023), and a EUR 52m loan.", url: "https://www.ebrd.com/home/news-and-events/news/2023/120-million-to-elemental-for-ewaste-recycling-in-poland.html", source: "EBRD"}
+  - {<<: *cap, text: "NFOŚiGW's FEnIKS waste-management call (31 March 2026 to 30 December 2027) offers loans to top up FEnIKS grants for projects that cut landfilling and raise recycling; it is not specific to critical metals.", url: "https://www.gov.pl/web/nfosigw/gospodarka-odpadami-i-rekultywacja-terenow-zdegradowanych--nabor-dla-beneficjentow-programu-feniks", source: "NFOŚiGW"}
+  - {<<: *cap, text: "No open 2026 call aimed specifically at critical-metal recycling was found; a STEP call covering critical technologies, including recycling of critical raw materials, closed in summer 2026.", url: "https://kpmg.com/pl/pl/blogs/home/posts/2025/10/nabor-wnioskow-w-zakresie-projektow-strategicznych-surowcow-blog-esg.html", source: "Search of NFOŚiGW/KPMG pages", url_uncertain: true}
+
+- id: industry
+  title: "Poland's existing metals industry"
+  points:
+  - {<<: *cap, text: "KGHM is Poland's copper and silver producer; its Żelazny Most facility stores flotation tailings from all Copper Belt mines.", url: "https://kghm.com/en/node/95", source: "KGHM"}
+  - {<<: *cap, text: "Six major steel enterprises: ArcelorMittal Dąbrowa Górnicza (5 Mt/yr) and Warszawa, Celsa Huta Ostrowiec, Huta Częstochowa, CMC Zawiercie and Ferrostal Łabędy (Cognor).", url: "https://gmk.center/en/news/poland-reduced-steel-production-by-11-5-y-y-in-october/", source: "GMK Center", url_uncertain: true}
+  - {<<: *cap, text: "Steel output is under pressure from energy prices, weak demand and imports; ArcelorMittal idled one of two Dąbrowa blast furnaces and announced the Chorzów plant's closure.", url: "https://gmk.center/en/news/poland-reduced-steel-production-by-11-5-y-y-in-october/", source: "GMK Center", url_uncertain: true}
+  - {<<: *cap, text: "Defence demand is a new driver: the Ministry of National Defence bought Huta Częstochowa (PLN 253.8m, December 2025) and Cognor sees ammunition-steel orders.", url: "https://gmk.center/en/news/huta-czestochowa-has-produced-500-000-tons-of-steel-since-resuming-operations/", source: "GMK Center"}
+  - {<<: *cap, text: "Lumina Metals raised C$406.2m (April 2026) for copper-silver projects in the Northern Copper Belt and listed in Warsaw; projects estimated to need USD 6.4bn.", url: "https://www.mining.com/?p=1208620", source: "Mining.com"}
+
+- id: recycling
+  title: "Recycling build-out and its limits"
+  points:
+  - {<<: *cap, text: "AE Elemental's Zawiercie plant can process 12,000 t/yr of used Li-ion batteries (expandable to 50,000 t).", url: "https://www.recyclingtoday.com/news/ae-elemental-opens-lithium-ion-battery-recycling-facility-in-poland", source: "Recycling Today"}
+  - {<<: *cap, text: "SungEel Hitech completed a battery recycling plant in Bukowice, Lower Silesia, near LG Energy Solution's battery factory.", url: "https://www.gramwzielone.pl/trendy/109359/na-dolnym-slasku-ruszy-recykling-baterii-dla-branzy-motoryzacyjnej", source: "Gramwzielone.pl"}
+  - {<<: *cap, text: "Europe's battery processing capacity currently exceeds supply of spent batteries, a situation forecast to last until 2032; a Polish line near Wrocław has not reached planned output.", url: "https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/", source: "xyz.pl"}
+  - {<<: *cap, text: "Post-industrial heaps are being re-examined as metal sources: Grupa Virtus signed its first Silesian heap agreement in April 2026.", url: "https://xyz.pl/poland-unpacked/polands-post-industrial-heaps-get-a-second-life-2786/", source: "xyz.pl", url_uncertain: true}
