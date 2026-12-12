@@ -55,7 +55,7 @@ def main(method="rules"):
     labels = yaml.safe_load(open(resolve("data/eval/labels.yaml"), encoding="utf-8"))["documents"]
     wl = load_watchlist(cfg)
     pairs, skipped = [], []
-    guard = CostGuard(float(cfg["ai"]["max_cost_per_run_usd"]))
+    guard = CostGuard(float(cfg["ai"]["max_cost_per_run_usd"]), cfg)
     for item in labels:
         path = resolve("data/eval/docs") / item["file"]
         if not path.exists() or not item.get("expected"):
@@ -63,7 +63,7 @@ def main(method="rules"):
             continue
         meta, text = _read(path)
         doc = {"text": text, "title": meta.get("TITLE", ""), "published": meta.get("DATE", ""), "source": item.get("url", "")}
-        raw = ai_extract_document(doc, cfg, guard)[0] if method == "ai" else rules_extract_document(doc, wl)
+        raw = ai_extract_document(doc, cfg, guard)[0] if method == "ai" else rules_extract_document(doc, wl, cfg)
         payload, _ = validate_payload(raw, text)
         predicted = {x["company"]: {k: v["value"] for k, v in x["signals"].items()} for x in payload["leads"]}
         pairs.append((item["expected"], predicted))

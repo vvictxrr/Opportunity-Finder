@@ -1,0 +1,157 @@
+# Country pack: Poland.
+#
+# A country pack holds everything specific to one country: its language and
+# keywords, its sources, its curated watchlist and policy points, map view and
+# the wording of its briefing. The core code reads packs from
+# config/countries/<pack>/ and never names a country itself. To add a country,
+# copy config/countries/_template/ and fill it in (see README).
+
+code: PL                       # ISO 3166-1 alpha-2; leads with this country belong to the pack
+name: Poland
+adjective: Polish
+enabled: true
+language: pl                   # quotes in this language are kept and translated to English
+region_label: Voivodeship      # what the `region` field means in this country
+watchlist: watchlist.yaml      # relative to this folder
+policy: policy.yaml
+map: {lat: 51.9, lon: 19.1, zoom: 5.4}
+
+# Words that show a document is about this country (used by sources that ask
+# for a country filter, and to tag documents).
+country_terms: ["Poland", "Polish", "Polska", "Polsce", "Polski", "Silesia", "Śląsk", "Warsaw", "KGHM", "Zawiercie", "Wrocław", "Legnica", "Katowice", "Gdańsk", "Kraków"]
+
+# ---------------------------------------------------------------------------
+# Language: Polish keywords and patterns. English ones live in config.yaml and
+# always apply.
+# ---------------------------------------------------------------------------
+prefilter_terms: [finansowanie, "emisja akcji", emisji akcji, dotacja, dotacji, dofinansowanie, grant, recykling, odzysk, "metale krytyczne", "surowce krytyczne", "czarna masa", "czarnej masy", hałda, hałdy, "odpady poflotacyjne", odpadów poflotacyjnych, odbiorca, odbiorcy, "umowa offtake", inwestor strategiczny, inwestora strategicznego, "studium wykonalności", moce produkcyjne, "mocy produkcyjnych", żelazostopy, żelazostopów, ruda chromu, chromit, mangan, wanad, antymon, magnez, litu, "litowo-jonow", grafit, nikiel, "ziem rzadkich", koncentrat, huta, odlewnia, materiały ogniotrwałe]
+
+# Extra source-language terms that support an English commodity name.
+commodity_terms:
+  lithium: ["lit ", "litu", "litow"]
+  graphite: [grafit]
+  manganese: [mangan]
+  nickel: [nikl, nikiel]
+  cobalt: [kobalt]
+  titanium: [tytan]
+  vanadium: [wanad]
+  tungsten: [wolfram]
+  molybdenum: [molibden]
+  niobium: [niob]
+  magnesium: [magnez]
+  silicon: [krzem]
+  bismuth: [bizmut]
+  rare earths: ["ziem rzadkich", neodym]
+  antimony: [antymon]
+  tin: [cyna, cyny]
+  copper: [miedz, miedź]
+  silver: [srebr]
+  gold: [złot, zlot]
+  zinc: [cynk]
+  lead: [ołów, olow, ołow]
+  coal: [węgl, wegl]
+  platinum group metals: [platyn, pallad]
+  ferroalloys: [żelazostop, zelazostop, ferrochrom, ferromangan]
+  chrome: [chrom]
+  germanium: [german]
+  indium: ["ind "]
+  industrial minerals: [fosfogips, dolomit]
+
+# Rule-based extractor patterns in Polish (regular expressions, case-insensitive).
+rule_patterns:
+  raising_capital: ["emisj\\w* akcji", "emisj\\w* obligacji", "podwyższeni\\w* kapitału", "pozyskał\\w*\\s+\\d", "pozyska\\w* finansowani"]
+  funding_gap: ["luk\\w* finansow", "brakując\\w* finansow", "poszukuje finansowania"]
+  grant_received: ["\\bdotacj\\w*", "dofinansowani\\w*", "bezzwrotn\\w*"]
+  seeking_offtake: ["umow\\w* offtake", "poszukuje odbiorc", "partnera handlowego"]
+  seeking_feedstock: ["za mało (?:baterii|surowca|wsadu)", "brak\\w* (?:surowca|wsadu)", "dostaw\\w* (?:surowca|wsadu|złomu)"]
+  seeking_investor: ["inwestor\\w* strategiczn\\w*", "przegląd\\w* opcji strategicznych", "poszukuje partnera"]
+  buys_target_commodity: ["rud\\w* chromu", "chromit\\w*", "rud\\w* manganu", "żelazostop\\w*", "węgl\\w* koksow", "antymon\\w*", "wanad\\w*", "magnez\\w*"]
+
+# Words that do not identify a company (legal forms, generic words) in this language.
+generic_company_words: [grupa, spółka, spolka, akcyjna, polska, poland, polish, "sp.", "z", "o.o.", projekt]
+
+# On-topic stems for funding/grant pages, in this language.
+topic_terms: [recykl, surowc, gornic, kopalni, hutni, bateri, miedz, odpad, krytyczn, ziem rzadkich]
+
+# Amount pattern additions (currency words) for this language.
+currency_words: ["zł", "pln", "mln", "mld", "tys."]
+
+# ---------------------------------------------------------------------------
+# Sources run in "pack" mode for Poland (and in global mode). Each entry uses a
+# generic source module; `verified: false` = URL not yet fetched successfully.
+# ---------------------------------------------------------------------------
+sources:
+- id: pl_news
+  module: rss
+  enabled: true
+  label: "Polish business news (RSS)"
+  feeds:
+  - {name: "PAP Biznes", url: "https://biznes.pap.pl/rss", lang: pl, verified: false}
+  - {name: "Bankier.pl", url: "https://www.bankier.pl/rss/wiadomosci.xml", lang: pl, verified: false}
+  - {name: "Puls Biznesu", url: "https://www.pb.pl/rss/najnowsze.xml", lang: pl, verified: false}
+  - {name: "Rzeczpospolita Ekonomia", url: "https://www.rp.pl/rss/ekonomia", lang: pl, verified: false}
+  - {name: "Notes from Poland", url: "https://notesfrompoland.com/feed/", lang: en, verified: false}
+  - {name: "xyz.pl", url: "https://xyz.pl/feed/", lang: pl, verified: false}
+  - {name: "wnp.pl", url: "https://www.wnp.pl/rss/serwis_rss.xml", lang: pl, verified: false}
+
+- id: pl_espi_ebi
+  module: listing
+  enabled: true
+  label: "ESPI/EBI current reports (GPW, NewConnect)"
+  lang: pl
+  listing_pages:
+  - {name: "PAP ESPI/EBI", url: "https://espiebi.pap.pl/", verified: false}
+  link_pattern: "(espi|ebi|raport|komunikat)"
+  max_items_per_run: 60
+
+- id: pl_crma
+  module: single_page
+  enabled: true
+  label: "EC CRMA strategic projects"
+  lang: en
+  pages:
+  - {name: "EC CRMA strategic projects", url: "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en", verified: false}
+
+- id: pl_grants
+  module: topic_pages
+  enabled: true
+  label: "Polish and EU grants and funding"
+  max_items_per_page: 30
+  pages:
+  - {name: "NFOŚiGW aktualności", url: "https://www.gov.pl/web/nfosigw/aktualnosci", lang: pl, verified: false}
+  - {name: "Ministry of Climate news (EN)", url: "https://www.gov.pl/web/climate/news", lang: en, verified: false}
+  - {name: "Ministry of State Assets", url: "https://www.gov.pl/web/aktywa-panstwowe/wiadomosci", lang: pl, verified: false}
+  - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: false}
+  - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: false}
+
+# ---------------------------------------------------------------------------
+# Briefing wording. Anything left out falls back to the generic text in
+# cmm/briefing/build.py. Citations use {policy: <section id>, points: [start, end]}
+# (Python slice) or {lead: <id>, evidence: <id>|last}.
+# ---------------------------------------------------------------------------
+briefing:
+  title: "Poland: Critical Minerals and Metals Opportunities"
+  file_stem: Poland_Critical_Minerals_Briefing
+  part_notes:
+    financing: " Grant-backed recyclers and the Puławy rare earth refinery lead; most need co-finance on top of public money rather than a whole capital stack."
+    trading: " Most are buyers. Direct evidence of chromite purchasing exists for one foundry; for the others it is inferred from their products."
+    processing: " All are 'to assess': none of the tailings found is a chromite tailing."
+  fit_intros:
+    trading: "Polish users of chrome ore or chromite, manganese, ferroalloys, coal, antimony and magnesium, and Polish producers whose output the JV could buy. Several purchasing signals are inferred from what the plant makes and are labelled as such."
+    processing: "All entries are 'to assess'. Most Polish tailings are sulphide copper or zinc-lead, or coal waste, so fit with ultra-fine chromite recovery is uncertain; sensor-based sorting is the more likely angle. The one genuinely chromite-bearing stream found is spent foundry moulding sand."
+  risks:
+  - {builtin: data_gaps}
+  - {builtin: inferred}
+  - text: "Permitting: CRMA strategic status caps permitting at 27 months for extraction and 15 months for processing and recycling, but projects without it face standard Polish timelines."
+    cite: [{policy: crma, points: [-1, null]}]
+  - text: "Competition: development banks (EBRD, IFC, PFR) and grant programmes already fund the largest projects, and Kinterra Capital is an active critical-minerals investor in Poland."
+    cite: [{lead: elemental-battery-metals, evidence: last}, {lead: kinterra-walbrzych, evidence: last}]
+  - text: "Battery recycling overcapacity: European processing capacity is forecast to exceed spent-battery supply until 2032, which weakens recyclers' cash flow and feedstock security."
+    cite: [{policy: recycling, points: [2, 3]}]
+  - text: "Grant risk: one report says the Polish government grant to Elemental was withheld; the company says its agreements remain in force."
+    cite: [{lead: elemental-battery-metals, evidence: ebm7}]
+    cite_sep: " "
+  - text: "Mineralogy: Polish tailings found are copper, zinc-lead, coal waste or phosphogypsum; none is a chromite tailing. The processing business's fit is unproven everywhere except possibly spent foundry chromite sand."
+  - text: "Steel demand: Polish steel output is under pressure (idled blast furnace, plant closures), which caps ferroalloy and ore demand."
+    cite: [{policy: industry, points: [2, 3]}]
+  scan_step: "Run the tool with an Anthropic API key and network access to scan ESPI/EBI filings and Polish news for new leads and fresh signals."

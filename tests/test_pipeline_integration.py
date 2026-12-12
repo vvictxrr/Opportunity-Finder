@@ -3,12 +3,12 @@ inbox -> pre-filter -> rule extractor -> validator -> merged lead with quote."""
 import copy
 import json
 
-from pof import db
-from pof.config import load_config
-from pof.extractor import extract_pending
-from pof.leads import load_watchlist, merge_extractions
-from pof.prefilter import passes
-from pof.sources import inbox
+from cmm import db
+from cmm.config import load_config
+from cmm.extractor import extract_pending
+from cmm.leads import load_watchlist, merge_extractions
+from cmm.prefilter import passes
+from cmm.sources import inbox
 
 SYNTHETIC = """URL: https://example.invalid/synthetic-test-article
 TITLE: Synthetic test article (not real news)

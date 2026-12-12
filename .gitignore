@@ -5,3 +5,5 @@ __pycache__/
 data/cache/
 data/pof.sqlite
 data/pof.sqlite-*
+data/cmm.sqlite
+data/cmm.sqlite-*

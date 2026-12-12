@@ -1,6 +1,6 @@
-from pof.config import load_config
-from pof.extract_schema import SIGNALS
-from pof.scoring import score_lead
+from cmm.config import load_config
+from cmm.extract_schema import SIGNALS
+from cmm.scoring import score_lead
 
 CFG = load_config()
 

@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape as _landscape
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
@@ -28,8 +28,10 @@ def _fonts():
     registerFontFamily("Body", normal="Body", bold="Body-Bold", italic="Body-Italic", boldItalic="Body-Bold")
 
 
-def render_pdf(blocks, path: Path, cfg: dict, draft: bool) -> Path:
+def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", landscape: bool = False,
+               compact: bool = False) -> Path:
     _fonts()
+    page = _landscape(A4) if landscape else A4
     bc = cfg["briefing"]
     accent = colors.HexColor(bc["accent_colour"])
     grey = colors.HexColor("#555555")
@@ -42,12 +44,13 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool) -> Path:
         "h4": ParagraphStyle("h4", fontName="Body-Bold", fontSize=9, leading=11, spaceBefore=3, spaceAfter=1, textColor=grey),
         "p": ParagraphStyle("p", fontName="Body", fontSize=9, leading=12, spaceAfter=4, alignment=TA_LEFT),
         "note": ParagraphStyle("n", fontName="Body-Italic", fontSize=8, leading=10.5, textColor=grey, spaceBefore=4),
-        "cell": ParagraphStyle("c", fontName="Body", fontSize=7.8, leading=9.6),
-        "cellh": ParagraphStyle("ch", fontName="Body-Bold", fontSize=7.8, leading=9.6, textColor=colors.white),
+        "cell": ParagraphStyle("c", fontName="Body", fontSize=6.9 if compact else 7.8, leading=8.3 if compact else 9.6),
+        "cellh": ParagraphStyle("ch", fontName="Body-Bold", fontSize=6.9 if compact else 7.8,
+                                leading=8.3 if compact else 9.6, textColor=colors.white),
         "src": ParagraphStyle("s", fontName="Body", fontSize=7, leading=8.8, spaceAfter=1.5),
         "li": ParagraphStyle("li", fontName="Body", fontSize=8.8, leading=11.4),
     }
-    width = A4[0] - 36 * mm
+    width = page[0] - 36 * mm
 
     def para(text, style="p"):
         return Paragraph(escape(text), S[style])
@@ -101,17 +104,17 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool) -> Path:
         canvas.setFont("Body", 7.5)
         canvas.setFillColor(grey)
         canvas.drawString(18 * mm, 10 * mm, bc["footer"])
-        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {doc.page}")
+        canvas.drawRightString(page[0] - 18 * mm, 10 * mm, f"Page {doc.page}")
         canvas.setStrokeColor(accent)
         canvas.setLineWidth(0.6)
-        canvas.line(18 * mm, 13.5 * mm, A4[0] - 18 * mm, 13.5 * mm)
+        canvas.line(18 * mm, 13.5 * mm, page[0] - 18 * mm, 13.5 * mm)
         if draft:
             canvas.setFont("Body-Bold", 8.5)
             canvas.setFillColor(colors.HexColor("#B00020"))
-            canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 11 * mm, bc["draft_text"].upper())
+            canvas.drawRightString(page[0] - 18 * mm, page[1] - 11 * mm, bc["draft_text"].upper())
         canvas.restoreState()
 
-    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-                            topMargin=16 * mm, bottomMargin=18 * mm, title=bc["title"], author="")
+    doc = SimpleDocTemplate(str(path), pagesize=page, leftMargin=18 * mm, rightMargin=18 * mm,
+                            topMargin=(13 if compact else 16) * mm, bottomMargin=18 * mm, title=title, author="")
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
     return path

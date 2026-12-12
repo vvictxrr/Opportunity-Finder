@@ -5,6 +5,7 @@ Optional first lines in .txt/.md files set metadata:
     TITLE: ...
     DATE: 2026-03-24
     LANG: pl
+    COUNTRY: PL
 Without a URL line the document is cited as its file name."""
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from .. import db
 from ..config import resolve
 from ..textextract import html_to_text, normalise, pdf_to_text
 
-META_KEYS = ("URL", "TITLE", "DATE", "LANG")
+META_KEYS = ("URL", "TITLE", "DATE", "LANG", "COUNTRY")
 
 
 def parse_text_file(raw: str) -> tuple[dict, str]:
@@ -27,7 +28,7 @@ def parse_text_file(raw: str) -> tuple[dict, str]:
     return meta, normalise("\n".join(lines[i:]))
 
 
-def collect(con, fetcher, run_id, cfg, folder=None):
+def collect(con, fetcher, run_id, cfg, src=None, folder=None):
     inbox = resolve(folder or cfg["paths"]["inbox_dir"])
     inbox.mkdir(parents=True, exist_ok=True)
     new_ids = []
@@ -52,7 +53,8 @@ def collect(con, fetcher, run_id, cfg, folder=None):
         sha = hashlib.sha256(text.encode()).hexdigest()
         doc_id, is_new = db.upsert_document(con, url=url, source="inbox", source_type="inbox",
                                             title=meta.get("TITLE") or f.stem, published=meta.get("DATE", ""),
-                                            lang=meta.get("LANG", ""), text=text, sha256=sha)
+                                            lang=meta.get("LANG", ""), text=text, sha256=sha,
+                                            country=meta.get("COUNTRY", "").upper())
         db.log_source(con, run_id, "inbox", url, "ok", f.name)
         if is_new:
             new_ids.append(doc_id)

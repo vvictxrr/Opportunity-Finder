@@ -1,6 +1,6 @@
-from pof.extract_schema import quote_in_text, validate_payload, SIGNALS
-from pof.prefilter import fold, keyword_hits, mentions_poland, passes
-from pof.extractor import rules_extract_document
+from cmm.extract_schema import quote_in_text, validate_payload, SIGNALS
+from cmm.prefilter import fold, keyword_hits, mentions_poland, passes
+from cmm.extractor import rules_extract_document
 
 
 def test_fold_handles_polish():

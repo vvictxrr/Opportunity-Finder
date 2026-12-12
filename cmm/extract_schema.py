@@ -21,7 +21,12 @@ SIGNALS = {
     "seeking_investor": "Company is seeking a strategic investor or partner for equity",
     "buys_target_commodity": "Company buys chrome ore/chromite, manganese ore, ferroalloys, coal, vanadium, antimony or magnesium",
     "production_within_24m": "Production start is stated to be within 24 months of the document date",
+    "feasibility_study_completed": "A pre-feasibility (PFS) or definitive/bankable feasibility study (DFS/BFS) has been completed",
+    "offtake_signed": "An offtake agreement has already been signed (name the buyer in counterparty)",
+    "existing_debt_or_prepayment": "The company already has debt, a prepayment, stream or royalty financing (name the lender in counterparty)",
 }
+# Signals whose `counterparty` field matters.
+COUNTERPARTY_SIGNALS = ("offtake_signed", "existing_debt_or_prepayment", "grant_received", "raising_capital")
 
 OPPORTUNITY_TYPES = ["financing", "offtake", "supply", "feedstock", "peer"]
 OPPORTUNITY_LABELS = {
@@ -31,41 +36,47 @@ OPPORTUNITY_LABELS = {
     "feedstock": "Feedstock/processing opportunity",
     "peer": "Peer/competitor",
 }
-STAGES = ["idea", "planned", "construction", "operating", "unknown"]
-LISTINGS = ["GPW", "NewConnect", "private", "foreign-listed", "unknown"]
+STAGES = ["idea", "exploration", "pfs", "dfs", "planned", "construction", "operating", "unknown"]
+STAGE_LABELS = {"idea": "idea", "exploration": "exploration", "pfs": "pre-feasibility (PFS)",
+                "dfs": "definitive feasibility (DFS)", "planned": "planned", "construction": "construction",
+                "operating": "operating", "unknown": "unknown"}
+LISTINGS = ["listed", "private", "subsidiary", "state-owned", "unknown"]
 
-# English commodity name -> terms that may appear in a Polish or English source.
+# English commodity name -> English terms that support it in a source. Country
+# packs add terms in their own language (pack.yaml -> commodity_terms).
 COMMODITY_TERMS = {
-    "lithium": ["lithium", "lit ", "litu", "litow"],
-    "graphite": ["graphite", "grafit"],
-    "manganese": ["manganese", "mangan"],
-    "nickel": ["nickel", "nikl", "nikiel"],
-    "cobalt": ["cobalt", "kobalt"],
-    "titanium": ["titanium", "tytan"],
-    "vanadium": ["vanadium", "wanad"],
-    "tungsten": ["tungsten", "wolfram"],
-    "molybdenum": ["molybdenum", "molibden"],
-    "niobium": ["niobium", "niob"],
-    "magnesium": ["magnesium", "magnez", "magnesia"],
-    "silicon": ["silicon", "krzem", "ferrosilicon"],
-    "bismuth": ["bismuth", "bizmut"],
-    "indium": ["indium", "ind "],
-    "rare earths": ["rare earth", "ziem rzadkich", "neodym", "ree"],
-    "chrome": ["chrome", "chromium", "chromite", "chrom"],
-    "antimony": ["antimony", "antymon"],
-    "tin": ["tin ", "cyna", "cyny"],
-    "tantalum": ["tantalum", "tantal"],
-    "copper": ["copper", "miedz", "miedź"],
-    "silver": ["silver", "srebr"],
-    "gold": ["gold", "złot", "zlot"],
-    "zinc": ["zinc", "cynk"],
-    "lead": ["lead-acid", "lead alloy", "refined lead", "ołów", "olow", "ołow"],
-    "coal": ["coal", "węgl", "wegl"],
-    "platinum group metals": ["platinum", "palladium", "rhodium", "platyn", "pallad", "pgm"],
-    "germanium": ["germanium", "german"],
+    "lithium": ["lithium", "spodumene"],
+    "graphite": ["graphite"],
+    "manganese": ["manganese"],
+    "nickel": ["nickel"],
+    "cobalt": ["cobalt"],
+    "titanium": ["titanium", "ilmenite", "rutile"],
+    "vanadium": ["vanadium"],
+    "tungsten": ["tungsten", "wolfram", "scheelite", "wolframite", "apt "],
+    "molybdenum": ["molybdenum", "moly "],
+    "niobium": ["niobium", "ferroniobium"],
+    "magnesium": ["magnesium", "magnesia"],
+    "silicon": ["silicon", "ferrosilicon"],
+    "bismuth": ["bismuth"],
+    "indium": ["indium"],
+    "rare earths": ["rare earth", "ree", "ndpr", "neodymium", "praseodymium", "dysprosium", "terbium"],
+    "chrome": ["chrome", "chromium", "chromite"],
+    "antimony": ["antimony", "stibnite"],
+    "tin": ["tin ", "cassiterite"],
+    "tantalum": ["tantalum", "tantalite", "coltan"],
+    "scandium": ["scandium"],
+    "copper": ["copper"],
+    "silver": ["silver"],
+    "gold": ["gold"],
+    "zinc": ["zinc"],
+    "lead": ["lead-acid", "lead alloy", "refined lead"],
+    "coal": ["coal"],
+    "platinum group metals": ["platinum", "palladium", "rhodium", "pgm"],
+    "germanium": ["germanium"],
+    "gallium": ["gallium"],
     "aluminium": ["alumin", "bauxite"],
-    "ferroalloys": ["ferroalloy", "żelazostop", "zelazostop", "ferrochrom", "ferromangan"],
-    "industrial minerals": ["industrial mineral", "phosphogypsum", "fosfogips", "dolomit", "magnesite"],
+    "ferroalloys": ["ferroalloy", "ferrochrome", "ferromanganese", "ferrovanadium"],
+    "industrial minerals": ["industrial mineral", "phosphogypsum", "magnesite", "fluorspar", "zircon"],
 }
 
 
@@ -77,24 +88,28 @@ def json_schema() -> dict:
             "value": {"type": "boolean"},
             "quote_original": {"type": "string", "description": "Exact verbatim quote from the document, original language. Empty if value is false."},
             "quote_english": {"type": "string", "description": "English translation of the quote. Empty if value is false."},
-            "amount": {"type": "string", "description": "Amount with currency if stated (grants, raises), else empty."},
+            "amount": {"type": "string", "description": "Amount with currency if stated (grants, raises, loans), else empty."},
+            "counterparty": {"type": "string", "description": "Named buyer, lender, grantor or investor if stated in the document, else empty."},
         },
-        "required": ["value", "quote_original", "quote_english", "amount"],
+        "required": ["value", "quote_original", "quote_english", "amount", "counterparty"],
         "additionalProperties": False,
     }
     lead = {
         "type": "object",
         "properties": {
             "company": {"type": "string"},
+            "country": {"type": "string", "description": "Country of the project or operation, in English, as stated or clear from the document; else empty."},
             "location": {"type": "string"},
-            "voivodeship": {"type": "string"},
+            "region": {"type": "string", "description": "State, province or region of the project, as stated; else empty."},
+            "exchange": {"type": "string", "description": "Stock exchange as stated in the document (e.g. ASX, TSX-V, AIM, NYSE American); else empty."},
+            "ticker": {"type": "string", "description": "Ticker as stated in the document; else empty."},
             "listing_status": {"type": "string", "enum": LISTINGS},
             "what_it_does": {"type": "string"},
             "commodities": {"type": "array", "items": {"type": "string"}},
             "feedstock": {"type": "string"},
             "stage": {"type": "string", "enum": STAGES},
             "capacity": {"type": "string"},
-            "named_trading_partner": {"type": "string", "description": "Named offtake/trading partner if the document states one, else empty."},
+            "named_trading_partner": {"type": "string", "description": "Named offtake buyer or trading partner if the document states one, else empty."},
             "signals": {
                 "type": "object",
                 "properties": {k: signal for k in SIGNALS},
@@ -104,9 +119,9 @@ def json_schema() -> dict:
             "opportunity_types": {"type": "array", "items": {"type": "string", "enum": OPPORTUNITY_TYPES}},
             "summary": {"type": "string"},
         },
-        "required": ["company", "location", "voivodeship", "listing_status", "what_it_does", "commodities",
-                     "feedstock", "stage", "capacity", "named_trading_partner", "signals",
-                     "opportunity_types", "summary"],
+        "required": ["company", "country", "location", "region", "exchange", "ticker", "listing_status",
+                     "what_it_does", "commodities", "feedstock", "stage", "capacity", "named_trading_partner",
+                     "signals", "opportunity_types", "summary"],
         "additionalProperties": False,
     }
     return {
@@ -146,21 +161,38 @@ def quote_in_text(quote: str, text: str) -> bool:
     return q in norm_for_match(text)
 
 
-def commodity_supported(name: str, text: str) -> bool:
-    terms = COMMODITY_TERMS.get(name.lower().strip()) or [name]
+def commodity_terms(name: str, cfg: dict | None = None) -> list[str]:
+    """English terms for a commodity plus any added by the loaded country packs."""
+    key = name.lower().strip()
+    terms = list(COMMODITY_TERMS.get(key) or [name])
+    if cfg is None:
+        from .config import load_config
+        cfg = load_config()
+    return terms + list((cfg.get("commodity_terms_extra") or {}).get(key, []))
+
+
+def commodity_supported(name: str, text: str, cfg: dict | None = None) -> bool:
+    terms = commodity_terms(name, cfg)
     f = " " + fold(text) + " "
     return any(re.search(r"(?<![a-z])" + re.escape(fold(t)), f) for t in terms)
 
 
-GENERIC_WORDS = {"grupa", "group", "spółka", "spolka", "akcyjna", "holding", "holdings", "polska", "poland", "polish",
-                 "s.a.", "sa", "sp.", "z", "o.o.", "inc", "inc.", "corp", "corp.", "ltd", "plc", "gmbh", "company",
-                 "metals", "metal", "mining", "recycling", "battery", "batteries", "materials", "resources", "capital",
-                 "industries", "project", "projekt", "the", "and", "of"}
+# Words that never identify a company on their own (English; packs add theirs).
+GENERIC_WORDS = {"group", "holding", "holdings", "s.a.", "sa", "inc", "inc.", "corp", "corp.", "corporation", "ltd",
+                 "ltd.", "limited", "plc", "gmbh", "company", "co.", "metals", "metal", "mining", "minerals", "recycling",
+                 "battery", "batteries", "materials", "resources", "capital", "industries", "project", "the", "and", "of",
+                 "nl", "llc", "ag", "ab", "asa", "international", "global"}
+
+
+def _generic_words() -> set[str]:
+    from .config import load_config
+    return GENERIC_WORDS | {fold(w) for w in load_config().get("generic_company_words") or []}
 
 
 def company_in_text(company: str, text: str) -> bool:
     company = re.sub(r"\([^)]*\)", " ", company)
-    words = [w for w in re.split(r"[\s,()/]+", company) if len(w) > 2 and fold(w) not in GENERIC_WORDS]
+    generic = _generic_words()
+    words = [w for w in re.split(r"[\s,()/]+", company) if len(w) > 2 and fold(w) not in generic]
     if not words:
         return fold(company) in fold(text)
     ft = fold(text)
@@ -192,11 +224,16 @@ def validate_lead(lead: dict, doc_text: str) -> tuple[dict | None, list[str]]:
         elif val and not quote_in_text(quote, doc_text):
             rejected.append(f"{key}: quote not found verbatim in document: {quote[:120]!r}")
             val = False
+        cp = (sig.get("counterparty") or "").strip() if val else ""
+        if cp and not company_in_text(cp, doc_text):
+            rejected.append(f"{key}: counterparty '{cp}' not found in document")
+            cp = ""
         out["signals"][key] = {
             "value": val,
             "quote_original": quote if val else "",
             "quote_english": (sig.get("quote_english") or "").strip() if val else "",
             "amount": (sig.get("amount") or "").strip() if val else "",
+            "counterparty": cp,
         }
     comms = []
     for c in lead.get("commodities") or []:
@@ -210,6 +247,20 @@ def validate_lead(lead: dict, doc_text: str) -> tuple[dict | None, list[str]]:
         rejected.append(f"named partner '{partner}' not found in document")
         partner = ""
     out["named_trading_partner"] = partner
+    if not partner and out["signals"]["offtake_signed"]["counterparty"]:
+        partner = out["signals"]["offtake_signed"]["counterparty"]
+    out["named_trading_partner"] = partner
+    # Legacy field name from the Poland-only version.
+    out["region"] = (lead.get("region") or lead.get("voivodeship") or "").strip()
+    out.pop("voivodeship", None)
+    out["country"] = (lead.get("country") or "").strip()
+    # Tickers and exchanges are kept only if the document states them.
+    for k in ("ticker", "exchange"):
+        v = (lead.get(k) or "").strip()
+        if v and fold(v) not in fold(doc_text):
+            rejected.append(f"{k} '{v}' not found in document")
+            v = ""
+        out[k] = v
     out["opportunity_types"] = [t for t in lead.get("opportunity_types") or [] if t in OPPORTUNITY_TYPES]
     if out.get("stage") not in STAGES:
         out["stage"] = "unknown"

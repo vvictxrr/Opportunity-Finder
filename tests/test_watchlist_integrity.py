@@ -2,12 +2,12 @@
 that exists, every evidence item and policy point needs a URL."""
 import yaml
 
-from pof.config import resolve
-from pof.leads import load_watchlist
+from cmm.config import resolve
+from cmm.leads import load_watchlist
 
 
 def test_every_signal_has_evidence():
-    raw = yaml.safe_load(open(resolve("data/watchlist.yaml"), encoding="utf-8"))["leads"]
+    raw = yaml.safe_load(open(resolve("config/countries/poland/watchlist.yaml"), encoding="utf-8"))["leads"]
     for lead in raw:
         ids = {e["id"] for e in lead.get("evidence", [])}
         assert lead.get("evidence"), lead["id"]
@@ -27,7 +27,7 @@ def test_loaded_signals_all_backed():
 
 
 def test_policy_points_sourced():
-    pol = yaml.safe_load(open(resolve("data/policy.yaml"), encoding="utf-8"))
+    pol = yaml.safe_load(open(resolve("config/countries/poland/policy.yaml"), encoding="utf-8"))
     for sec in pol["sections"]:
         for p in sec["points"]:
             assert p["url"].startswith("http") and p["text"]
@@ -40,7 +40,7 @@ def test_no_group_names_in_outputs():
     banned = [b.strip().lower() for b in os.environ.get("BANNED_NAMES", "").split(",") if b.strip()]
     if not banned:
         return
-    for path in ["data/watchlist.yaml", "data/policy.yaml", "config.yaml", "README.md"]:
+    for path in ["config/countries/poland/watchlist.yaml", "config/countries/poland/policy.yaml", "config.yaml", "README.md"]:
         text = open(resolve(path), encoding="utf-8").read().lower()
         for b in banned:
             assert b not in text, f"{b} found in {path}"

@@ -5,9 +5,9 @@ import copy
 import json
 import types
 
-import pof.extractor as ex
-from pof.config import load_config
-from pof.extract_schema import SIGNALS, validate_payload
+import cmm.extractor as ex
+from cmm.config import load_config
+from cmm.extract_schema import SIGNALS, validate_payload
 
 DOC = {"text": "Grupa Virtus pozyskała 15 mln zł z emisji akcji na projekt odzysku metali z hałd.",
        "title": "t", "published": "2026-05-01", "source": "test"}
