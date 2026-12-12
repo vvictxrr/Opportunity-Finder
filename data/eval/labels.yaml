@@ -8,9 +8,10 @@
 #   2. Read it and fill `expected` with the signals that are TRUE for each
 #      company discussed (omit false ones). Signal names:
 #      raising_capital, funding_gap, grant_received, seeking_offtake,
-#      seeking_feedstock, seeking_investor, buys_target_commodity, production_within_24m
-#   3. Run: python -m pof.pipeline eval --method rules   (free)
-#           python -m pof.pipeline eval --method ai      (uses the API, ~$0.10)
+#      seeking_feedstock, seeking_investor, buys_target_commodity, production_within_24m,
+#      feasibility_study_completed, offtake_signed, existing_debt_or_prepayment
+#   3. Run: python -m cmm.pipeline eval --method rules   (free)
+#           python -m cmm.pipeline eval --method ai      (uses the API, ~$0.10)
 #
 # Example of a filled entry:
 #   expected:
@@ -32,3 +33,22 @@ documents:
 - {file: 13_parkiet_kghm_crma.txt, lang: pl, url: "https://www.parkiet.com/surowce-i-paliwa/art45309651-ke-nadala-status-projektow-strategicznych-dwom-inwestycjom-kghm", note: "KGHM scrap feedstock", expected: null}
 - {file: 14_recyclingtoday_ae_elemental.txt, lang: en, url: "https://www.recyclingtoday.com/news/ae-elemental-opens-lithium-ion-battery-recycling-facility-in-poland", note: "capacity, timing", expected: null}
 - {file: 15_afe_chromite_sand_malapanew.pdf, lang: en, url: "https://library.kab.ac.ug/Record/doaj-art-47547d5e5373498b9017755ac73288ab", note: "foundry buys chromite sand", expected: null}
+
+# ---------------------------------------------------------------------------
+# Non-Polish documents (captured 2026-12-12 by the global scan from SEC EDGAR
+# and EXIM, read in full and labelled by hand). Signals not listed are false.
+# Label notes:
+#  16: Traxys will buy 50% of ferroniobium on a take-or-pay basis: offtake signed.
+#      Traxys is the buyer, not a lead, so it is not labelled.
+#  17: "The Company mines, purchases, and processes ore primarily into antimony
+#      oxide": USAC buys antimony ore (a JV commodity). No other signal.
+#  18: EXIM "directing" loans of $25M, $25M and $8M: each borrower now has debt
+#      financing. Counted as existing_debt_or_prepayment for all three.
+#  19: $43.4m Department of War award (grant); pilot-scale antimony production
+#      targeted 2027, within 24 months of the 13 Nov 2026 release.
+#  20: NYSE price-deficiency notice only: a negative example, no signal is true.
+- {file: 16_sec_niocorp_traxys_offtake.txt, lang: en, url: "https://www.sec.gov/Archives/edgar/data/1512228/000153949726002703/n2574_x324-8k.htm", note: "8-K: offtake agreement with Traxys", expected: {NioCorp Developments: {offtake_signed: true}}}
+- {file: 17_sec_usac_q4_production.txt, lang: en, url: "https://www.sec.gov/Archives/edgar/data/101538/000110465926135907/tm2631589d1_ex99-1.htm", note: "8-K EX-99.1: Q4 2026 antimony production guidance", expected: {United States Antimony Corporation: {buys_target_commodity: true}}}
+- {file: 18_exim_58m_critical_minerals.txt, lang: en, url: "https://www.exim.gov/news/trump-administration-announces-58m-major-new-critical-mineral-deals-white-house-roundtable", note: "multi-company: three EXIM loans", expected: {Westwater Resources: {existing_debt_or_prepayment: true}, Global Advanced Metals: {existing_debt_or_prepayment: true}, 5E Advanced Materials: {existing_debt_or_prepayment: true}}}
+- {file: 19_sec_nova_quarterly.txt, lang: en, url: "https://www.sec.gov/Archives/edgar/data/1852551/000149315226051534/ex99-1.htm", note: "8-K EX-99.1: quarterly report", expected: {Nova Minerals: {grant_received: true, production_within_24m: true}}}
+- {file: 20_sec_nmg_nyse_notice.txt, lang: en, url: "https://www.sec.gov/Archives/edgar/data/1649752/000110465926130460/tm2630344d1_ex99-1.htm", note: "negative example", expected: {Nouveau Monde Graphite: {}}}

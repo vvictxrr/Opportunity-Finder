@@ -1,0 +1,47 @@
+# Country pack template. Copy this folder to config/countries/<country>/ (a
+# folder name not starting with "_"), fill it in, and the pack is picked up on
+# the next run: its sources join `scan --global`, `scan --pack <country>` runs it
+# alone, its leads appear in the dashboard, and `brief --country <country>`
+# builds "[Country]: Critical Minerals and Metals Opportunities".
+#
+# Everything below is optional except code and name. Leave a list empty rather
+# than guessing: every source URL must be checked by hand (robots.txt and site
+# terms) before you switch it on.
+
+code: XX                       # ISO 3166-1 alpha-2
+name: Countryname
+adjective: Countryish
+enabled: true
+language: en                   # quotes in other languages are kept and translated to English
+region_label: Region           # what the `region` field means here (state, province, voivodeship...)
+watchlist: watchlist.yaml      # curated leads with sourced evidence (see config/countries/poland)
+policy: policy.yaml            # sourced policy and funding points for the briefing and Policy tab
+map: {lat: 0.0, lon: 0.0, zoom: 5}
+
+# Words that mark a document as being about this country.
+country_terms: []
+# Extra pre-filter keywords in the pack's language (English terms are in config.yaml).
+prefilter_terms: []
+# Commodity names in the pack's language, keyed by the English name.
+commodity_terms: {}
+# Rule-extractor regexes in the pack's language, keyed by signal name.
+rule_patterns: {}
+generic_company_words: []
+topic_terms: []
+currency_words: []
+
+# One entry per source. module is one of: rss, listing, single_page, topic_pages.
+sources: []
+# - id: xx_news
+#   module: rss
+#   enabled: false
+#   label: "Countryname business news (RSS)"
+#   feeds:
+#   - {name: "Example", url: "https://example.com/rss", lang: en, verified: false}
+
+# Briefing text specific to this country. Anything left out uses the generic text.
+briefing: {}
+#  part_notes: {financing: "", trading: "", processing: ""}
+#  fit_intros: {financing: "", trading: "", processing: ""}
+#  risks: [{builtin: data_gaps}, {builtin: inferred}, {text: "...", cite: [{policy: <section id>, points: [0]}]}]
+#  scan_step: "Run the tool with an API key to scan ... for new leads."

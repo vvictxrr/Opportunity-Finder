@@ -1,27 +1,32 @@
-# Poland Opportunity Finder
+# CMM Deal Finder
 
-Finds and ranks commercial opportunities in Poland's critical-minerals and metals sector for a metals group with three businesses: a financing arm (private credit, prepayments, streams and royalties against long-term offtake), a trading JV (chrome ore, manganese ore, coal, vanadium, antimony, magnesium), and a processing business (ultra-fine oxide recovery from tailings and fines, plus sensor-based ore sorting). The tool produces a briefing, "Poland: Critical Minerals and Metals Opportunities", as PDF and Word, and a Streamlit dashboard to keep it current.
+Finds and ranks commercial opportunities in critical minerals and metals, worldwide, for a metals group with three businesses: a financing arm (private credit, prepayments, streams and royalties against long-term offtake), a trading JV (chrome ore, manganese ore, coal, vanadium, antimony, magnesium) and a processing business (ultra-fine oxide recovery from tailings and fines, plus sensor-based ore sorting). It produces country briefings ("[Country]: Critical Minerals and Metals Opportunities"), a one-page global Top 10, and a Streamlit dashboard. It grew out of the Poland Opportunity Finder; Poland is now one country pack among many possible ones.
 
-The one rule the code is built around: **every claim must trace to a source, and nothing is invented.** A signal without a supporting quote is rejected. A quote that doesn't appear verbatim in the source document is rejected. A company the document doesn't name is rejected.
+The rule the code is built around: **every claim must trace to a source, and nothing is invented.** A signal without a supporting quote is rejected. A quote that doesn't appear verbatim in the source is rejected. A company, counterparty, ticker or exchange the document doesn't name is dropped.
 
 ## Contents
 
 ```
-config.yaml              feeds, keywords, scoring weights, briefing settings
-data/watchlist.yaml      researched companies, projects and sites, each claim with a URL
-data/policy.yaml         policy and funding points for the briefing and Policy tab
-data/inbox/              drop folder for PDFs / pages / text you save yourself
-data/eval/               evaluation set (labels.yaml + docs/)
-pof/sources/             one module per source: espi, rss (Polish + international), crma, grants, inbox
-pof/http.py              polite fetcher: robots.txt, per-host rate limit, cache, block detection
-pof/prefilter.py         Polish + English keyword filter
-pof/extractor.py         AI extractor (Anthropic API) and rule-based fallback
-pof/extract_schema.py    JSON schema + the validator that enforces quotes
-pof/scoring.py           points system per business + overall
-pof/calculator.py        deal calculator (pure functions)
-pof/briefing/            briefing builder + PDF and Word renderers
-app.py                   Streamlit dashboard
-tests/                   unit and integration tests
+config.yaml                         core settings: global sources, English keywords and rules, scoring, briefing
+config/countries/poland/            the Poland pack: pack.yaml (sources, keywords, rules, regions, briefing text),
+                                    watchlist.yaml (27 curated leads), policy.yaml (sourced policy points)
+config/countries/_template/         copy this to add a country
+config/global/watchlist_global.csv  43 small and mid-cap companies outside Poland, one row each
+config/global/watchlist_global_evidence.csv   one row per sourced claim behind those rows
+config/global/region_centroids.csv  approximate state/country centres for leads without a site location
+config/global/ne_110m_admin_0_countries.geojson   country outlines for the map (Natural Earth, public domain)
+data/inbox/                         drop folder for PDFs / pages / text you save yourself
+data/eval/                          evaluation set (labels.yaml + docs/)
+cmm/sources/                        one module per source (see Sources below)
+cmm/http.py                         polite fetcher: robots.txt (incl. AI-agent rules), crawl-delay, rate limit, cache, block detection
+cmm/prefilter.py                    keyword filter, English plus each pack's language
+cmm/extractor.py                    AI extractor (Anthropic API) with cost cap, and the rule-based fallback
+cmm/extract_schema.py               JSON schema + the validator that enforces quotes
+cmm/scoring.py                      points system per business + overall
+cmm/calculator.py                   deal calculator (pure functions)
+cmm/briefing/                       country briefing, global Top 10, PDF and Word renderers
+app.py                              Streamlit dashboard
+tests/                              unit and integration tests
 ```
 
 ## Setup
@@ -32,42 +37,40 @@ Python 3.11+.
 pip install -r requirements.txt
 ```
 
+### The Anthropic API key
+
+The key is read from the `ANTHROPIC_API_KEY` environment variable or a `.env` file in the project folder (`ANTHROPIC_API_KEY=sk-ant-...`), never from code. Create one at console.anthropic.com under API Keys, and set a monthly spend limit there as a backstop.
+
+Without a key everything else still runs. Scans fetch, cache and pre-filter documents, the rule-based extractor runs, and the tool prints how to add the key. Once you've added it:
+
 ```bash
-cp .env.example .env
+python -m cmm.pipeline extract
 ```
 
-Then put your key in `.env` (see the next section). The key is read from `.env` or the environment, never from code.
+sends the documents already cached to the model, without fetching anything again. Each run stops calling the API when it reaches `ai.max_cost_per_run_usd` (default USD 5). Each call is estimated before it is made and the run stops before the cap is crossed; the remaining documents stay cached for the next run.
 
-### Getting an Anthropic API key
-
-Create an account at console.anthropic.com, add a payment method under Billing, then create a key under API Keys and paste it into `.env` as `ANTHROPIC_API_KEY=...`. Set a monthly spend limit in the Console as a backstop; the tool also stops calling the API once a run reaches `ai.max_cost_per_run_usd` (default USD 5).
-
-Without a key the tool still works. It falls back to the rule-based extractor, which only quotes sentences matching Polish/English patterns for companies already on the watchlist. It doesn't translate or discover new companies.
-
-## Running a scan
+## Running
 
 ```bash
-python -m pof.pipeline scan --dry-run
+python -m cmm.pipeline scan --global --dry-run
 ```
 
-This collects and pre-filters documents and prints how many would go to the API and the estimated cost. It makes no API calls.
+collects and pre-filters, then prints how many documents would go to the API and the estimated cost. No API calls.
 
 ```bash
-python -m pof.pipeline scan
+python -m cmm.pipeline scan --global
 ```
 
-This is the real run. Useful options are `--sources inbox,espi,polish_news,international,crma,grants`, `--offline` (cached pages only) and `--method rules|ai`.
-
-What a scan does:
-
-1. Each source module fetches pages through `PoliteFetcher`. It checks robots.txt, waits `min_seconds_between_requests_per_host` (default 5 s) between hits to a host, and caches responses for `cache_hours`. If a site answers 401/403/429/451 or serves a challenge page, the host is logged as `blocked` and skipped for the rest of the run. It is never retried with a different identity. Every fetch outcome goes to the `source_log` table (dashboard: Briefing and runs tab).
-2. Text is extracted (PyMuPDF, falling back to pdfplumber for PDFs; BeautifulSoup for HTML) and stored in SQLite (`data/pof.sqlite`).
-3. The keyword pre-filter needs at least two distinct terms from `prefilter.terms_pl` / `terms_en` (accent-insensitive, so `hałda` matches `halda`). Only documents that pass go to the AI.
-4. Extraction results are cached per document and content hash, so a document is only re-sent if its text changes. Tokens and cost are logged for each document and each run (`runs` table).
-5. The validator drops unsupported signals, commodities and companies and records why (`extractions.rejected`).
+runs every enabled global source and every enabled country pack. `--pack poland` runs one pack only, `--sources sec_edgar,newswires` named sources only. `--offline` uses cached pages only.
 
 ```bash
-python -m pof.pipeline leads --top 10
+python -m cmm.pipeline sources
+```
+
+lists every source, whether it is on, and its scope.
+
+```bash
+python -m cmm.pipeline leads --top 10
 ```
 
 prints the ranked table.
@@ -76,33 +79,64 @@ prints the ranked table.
 streamlit run app.py
 ```
 
-opens the dashboard.
+opens the dashboard. The sidebar's Country box scopes every tab; choosing a country drills the map down to it.
 
-## Adding companies and sources
+What a scan does:
 
-**Companies.** Add an entry to `data/watchlist.yaml`. Copy an existing one. Every `true` signal must list evidence IDs, and every evidence item needs a `claim`, a `url` and a `basis`. `tests/test_watchlist_integrity.py` fails if any of that is missing. Use `inferred: true` when the signal follows from the evidence but isn't stated (for example, a maker of magnesia-chrome bricks needs chrome ore). Inferred signals score at half weight and are labelled in the briefing.
+1. Each source fetches through `PoliteFetcher`. It reads robots.txt and obeys it, including rules aimed at AI agents (ClaudeBot, anthropic-ai and others): documents may be sent to an AI model, so a site that bars those agents is skipped and logged as `robots_disallowed_ai`. It honours Crawl-delay, waits at least 5 s between hits to a host (1 s for SEC, as the SEC allows), and caches every response for 24 hours. A 401/403/429/451 answer or a bot-challenge page blocks the host for the rest of the run. Nothing is retried under another identity. Every outcome goes to the `source_log` table (dashboard: Run log).
+2. Text is extracted and stored in SQLite (`data/cmm.sqlite`), tagged with country, exchange and ticker where known.
+3. The keyword pre-filter needs at least two distinct terms (English plus each pack's language). Newswire and international-news headlines must also name a target commodity before an article is fetched.
+4. Extraction results are cached per document and content hash. Tokens and cost are logged per document and per run.
+5. The validator drops unsupported signals, commodities, companies and counterparties, and records why.
 
-**Feeds and pages.** Edit `sources:` in `config.yaml`. The feed URLs are marked `verified: false` because they couldn't be fetched from the build machine (see Known limitations). If one is wrong, the scan logs `http_error` or `parse_error`; correct the URL there.
+## Sources
 
-**Your own documents.** Save them into `data/inbox/` as PDF, HTML or `.txt`/`.md`, then run `scan --sources inbox`. For text files, put `URL:`, `TITLE:`, `DATE:` and `LANG:` on the first lines so the briefing cites the original page.
+Each global source is one module and can be switched off in `config.yaml → global_sources`. What happened on the 12 December 2026 test run (from this build's restricted network; see Known limitations):
+
+| Source | Module | Result |
+|---|---|---|
+| SEC EDGAR | `sec_edgar` | Worked. Official submissions API for every watchlist company with a `sec_cik` (17), 8-K/6-K exhibits, 10-Q and S-1. 37 documents. Set `http.contact_email` to add a contact to the User-Agent, as the SEC asks. |
+| ASX announcements | `asx` | Off. ASX's terms say announcement PDFs may not be used commercially without written authority. Set `commercial_use_authorised: true` only if you have it. |
+| LSE / AIM (RNS) | `lse` | Nothing to collect: the news page loads announcements client-side. RNS needs a licensed feed. Logged as `no_items`. |
+| TSX / TSX-V / CSE | `canada` | Reads each Canadian company's `news_url` if you add one; newswire items tagged `(TSX-V: ABC)` are also recorded. No `news_url` set yet. |
+| JSE SENS | `jse` | Skipped: jse.co.za robots.txt bars ClaudeBot and anthropic-ai. |
+| Newswires | `newswires` | PR Newswire mining-and-metals RSS worked. Its two matching items were pharma releases and were deleted; the commodity headline gate now stops that. GlobeNewswire and Newsfile (robots.txt disallows) and Business Wire (refused by this build's network) were skipped. |
+| International news | `intl_news` | Mining.com (robots.txt disallows), MiningNews.net and Recycling Today (robots.txt bars AI agents) skipped; Mining Weekly's feed URL returned 404. |
+| Development finance | `dev_finance` | US EXIM (4 documents) and UK Export Finance (1) worked. EBRD and EIB pages loaded but had no matching items. US DFC skipped (robots.txt bars ClaudeBot); EDC served a challenge page. |
+| Inbox | `inbox` | Your own saved documents. |
+| Poland pack | `rss`, `listing`, `single_page`, `topic_pages` | Unchanged sources (PAP, Bankier, ESPI/EBI, EC CRMA page, NFOŚiGW and ministries, EBRD/EIB topics). Not reachable from this build's network. |
+
+## Countries
+
+A country pack is a folder under `config/countries/`. To add one, copy `_template/` to `config/countries/<country>/`, fill in `pack.yaml` (code, name, language, keywords, rule patterns, sources, briefing text), and optionally add `watchlist.yaml` and `policy.yaml` in the Poland pack's format. Nothing in the code changes. The pack's sources join `scan --global`, its leads appear in the dashboard, and `python -m cmm.pipeline brief --country <country>` builds its briefing. `config.yaml → packs` can restrict which packs load; empty means all.
+
+Companies outside any pack live in the global watchlist (two CSV files, so they're easy to edit in a spreadsheet):
+
+- `watchlist_global.csv`: id, name, aliases (`|`-separated), country (ISO code), region, location, exchange, ticker, listing_confirmed, listing_note, project, what_it_does, commodities, feedstock, stage, capacity, opportunity_types, context_only, named_partner, confidence, signals, signal_amounts, risks, next_step, sec_cik, news_url, lat, lon, coords_note, mineralogy_note.
+- `signals` cites evidence ids: `offtake_signed:nioc4; funding_gap~:nioc1`. A `~` marks a signal inferred from the evidence rather than stated; it scores at half weight and is labelled.
+- `watchlist_global_evidence.csv`: id, lead_id, claim, url, source, captured, basis, url_uncertain.
+
+Every record, Polish ones included, carries country, exchange and ticker. Where a listing couldn't be confirmed, `listing_confirmed` is 0 and `listing_note` says why. Leads without a site location sit at the centre of their state or country on the map, labelled approximate.
 
 ## How scoring works
 
-Every lead gets three scores, one per business, plus an overall score. All weights are in `config.yaml → scoring` and every rule that fires appears in the dashboard's score breakdown.
+Every lead gets three scores, one per business, plus an overall score. Weights are in `config.yaml → scoring`, and every rule that fires appears in the dashboard's score breakdown.
 
 | Business | Points for |
 |---|---|
-| Financing arm | commodity on the financing list (only if the lead is a financing or offtake opportunity), raising capital, funding gap, grant received (co-finance likely needed), seeking offtake or a trading partner, seeking an investor, production within 24 months, type financing/offtake, stage |
+| Financing arm | commodity on the financing list (only if the lead is a financing or offtake opportunity), raising capital, funding gap, grant received (co-finance likely needed), seeking offtake or a trading partner, seeking an investor, production within 24 months, feasibility study (PFS/DFS) completed (+15), type financing/offtake, stage (exploration 0, PFS 10, DFS 15, planned 10, construction 15, operating 5) |
 | Trading JV | commodity on the JV list (only if the lead is a supply or offtake opportunity), buys the JV's commodities, seeking offtake, type supply/offtake, operating stage |
 | Processing | waste heap / tailings / plant (feedstock type), seeking feedstock, commodity fit, chromite stated in the material |
 
-Penalties: named trading or offtake partner (−15, and the lead is flagged so you can decide whether to drop it), low confidence (−15), medium confidence (−5), context or peer only (−100). Inferred signals count half. A business's score is floored at zero unless the lead is context-only.
+Penalties: named trading or offtake partner, or an offtake already signed with an unnamed buyer (−15, and the lead is flagged so you can decide whether to drop it); existing debt or prepayment that would rank ahead (−5); low confidence (−15); medium confidence (−5); context or peer only (−100). Inferred signals count half. A business's score is floored at zero unless the lead is context-only.
 
-**Overall** = the best business score + 0.25 × the other businesses' positive scores, so a lead that fits two businesses ranks above one that fits only one equally well. A score of 30 or more for a business counts as a fit.
+**Overall** = the best business score + 0.25 × the other businesses' positive scores. A score of 30 or more for a business counts as a fit.
+
+Signals: raising_capital, funding_gap, grant_received, seeking_offtake, seeking_feedstock, seeking_investor, buys_target_commodity, production_within_24m, feasibility_study_completed, offtake_signed (with the buyer as counterparty), existing_debt_or_prepayment (with the lender as counterparty). Stages: idea, exploration, PFS, DFS, planned, construction, operating.
 
 ## Deal calculator
 
-The calculator is in the dashboard's Deal calculator tab, with the code in `pof/calculator.py`.
+The calculator is in the dashboard's Deal calculator tab, with the code in `cmm/calculator.py`.
 
 The financier advances money at year 0 and keeps an arrangement fee. Interest accrues on the outstanding balance, and principal falls due in equal slices over the repayment period. Each year the producer can pay at most:
 
@@ -138,29 +172,39 @@ Results:
 
 One non-obvious result: up to about a 30% shortfall, total nominal profit *rises* slightly, because the producer pays late, unpaid interest compounds, and year 5 collects the arrears. The IRR still falls, from 13.2% to 11.9%. Look at IRR and the break-even shortfall, not nominal profit.
 
-## Generating the briefing
+## Briefings
 
 ```bash
-python -m pof.pipeline brief
+python -m cmm.pipeline brief --country poland
 ```
 
-You can also use the button in the dashboard's Briefing and runs tab. Either way it writes `output/Poland_Critical_Minerals_Briefing_<date>.pdf` and `.docx`. Every page carries "Draft, verify before sending" until you set `briefing.draft_watermark: false` in `config.yaml` (or pass `--no-draft`). The footer, title, accent colour and illustrative deal are configured in the same section.
+```bash
+python -m cmm.pipeline brief --country AU
+```
 
-Structure: summary of the top five with suggested next steps; why Poland now (sourced policy, funding, CRMA and industry points); opportunities by group fit; profiles of the top seven; risks and unknowns; next steps; numbered sources. Sources marked † were matched to a claim by the researcher rather than pinned by the search tool.
+```bash
+python -m cmm.pipeline top10
+```
+
+The first writes `output/Poland_Critical_Minerals_Briefing_<date>.pdf` and `.docx`. Its text is identical to the original Poland Opportunity Finder briefing, now generated from the pack. Any other country works the same way, with the same structure: summary, why [country] now (from the pack's policy points, if any), opportunities by group fit, lead profiles, risks, next steps and numbered sources. A country without a pack gets the generic wording.
+
+`top10` writes `output/Global_Top10_Leads_<date>.pdf` and `.docx`: one landscape page with the ten highest-scoring leads worldwide (peers excluded), with country, commodity, stage, why each fits, evidence and source links.
+
+Every page carries the footer and "Draft, verify before sending" until you set `briefing.draft_watermark: false` (or pass `--no-draft`). The dashboard's Briefings tab has buttons for all three.
 
 ## Evaluation
 
-`data/eval/labels.yaml` lists the 15 target documents (Polish and English, including the Bankier article on the Polvolt EU grant). Save each one into `data/eval/docs/`, fill in the expected signals after reading it, then run:
+`data/eval/labels.yaml` lists the hand-labelled documents. Five non-Polish documents (four SEC filings and one EXIM release, captured by the global scan) are saved in `data/eval/docs/`, read in full and labelled. The 15 Polish documents are listed but not yet captured.
 
 ```bash
-python -m pof.pipeline eval --method rules
+python -m cmm.pipeline eval --method rules
 ```
 
 ```bash
-python -m pof.pipeline eval --method ai
+python -m cmm.pipeline eval --method ai
 ```
 
-Each reports precision and recall per signal. Documents without a file or labels are skipped and counted; if none are ready, nothing is computed.
+Rule-based result on the five documents: 1 true positive, 0 false positives, 6 false negatives (precision 1.00, recall 0.14). The rules are deliberately strict: a signal sentence must name the company, boilerplate is ignored, and a company's own filing is attributed only to that company. The AI method hasn't been run (no key in this build).
 
 ## Tests
 
@@ -168,26 +212,21 @@ Each reports precision and recall per signal. Documents without a file or labels
 python -m pytest -q
 ```
 
-The suite covers the calculator (including the worked example above), scoring, pre-filter, quote validator, rule extractor, an end-to-end inbox-to-lead run on a synthetic fixture in a temp folder, the AI request shape and cost accounting with a mocked client, and the integrity of the curated data.
+51 tests: the calculator (including the worked example), scoring, pre-filter, quote validator, rule extractor, an end-to-end inbox-to-lead run, the AI request shape and cost accounting with a mocked client, the curated data (every pack and the global CSVs), new signals and stages, the no-key path, the cost cap, robots.txt AI-agent and case rules, and that a new pack in a temp folder is picked up.
 
 ## Estimated cost per run
 
-With claude-sonnet-5-5 at USD 2 / 10 per million input/output tokens, a typical news article or ESPI report costs about 3–5k input tokens (document plus instructions and schema) and 1–2k output tokens, so roughly **USD 0.02–0.03 per document**.
-
-- A first full scan that sends about 50 pre-filtered documents costs roughly **USD 1–1.50**.
-- Later runs only send new or changed documents, typically **USD 0.10–0.50**.
-
-These are estimates, not measurements, because no API run has been made yet. `scan --dry-run` prints an estimate for your actual document set, and each real run logs its true cost.
+With claude-sonnet-5-5 at USD 2 / 10 per million input/output tokens, a typical article or filing exhibit costs about 3–5k input tokens and 1–2k output tokens, roughly **USD 0.02–0.03 per document**. Long 10-Q filings are chunked and cost more. The 29 documents that passed the pre-filter in the test run would cost roughly **USD 1–2**. `scan --dry-run` prints an estimate for your document set; the cap stops any run at USD 5.
 
 ## Privacy
 
-Only text from the public documents themselves is sent to the API. No names, emails or notes of yours are included. The prompt contains instructions and the document, nothing else. The group and its companies are not named anywhere in the code, data or outputs. To check, set `BANNED_NAMES="name1,name2"` and run the tests.
+Only text from the public documents is sent to the API, with the instructions and schema. Nothing of yours is included, and `http.contact_email` is empty by default so no address goes in the User-Agent. The group and its companies are not named in code, data or outputs; set `BANNED_NAMES="name1,name2"` and run the tests to check.
 
 ## Known limitations
 
-- **This build's research was done through web-search summaries.** The machine the tool was built on could not reach the Polish news, GPW/ESPI, EC, EIB/EBRD or NFOŚiGW sites (its network proxy refused them), and no API key was available. So the 27 watchlist entries and the policy points rest on search-result summaries captured on 12 December 2026, each with its URL, not on full articles read and quoted by the extractor. Twelve evidence items carry `url_uncertain: true`, where the summary didn't tie the claim to a single result. Verify before sending.
-- **The extractor and evaluation have not been run on real documents.** The AI path is tested with a mocked client only. Precision and recall need the 15 documents captured and labelled (above).
-- **Feed and listing-page URLs are unverified.** ESPI/EBI listing layouts change, so the ESPI module follows links by a configurable pattern rather than fixed selectors. Expect to adjust `config.yaml` after the first real run.
-- **Purchasing signals for most buyers are inferred** from what the plant makes. Only Huta Małapanew has a source showing it buys chromite sand.
-- **Map points are town-level and some are approximate** (marked on the lead page). The basemap needs internet access to the tile server.
-- **The rule-based extractor is conservative.** It finds known companies only, gives no translations, and never sets "production within 24 months", which needs date reasoning.
+- **Most curated facts come from web-search summaries** captured on 12 December 2026, each with its URL, not from full articles read by the extractor. Evidence marked † (`url_uncertain`) was matched to a URL by the researcher. Five global facts were taken from SEC filings read in full. Verify before sending.
+- **This build's network allowed only some hosts.** Polish news, ESPI/EBI, gov.pl and the EC were refused, so the Poland pack's sources didn't run; the global sources ran against the hosts listed above.
+- **No API key, so the AI extractor hasn't run on real documents.** Rule-based extraction ran on 29 documents and attached three signals, each checked by hand.
+- **Several global sources are blocked by their own rules** (JSE, DFC, GlobeNewswire, Mining.com, MiningNews.net, Recycling Today) and LSE needs a licensed feed. They are logged and skipped. ASX needs written authority for commercial use.
+- **Map positions for global leads are approximate** (state or country centre) unless a site is given. The basemap needs internet access to the tile server; country outlines work offline.
+- **The rule-based extractor is conservative**: known companies only, no translations, never sets "production within 24 months".

@@ -44,6 +44,7 @@ def collect(con, fetcher, run_id, cfg, src):
             if doc_id and is_new:
                 new_ids.append(doc_id)
     tagged = con.execute("SELECT COUNT(*) FROM documents WHERE exchange IN ('TSX','TSX-V','CSE')").fetchone()[0]
-    db.log_source(con, run_id, src.get("label", "Canada"), "", "ok",
-                  f"{len(companies)} company news pages tried; {tagged} stored documents tagged TSX/TSX-V/CSE")
+    db.log_source(con, run_id, src.get("label", "Canada"), "", "ok" if companies else "no_items",
+                  f"{len(companies)} company news pages tried; {tagged} stored documents tagged TSX/TSX-V/CSE"
+                  + ("" if companies else ". Add news_url to TSX/TSX-V/CSE companies in the watchlist to scan them."))
     return new_ids
