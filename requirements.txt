@@ -1,0 +1,14 @@
+anthropic>=0.70
+requests>=2.31
+feedparser>=6.0
+beautifulsoup4>=4.12
+pdfplumber>=0.11
+PyMuPDF>=1.24
+pyyaml>=6.0
+python-dotenv>=1.0
+streamlit>=1.40
+pydeck>=0.9
+pandas>=2.0
+python-docx>=1.1
+reportlab>=4.0
+pytest>=8.0

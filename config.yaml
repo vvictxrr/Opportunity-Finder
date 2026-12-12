@@ -1,0 +1,166 @@
+# Poland Opportunity Finder configuration.
+# Everything a non-programmer is likely to change lives here: feeds, keywords,
+# scoring weights and briefing settings.
+
+paths:
+  db: data/pof.sqlite
+  cache_dir: data/cache
+  inbox_dir: data/inbox
+  watchlist: data/watchlist.yaml
+  policy: data/policy.yaml
+  output_dir: output
+
+http:
+  user_agent: "PolandOpportunityFinder/1.0 (research tool; respects robots.txt)"
+  min_seconds_between_requests_per_host: 5
+  timeout_seconds: 25
+  cache_hours: 24          # re-use a cached response for this long
+  max_items_per_feed: 40
+
+# ---------------------------------------------------------------------------
+# Sources. One module per source type (pof/sources/*.py).
+# `verified: false` means the URL is a best guess that has not yet been fetched
+# successfully from a machine with network access. The scan logs a failure and
+# moves on if it is wrong; fix the URL here.
+# ---------------------------------------------------------------------------
+sources:
+  polish_news_rss:
+    - {name: "PAP Biznes", url: "https://biznes.pap.pl/rss", lang: pl, verified: false}
+    - {name: "Bankier.pl", url: "https://www.bankier.pl/rss/wiadomosci.xml", lang: pl, verified: false}
+    - {name: "Puls Biznesu", url: "https://www.pb.pl/rss/najnowsze.xml", lang: pl, verified: false}
+    - {name: "Rzeczpospolita Ekonomia", url: "https://www.rp.pl/rss/ekonomia", lang: pl, verified: false}
+    - {name: "Notes from Poland", url: "https://notesfrompoland.com/feed/", lang: en, verified: false}
+    - {name: "xyz.pl", url: "https://xyz.pl/feed/", lang: pl, verified: false}
+    - {name: "wnp.pl", url: "https://www.wnp.pl/rss/serwis_rss.xml", lang: pl, verified: false}
+
+  international_mining_rss:
+    # Only items that mention Poland (see poland_terms below) are kept.
+    - {name: "Mining.com", url: "https://www.mining.com/feed/", lang: en, verified: false}
+    - {name: "Mining Weekly", url: "https://www.miningweekly.com/page/rss", lang: en, verified: false}
+    - {name: "Recycling Today", url: "https://www.recyclingtoday.com/rss/", lang: en, verified: false}
+
+  espi_ebi:
+    # Public listing pages of current ESPI/EBI reports. Links whose text or URL
+    # matches link_pattern are followed (rate limited) and stored as documents.
+    listing_pages:
+      - {name: "PAP ESPI/EBI", url: "https://espiebi.pap.pl/", verified: false}
+    link_pattern: "(espi|ebi|raport|komunikat)"
+    max_reports_per_run: 60
+
+  crma_strategic_projects:
+    pages:
+      - {name: "EC CRMA strategic projects", url: "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en", verified: false}
+
+  grants_and_funding:
+    # Press pages and feeds; items are kept only if they pass the metals /
+    # recycling / mining keyword filter.
+    pages:
+      - {name: "NFOŚiGW aktualności", url: "https://www.gov.pl/web/nfosigw/aktualnosci", lang: pl, verified: false}
+      - {name: "Ministry of Climate news (EN)", url: "https://www.gov.pl/web/climate/news", lang: en, verified: false}
+      - {name: "Ministry of State Assets", url: "https://www.gov.pl/web/aktywa-panstwowe/wiadomosci", lang: pl, verified: false}
+      - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: false}
+      - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: false}
+    max_items_per_page: 30
+
+poland_terms: ["Poland", "Polish", "Polska", "Polsce", "Polski", "Silesia", "Śląsk", "Warsaw", "KGHM", "Zawiercie", "Wrocław", "Legnica", "Katowice", "Gdańsk", "Kraków"]
+
+# ---------------------------------------------------------------------------
+# Keyword pre-filter. A document must hit at least `min_hits` distinct terms
+# before it is sent to the AI. Matching is case-insensitive and accent-aware.
+# ---------------------------------------------------------------------------
+prefilter:
+  min_hits: 2
+  terms_pl: [finansowanie, "emisja akcji", emisji akcji, dotacja, dotacji, dofinansowanie, grant, recykling, odzysk, "metale krytyczne", "surowce krytyczne", "czarna masa", "czarnej masy", hałda, hałdy, "odpady poflotacyjne", odpadów poflotacyjnych, odbiorca, odbiorcy, "umowa offtake", inwestor strategiczny, inwestora strategicznego, "studium wykonalności", moce produkcyjne, "mocy produkcyjnych", żelazostopy, żelazostopów, ruda chromu, chromit, mangan, wanad, antymon, magnez, litu, "litowo-jonow", grafit, nikiel, "ziem rzadkich", koncentrat, huta, odlewnia, materiały ogniotrwałe]
+  terms_en: [financing, offtake, "off-take", "black mass", tailings, feasibility, capacity, grant, "critical raw materials", "critical minerals", recycling, "strategic investor", "share issue", "capital raise", prepayment, royalty, stream, ferroalloy, chromite, "chrome ore", manganese, vanadium, antimony, magnesium, lithium, graphite, nickel, "rare earth", concentrate, smelter, foundry, refractory]
+
+# ---------------------------------------------------------------------------
+# AI extraction (Anthropic API). The key is read from ANTHROPIC_API_KEY in .env.
+# ---------------------------------------------------------------------------
+ai:
+  model: claude-sonnet-5-5
+  max_tokens: 8000
+  effort: medium
+  use_server_side_fallback: true   # retry on another model if a request is declined
+  max_document_chars: 60000        # longer documents are split, never silently cut
+  price_per_mtok_input: 2.00       # USD, claude-sonnet-5-5 list price
+  price_per_mtok_output: 10.00
+  max_cost_per_run_usd: 5.00       # the scan stops calling the API past this
+
+# ---------------------------------------------------------------------------
+# Scoring. Points are additive; every rule that fires is shown in the breakdown.
+# ---------------------------------------------------------------------------
+scoring:
+  group_parts:
+    financing: "Financing arm"
+    trading: "Trading JV"
+    processing: "Processing business"
+
+  commodities:
+    financing: [lithium, graphite, manganese, nickel, titanium, vanadium, tungsten, molybdenum, niobium, magnesium, silicon, bismuth, indium, rare earths, chrome, antimony, tin, tantalum, industrial minerals, cobalt]
+    trading: [chrome ore, chrome, manganese ore, manganese, coal, vanadium, antimony, magnesium]
+    processing: [chromite, chrome, tailings, fines, waste heap]
+
+  weights:
+    financing:
+      commodity_match: 15            # per matching commodity, capped below
+      commodity_cap: 30
+      signal_raising_capital: 20
+      signal_funding_gap: 20
+      signal_grant_received: 10       # grant-backed projects still need co-finance
+      signal_seeking_offtake: 25
+      signal_seeking_investor: 15
+      signal_production_24m: 10
+      type_financing: 15
+      type_offtake: 15
+      stage_planned: 10
+      stage_construction: 15
+      stage_operating: 5
+      stage_idea: 0
+    trading:
+      commodity_match: 10
+      commodity_cap: 20
+      signal_buys_target_commodity: 35
+      signal_seeking_offtake: 15
+      type_supply: 25
+      type_offtake: 10
+      stage_operating: 10
+      stage_construction: 5
+    processing:
+      type_feedstock: 30
+      signal_seeking_feedstock: 10
+      commodity_match: 10
+      commodity_cap: 20
+      chromite_mineralogy_bonus: 25    # only if a source says chromite/chrome-bearing
+      stage_operating: 5
+  penalties:
+    named_partner: -15               # already has a trading/offtake partner
+    context_only: -100               # peers/competitors never rank as leads
+    confidence_low: -15
+    confidence_medium: -5
+  inferred_signal_factor: 0.5        # signals inferred (not stated) score at half weight
+  overall:
+    method: max_plus_breadth          # overall = best part score + 0.25 x other parts
+    breadth_factor: 0.25
+
+# ---------------------------------------------------------------------------
+# Briefing
+# ---------------------------------------------------------------------------
+briefing:
+  title: "Poland: Critical Minerals and Metals Opportunities"
+  draft_watermark: true            # set to false to remove "Draft, verify before sending"
+  draft_text: "Draft, verify before sending"
+  footer: "Prepared by Wiktor Wiśniewicz, MSc Responsible Mining and Metals Finance, Imperial College London"
+  accent_colour: "#1F4E79"
+  top_n_summary: 5
+  top_n_profiles: 7
+  # Default illustrative deal shown in lead profiles (see pof/calculator.py).
+  illustrative_deal:
+    advance_usd: 20000000
+    interest_rate: 0.10
+    arrangement_fee: 0.02
+    production_tpy: 60000
+    offtake_share: 0.5
+    base_price_usd_t: 250
+    trading_margin_usd_t: 8
+    offtake_years: 5
+    repayment_years: 4

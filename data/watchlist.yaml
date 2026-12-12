@@ -1,0 +1,797 @@
+# Seed watchlist: companies, projects and sites, each with sourced evidence.
+#
+# HOW TO READ THIS FILE
+# - Every claim is in `evidence`, with the URL it came from.
+# - `basis` records how the claim was captured:
+#     search_summary  = taken from a web-search result summary on `captured`
+#                       (the full article was NOT read: the build machine could
+#                       not reach these sites). Verify against the URL.
+#     document        = quoted from a stored document (inbox/ or a scan).
+# - `inferred: true` on a signal means it follows from the evidence (e.g. a
+#   maker of magnesia-chrome bricks needs chrome ore) but no source says it in
+#   so many words. The briefing labels these.
+# - `listing_confirmed: false` means no captured source confirms the listing.
+# - `url_uncertain: true`: the search summary did not pin the claim to one
+#   result, so the URL is the most likely carrier, not a confirmed citation.
+# - `confidence`: high = several independent sources agree; medium = one good
+#   source; low = thin, conflicting or dated sources.
+# - `opportunity_types` and `context_only` are the analyst's classification.
+#
+# Signals: raising_capital, funding_gap, grant_received, seeking_offtake,
+# seeking_feedstock, seeking_investor, buys_target_commodity, production_within_24m
+
+defaults: &cap
+  captured: "2026-12-12"
+  basis: search_summary
+
+leads:
+# ===========================================================================
+# RECYCLERS AND PROCESSORS (seed list)
+# ===========================================================================
+- id: elemental-battery-metals
+  name: "Elemental Battery Metals (Polvolt project)"
+  aliases: ["Elemental Battery Metals", "Polvolt", "POLVOLT", "Grupa Elemental", "Elemental Group", "Elemental Holding", "Elemental Strategic Metals"]
+  parent: "Elemental Group (Elemental Holding)"
+  listing: private
+  listing_confirmed: true
+  listing_note: "Parent Elemental Holding was delisted from the Warsaw Stock Exchange (Intellinews; year not given in the captured summary). A 2023 legal note places the group's headquarters in Luxembourg."
+  location: Zawiercie
+  voivodeship: śląskie
+  lat: 50.487
+  lon: 19.418
+  what_it_does: "Planned hub in Zawiercie to recover gold, silver, copper and battery metals (nickel, lithium, cobalt) from e-waste, catalysts and EV batteries."
+  commodities: [lithium, nickel, cobalt, copper, gold, silver, platinum group metals]
+  feedstock: "Electronic waste, spent auto catalysts and EV batteries / black mass"
+  stage: planned
+  capacity: "Group plans about USD 1bn of investment in Zawiercie over seven years; no Polvolt-specific tonnage found."
+  opportunity_types: [financing, offtake]
+  context_only: false
+  named_partner: ""
+  confidence: high
+  signals:
+    grant_received: {value: true, evidence: [ebm1, ebm2], amount: "EUR 150.692m (EU Innovation Fund) + PLN 1.038bn (Polish government, TCTF)"}
+    seeking_investor: {value: true, evidence: [ebm6], inferred: false}
+  evidence:
+  - {id: ebm1, <<: *cap, claim: "Elemental Battery Metals signed a grant agreement with the European Commission for the Polvolt project in Zawiercie: EUR 150.692m from the Innovation Fund (reported March 2026).", url: "https://www.bankier.pl/wiadomosc/Spolka-z-Grupy-Elemental-podpisala-z-KE-umowe-o-dofinansowanie-projektu-Polvolt-9103457.html", source: "Bankier.pl"}
+  - {id: ebm2, <<: *cap, claim: "Elemental group secured a Polish government grant of PLN 1.038bn (about PLN 1bn) for the strategic investment; agreement signed with the Ministry of Development and Technology in September 2025.", url: "https://biznes.pap.pl/wiadomosci/firmy/elemental-metals-secures-pln-1-bln-government-grant", source: "PAP Biznes"}
+  - {id: ebm3, <<: *cap, url_uncertain: true, claim: "Sources disagree on how much of project cost the public grants cover: one says about 35% of total project costs, another quotes the company saying more than half.", url: "https://xyz.pl/dzieje-sie/elemental-z-duzym-finansowaniem-od-komisji-europejskiej-ponad-600-mln-zl-na-odzysk-surowcow-1624", source: "xyz.pl"}
+  - {id: ebm4, <<: *cap, url_uncertain: true, claim: "Industrial-scale production of gold, silver, copper and battery metals is planned from 2031.", url: "https://xyz.pl/dzieje-sie/elemental-z-duzym-finansowaniem-od-komisji-europejskiej-ponad-600-mln-zl-na-odzysk-surowcow-1624", source: "xyz.pl"}
+  - {id: ebm5, <<: *cap, claim: "Polvolt was among the projects selected as EU strategic projects in the first Critical Raw Materials Act call (2025).", url: "https://www.iea.org/policies/26758-strategic-projects-of-the-crma", source: "IEA policy database"}
+  - {id: ebm6, <<: *cap, claim: "In an interview the operator described the black-mass-to-salts chemical stage as roughly three years away and said it was in preliminary talks with a partner; the headline refers to 'a new partner, the stock exchange and succession'.", url: "https://xyz.pl/poland-unpacked/elemental-group-faces-important-decisions-a-new-partner-the-stock-exchange-and-succession-interview-7884/", source: "xyz.pl"}
+  - {id: ebm7, <<: *cap, url_uncertain: true, claim: "An xyz.pl article reported the ministry withholding the government grant and experts fearing schedule delays; the company spokesperson said the allegations concern another group company and that all Polvolt financing agreements remain in force. Only the headline and a summary were seen.", url: "https://xyz.pl/dzieje-sie/grupa-elemental-otrzyma-1-mld-zl-rzadowego-grantu-na-strategiczna-inwestycje-2977", source: "xyz.pl"}
+  - {id: ebm8, <<: *cap, claim: "EBRD history with the group: up to EUR 25m loan (2021) for a battery recycling plant; USD 75m equity in a USD 290m private placement with IFC and PFR (2023); a separate EUR 52m loan.", url: "https://www.ebrd.com/home/news-and-events/news/2023/120-million-to-elemental-for-ewaste-recycling-in-poland.html", source: "EBRD"}
+  risks:
+  - "Grant status: one report says the government grant was withheld (see the xyz.pl evidence item); the company says agreements are in force. Confirm before approaching."
+  - "Production from 2031 means a long pre-revenue period; any prepayment would sit behind grants and existing lenders (EBRD, IFC)."
+  - "Well-funded by development banks and PFR; a commercial financier must offer something they cannot, e.g. offtake and marketing of battery metals."
+  next_step: "Ask for an introduction to the Polvolt finance team; position as a long-term offtaker and prepayment provider for nickel/cobalt/lithium salts once the chemical stage is defined."
+
+- id: grupa-virtus
+  name: "Grupa Virtus (formerly Raen)"
+  aliases: ["Grupa Virtus", "Virtus", "Raen", "RAEN"]
+  listing: "GPW or NewConnect (segment unconfirmed)"
+  listing_confirmed: false
+  listing_note: "Quoted in Warsaw under ticker GVT (Bankier quote page); renamed from Raen, registered 4 Feb 2026. Main market vs NewConnect not confirmed."
+  location: "Śląsk (heap sites not disclosed)"
+  voivodeship: śląskie
+  lat: 50.26
+  lon: 19.02
+  coords_note: "Approximate; heap locations not disclosed."
+  what_it_does: "Listed holding that adopted a strategy (Feb 2026) to recover critical raw materials and metals from post-industrial heaps, metallurgical waste, ash and e-waste, using a technology from Prof. Przemysław Łoś."
+  commodities: [bismuth, magnesium, copper, zinc, gold, silver, rare earths]
+  feedstock: "Post-mining and post-industrial heaps in Silesia; metallurgical waste; e-waste"
+  stage: planned
+  capacity: "First heap agreement (April 2026) covers about 120,000 t of material; capex about PLN 3m per heap (company)."
+  opportunity_types: [feedstock, financing]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    raising_capital: {value: true, evidence: [vir3], amount: "PLN 15m"}
+  evidence:
+  - {id: vir1, <<: *cap, claim: "Raen was renamed Grupa Virtus S.A.; the court registered the change on 4 February 2026 and the board adopted a new strategy on 10 February 2026.", url: "https://www.biznesradar.pl/a/143304,raen-to-juz-oficjalnie-grupa-virtus-sad-zatwierdzil-zmiane-nazwy-i-rozszerzenie-dzialalnosci", source: "Biznesradar"}
+  - {id: vir2, <<: *cap, claim: "The project targets critical raw materials in industrial waste, post-mining heaps, metallurgical waste, ash and dust; CEO Rafał Rachalewski put initial capex at about PLN 3m per heap; Prof. Przemysław Łoś is the technology partner.", url: "https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/", source: "xyz.pl"}
+  - {id: vir3, <<: *cap, claim: "Headline: Grupa Virtus raised PLN 15m and is starting its critical raw materials recovery project.", url: "https://xyz.pl/?p=198954", source: "xyz.pl"}
+  - {id: vir4, <<: *cap, url_uncertain: true, claim: "Company says bismuth, copper, zinc, magnesium, gold and silver were confirmed in laboratory tests; first Silesian heap agreement signed April 2026, about 120,000 t; work could start September or October 2026.", url: "https://www.biznesradar.pl/a/144876,grupa-virtus-rozpoczyna-projekt-w-obszarze-surowcow-krytycznych", source: "Biznesradar"}
+  - {id: vir5, <<: *cap, claim: "Before the pivot the company had completed a strategic options review and positioned itself to finance defence projects.", url: "https://www.biznesradar.pl/a/141936,raen-stawia-na-finansowanie-projektow-obronnych-jako-grupa-virtus", source: "Biznesradar"}
+  risks:
+  - "Metal grades and recoveries are company and lab claims, not independently verified; no resource statement or flowsheet found."
+  - "Small capex per heap suggests a pilot-scale business; ticket size may be too small for the financing arm."
+  - "Heap mineralogy (coal/metallurgical waste) is unlikely to suit chromite fines recovery; sensor-based sorting is the more plausible fit."
+  next_step: "Request the lab assays and heap characterisation; assess sensor-based sorting fit before any financing discussion."
+
+- id: eneris-surowce
+  name: "Eneris Surowce"
+  aliases: ["Eneris", "Eneris Surowce"]
+  listing: private
+  listing_confirmed: false
+  listing_note: "Registry data show Eneris Surowce S.A. (Kielce) and a separate Eneris Surowce Sp. z o.o. (Warsaw); group structure unclear. No listing found."
+  location: Kielce
+  voivodeship: świętokrzyskie
+  lat: 50.866
+  lon: 20.628
+  coords_note: "Registered address; battery plant location not captured."
+  what_it_does: "Municipal waste collection and management group; reported to be opening a plant to process spent lithium-ion batteries from electric vehicles."
+  commodities: [lithium, nickel, cobalt, copper, aluminium]
+  feedstock: "Spent lithium-ion EV batteries"
+  stage: unknown
+  capacity: ""
+  opportunity_types: [offtake]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals: {}
+  evidence:
+  - {id: ene1, <<: *cap, claim: "Eneris Surowce is engaged in collection and management of municipal waste; registry gives a Kielce address for the S.A. entity.", url: "https://www.emis.cn/php/company-profile/PL/Eneris_Surowce_Uslugi_SA_en_2011007.html", source: "EMIS"}
+  - {id: ene2, <<: *cap, claim: "Headline: Eneris will process spent lithium batteries from electric cars in a new plant (batteries contain lithium, cobalt, nickel; copper and aluminium also recovered).", url: "https://elektromobilni.pl/?p=75383", source: "elektromobilni.pl"}
+  risks:
+  - "Thin evidence: capacity, location, start date and outputs of the battery plant were not captured."
+  next_step: "Confirm the battery plant's status and whether it sells black mass; low priority until then."
+
+# ===========================================================================
+# CONTEXT / PEERS (seed list)
+# ===========================================================================
+- id: kinterra-walbrzych
+  name: "Kinterra Capital battery materials plant (Wałbrzych SEZ)"
+  aliases: ["Kinterra", "Kinterra Capital", "Ascend Elements"]
+  listing: private
+  listing_confirmed: true
+  listing_note: "Kinterra Capital is a Canadian private investment firm."
+  location: "Wałbrzych Special Economic Zone"
+  voivodeship: dolnośląskie
+  lat: 50.771
+  lon: 16.284
+  what_it_does: "Planned lithium carbonate and precursor cathode active material (pCAM) plant, acquired from Ascend Elements after Ascend's Chapter 11 filing."
+  commodities: [lithium, nickel, cobalt, manganese]
+  feedstock: ""
+  stage: planned
+  capacity: "Project valued at about PLN 7bn (EUR 1.63bn)."
+  opportunity_types: [peer]
+  context_only: true
+  named_partner: ""
+  confidence: high
+  signals:
+    grant_received: {value: true, evidence: [kin1], amount: "about USD 340m pledged by the Polish government"}
+    seeking_offtake: {value: true, evidence: [kin1]}
+  evidence:
+  - {id: kin1, <<: *cap, claim: "Kinterra acquired the core assets of a planned lithium carbonate and pCAM project from Ascend Elements (which filed for Chapter 11), including an option on about 45 ha in the Wałbrzych SEZ. Poland pledged grant aid equivalent to USD 340m; Kinterra plans to bring in additional project financing and offtake deals.", url: "https://www.batteriesinternational.com/news/kinterra-capital-enters-european-market-with-poland-pcam-project-deal/", source: "Batteries International"}
+  - {id: kin2, <<: *cap, claim: "Notes from Poland (29 June 2026): major PLN 7bn (EUR 1.63bn) battery materials plant in Poland to go ahead.", url: "https://notesfrompoland.com/2026/06/29/major-battery-materials-plant-in-poland-to-go-ahead/", source: "Notes from Poland"}
+  risks:
+  - "Kinterra is itself a critical-minerals investor: a competitor for deals, though a possible co-investor or buyer of intermediates."
+  next_step: "Context only. Watch for its offtake and project-finance announcements; Kinterra will be a competing capital provider in Poland."
+
+- id: kghm
+  name: "KGHM Polska Miedź"
+  aliases: ["KGHM", "KGHM Polska Miedź", "KGHM Polska Miedz"]
+  listing: GPW
+  listing_confirmed: false
+  listing_note: "Widely known to be GPW-listed and state-controlled; not confirmed in this run's captured sources."
+  location: Lubin
+  voivodeship: dolnośląskie
+  lat: 51.401
+  lon: 16.201
+  what_it_does: "Poland's copper and silver producer. Two projects received CRMA strategic status in October 2026: the Retków-Grodziszcze deposit and conversion of the Legnica smelter to recycling (about 135,000 t/yr electrolytic copper and 250 t/yr nickel from scrap)."
+  commodities: [copper, silver, nickel]
+  feedstock: "Copper scrap (Legnica recycling project)"
+  stage: operating
+  capacity: "Two CRMA projects worth about PLN 9.5bn combined."
+  opportunity_types: [peer]
+  context_only: true
+  named_partner: ""
+  confidence: high
+  signals:
+    seeking_feedstock: {value: true, evidence: [kgh2]}
+  evidence:
+  - {id: kgh1, <<: *cap, claim: "On 9 October 2026 the European Commission granted strategic project status to two KGHM projects (Retków-Grodziszcze mine; Legnica smelter recycling conversion), together worth about PLN 9.5bn.", url: "https://www.miningweekly.com/article/eu-grants-strategic-status-to-24bn-kghm-copper-projects-2026-10-09", source: "Mining Weekly"}
+  - {id: kgh2, <<: *cap, url_uncertain: true, claim: "The Legnica recycling project would produce about 135,000 t of electrolytic copper and 250 t of nickel a year; KGHM says it depends on reliable access to copper scrap and calls for limits on scrap exports.", url: "https://www.northernminer.com/news/eu-fast-tracks-kghms-3-46b-polish-copper-projects/1003895652/", source: "The Northern Miner"}
+  - {id: kgh3, <<: *cap, claim: "Żelazny Most is the only site storing flotation tailings from all mines in the Polish Copper Belt.", url: "https://kghm.com/en/node/95", source: "KGHM"}
+  risks:
+  - "State-controlled and self-financing; not a financing target."
+  next_step: "Context. KGHM is the likely buyer of any Polish copper concentrate and a competitor for scrap feedstock."
+
+- id: lumina-metals
+  name: "Lumina Metals"
+  aliases: ["Lumina Metals", "Lumina"]
+  listing: "foreign-listed (TSX) and GPW"
+  listing_confirmed: true
+  listing_note: "IPO on the TSX (LMCU) in April 2026, then listed on the Warsaw Stock Exchange."
+  location: "Nowa Sól (Northern Copper Belt)"
+  voivodeship: lubuskie
+  lat: 51.803
+  lon: 15.708
+  what_it_does: "Copper-silver developer (Nowa Sól, Sulmierzyce, Mozów projects) in Poland's Northern Copper Belt."
+  commodities: [copper, silver]
+  feedstock: ""
+  stage: planned
+  capacity: "Company projects about 390,000 t/yr copper-equivalent in the first decade (figures differ between sources)."
+  opportunity_types: [peer]
+  context_only: true
+  named_partner: "KGHM (non-binding LOI on concentrate supply, 5 May 2026)"
+  confidence: high
+  signals:
+    raising_capital: {value: true, evidence: [lum2], amount: "C$406.2m IPO (April 2026)"}
+  evidence:
+  - {id: lum1, <<: *cap, claim: "Lumina and KGHM signed a non-binding letter of intent on 5 May 2026 to explore cooperation and supply of copper concentrate from Nowa Sól to KGHM smelters.", url: "https://www.newsfilecorp.com/release/295969/Lumina-Metals-and-KGHM-Sign-Letter-of-Intent-for-Strategic-Cooperation-and-Copper-Concentrate-Supply", source: "Newsfile (company release)"}
+  - {id: lum2, <<: *cap, claim: "Lumina raised C$406.2m in an April 2026 Toronto IPO and listed in Warsaw shortly after; its projects are estimated to need a combined USD 6.4bn.", url: "https://www.mining.com/?p=1208620", source: "Mining.com"}
+  risks:
+  - "Already in talks with KGHM over concentrate; copper is not one of the group's core commodities."
+  next_step: "Context only, as instructed: already talking to KGHM about concentrate."
+
+# ===========================================================================
+# MORE CANDIDATES (researched; confidence flagged)
+# ===========================================================================
+- id: pulawy-ree
+  name: "Puławy rare earth separation plant (Mkango / Grupa Azoty Puławy)"
+  aliases: ["Mkango", "Puławy", "Pulawy", "Grupa Azoty Puławy"]
+  listing: foreign-listed
+  listing_confirmed: false
+  listing_note: "Promoted by Mkango Resources (parent listing not confirmed in captured sources) with Grupa Azoty Puławy as site partner."
+  location: Puławy
+  voivodeship: lubelskie
+  lat: 51.416
+  lon: 21.969
+  what_it_does: "Planned rare earth separation refinery at the Grupa Azoty Puławy site, fed by purified mixed rare-earth carbonate from Mkango's Songwe Hill project in Malawi."
+  commodities: [rare earths]
+  feedstock: "Mixed rare-earth carbonate from Songwe Hill (Malawi)"
+  stage: planned
+  capacity: "Initial feed 13,430 t/yr REO; initial capex about USD 212m including USD 35.4m contingency (March 2026 PFS)."
+  opportunity_types: [financing, offtake]
+  context_only: false
+  named_partner: ""
+  confidence: high
+  signals: {}
+  evidence:
+  - {id: pul1, <<: *cap, claim: "Mkango's Puławy separation project was designated an EU strategic project under the CRMA in March 2025; strategic status brings a maximum 15-month permitting timeline for processing projects.", url: "https://www.nasdaq.com/articles/eu-deems-mkango-and-euro-manganese-projects-strategic-under-critical-raw-materials-act", source: "Nasdaq"}
+  - {id: pul2, <<: *cap, claim: "A March 2026 prefeasibility study estimates initial capex of about USD 212m (including USD 35.4m contingency) with initial feed throughput of 13,430 t/yr REO.", url: "https://www.miningweekly.com/article/puawy-rare-earth-separation-plant-poland-2026-05-29", source: "Mining Weekly"}
+  - {id: pul3, <<: *cap, url_uncertain: true, claim: "Construction of the refinery at the Puławy Azoty site is set to take 18 months, in 2027-2028, according to Grupa Azoty and Mkango.", url: "https://www.bankier.pl/wiadomosc/Metale-ziem-rzadkich-kluczowe-dla-UE-Rafineria-w-Pulawach-zatwierdzona-8913688.html", source: "Bankier.pl"}
+  risks:
+  - "Feed depends on a mine in Malawi that is not yet built; Polish plant risk is tied to Songwe Hill financing."
+  - "No funding package or offtake disclosed in captured sources; the financing need is inferred from stage and capex, not stated."
+  next_step: "Highest-fit financing lead for rare earths: request the PFS and ask how the USD 212m will be funded and whether separated oxides are uncommitted."
+
+- id: tdm-urban-mining
+  name: "TDM Electronics (Urban mining project)"
+  aliases: ["TDM Electronics", "Urban mining"]
+  listing: unknown
+  listing_confirmed: false
+  listing_note: "Commission factsheet names the promoter as 'TDM Electronics Inc.'; listing and Polish site not captured."
+  location: "Poland (site not captured)"
+  voivodeship: ""
+  lat: null
+  lon: null
+  what_it_does: "Expansion of an existing waste electrical and electronic equipment (WEEE) processing facility with added raw-material recovery capacity; CRMA strategic project (second call, October 2026)."
+  commodities: [copper, aluminium, germanium, platinum group metals]
+  feedstock: "Waste electrical and electronic equipment"
+  stage: planned
+  capacity: ""
+  opportunity_types: [financing, offtake]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals: {}
+  evidence:
+  - {id: tdm1, <<: *cap, claim: "TDM Electronics' 'Urban mining' project (recycling; aluminium, copper, germanium, PGMs) is one of four Polish projects granted strategic status in the second CRMA call; it expands an existing WEEE facility.", url: "https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals", source: "Ministry of Climate and Environment"}
+  - {id: tdm2, <<: *cap, claim: "Commission factsheet lists 'Urban mining, Poland, Recycling, TDM Electronics Inc.'", url: "https://www.qualenergia.it/wp-content/uploads/2026/10/Factsheet_-_Critical_Raw_Materials_Strategic_Projects.pdf.pdf", source: "EC factsheet (mirror)"}
+  risks:
+  - "Outputs (Cu, Al, Ge, PGMs) overlap only partly with the group's commodity list."
+  - "No investment size or timeline captured."
+  next_step: "Identify the company and site; CRMA status gives it facilitated access to finance, so check whether it is raising now."
+
+- id: wastes-service-group
+  name: "Wastes Service Group (Li-ion battery recycling line near Wrocław)"
+  aliases: ["Wastes Service Group", "Wastes Service"]
+  listing: private
+  listing_confirmed: false
+  listing_note: "No listing found."
+  location: "near Wrocław"
+  voivodeship: dolnośląskie
+  lat: 51.11
+  lon: 17.03
+  coords_note: "Approximate (Wrocław)."
+  what_it_does: "Polish recycler running a shredding line for lithium-ion batteries that yields black mass (lithium, cobalt, nickel, manganese) plus aluminium, copper and steel."
+  commodities: [lithium, cobalt, nickel, manganese]
+  feedstock: "Lithium-ion batteries (production scrap and faulty batteries)"
+  stage: operating
+  capacity: "Planned output not reached because of low EV battery supply."
+  opportunity_types: [offtake]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals:
+    seeking_feedstock: {value: true, evidence: [wsg1]}
+  evidence:
+  - {id: wsg1, <<: *cap, claim: "Wastes Service Group's lithium-ion battery line near Wrocław is ready, but there are too few EV batteries to process; the factory never reached planned output, and European processing capacity exceeds supply, a situation forecast to last until 2032.", url: "https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/", source: "xyz.pl"}
+  - {id: wsg2, <<: *cap, url_uncertain: true, claim: "Wastes Service Group says its shredding line yields black mass containing lithium, cobalt, nickel and manganese, plus aluminium, copper, steel and plastic.", url: "https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/", source: "xyz.pl"}
+  risks:
+  - "The captured summary also attributes an Ascend Elements joint venture to this article, which matches AE Elemental, not Wastes Service Group. Treat that detail as unverified until the article is read."
+  - "Feedstock shortage: low utilisation means weak cash flow."
+  next_step: "Ask whether black mass is sold on the open market; possible small offtake and working-capital prepayment."
+
+- id: sungeel-bukowice
+  name: "SungEel Hitech Poland (Bukowice battery recycling plant)"
+  aliases: ["SungEel", "SungEel Hitech"]
+  listing: foreign-listed
+  listing_confirmed: false
+  listing_note: "Subsidiary of Korean SungEel Hitech; parent listing not confirmed."
+  location: "Bukowice (Wołów county)"
+  voivodeship: dolnośląskie
+  lat: 51.27
+  lon: 16.72
+  what_it_does: "EV battery recycling plant in Bukowice, SungEel Hitech's first investment in Poland, located near LG Energy Solution's battery factory."
+  commodities: [lithium, nickel, cobalt]
+  feedstock: "EV battery and battery production scrap"
+  stage: operating
+  capacity: ""
+  opportunity_types: [offtake, peer]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals: {}
+  evidence:
+  - {id: sun1, <<: *cap, claim: "Construction of SungEel Hitech's EV battery recycling plant in Bukowice (Lower Silesia), its first Polish investment, was completed; the location is linked to LG Energy Solution's battery factory.", url: "https://www.gramwzielone.pl/trendy/109359/na-dolnym-slasku-ruszy-recykling-baterii-dla-branzy-motoryzacyjnej", source: "Gramwzielone.pl"}
+  - {id: sun2, <<: *cap, claim: "Antyweb describes the Bukowice recycling as officially starting.", url: "https://antyweb.pl/dolny-slask-recykling-baterii-ev", source: "Antyweb"}
+  risks:
+  - "Black mass is likely shipped to the parent's refining in Korea (not confirmed): may be captive."
+  next_step: "Low priority; check whether any output is sold to third parties."
+
+- id: ae-elemental
+  name: "AE Elemental (Zawiercie Li-ion recycling JV)"
+  aliases: ["AE Elemental"]
+  listing: private
+  listing_confirmed: true
+  listing_note: "Joint venture of Elemental group and Ascend Elements."
+  location: Zawiercie
+  voivodeship: śląskie
+  lat: 50.495
+  lon: 19.43
+  what_it_does: "Commercial-scale lithium-ion battery recycling plant in Zawiercie (opened 2024), with lithium extraction from black mass planned."
+  commodities: [lithium, nickel, cobalt]
+  feedstock: "Used lithium-ion batteries"
+  stage: operating
+  capacity: "12,000 t/yr of used Li-ion batteries, expandable to 50,000 t; lithium extraction from up to 20,000 t/yr of black mass planned."
+  opportunity_types: [offtake, financing]
+  context_only: false
+  named_partner: "Ascend Elements (JV partner)"
+  confidence: medium
+  signals: {}
+  evidence:
+  - {id: aee1, <<: *cap, claim: "AE Elemental opened a lithium-ion battery recycling plant in Poland that can process 12,000 t/yr of used batteries, expandable to 50,000 t; lithium extraction from up to 20,000 t/yr of black mass was due to be operational in 2026.", url: "https://www.recyclingtoday.com/news/ae-elemental-opens-lithium-ion-battery-recycling-facility-in-poland", source: "Recycling Today"}
+  - {id: aee2, <<: *cap, claim: "Ascend Elements filed for Chapter 11 bankruptcy in the US as part of a restructuring (reported with the Kinterra deal, 2026).", url: "https://www.batteriesinternational.com/news/kinterra-capital-enters-european-market-with-poland-pcam-project-deal/", source: "Batteries International"}
+  risks:
+  - "JV partner Ascend Elements is in Chapter 11; ownership and offtake of the JV may be changing."
+  - "Battery recycling overcapacity in Europe (see Wastes Service Group evidence)."
+  next_step: "Ask Elemental how the Ascend restructuring affects AE Elemental and whether black mass or lithium output is uncommitted."
+
+- id: umicore-nysa
+  name: "Umicore Nysa cathode materials plant / IONWAY"
+  aliases: ["Umicore", "IONWAY", "Ionway"]
+  listing: foreign-listed
+  listing_confirmed: false
+  location: Nysa
+  voivodeship: opolskie
+  lat: 50.474
+  lon: 17.334
+  what_it_does: "Umicore's cathode active materials plant in Nysa; the Umicore/PowerCo JV IONWAY chose Nysa for its first plant."
+  commodities: [nickel, cobalt, lithium, manganese]
+  feedstock: ""
+  stage: operating
+  capacity: "IONWAY: total investment up to EUR 1.7bn with EUR 350m of Polish cash grants offered."
+  opportunity_types: [peer]
+  context_only: true
+  named_partner: ""
+  confidence: medium
+  signals: {}
+  evidence:
+  - {id: umi1, <<: *cap, claim: "IONWAY (Umicore/PowerCo JV) will locate its first plant in Nysa; the Polish government offers EUR 350m in cash grants for a total investment of up to EUR 1.7bn.", url: "https://www.umicore.com/en/media/newsroom/ionway-first-production-plant-in-nysa/", source: "Umicore"}
+  - {id: umi2, <<: *cap, claim: "Umicore's 2028 roadmap earmarks EUR 370m to finish its footprint in Nysa and Korea; a 2025 report said work would continue on the first IONWAY facility in Nysa.", url: "https://resource-recycling.com/e-scrap/2025/04/10/market-factors-combine-to-shift-umicores-capital-plans/", source: "Resource Recycling"}
+  risks: ["No 2026 confirmation of IONWAY construction status found."]
+  next_step: "Context: a large consumer of battery metals in Poland and a potential end-buyer for recycled nickel/cobalt."
+
+# ===========================================================================
+# POTENTIAL BUYERS FOR THE TRADING JV
+# ===========================================================================
+- id: alventa
+  name: "Alventa (formerly Zakłady Chemiczne Alwernia)"
+  aliases: ["Alventa", "Alwernia", "Zakłady Chemiczne Alwernia"]
+  listing: unknown
+  listing_confirmed: false
+  location: Alwernia
+  voivodeship: małopolskie
+  lat: 50.06
+  lon: 19.54
+  what_it_does: "Chemical producer with three production profiles: phosphorus compounds, agricultural fertilisers and chromium compounds."
+  commodities: [chrome]
+  feedstock: "Chrome ore (primary raw material for chromium compounds; see evidence)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [alv1, alv2], inferred: true}
+  evidence:
+  - {id: alv1, <<: *cap, claim: "Alventa S.A. (formerly Zakłady Chemiczne Alwernia) lists phosphorus compounds, agricultural fertilisers and chromium compounds as its production profiles; its 2022 ISO 9001 certificate covers production and sale of phosphorus and chromium compounds.", url: "https://alventa.com/o-nas/historia/?lang=en", source: "Alventa"}
+  - {id: alv2, <<: *cap, claim: "A 1998 technical paper co-authored by company staff described the plant as the only producer of chromium compounds from primary raw materials in Poland (a 1998 claim; may no longer hold).", url: "https://delibra.bg.polsl.pl//Content/67836/BCPS-76727_1998_Problem-racjonalnego.pdf", source: "Silesian University of Technology library"}
+  risks:
+  - "Whether Alventa still roasts chrome ore (rather than buying intermediates) is not confirmed; EU REACH restrictions on chromium(VI) compounds may have reduced volumes."
+  next_step: "Strong trading-JV fit if it still uses chrome ore: ask for annual chromite consumption, grade spec and current supplier."
+
+- id: zm-ropczyce
+  name: "Zakłady Magnezytowe ROPCZYCE"
+  aliases: ["ROPCZYCE", "Ropczyce", "ZM Ropczyce", "Zakłady Magnezytowe"]
+  listing: GPW
+  listing_confirmed: true
+  listing_note: "WSE ticker RPC."
+  location: Ropczyce
+  voivodeship: podkarpackie
+  lat: 50.052
+  lon: 21.608
+  what_it_does: "Refractories maker: magnesia, magnesia-chrome, magnesia-spinel, alumina-chrome, magnesia-carbon and other shaped refractories."
+  commodities: [chrome, magnesium]
+  feedstock: "Magnesia, chrome ore, graphite (inferred from product range)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [rpc1], inferred: true}
+  evidence:
+  - {id: rpc1, <<: *cap, url_uncertain: true, claim: "Product range includes burned magnesia-chrome and alumina-chrome refractories and unburned magnesia-chrome, magnesia-graphite and magnesia-carbon products; its R&D centre works on magnesia-chromite materials.", url: "https://ecers.org/research-development-centre-of-ceramic-materials-in-zakłady-magnezytowe-ropczyce-s-a-", source: "European Ceramic Society"}
+  - {id: rpc2, <<: *cap, claim: "Zakłady Magnezytowe ROPCZYCE S.A. trades on the Warsaw Stock Exchange as RPC.", url: "https://stockanalysis.com/quote/wse/RPC/company", source: "StockAnalysis"}
+  risks: ["Chrome ore purchases are inferred from products; volumes and suppliers not captured."]
+  next_step: "Ask procurement about refractory-grade chrome ore and magnesia sourcing; a South African chrome supplier is a natural pitch."
+
+- id: huta-laziska
+  name: "Huta Łaziska"
+  aliases: ["Huta Łaziska", "Huta Laziska"]
+  listing: private
+  listing_confirmed: false
+  listing_note: "Huta Łaziska S.A. in the national court register (KRS 0000067503); no listing found."
+  location: "Łaziska Górne"
+  voivodeship: śląskie
+  lat: 50.149
+  lon: 18.846
+  what_it_does: "Ferroalloy producer (ferrosilicon, ferrochrome, ferrosilicon-manganese) for steelmaking and foundries."
+  commodities: [silicon, chrome, manganese, ferroalloys]
+  feedstock: "Chrome ore, manganese ore, quartz, reductants (inferred from products)"
+  stage: unknown
+  capacity: ""
+  opportunity_types: [supply, offtake]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals:
+    buys_target_commodity: {value: true, evidence: [hl1], inferred: true}
+  evidence:
+  - {id: hl1, <<: *cap, claim: "Company directory (updated March 2026, status active) describes Huta Łaziska as a ferroalloy producer whose range includes ferrosilicon, ferrochrome and ferrosilicon-manganese.", url: "https://compabase.com/companies/krs/0000067503", source: "Compabase (KRS data)"}
+  - {id: hl2, <<: *cap, claim: "Undated report: power restored to Huta Łaziska after a pause of more than 100 days and preparations for production begun. A 2009 Eurofound record noted 120 of 161 jobs to be cut.", url: "https://www.wprost.pl/23692", source: "Wprost"}
+  - {id: hl3, <<: *cap, claim: "EU ferrosilicon safeguard reduced imports by 25% versus 2022-2024 averages; European ferrosilicon prices remain over 10% above pre-announcement levels (Ferroglobe Q4 2025 call).", url: "https://www.fool.com/earnings/call-transcripts/2026/02/18/ferroglobe-gsm-q4-2025-earnings-call-transcript/", source: "Ferroglobe earnings call"}
+  risks:
+  - "Operating status in 2026 not confirmed; history of production halts tied to power costs."
+  next_step: "Confirm whether the furnaces run. If so, it is both a buyer of chrome/manganese ore and a silicon producer that may need working capital."
+
+- id: arcelormittal-poland
+  name: "ArcelorMittal Poland"
+  aliases: ["ArcelorMittal Poland", "ArcelorMittal"]
+  listing: foreign-listed
+  listing_confirmed: false
+  listing_note: "Subsidiary of ArcelorMittal (parent listing not confirmed in captured sources)."
+  location: "Dąbrowa Górnicza"
+  voivodeship: śląskie
+  lat: 50.33
+  lon: 19.19
+  what_it_does: "Poland's largest steel producer (Dąbrowa Górnicza 5 Mt/yr; also Kraków, Warsaw)."
+  commodities: [coal, ferroalloys, manganese]
+  feedstock: "Iron ore, coking coal, ferroalloys (inferred for an integrated steelmaker)"
+  stage: operating
+  capacity: "Dąbrowa Górnicza 5 Mt/yr steel."
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [amp1], inferred: true}
+  evidence:
+  - {id: amp1, <<: *cap, url_uncertain: true, claim: "Polish steel plants include ArcelorMittal Dąbrowa Górnicza (5 Mt/yr) and ArcelorMittal Warszawa; the company temporarily shut one of two Dąbrowa blast furnaces and announced closure of Huta Królewska in Chorzów.", url: "https://gmk.center/en/news/poland-reduced-steel-production-by-11-5-y-y-in-october/", source: "GMK Center"}
+  - {id: amp2, <<: *cap, claim: "ArcelorMittal Poland says it is ready to move Dąbrowa Górnicza to electric arc furnaces, conditional on guarantees of cheap electricity.", url: "https://gmk.center/en/news/arcelormittal-poland-requires-guarantees-of-cheap-electricity-to-switch-to-the-eaf/amp/", source: "GMK Center"}
+  risks: ["Group-level procurement; Polish demand is falling (blast furnace idled, plant closure)."]
+  next_step: "Approach group raw-materials procurement for manganese ore / coal only if the JV has a cost edge; lower priority than specialist buyers."
+
+- id: cmc-poland
+  name: "CMC Poland (Zawiercie steelworks)"
+  aliases: ["CMC Poland", "CMC Zawiercie"]
+  listing: foreign-listed
+  listing_confirmed: false
+  location: Zawiercie
+  voivodeship: śląskie
+  lat: 50.48
+  lon: 19.40
+  what_it_does: "Steel mill in Zawiercie (listed among Poland's six steel enterprises)."
+  commodities: [ferroalloys]
+  feedstock: "Scrap, ferroalloys (inferred)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals:
+    buys_target_commodity: {value: true, evidence: [cmc1], inferred: true}
+  evidence:
+  - {id: cmc1, <<: *cap, claim: "CMC Zawiercie is listed among Polish steel enterprises (GMK Center; Global Energy Monitor). Its use of an electric arc furnace was not confirmed in captured sources.", url: "https://www.gem.wiki/Category:Steel_plants_in_Poland", source: "Global Energy Monitor"}
+  risks: ["Ferroalloy purchases inferred; no procurement data."]
+  next_step: "Low priority; include in a buyer mailing for silicomanganese/ferrochrome if the JV sells alloys."
+
+- id: celsa-ostrowiec
+  name: "Celsa Huta Ostrowiec"
+  aliases: ["Celsa Huta Ostrowiec", "Celsa"]
+  listing: private
+  listing_confirmed: false
+  location: "Ostrowiec Świętokrzyski"
+  voivodeship: świętokrzyskie
+  lat: 50.929
+  lon: 21.386
+  what_it_does: "Steel mill in Ostrowiec Świętokrzyski."
+  commodities: [ferroalloys]
+  feedstock: "Scrap, ferroalloys (inferred)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals:
+    buys_target_commodity: {value: true, evidence: [cel1], inferred: true}
+  evidence:
+  - {id: cel1, <<: *cap, claim: "Celsa Huta Ostrowiec is listed among Polish steel enterprises (GMK Center; Global Energy Monitor).", url: "https://www.gem.wiki/Category:Steel_plants_in_Poland", source: "Global Energy Monitor"}
+  risks: ["Ferroalloy purchases inferred."]
+  next_step: "Low priority buyer."
+
+- id: cognor
+  name: "Cognor Holding"
+  aliases: ["Cognor", "Cognor Holding", "Ferrostal Łabędy", "HSJ"]
+  listing: GPW
+  listing_confirmed: true
+  listing_note: "WSE ticker COG."
+  location: "Gliwice / Stalowa Wola"
+  voivodeship: śląskie
+  lat: 50.336
+  lon: 18.597
+  what_it_does: "Steel group: Ferrostal (Gliwice, electric arc furnace), HSJ (Stalowa Wola, quality steels, defence demand), and a JAP segment producing graphite electrodes and ferroalloys."
+  commodities: [ferroalloys, graphite]
+  feedstock: "Scrap, ferroalloys"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [cog1], inferred: true}
+  evidence:
+  - {id: cog1, <<: *cap, claim: "Cognor's operating segments include HSJ (Stalowa Wola), Ferrostal (Gliwice, an EAF steel plant) and JAP (graphite electrodes and ferroalloys).", url: "https://www.gem.wiki/Ferrostal_Labedy_Gliwice_steel_plant", source: "Global Energy Monitor"}
+  - {id: cog2, <<: *cap, claim: "Cognor returned to profit in H1 2026 as sales and capacity utilisation improved; it sees order growth from ammunition makers.", url: "https://www.steelorbis.com/steel-news/latest-news/polands-cognor-returns-to-profit-in-h1-2026-as-sales-and-capacity-utilization-improve-1474927.htm", source: "SteelOrbis"}
+  risks: ["Ferroalloy consumption not disclosed in captured sources; it also produces some ferroalloys itself."]
+  next_step: "Ask about ferrochrome / ferromanganese / ferrovanadium purchases for quality and defence steels at HSJ."
+
+- id: huta-czestochowa
+  name: "Huta Częstochowa"
+  aliases: ["Huta Częstochowa", "Huta Czestochowa"]
+  listing: "state-owned"
+  listing_confirmed: true
+  listing_note: "Acquired by Poland's Ministry of National Defence for PLN 253.8m (December 2025)."
+  location: Częstochowa
+  voivodeship: śląskie
+  lat: 50.811
+  lon: 19.12
+  what_it_does: "Plate steel mill restarted in January 2025; focusing on specialty and defence steel."
+  commodities: [ferroalloys]
+  feedstock: "Ferroalloys (inferred)"
+  stage: operating
+  capacity: "About 500,000 t produced since the January 2025 restart."
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [hcz1], inferred: true}
+  evidence:
+  - {id: hcz1, <<: *cap, claim: "Huta Częstochowa has produced about 500,000 t of steel since resuming operations in January 2025; the Ministry of National Defence completed its acquisition for PLN 253.8m in December 2025; it is focusing on specialty steels and defence.", url: "https://gmk.center/en/news/huta-czestochowa-has-produced-500-000-tons-of-steel-since-resuming-operations/", source: "GMK Center"}
+  risks: ["State procurement rules; ferroalloy demand inferred."]
+  next_step: "Defence plate steel uses alloying elements (Cr, Mn, V); ask about alloy procurement."
+
+- id: huta-malapanew
+  name: "Huta Małapanew (Ozimek steel foundry)"
+  aliases: ["Huta Małapanew", "Malapanew", "Małapanew"]
+  listing: unknown
+  listing_confirmed: false
+  location: Ozimek
+  voivodeship: opolskie
+  lat: 50.676
+  lon: 18.213
+  what_it_does: "Steel castings foundry; co-authored 2024 research on quality-testing fresh chromite sand delivered by various suppliers."
+  commodities: [chrome]
+  feedstock: "Foundry chromite sand (buys fresh chromite; spent sand is chromite-bearing)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply, feedstock]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  mineralogy_note: "Spent moulding sand from steel foundries contains chromite mixed with silica sand; Polish research describes recovering chromite from circulating moulding sand. A small but genuinely chromite-bearing stream."
+  signals:
+    buys_target_commodity: {value: true, evidence: [hmp1]}
+  evidence:
+  - {id: hmp1, <<: *cap, claim: "A 2024 Archives of Foundry Engineering paper (Silesian University of Technology with Huta Małapanew, Ozimek) proposes a method to assess fresh chromite sand delivered by various suppliers to the foundry, to cut cast steel surface defects.", url: "https://library.kab.ac.ug/Record/doaj-art-47547d5e5373498b9017755ac73288ab", source: "Archives of Foundry Engineering (DOAJ record)"}
+  - {id: hmp2, <<: *cap, claim: "Chromite is the second most used moulding sand matrix after silica; fresh chromite sand costs several times more per tonne than silica sand, so it is usually limited to facing sand.", url: "https://czasopisma.pan.pl/Content/133698", source: "Polish Academy of Sciences journal"}
+  - {id: hmp3, <<: *cap, claim: "A 2016 Archives of Foundry Engineering paper examines recovering chromite from circulating moulding sand; reclaimed chromite is reused but rarely at 100% (30-60% fresh chromite is added).", url: "https://www.czasopisma.pan.pl//Content/101915/PDF/afe-2016-0071.pdf", source: "Polish Academy of Sciences journal"}
+  risks: ["Volumes per foundry are small (facing sand only)."]
+  next_step: "Direct evidence it buys chromite sand from multiple suppliers: a natural customer for South African foundry-grade chromite. Ask for annual tonnage and spec."
+
+- id: odlewnie-polskie
+  name: "Odlewnie Polskie"
+  aliases: ["Odlewnie Polskie"]
+  listing: GPW
+  listing_confirmed: true
+  listing_note: "Quoted on the Warsaw Stock Exchange since 1998."
+  location: Starachowice
+  voivodeship: świętokrzyskie
+  lat: 51.038
+  lon: 21.071
+  what_it_does: "Foundry producing mostly nodular cast iron castings with machining."
+  commodities: [magnesium]
+  feedstock: "Pig iron, scrap, nodularising alloys (inferred)"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  signals:
+    buys_target_commodity: {value: true, evidence: [odp1], inferred: true}
+  evidence:
+  - {id: odp1, <<: *cap, claim: "Odlewnie Polskie produces castings mostly of nodular cast iron at Starachowice and has been quoted on the Warsaw Stock Exchange since 1998.", url: "https://foundry-planet.com/d/foundry-of-the-week-odlewnie-polskie-s-a", source: "Foundry Planet"}
+  risks: ["Magnesium use inferred from nodular iron production (magnesium treatment); no source on purchases."]
+  next_step: "Low priority; magnesium ferrosilicon buyer at best."
+
+- id: orzel-bialy
+  name: "Orzeł Biały"
+  aliases: ["Orzeł Biały", "Orzel Bialy"]
+  listing: GPW
+  listing_confirmed: true
+  listing_note: "Quoted in Warsaw (ticker OBL)."
+  location: "Piekary Śląskie"
+  voivodeship: śląskie
+  lat: 50.382
+  lon: 18.946
+  coords_note: "Location not in captured sources; Piekary Śląskie is the company's widely reported base. Verify."
+  what_it_does: "Poland's largest recycler of used lead-acid batteries and a leading refined-lead producer; products include antimony alloys and calcium alloys."
+  commodities: [antimony]
+  feedstock: "Used lead-acid batteries"
+  stage: operating
+  capacity: ""
+  opportunity_types: [supply, offtake]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  signals:
+    buys_target_commodity: {value: true, evidence: [obl1], inferred: true}
+  evidence:
+  - {id: obl1, <<: *cap, url_uncertain: true, claim: "Orzeł Biały is described as the largest Polish recycler of used lead-acid batteries; products include raw lead, soft lead, antimony alloys and calcium alloys; main customers are battery makers.", url: "https://strefainwestorow.pl/notowania/spolki/PLORZBL00013", source: "Strefa Inwestorów"}
+  - {id: obl2, <<: *cap, claim: "Antimony gives lead-acid battery alloys strength, hardness and corrosion resistance; separating it from recycled material is costly and surplus antimony is often sold cheaply because of contamination.", url: "https://www.cordis.europa.eu/article/id/406986-non-toxic-no-waste-process-technology-for-antimony-recovery/pl", source: "CORDIS"}
+  risks: ["Whether it buys primary antimony or only recycles it is not confirmed."]
+  next_step: "Ask whether it buys antimony metal or trioxide to adjust alloys; possible antimony supply contract."
+
+# ===========================================================================
+# WASTE HEAPS AND TAILINGS (processing business: all "to assess")
+# ===========================================================================
+- id: zelazny-most
+  name: "Żelazny Most tailings facility (KGHM)"
+  aliases: ["Żelazny Most", "Zelazny Most"]
+  listing: GPW
+  listing_confirmed: false
+  listing_note: "Owned by KGHM."
+  location: "Rudna / Gilów area"
+  voivodeship: dolnośląskie
+  lat: 51.51
+  lon: 16.20
+  what_it_does: "One of Europe's largest tailings facilities, storing flotation tailings from all Polish Copper Belt mines."
+  commodities: [copper, silver]
+  feedstock: "Copper flotation tailings (sulphide / sedimentary copper ore)"
+  stage: operating
+  capacity: "About 1,638 ha; planned storage of 770 million m3 by 2037 (2017 paper)."
+  opportunity_types: [feedstock]
+  context_only: false
+  named_partner: ""
+  confidence: high
+  mineralogy_note: "Copper-silver ore tailings, not chromite. Fit with ultra-fine oxide recovery is doubtful; sensor-based sorting would apply to run-of-mine ore, not tailings."
+  signals: {}
+  evidence:
+  - {id: zm1, <<: *cap, claim: "KGHM: Żelazny Most is the only site storing flotation waste from all Polish Copper Belt mines and is the most important link in copper concentrate production.", url: "https://kghm.com/en/node/95", source: "KGHM"}
+  - {id: zm2, <<: *cap, claim: "Facility covers about 1,638 ha with a 14.3 km embankment perimeter, one of Europe's largest; raising to 195 m asl to store 770 million m3 by 2037.", url: "https://papers.acg.uwa.edu.au/p/1752_24_Stejanek/", source: "Paste 2017 conference (ACG)"}
+  - {id: zm3, <<: *cap, claim: "KGHM's 2022 CSR report lists seeking solutions that allow use of waste storage sites as secondary deposits; 6.89 Mt of coarse tailings went into embankments in 2022.", url: "https://raportcsr2022.kghm.com/en/our-impact-on-the-environment/circular-economy", source: "KGHM CSR report 2022"}
+  risks: ["Mineralogy mismatch with chromite technology; KGHM controls access."]
+  next_step: "To assess: ask KGHM's secondary-deposits team for tailings particle-size and mineralogy data before spending time."
+
+- id: zgh-boleslaw-tailings
+  name: "ZGH Bolesław zinc-lead tailings (Bukowno, Olkusz district)"
+  aliases: ["ZGH Bolesław", "Bolesław", "Boleslaw", "Bukowno"]
+  listing: unknown
+  listing_confirmed: false
+  listing_note: "Ownership not captured in this run's sources."
+  location: Bukowno
+  voivodeship: małopolskie
+  lat: 50.265
+  lon: 19.457
+  what_it_does: "Above-ground flotation tailings facility next to the Bukowno zinc smelter, from Zn-Pb ore processing in the Olkusz district."
+  commodities: [zinc, lead]
+  feedstock: "Zinc-lead flotation tailings"
+  stage: operating
+  capacity: "About 130 ha; regional Zn-Pb processing produced 1.5-1.6 Mt/yr of waste, about 570 kt/yr to ponds covering 110 ha (academic source)."
+  opportunity_types: [feedstock]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  mineralogy_note: "Zn-Pb sulphide/carbonate tailings; not chromite. Possible sorting or re-processing interest only."
+  signals: {}
+  evidence:
+  - {id: zgh1, <<: *cap, url_uncertain: true, claim: "Next to the Bukowno zinc smelter (part of ZGH Bolesław) there is an above-ground flotation tailings facility of about 130 ha.", url: "https://www.czasopisma.pan.pl//Content/85710/PDF/wdowin-gruszecka.pdf", source: "Polish Academy of Sciences journal"}
+  - {id: zgh2, <<: *cap, claim: "Interreg Europe good practice: recovery of zinc and lead ores from post-flotation waste at ZGH Bolesław, aiming to use its own production waste to recover zinc and accompanying metals.", url: "https://interregeurope.eu/good-practices/recovery-of-zinc-and-lead-ores-from-post-flotation-waste-in-zgh-boleslaw-poland", source: "Interreg Europe"}
+  risks: ["Owner already runs recovery from its own tailings; legacy contamination liabilities."]
+  next_step: "To assess: low fit for chromite; contact only if the processing business broadens beyond oxides."
+
+- id: silesian-coal-heaps
+  name: "Upper Silesian coal mining waste heaps"
+  aliases: ["hałdy", "coal waste heaps"]
+  listing: unknown
+  listing_confirmed: false
+  location: "Upper Silesian Coal Basin (e.g. Ruda Śląska)"
+  voivodeship: śląskie
+  lat: 50.29
+  lon: 18.87
+  coords_note: "Representative point (Ruda Śląska); 226 facilities across the voivodeship."
+  what_it_does: "Hundreds of coal-mining waste heaps; research shows elevated rare earth elements (carried by monazite, xenotime and clay minerals)."
+  commodities: [rare earths, coal]
+  feedstock: "Coal mining waste"
+  stage: unknown
+  capacity: "226 facilities identified in the Silesian Voivodeship."
+  opportunity_types: [feedstock]
+  context_only: false
+  named_partner: ""
+  confidence: medium
+  mineralogy_note: "Coal waste with REE in detrital minerals and clays; not chromite. Sensor-based sorting (coal recovery) is the plausible fit."
+  signals: {}
+  evidence:
+  - {id: sch1, <<: *cap, claim: "A 2021 study of a Polish Mining Group heap found REE values in coal waste higher than in hard coal, mainly carried by monazite and xenotime.", url: "https://www.mdpi.com/2075-163x/11/5/504", source: "Minerals (MDPI)"}
+  - {id: sch2, <<: *cap, url_uncertain: true, claim: "Researchers have identified 226 coal waste facilities in the Silesian Voivodeship; the basin produces 0.3-0.7 t of waste per tonne of coal mined.", url: "https://eualive.net/mine-waste-heaps-polands-hidden-fortune-in-the-eus-critical-raw-materials-race/", source: "EU Alive"}
+  risks: ["Low REE grades typical of coal waste; many heaps are reclaimed or contaminated."]
+  next_step: "To assess: a desk study of which heaps still hold recoverable coal (sorting) is cheap; REE recovery is speculative."
+
+- id: wizow-phosphogypsum
+  name: "Wizów phosphogypsum heap"
+  aliases: ["Wizów", "Wizow", "fosfogips"]
+  listing: unknown
+  listing_confirmed: false
+  location: "Wizów (Bolesławiec county)"
+  voivodeship: dolnośląskie
+  lat: 51.18
+  lon: 15.62
+  what_it_does: "Phosphogypsum waste heap studied for rare earth recovery; Poland has no REE ore deposits."
+  commodities: [rare earths, industrial minerals]
+  feedstock: "Phosphogypsum"
+  stage: unknown
+  capacity: ""
+  opportunity_types: [feedstock]
+  context_only: false
+  named_partner: ""
+  confidence: low
+  mineralogy_note: "Phosphogypsum (calcium sulphate with lanthanides); not chromite."
+  signals: {}
+  evidence:
+  - {id: wiz1, <<: *cap, claim: "A 2025 review on Wizów phosphogypsum says recovering REE from phosphogypsum waste could partly change Poland's position, as Poland has no REE ore deposits.", url: "https://www.journals.anstar.edu.pl/index.php/sti/article/download/715/705/4824", source: "Academic review (2025)"}
+  - {id: wiz2, <<: *cap, claim: "Phosphogypsum from apatite processing contains considerable amounts of lanthanides (2015 Polish study).", url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-96e41277-b414-4f04-967b-ab1d2827ff31/c/Polish_Journal_of_Chemical_Technology_1_2015_Podbiera-Matysik.pdf", source: "Polish Journal of Chemical Technology"}
+  risks: ["Owner and volumes not captured; academic stage only."]
+  next_step: "To assess: research interest only for now."
