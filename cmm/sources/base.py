@@ -80,6 +80,13 @@ def links_on_page(html: str, base_url: str) -> list[tuple[str, str]]:
     return out
 
 
+def names_target_commodity(text: str, cfg: dict) -> bool:
+    from ..extract_schema import commodity_supported
+    sc = cfg["scoring"]["commodities"]
+    names = {c for c in sc["financing"] + sc["trading"] if c not in ("industrial minerals",)}
+    return any(commodity_supported(n, text, cfg) for n in names)
+
+
 def collect_feeds(con, fetcher, run_id, cfg, feeds, *, source_type, require_terms=None, country="",
                   headline_gate="keywords"):
     """RSS/Atom feeds. Each item's headline+summary must pass a cheap gate
@@ -104,7 +111,14 @@ def collect_feeds(con, fetcher, run_id, cfg, feeds, *, source_type, require_term
             blurb = f"{entry.get('title', '')} {entry.get('summary', '')}"
             if require_terms and not mentions_country(blurb, require_terms):
                 continue
-            ok = on_topic(blurb, cfg) if headline_gate == "topic" else passes(blurb, gate_cfg)[0]
+            if headline_gate == "topic":
+                ok = on_topic(blurb, cfg)
+            elif headline_gate == "commodity":
+                # Global wires carry every industry: the headline must name a
+                # target commodity as well as pass the keyword filter.
+                ok = passes(blurb, gate_cfg)[0] and names_target_commodity(blurb, cfg)
+            else:
+                ok = passes(blurb, gate_cfg)[0]
             if not ok:
                 continue
             kept += 1

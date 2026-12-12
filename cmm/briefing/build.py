@@ -233,7 +233,8 @@ def build_blocks(leads=None, cfg=None, country: str = "PL") -> tuple[list, Sourc
         B.append(("bullets", [f"{p['text']} {src.tag([p])}" for p in sec["points"]]))
 
     # ---- Opportunities by group fit -------------------------------------
-    B.append(("pagebreak",))
+    if policy.get("sections"):      # a one-line section 2 does not get a page of its own
+        B.append(("pagebreak",))
     B.append(("h1", "3. Opportunities by group fit"))
     B.append(("p", "Scores add points for commodity fit, stated signals (capital raising, grants, offtake, purchasing), "
                    "opportunity type and project stage, and subtract points for an existing trading partner, low confidence "
@@ -254,6 +255,9 @@ def build_blocks(leads=None, cfg=None, country: str = "PL") -> tuple[list, Sourc
                 x for x in (l.get("location"), l.get("region"), l.get("country_name")) if x)
             rows.append([l["name"], f"{loc}", STAGE_LABELS.get(l.get("stage", ""), l.get("stage", "")),
                          f"{l['scores'][part]['total']:.0f}", sig + flag])
+        if not rows:
+            B.append(("p", f"None of the {cname} leads in this note qualify."))
+            return
         B.append(("table", ["Lead", "Location", "Stage", "Score", "Signals"], rows, [0.30, 0.18, 0.11, 0.07, 0.34]))
 
     fit_table("financing", "3.1 Financing and offtake", intros["financing"],

@@ -78,7 +78,7 @@ def collect(con, fetcher, run_id, cfg, src):
                     con, fetcher, run_id, url=DOC.format(cik=cik, acc=acc, name=name), source=f"SEC EDGAR ({f['form']})",
                     source_type="filing", lang="en", title=f"{sub.get('name', lead['name'])} {f['form']} {f['date']}"
                     + (f": {f['desc']}" if f.get("desc") else ""), published=f["date"], cfg=cfg,
-                    exchange=exchanges[0] or "", ticker=tickers[0] or "")
+                    country=lead.get("country", ""), exchange=exchanges[0] or "", ticker=tickers[0] or "")
                 if doc_id and is_new:
                     new_ids.append(doc_id)
     return new_ids

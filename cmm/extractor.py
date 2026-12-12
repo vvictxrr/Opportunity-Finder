@@ -154,6 +154,19 @@ def _amount_re(cfg: dict) -> re.Pattern:
     return re.compile(rf"((?:(?:{c})\s?{num}\s*(?:{w})?)|(?:{num}\s*(?:{w})?\s*(?:{c})))(?![a-z])", re.IGNORECASE)
 
 
+# Bump when the rule patterns change, so cached rule results are recomputed.
+RULES_VERSION = "rules-v4"
+
+BOILERPLATE_RE = re.compile(r"forward-looking|could cause actual results|risks? and uncertainties|safe harbor|"
+                            r"cautionary (?:note|statement)|risk factors|undue reliance", re.IGNORECASE)
+
+
+@lru_cache(maxsize=4096)
+def _name_re(folded: str):
+    """A company name or alias as a whole word: 'USAC' must not match 'USACE'."""
+    return re.compile(r"(?<![a-z0-9])" + re.escape(folded) + r"(?![a-z0-9])")
+
+
 def rules_extract_document(doc: dict, watchlist: list[dict], cfg: dict | None = None) -> dict:
     cfg = cfg or load_config()
     pats = compiled_patterns(cfg)
@@ -162,13 +175,24 @@ def rules_extract_document(doc: dict, watchlist: list[dict], cfg: dict | None = 
     ftext = fold(text)
     sentences = split_sentences(text)
     leads = []
+    # Boilerplate never carries a signal (forward-looking statements, risk factors).
+    sentences = [s for s in sentences if not BOILERPLATE_RE.search(s)]
+    # A company's own filing (its ticker on the document) talks about the filer;
+    # other companies it names are counterparties, so nothing is attributed to them.
+    filer = None
+    if doc.get("ticker"):
+        tick = {t.strip().upper() for t in str(doc["ticker"]).split(";")}
+        filer = next((w["id"] for w in watchlist
+                      if tick & {t.strip().upper() for t in str(w.get("ticker") or "").split(";") if t.strip()}), None)
     for w in watchlist:
+        if filer and w["id"] != filer:
+            continue
         names = [w["name"]] + w.get("aliases", [])
-        found = [n for n in names if len(n) > 3 and fold(n) in ftext]
+        name_res = [_name_re(fold(n)) for n in names if len(n) > 3]
+        found = [n for n in names if len(n) > 3 and _name_re(fold(n)).search(ftext)]
         if not found:
             continue
-        name_folds = [fold(n) for n in names if len(n) > 3]
-        own = [s for s in sentences if any(n in fold(s) for n in name_folds)]
+        own = [s for s in sentences if any(r.search(fold(s)) for r in name_res)]
         # Sentences directly after a company mention usually still concern it.
         idx = {i for i, s in enumerate(sentences) if s in own}
         near = [sentences[i] for i in sorted(idx | {i + 1 for i in idx}) if i < len(sentences)]
@@ -221,7 +245,7 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
             return stats
     use_ai = method == "ai" or (method is None and have_key) or (dry_run and method != "rules")
     method_name = "ai" if use_ai else "rules"
-    model = cfg["ai"]["model"] if use_ai else "rules-v1"
+    model = cfg["ai"]["model"] if use_ai else RULES_VERSION
     guard = CostGuard(float(cfg["ai"]["max_cost_per_run_usd"]), cfg)
     stats["method"] = method_name
     docs = con.execute("SELECT * FROM documents WHERE prefilter_pass=1 ORDER BY id").fetchall()
@@ -246,6 +270,8 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
             stats["stopped"] = str(e)
             break
         payload, rejected = validate_payload(raw, d["text"])
+        if not use_ai:  # results from older rule sets are superseded
+            con.execute("DELETE FROM extractions WHERE document_id=? AND method='rules' AND model<>?", (d["id"], model))
         con.execute(
             "INSERT OR REPLACE INTO extractions(document_id, method, model, doc_sha, created_at, payload, rejected,"
             " input_tokens, output_tokens, cost_usd) VALUES (?,?,?,?,?,?,?,?,?,?)",

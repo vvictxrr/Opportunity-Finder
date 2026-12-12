@@ -8,4 +8,5 @@ from .base import collect_feeds
 
 
 def collect(con, fetcher, run_id, cfg, src):
-    return collect_feeds(con, fetcher, run_id, cfg, src["feeds"], source_type="newswire")
+    return collect_feeds(con, fetcher, run_id, cfg, src["feeds"], source_type="newswire",
+                         headline_gate="commodity")

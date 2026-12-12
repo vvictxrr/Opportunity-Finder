@@ -36,7 +36,7 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", land
     accent = colors.HexColor(bc["accent_colour"])
     grey = colors.HexColor("#555555")
     S = {
-        "title": ParagraphStyle("t", fontName="Body-Bold", fontSize=20, leading=24, textColor=accent, spaceAfter=4),
+        "title": ParagraphStyle("t", fontName="Body-Bold", fontSize=15 if compact else 20, leading=18 if compact else 24, textColor=accent, spaceAfter=4),
         "subtitle": ParagraphStyle("st", fontName="Body", fontSize=10.5, textColor=grey, spaceAfter=10),
         "h1": ParagraphStyle("h1", fontName="Body-Bold", fontSize=14, leading=17, textColor=accent, spaceBefore=8, spaceAfter=5),
         "h2": ParagraphStyle("h2", fontName="Body-Bold", fontSize=11.5, leading=14, textColor=accent, spaceBefore=7, spaceAfter=3),
@@ -44,10 +44,11 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", land
         "h4": ParagraphStyle("h4", fontName="Body-Bold", fontSize=9, leading=11, spaceBefore=3, spaceAfter=1, textColor=grey),
         "p": ParagraphStyle("p", fontName="Body", fontSize=9, leading=12, spaceAfter=4, alignment=TA_LEFT),
         "note": ParagraphStyle("n", fontName="Body-Italic", fontSize=8, leading=10.5, textColor=grey, spaceBefore=4),
-        "cell": ParagraphStyle("c", fontName="Body", fontSize=6.9 if compact else 7.8, leading=8.3 if compact else 9.6),
+        "cell": ParagraphStyle("c", fontName="Body", fontSize=6.5 if compact else 7.8, leading=7.7 if compact else 9.6),
         "cellh": ParagraphStyle("ch", fontName="Body-Bold", fontSize=6.9 if compact else 7.8,
                                 leading=8.3 if compact else 9.6, textColor=colors.white),
-        "src": ParagraphStyle("s", fontName="Body", fontSize=7, leading=8.8, spaceAfter=1.5),
+        "src": ParagraphStyle("s", fontName="Body", fontSize=5.8 if compact else 7, leading=7 if compact else 8.8,
+                              spaceAfter=0.5 if compact else 1.5),
         "li": ParagraphStyle("li", fontName="Body", fontSize=8.8, leading=11.4),
     }
     width = page[0] - 36 * mm
@@ -91,6 +92,16 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", land
                                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
                                    ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]))
             story.append(KeepTogether([t, Spacer(1, 4)]))
+        elif kind == "sources" and compact:
+            # Two columns, basis/date stated once in the note above.
+            cells = [Paragraph(f"[{i}]{' †' if s['uncertain'] else ''} {escape(s['source'])}. {escape(s['url'])}", S["src"])
+                     for i, s in enumerate(b[1], 1)]
+            half = (len(cells) + 1) // 2
+            left, right = cells[:half], cells[half:] + [""] * (half - len(cells[half:]))
+            t = Table([[a, c] for a, c in zip(left, right)], colWidths=[width / 2] * 2)
+            t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                   ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
+            story.append(t)
         elif kind == "sources":
             for i, s in enumerate(b[1], 1):
                 mark = " †" if s["uncertain"] else ""
@@ -115,6 +126,6 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", land
         canvas.restoreState()
 
     doc = SimpleDocTemplate(str(path), pagesize=page, leftMargin=18 * mm, rightMargin=18 * mm,
-                            topMargin=(13 if compact else 16) * mm, bottomMargin=18 * mm, title=title, author="")
+                            topMargin=(11 if compact else 16) * mm, bottomMargin=18 * mm, title=title, author="")
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
     return path
