@@ -1,0 +1,249 @@
+{
+ "fundingData": {
+  "GrantTenderObj": [
+   {
+    "type": 1,
+    "ccm2Id": 50127991,
+    "identifier": "HORIZON-CL4-2027-01-MAT-PROD-22",
+    "title": "Innovative advanced materials and new production processes – reducing dependencies on Critical and Strategic Raw Materials (IA) (Innovative Advanced Materials for the EU and Processes4Planet partnerships)",
+    "publicationDateLong": 1765497600000,
+    "plannedOpeningDateLong": 1791849600000,
+    "callIdentifier": "HORIZON-CL4-2027-01",
+    "callTitle": "INDUSTRY",
+    "callccm2Id": 50128175,
+    "deadlineDatesLong": [
+     1801526400000
+    ],
+    "allowPartnerSearch": true,
+    "frameworkProgramme": {
+     "id": 43108390,
+     "abbreviation": "HORIZON",
+     "description": "Horizon Europe (HORIZON)"
+    },
+    "programmeDivision": [
+     {
+      "id": 43108390,
+      "abbreviation": "HORIZON",
+      "description": "Horizon Europe (HORIZON)"
+     },
+     {
+      "id": 43108541,
+      "abbreviation": "HORIZON.2",
+      "description": "Global Challenges and European Industrial Competitiveness"
+     },
+     {
+      "id": 43120193,
+      "abbreviation": "HORIZON.2.4",
+      "description": "Digital, Industry and Space"
+     }
+    ],
+    "status": {
+     "id": 31094502,
+     "abbreviation": "Open",
+     "description": "Open"
+    },
+    "deadlineModel": {},
+    "topicActions": [
+     {
+      "id": 15849,
+      "abbreviation": "HORIZON-IA",
+      "description": "HORIZON Innovation Actions"
+     }
+    ],
+    "topicMGAs": [
+     {
+      "id": 43027846,
+      "abbreviation": "HORIZON-AG",
+      "description": "HORIZON Action Grant Budget-Based"
+     }
+    ],
+    "tags": [],
+    "sme": false,
+    "actions": [
+     {
+      "status": {
+       "id": 31094502,
+       "abbreviation": "Open",
+       "description": "Open"
+      },
+      "types": [
+       {
+        "typeOfAction": "HORIZON-IA HORIZON Innovation Actions",
+        "typeOfMGA": [
+         {
+          "id": 43027846,
+          "abbreviation": "HORIZON-AG",
+          "description": "HORIZON Action Grant Budget-Based"
+         }
+        ]
+       }
+      ],
+      "plannedOpeningDate": "1791849600000",
+      "submissionProcedure": {},
+      "deadlineDates": [
+       "1801526400000"
+      ]
+     }
+    ],
+    "latestInfos": [
+     {
+      "approvalDate": "",
+      "lastChangeDate": "2026-10-14T17:47:40.982",
+      "content": "The submission session is now available for: HORIZON-CL4-2027-01-MAT-PROD-17, HORIZON-CL4-2027-01-MAT-PROD-42, HORIZON-CL4-2027-01-MAT-PROD-16, HORIZON-CL4-2027-01-MAT-PROD-06, HORIZON-CL4-2027-01-MAT-PROD-03, HORIZON-CL4-2027-01-MAT-PROD-47, HORIZON-CL4-2027-01-MAT-PROD-08, HORIZON-CL4-2027-01-MAT-PROD-49, HORIZON-CL4-2027-01-MAT-PROD-50, HORIZON-CL4-2027-01-MAT-PROD-22, HORIZON-CL4-2027-01-MAT-PROD-02"
+     },
+     {
+      "approvalDate": "",
+      "lastChangeDate": "2026-09-03T16:21:35.563",
+      "content": "<p>In view of the HORIZON WP update to be adopted and published on the portal on 05/10/2026, please note that the opening date for HORIZON-CL4-2027-01 will be postponed to 13/10/2026. </p>"
+     }
+    ],
+    "links": [
+     {
+      "callIdentifier": "HORIZON-CL4-2027-01",
+      "criterionCode": "HORIZON-IA",
+      "criterionDescription": "HORIZON Innovation Actions",
+      "url": "https://ec.europa.eu/research/participants/submission/manage/screen/submission/create-draft/46827?topic=HORIZON-CL4-2027-01-MAT-PROD-22",
+      "startDate": "1791849600000",
+      "endDate": "1801526400000",
+      "mgaDescription": "HORIZON Action Grant Budget-Based",
+      "mgaCode": "HORIZON-AG"
+     }
+    ],
+    "additionalDossiers": [],
+    "infoPackDossiers": [],
+    "keywords": [],
+    "flags": [
+     "DigitalAgenda",
+     "PART-COPROGR",
+     "AI",
+     "PART-COPROGR"
+    ],
+    "destination": 48080625,
+    "additionalCpvs": [],
+    "lots": [],
+    "placesOfDeliveryOrPerformance": []
+   },
+   {
+    "type": 1,
+    "ccm2Id": 50128131,
+    "identifier": "HORIZON-CL4-2027-01-MAT-PROD-16",
+    "title": "Technologies for innovative processing of raw materials (IA)",
+    "publicationDateLong": 1765497600000,
+    "plannedOpeningDateLong": 1791849600000,
+    "callIdentifier": "HORIZON-CL4-2027-01",
+    "callTitle": "INDUSTRY",
+    "callccm2Id": 50128175,
+    "deadlineDatesLong": [
+     1801526400000
+    ],
+    "allowPartnerSearch": true,
+    "frameworkProgramme": {
+     "id": 43108390,
+     "abbreviation": "HORIZON",
+     "description": "Horizon Europe (HORIZON)"
+    },
+    "programmeDivision": [
+     {
+      "id": 43108390,
+      "abbreviation": "HORIZON",
+      "description": "Horizon Europe (HORIZON)"
+     },
+     {
+      "id": 43108541,
+      "abbreviation": "HORIZON.2",
+      "description": "Global Challenges and European Industrial Competitiveness"
+     },
+     {
+      "id": 43120193,
+      "abbreviation": "HORIZON.2.4",
+      "description": "Digital, Industry and Space"
+     }
+    ],
+    "status": {
+     "id": 31094502,
+     "abbreviation": "Open",
+     "description": "Open"
+    },
+    "deadlineModel": {},
+    "topicActions": [
+     {
+      "id": 15849,
+      "abbreviation": "HORIZON-IA",
+      "description": "HORIZON Innovation Actions"
+     }
+    ],
+    "topicMGAs": [
+     {
+      "id": 43027846,
+      "abbreviation": "HORIZON-AG",
+      "description": "HORIZON Action Grant Budget-Based"
+     }
+    ],
+    "tags": [],
+    "sme": false,
+    "actions": [
+     {
+      "status": {
+       "id": 31094502,
+       "abbreviation": "Open",
+       "description": "Open"
+      },
+      "types": [
+       {
+        "typeOfAction": "HORIZON-IA HORIZON Innovation Actions",
+        "typeOfMGA": [
+         {
+          "id": 43027846,
+          "abbreviation": "HORIZON-AG",
+          "description": "HORIZON Action Grant Budget-Based"
+         }
+        ]
+       }
+      ],
+      "plannedOpeningDate": "1791849600000",
+      "submissionProcedure": {},
+      "deadlineDates": [
+       "1801526400000"
+      ]
+     }
+    ],
+    "latestInfos": [
+     {
+      "approvalDate": "",
+      "lastChangeDate": "2026-10-14T17:47:40.968",
+      "content": "The submission session is now available for: HORIZON-CL4-2027-01-MAT-PROD-17, HORIZON-CL4-2027-01-MAT-PROD-42, HORIZON-CL4-2027-01-MAT-PROD-16, HORIZON-CL4-2027-01-MAT-PROD-06, HORIZON-CL4-2027-01-MAT-PROD-03, HORIZON-CL4-2027-01-MAT-PROD-47, HORIZON-CL4-2027-01-MAT-PROD-08, HORIZON-CL4-2027-01-MAT-PROD-49, HORIZON-CL4-2027-01-MAT-PROD-50, HORIZON-CL4-2027-01-MAT-PROD-22, HORIZON-CL4-2027-01-MAT-PROD-02"
+     },
+     {
+      "approvalDate": "",
+      "lastChangeDate": "2026-09-03T16:21:35.095",
+      "content": "<p>In view of the HORIZON WP update to be adopted and published on the portal on 05/10/2026, please note that the opening date for HORIZON-CL4-2027-01 will be postponed to 13/10/2026. </p>"
+     }
+    ],
+    "links": [
+     {
+      "callIdentifier": "HORIZON-CL4-2027-01",
+      "criterionCode": "HORIZON-IA",
+      "criterionDescription": "HORIZON Innovation Actions",
+      "url": "https://ec.europa.eu/research/participants/submission/manage/screen/submission/create-draft/46826?topic=HORIZON-CL4-2027-01-MAT-PROD-16",
+      "startDate": "1791849600000",
+      "endDate": "1801526400000",
+      "mgaDescription": "HORIZON Action Grant Budget-Based",
+      "mgaCode": "HORIZON-AG"
+     }
+    ],
+    "additionalDossiers": [],
+    "infoPackDossiers": [],
+    "keywords": [],
+    "flags": [
+     "INCO",
+     "DigitalAgenda",
+     "AI"
+    ],
+    "destination": 48080625,
+    "additionalCpvs": [],
+    "lots": [],
+    "placesOfDeliveryOrPerformance": []
+   }
+  ]
+ }
+}

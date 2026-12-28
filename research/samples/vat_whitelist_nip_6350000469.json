@@ -1,0 +1,31 @@
+{
+ "result": {
+  "subject": {
+   "name": "HUTA ŁAZISKA SPÓŁKA AKCYJNA",
+   "nip": "6350000469",
+   "statusVat": "Czynny",
+   "regon": "273443800",
+   "pesel": null,
+   "krs": "0000067503",
+   "residenceAddress": "CIESZYŃSKA 23, 43-170 ŁAZISKA GÓRNE",
+   "workingAddress": null,
+   "representatives": [],
+   "authorizedClerks": [],
+   "partners": [],
+   "registrationLegalDate": "1993-07-05",
+   "registrationDenialDate": null,
+   "registrationDenialBasis": null,
+   "restorationDate": null,
+   "restorationBasis": null,
+   "removalDate": null,
+   "exemptionSmeDate": null,
+   "removalBasis": null,
+   "accountNumbers": [
+    "<removed>"
+   ],
+   "hasVirtualAccounts": false
+  },
+  "requestDateTime": "28-12-2026 20:17:22",
+  "requestId": "SOXlw-99kiida"
+ }
+}

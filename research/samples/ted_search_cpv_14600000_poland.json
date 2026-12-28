@@ -1,0 +1,996 @@
+{
+ "request": {
+  "query": "place-of-performance = POL AND classification-cpv = 14600000 AND publication-date >= 20260101 SORT BY publication-date DESC",
+  "fields": [
+   "publication-number",
+   "notice-title",
+   "description-lot",
+   "buyer-name",
+   "publication-date",
+   "notice-type",
+   "classification-cpv",
+   "deadline-receipt-tender-date-lot",
+   "total-value",
+   "total-value-cur",
+   "winner-name"
+  ],
+  "limit": 20,
+  "scope": "ALL",
+  "paginationMode": "ITERATION"
+ },
+ "response": {
+  "notices": [
+   {
+    "description-lot": {
+     "pol": [
+      "1. Przedmiot zamówienia. 1.1. W ramach realizacji zamówienia Wykonawca zobowiązuje się sprzedać i dostarczyć Zamawiającemu za wynagrodzeniem (dostawa) materiały hutnicze – stal czarną i metale nieżelazne dopuszczone do obrotu na rynku wewnątrzwspólnotowym (CE). 1.2. Szczegółowy rodzaj, parametry oraz ilości poszczególnych elementów przedmiotu zamówienia zawiera załącznik nr 1 do specyfikacji. 2. Warunki dostawy. 2.1. Wykonawca na zlecenia Zamawiającego zobowiązuje się sprzedawać i dostarczać elementy przedmiotu zamówienia sukcesywnie w okresie trwania umowy, partiami (maksymalnie w 30 partiach), w terminie do 14 dni kalendarzowych od daty złożenia zlecenia przez Zamawiającego. 2.2. Ilość i rodzaj poszczególnych elementów przedmiotu zamówienia, jakie będą sprzedawane i dostarczone w jednej partii, zależy od potrzeb Zamawiającego i będzie określana w zleceniu, o którym mowa w pkt 2.1. 2.3. Zamawiający będzie składać zlecenia Wykonawcy pocztą elektroniczną. 2.4. O przygotowaniu zleconej dostawy Wykonawca powiadomi Zamawiającego telefonicznie lub pocztą elektroniczną, nie później niż na jeden dzień roboczy przed terminem dostarczenia. 2.5. Wykonawca zobowiązany jest do dostarczania przedmiotu zamówienia na swój koszt i we własnym zakresie. 2.6. Miejsce dostawy – magazyn główny Kopalni Soli „Wieliczka” S.A., 32–020 Wieliczka, Park Kingi 1. Godziny dostawy ustala się w dni robocze od poniedziałku do piątku w godzinach od 7.00 do 13.00. 2.7. Wraz z jednostkowymi dostawami przedmiotu zamówienia Wykonawca powinien dostarczyć: 1) certyfikat dopuszczenia CE, 2) dowód wydania wyrobu na zewnątrz (WZ). Szczegółowe informacje dotyczące przedmiotu zamówienia zawarte zostały w załączniku nr 1 do specyfikacji pn. „Szczegółowy rodzaj, parametry oraz ilości poszczególnych elementów przedmiotu zamówienia /umowy”, natomiast zasady jego realizacji we wzorze umowy stanowiącym załącznik nr 10 do specyfikacji. Wszystkie dokumenty dotyczące przedmiotowego postępowania są udostępnione do pobrania na platformie Zamawiającego pod adresem https://kopalniawieliczka.ezamawiajacy.pl"
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2027-01-29+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "896902-2026",
+    "classification-cpv": [
+     "14622000",
+     "14620000",
+     "14622000",
+     "14620000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Kopalnia Soli \"Wieliczka\" S.A."
+     ]
+    },
+    "publication-date": "2026-12-23+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/896902-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/896902-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/896902-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/896902-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/896902-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – „Dostawy materiałów hutniczych: część 1 – stal czarna i metale nieżelazne”",
+     "eng": "Poland – Steel – „Dostawy materiałów hutniczych: część 1 – stal czarna i metale nieżelazne”"
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – Jarocin - 30 TON - zgodnie z załącznikiem nr 1 do SWZ",
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – Łojewo k. Inowrocławia - 30 TON - zgodnie z załącznikiem nr 1 do SWZ",
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – BRANIEWO - 420 TON - zgodnie z załącznikiem nr 1 do SWZ"
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-12-15+01:00",
+     "2026-12-15+01:00",
+     "2026-12-15+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "848661-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "12 WOJSKOWY ODDZIAŁ GOSPODARCZY"
+     ]
+    },
+    "publication-date": "2026-12-07+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/848661-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/848661-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/848661-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/848661-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/848661-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – DOSTAWA BLACHY STALOWEJ OCYNKOWANEJ W ZWOJACH Z PODZIAŁEM NA 3 CZĘŚCI: Część 1 – JAROCIN 30 ton, Część 2: ŁOJEWO / INOWROCŁAW / - 30 ton, CZĘŚC NR 3 - BRANIEWO - 420 ton.",
+     "eng": "Poland – Steel – DOSTAWA BLACHY STALOWEJ OCYNKOWANEJ W ZWOJACH Z PODZIAŁEM NA 3 CZĘŚCI: Część 1 – JAROCIN 30 ton, Część 2: ŁOJEWO / INOWROCŁAW / - 30 ton, CZĘŚC NR 3 - BRANIEWO - 420 ton."
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Magnetyt."
+     ]
+    },
+    "notice-type": "pin-rtl",
+    "publication-number": "836655-2026",
+    "classification-cpv": [
+     "14600000",
+     "14600000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Jastrzębska Spółka Węglowa S.A. z siedzibą w Jastrzębiu-Zdroju, Zakład Wsparcia Produkcji"
+     ]
+    },
+    "publication-date": "2026-12-02+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/836655-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/836655-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/836655-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/836655-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/836655-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Rudy i stopy metali – Magnetyt.",
+     "eng": "Poland – Metal ores and alloys – Magnetyt."
+    }
+   },
+   {
+    "notice-type": "pin-buyer",
+    "publication-number": "837347-2026",
+    "classification-cpv": [
+     "14600000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Jastrzębska Spółka Węglowa S.A. z siedzibą w Jastrzębiu-Zdroju, Zakład Wsparcia Produkcji"
+     ]
+    },
+    "publication-date": "2026-12-02+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/837347-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/837347-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/837347-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/837347-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/837347-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Rudy i stopy metali – Magnetyt.",
+     "eng": "Poland – Metal ores and alloys – Magnetyt."
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest: DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE wg zestawienia asortymentowo-ilościowego zawartego w formularzu ofertowym zgodnie z Załącznikiem nr 1 do SWZ.",
+      "Przedmiotem zamówienia jest: DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE wg zestawienia asortymentowo-ilościowego zawartego w formularzu ofertowym zgodnie z Załącznikiem nr 1 do SWZ.",
+      "Przedmiotem zamówienia jest: DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE wg zestawienia asortymentowo-ilościowego zawartego w formularzu ofertowym zgodnie z Załącznikiem nr 1 do SWZ.",
+      "Przedmiotem zamówienia jest: DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE wg zestawienia asortymentowo-ilościowego zawartego w formularzu ofertowym zgodnie z Załącznikiem nr 1 do SWZ."
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "832868-2026",
+    "classification-cpv": [
+     "44531510",
+     "44531600",
+     "44531700",
+     "44315100",
+     "34300000",
+     "39831500",
+     "14622000",
+     "44315100",
+     "44531510",
+     "34300000",
+     "14622000",
+     "44531700",
+     "44531600",
+     "44531600",
+     "39831500"
+    ],
+    "buyer-name": {
+     "pol": [
+      "4 Regionalna Baza Logistyczna"
+     ]
+    },
+    "publication-date": "2026-12-01+01:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/832868-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/832868-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/832868-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/832868-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/832868-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "METALZBYT - HURT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+      "ENERGOMASZ SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+      "METALZBYT - HURT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Śruby i wkręty – DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE",
+     "eng": "Poland – Bolts and screws – DOSTAWA - WYROBY SPAWALNICZO LUTNICZE, POZOSTAŁE WYROBY I NORMALIA, WYROBY I AKCESORIA SAMOCHODOWE ORAZ WYROBY HUTNICZE"
+    },
+    "total-value": 99505.6
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4."
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "829050-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Polska Grupa Górnicza S.A."
+     ]
+    },
+    "publication-date": "2026-11-30+01:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/829050-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/829050-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/829050-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/829050-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/829050-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "Petek i Wspólnicy Sp. z o.o. sp. k.",
+      "Profi M Tec PSG Silesia Sp. z o.o.",
+      "PMT Polska Sp. z o.o.",
+      "Petek i Wspólnicy Sp. z o.o. sp. k.",
+      "Profi M Tec PSG Silesia Sp. z o.o.",
+      "Żempless Sp. z o.o."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+     "eng": "Poland – Steel – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4."
+    },
+    "total-value": 17371500
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "1. Przedmiotem zamówienia jest dostawa artykułów budowlanych i metalowych oraz chemii budowlanej. 2. Szczegółowy opis przedmiotu zamówienia warunki realizacji zamówienia określają: -Opis przedmiotu zamówienia - załącznik nr 1 do SWZ, -Projektowane postanowienia umowy - załącznik nr 6 do SWZ. 3. Termin realizacji zamówienia do 21 dni od daty zawarcia umowy.",
+      "1. Przedmiotem zamówienia jest dostawa artykułów drewnianych. 2. Szczegółowy opis przedmiotu zamówienia warunki realizacji zamówienia określają: -Opis przedmiotu zamówienia - załącznik nr 1 do SWZ, -Projektowane postanowienia umowy - załącznik nr 6 do SWZ. 3. Termin realizacji zamówienia do 21 dni od daty zawarcia umowy."
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "789550-2026",
+    "classification-cpv": [
+     "44111000",
+     "44190000",
+     "03414000",
+     "14622000",
+     "44316400",
+     "44531510",
+     "44172000",
+     "44212500",
+     "44531600",
+     "39541110",
+     "44532200",
+     "44521110",
+     "44111000",
+     "44111000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Państwowe Gospodarstwo Wodne Wody Polskie"
+     ]
+    },
+    "publication-date": "2026-11-13+01:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/789550-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/789550-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/789550-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/789550-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/789550-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "Metalzbyt-Hurt Sp. z o.o."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Materiały budowlane – Dostawa materiałów budowlanych, chemii budowlanej i materiałów do pokrycia podłóg RZGW Gdańsk",
+     "eng": "Poland – Building materials – Dostawa materiałów budowlanych, chemii budowlanej i materiałów do pokrycia podłóg RZGW Gdańsk"
+    },
+    "total-value": 652010.86
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest Odbiór, transport i zagospodarowanie odpadów o kodzie 19 01 07* w planowanej ilości maksymalnej 7 700 Mg wytworzonych w instalacji termicznego przekształcania odpadów w Zakładzie Zagospodarowania Odpadów Warszawska Wytwórnia Energii WWE przy ul. Zabranieckiej 2 w Warszawie. Maksymalna planowania ilość odpadów do zagospodarowania: 7 700 Mg. Zamawiający deklaruje realizację zamówienia w minimalnym zakresie 2 310 Mg odpadów i zastrzega sobie prawo do realizacji pozostałego zakresu zamówienia na zasadach prawa opcji. Szczegółowy opis przedmiotu zamówienia znajduje się w SWZ.",
+      "Przedmiotem zamówienia jest Odbiór, transport i zagospodarowanie odpadów o kodzie 19 01 13* w planowanej ilości maksymalnej 2 500 Mg wytworzonych w instalacji termicznego przekształcania odpadów w Zakładzie Zagospodarowania Odpadów Warszawska Wytwórnia Energii WWE przy ul. Zabranieckiej 2 w Warszawie. Maksymalna planowania ilość odpadów do zagospodarowania: 2 500 Mg. Zamawiający deklaruje realizację zamówienia w minimalnym zakresie 750 Mg odpadów i zastrzega sobie prawo do realizacji pozostałego zakresu zamówienia na zasadach prawa opcji. Szczegółowy opis przedmiotu zamówienia znajduje się w SWZ.",
+      "Przedmiotem zamówienia jest Odbiór, transport i zagospodarowanie odpadów o kodzie 19 01 12 w planowanej ilości maksymalnej 25 000 Mg wytworzonych w instalacji termicznego przekształcania odpadów w Zakładzie Zagospodarowania Odpadów Warszawska Wytwórnia Energii WWE przy ul. Zabranieckiej 2 w Warszawie. Maksymalna planowania ilość odpadów do zagospodarowania: 25 000 Mg. Zamawiający deklaruje realizację zamówienia w minimalnym zakresie 7 500 Mg odpadów i zastrzega sobie prawo do realizacji pozostałego zakresu zamówienia na zasadach prawa opcji. Szczegółowy opis przedmiotu zamówienia znajduje się w SWZ.",
+      "Przedmiotem zamówienia jest Odbiór, transport i zagospodarowanie odpadów o kodzie 19 01 12 w planowanej ilości maksymalnej 25 000 Mg wytworzonych w instalacji termicznego przekształcania odpadów w Zakładzie Zagospodarowania Odpadów Warszawska Wytwórnia Energii WWE przy ul. Zabranieckiej 2 w Warszawie. Maksymalna planowania ilość odpadów do zagospodarowania: 25 000 Mg. Zamawiający deklaruje realizację zamówienia w minimalnym zakresie 7 500 Mg odpadów i zastrzega sobie prawo do realizacji pozostałego zakresu zamówienia na zasadach prawa opcji. Szczegółowy opis przedmiotu zamówienia znajduje się w SWZ.",
+      "Przedmiotem zamówienia jest Odbiór, transport i zagospodarowanie odpadów o kodzie 19 01 12 w planowanej ilości maksymalnej 12 000 Mg wytworzonych w instalacji termicznego przekształcania odpadów w Zakładzie Zagospodarowania Odpadów Warszawska Wytwórnia Energii WWE przy ul. Zabranieckiej 2 w Warszawie. Maksymalna planowania ilość odpadów do zagospodarowania: 12 000 Mg. Zamawiający deklaruje realizację zamówienia w minimalnym zakresie 3 150 Mg odpadów i zastrzega sobie prawo do realizacji pozostałego zakresu zamówienia na zasadach prawa opcji. Szczegółowy opis przedmiotu zamówienia znajduje się w SWZ."
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-12-15+01:00",
+     "2026-12-15+01:00",
+     "2026-12-15+01:00",
+     "2026-12-15+01:00",
+     "2026-12-15+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "781377-2026",
+    "classification-cpv": [
+     "90520000",
+     "90512000",
+     "14630000",
+     "90513000",
+     "90520000",
+     "90520000",
+     "90513000",
+     "90513000",
+     "90513000",
+     "90512000",
+     "90512000",
+     "90512000",
+     "14630000",
+     "90512000",
+     "14630000",
+     "90512000",
+     "14630000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Miejskie Przedsiębiorstwo Oczyszczania w m. st. Warszawie sp. z o.o."
+     ]
+    },
+    "publication-date": "2026-11-10+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/781377-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/781377-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/781377-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/781377-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/781377-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Usługi w zakresie odpadów radioaktywnych, toksycznych, medycznych i niebezpiecznych – Odbiór, transport i zagospodarowanie odpadów o kodach 19 01 07*, 19 01 13* oraz 19 01 12",
+     "eng": "Poland – Radioactive-, toxic-, medical- and hazardous waste services – Odbiór, transport i zagospodarowanie odpadów o kodach 19 01 07*, 19 01 13* oraz 19 01 12"
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – Jarocin - 30 TON - zgodnie z załącznikiem nr 1 do SWZ",
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – Łojewo k. Inowrocławia - 30 TON - zgodnie z załącznikiem nr 1 do SWZ",
+      "Blacha stalowa ocynkowana grubość 1,58 – 1,64 mm, szer. zwoju 90,80 - 91,44 cm, stal 350 MPa, RAL 7040 zew., RAL 9002 wew. – BRANIEWO - 420 TON - zgodnie z załącznikiem nr 1 do SWZ"
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-12-08+01:00",
+     "2026-12-08+01:00",
+     "2026-12-08+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "771054-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "12 WOJSKOWY ODDZIAŁ GOSPODARCZY"
+     ]
+    },
+    "publication-date": "2026-11-05+01:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/771054-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/771054-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/771054-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/771054-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/771054-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – DOSTAWA BLACHY STALOWEJ OCYNKOWANEJ W ZWOJACH Z PODZIAŁEM NA 3 CZĘŚCI: Część 1 – JAROCIN 30 ton, Część 2: ŁOJEWO / INOWROCŁAW / - 30 ton, CZĘŚC NR 3 - BRANIEWO - 420 ton.",
+     "eng": "Poland – Steel – DOSTAWA BLACHY STALOWEJ OCYNKOWANEJ W ZWOJACH Z PODZIAŁEM NA 3 CZĘŚCI: Część 1 – JAROCIN 30 ton, Część 2: ŁOJEWO / INOWROCŁAW / - 30 ton, CZĘŚC NR 3 - BRANIEWO - 420 ton."
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest dostawa materiałów stalowych na potrzeby wykonania małej architektury dla Działu Produkcji Krotoszyn w ramach zadania 25024 Żagań."
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-11-24+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "735637-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "AMW SINEVIA Sp. z o.o."
+     ]
+    },
+    "publication-date": "2026-10-23+02:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/735637-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/735637-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/735637-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/735637-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/735637-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – SVA/4620-655/2026 Dostawa materiałów stalowych na potrzeby wykonania małej architektury dla Działu Produkcji Krotoszyn w ramach zadania 25024 Żagań",
+     "eng": "Poland – Steel – SVA/4620-655/2026 Dostawa materiałów stalowych na potrzeby wykonania małej architektury dla Działu Produkcji Krotoszyn w ramach zadania 25024 Żagań"
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Część 1 - Dostawa stali ocynkowanej - Łojewo",
+      "Część 2 - Dostawa stali ocynkowanej - Jarocin",
+      "Część 3 - Dostawa stali ocynkowanej - Braniewo"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "696084-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "12 WOJSKOWY ODDZIAŁ GOSPODARCZY"
+     ]
+    },
+    "publication-date": "2026-10-08+02:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/696084-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/696084-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/696084-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/696084-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/696084-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – Dostawa stali ocynkowanej w zwojach",
+     "eng": "Poland – Steel – Dostawa stali ocynkowanej w zwojach"
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia w części nr 1 jest dostawa obręczy obrobionych, pierścieni gumowych oraz części montażowych do kół tramwaju typu 116Na, w asortymencie i ilościach wskazanych w rozdziale II SWZ.",
+      "Przedmiotem zamówienia w części nr 2 jest dostawa obręczy obrobionych, pierścieni gumowych oraz części montażowych do kół tramwaju typu 120Na, w asortymencie i ilościach wskazanych w rozdziale II SWZ.",
+      "Przedmiotem zamówienia w części nr 3 jest dostawa kół bosych do wózka tramwaju typu 116Na, w asortymencie i ilościach wskazanych w rozdziale II SWZ.",
+      "Przedmiotem zamówienia w części nr 4 jest dostawa obręczy tramwajowych nieobrobionych do tramwaju typu 105N, wykonanych wg rysunków Zamawiającego, w asortymencie, ilościach i zgodnie z wymaganiami wskazanymi w rozdziale II SWZ.",
+      "Przedmiotem zamówienia w części nr 5 jest dostawa kół bosych do wózka tramwaju typu 120N, w asortymencie i ilościach wskazanych w rozdziale II SWZ.",
+      "Przedmiotem zamówienia w części nr 6 jest dostawa obręczy obrobionych, bloków gumowych oraz części montażowych do kół tramwaju typu 120N, w asortymencie i ilościach wskazanych w rozdziale II SWZ",
+      "Przedmiotem zamówienia w części nr 7 jest dostawa części zamiennych do obręczy kół tramwajów typu 116Na i 120Na, wykonanych wg rysunków Zamawiającego , w asortymencie, ilościach i zgodnie z wymaganiami wskazanymi w rozdziale II SWZ"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "687602-2026",
+    "classification-cpv": [
+     "34630000",
+     "14622000",
+     "34631400",
+     "34630000",
+     "34630000",
+     "34630000",
+     "34630000",
+     "34630000",
+     "34630000",
+     "34630000",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400",
+     "14622000",
+     "34631400"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Tramwaje Warszawskie sp. z o.o."
+     ]
+    },
+    "publication-date": "2026-10-06+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/687602-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/687602-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/687602-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/687602-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/687602-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "TIS TRAM sp. z o.o.",
+      "TIS TRAM sp. z o.o.",
+      "Zakład Produkcyjno Usługowy „Mechanik S” sp. z o.o.",
+      "Schmiedewerke Gröditz GmbH",
+      "TIS TRAM sp. z o.o.",
+      "HENRYK PETRUS Z.P.H.U. \"HEMAR\""
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Części lokomotyw kolejowych lub tramwajowych, lub taboru kolejowego; urządzenia do sterowania ruchem kolejowym – Dostawa kół bosych, obręczy oraz części zamiennych do kół tramwajów typu 105N, 116Na, 120N, 120Na (7 części)",
+     "eng": "Poland – Parts of railway or tramway locomotives or rolling stock; railways traffic-control equipment – Dostawa kół bosych, obręczy oraz części zamiennych do kół tramwajów typu 105N, 116Na, 120N, 120Na (7 części)"
+    },
+    "total-value": 3187557
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "CZĘŚĆ 1 - DOSTAWA STALI OCYNKOWANEJ W ZWOJACH DO MIEJSCOWOŚCI ŁOJEWO - OSTROWO KRZYCKIE",
+      "CZĘŚĆ 2 - DOSTAWA STALI OCYNKOWANEJ W ZWOJACH DO MIEJSCOWOŚCI JAROCIN",
+      "CZĘŚĆ 3 - DOSTAWA STALI OCYNKOWANEJ W ZWOJACH DO MIEJSCOWOŚCI BRANIEWO"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "647545-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "12 WOJSKOWY ODDZIAŁ GOSPODARCZY"
+     ]
+    },
+    "publication-date": "2026-09-21+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/647545-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/647545-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/647545-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/647545-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/647545-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "OPTIADVISORS SP. Z O.O.",
+      "OPTIADVISORS SP. Z O.O.",
+      "OPTIADVISORS SP. Z O.O."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – DOSTAWA STALI OCYNKOWANEJ W ZWOJACH",
+     "eng": "Poland – Steel – DOSTAWA STALI OCYNKOWANEJ W ZWOJACH"
+    },
+    "total-value": 3274046.41
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest sprzedaż wraz z dostarczeniem maksymalnie 4250 ton żużla wielkopiecowego mielonego zgodnie z normą PN-EN 15167-1 lub innych rodzajów produktów ubocznych obróbki wysokotemperaturowej rud metali z zachowaniem rozwiązań równoważnych. Przez rozwiązania równoważne należy rozumieć, że oferowany materiał to produkt uboczny obróbki wysokotemperaturowej rud metali będzie spełniać następujące właściwości fizyko-chemiczne: Lp Właściwość Wymagane 1 zawartość MgO ≤ 18% 2 zawartość S2- ≤ 2% 3 zawartość SO3 ≤ 2,5% 4 zawartość chlorków* ≤ 0,10% - maksymalna zawartość może być większa niż 0,1%, w tej sytuacji maksymalna zawartość chlorków powinna być zadeklarowana przez wykonawcę 5 zawartość wilgoci ≤ 1,0% 6 zawartość fazy szklistej > 66,6% 7 powierzchnia właściwa ≥ 275 m2/kg 8 strata prażenia z korektą dotycząca utleniania siarczków ≤ 3,0% 9 początek wiązania zaczynu (50% mielonego granulowanego żużla wielkopiecowego i 50% cementu porównawczego CEM I) nie może być dłuższy niż dwukrotnie w porównaniu z początkiem wiązania zaczynu wykonanego z samego cementu porównawczego Szczegółowe informacje dotyczące przedmiotu zamówienia i zasad jego realizacji zawarte zostały we wzorze umowy, który stanowi załącznik nr 7 do SWZ."
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "634639-2026",
+    "classification-cpv": [
+     "14630000",
+     "14630000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Kopalnia Soli \"Wieliczka\" S.A."
+     ]
+    },
+    "publication-date": "2026-09-15+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/634639-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/634639-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/634639-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/634639-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/634639-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "FERROCARBO Sp. z o.o."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Żużel, popioły, odpady żelaza i złom – „Dostawy żużla wielkopiecowego mielonego”",
+     "eng": "Poland – Slag, dross, ferrous waste and scrap – „Dostawy żużla wielkopiecowego mielonego”"
+    },
+    "total-value": 2875125
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest sprzedaż wraz z dostarczeniem maksymalnie 1958 ton żużla wielkopiecowego mielonego zgodnie z normą PN-EN 15167-1 lub innych rodzajów produktów ubocznych obróbki wysokotemperaturowej rud metali z zachowaniem rozwiązań równoważnych. Przez rozwiązania równoważne należy rozumieć, że oferowany materiał to produkt uboczny obróbki wysokotemperaturowej rud metali, który będzie spełniać następujące właściwości fizyko-chemiczne: Lp Właściwość Wymagane 1 zawartość MgO ≤ 18% 2 zawartość S2- ≤ 2% 3 zawartość SO3 ≤ 2,5% 4 zawartość chlorków* ≤ 0,10% - maksymalna zawartość może być większa niż 0,1%, w tej sytuacji maksymalna zawartość chlorków powinna być zadeklarowana przez wykonawcę 5 zawartość wilgoci ≤ 1,0% 6 zawartość fazy szklistej > 66,6% 7 powierzchnia właściwa ≥ 275 m2/kg 8 strata prażenia z korektą dotycząca utleniania siarczków ≤ 3,0% 9 początek wiązania zaczynu (50% mielonego granulowanego żużla wielkopiecowego i 50% cementu porównawczego CEM I) nie może być dłuższy niż dwukrotnie w porównaniu z początkiem wiązania zaczynu wykonanego z samego cementu porównawczego"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "634119-2026",
+    "classification-cpv": [
+     "14630000",
+     "14630000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Kopalnia Soli \"Wieliczka\" S.A."
+     ]
+    },
+    "publication-date": "2026-09-15+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/634119-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/634119-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/634119-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/634119-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/634119-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "FERROCARBO Sp. z o.o."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Żużel, popioły, odpady żelaza i złom – „Wykonanie dokumentacji dotyczącej zabezpieczenia komory Sielec na poz. I - część wschodnia”",
+     "eng": "Poland – Slag, dross, ferrous waste and scrap – „Wykonanie dokumentacji dotyczącej zabezpieczenia komory Sielec na poz. I - część wschodnia”"
+    },
+    "total-value": 1298095.26
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Przedmiotem zamówienia jest zakup i dostawa wyrobów stalowych na potrzeby prac konstrukcyjnych i montażowych realizowanych przez Dział Produkcji/Ślusarnia – przeznaczenie – wiaty garażowe Biała Podlaska"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "596173-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "AMW SINEVIA Sp. z o.o."
+     ]
+    },
+    "publication-date": "2026-08-28+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/596173-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/596173-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/596173-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/596173-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/596173-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "STALGROUP sp. z o .o."
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – SVA/4620-171/2026 Zakup i dostawa wyrobów stalowych na potrzeby prac konstrukcyjnych i montażowych realizowanych przez Dział Produkcji/Ślusarnia – przeznaczenie – wiaty garażowe Biała Podlaska",
+     "eng": "Poland – Steel – SVA/4620-171/2026 Zakup i dostawa wyrobów stalowych na potrzeby prac konstrukcyjnych i montażowych realizowanych przez Dział Produkcji/Ślusarnia – przeznaczenie – wiaty garażowe Biała Podlaska"
+    },
+    "total-value": 947806.99
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "1.Blacha ocynkowana: 7,5 tony - zgodnie ze specyfikacją blachy w załączniku nr 1.2 do OPZ Dostawa: Łojewo k/ Inowrocławia 2.Blacha ocynkowana: 7,5 tony - zgodnie ze specyfikacją blachy w załączniku nr 1.2 do OPZ Dostawa: Jarocin",
+      "1.Blacha ocynkowana: 105 ton - zgodnie ze specyfikacją blachy w załączniku nr 1.2 do OPZ Dostawa: Braniewo"
+     ]
+    },
+    "notice-type": "can-standard",
+    "publication-number": "554775-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "12 WOJSKOWY ODDZIAŁ GOSPODARCZY"
+     ]
+    },
+    "publication-date": "2026-08-11+02:00",
+    "total-value-cur": [
+     "PLN"
+    ],
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/554775-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/554775-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/554775-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/554775-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/554775-2026"
+     }
+    },
+    "winner-name": {
+     "pol": [
+      "MIROSŁAW RYGUS PRZEDSIĘBIORSTWO HANDLOWO USŁUGOWE \"OLSTAL\"",
+      "MIROSŁAW RYGUS PRZEDSIĘBIORSTWO HANDLOWO USŁUGOWE \"OLSTAL\""
+     ]
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – DOSTAWA STALI OCYNKOWANEJ W ZWOJACH.",
+     "eng": "Poland – Steel – DOSTAWA STALI OCYNKOWANEJ W ZWOJACH."
+    },
+    "total-value": 1304400
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ."
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-08-21+02:00",
+     "2026-08-21+02:00",
+     "2026-08-21+02:00",
+     "2026-08-21+02:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "550148-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Polska Grupa Górnicza S.A."
+     ]
+    },
+    "publication-date": "2026-08-07+02:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/550148-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/550148-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/550148-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/550148-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/550148-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+     "eng": "Poland – Steel – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4."
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Stopy podporowe do obudowy chodnikowej - Szczegółowy opis w SWZ",
+      "Stopy podporowe do obudowy chodnikowej - Szczegółowy opis w SWZ",
+      "Stopy podporowe do obudowy chodnikowej - Szczegółowy opis w SWZ"
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-08-20+02:00",
+     "2026-08-20+02:00",
+     "2026-08-20+02:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "541146-2026",
+    "classification-cpv": [
+     "44212320",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Polska Grupa Górnicza S.A."
+     ]
+    },
+    "publication-date": "2026-08-05+02:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/541146-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/541146-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/541146-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/541146-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/541146-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Konstrukcje różne – Dostawa stóp podporowych do obudowy chodnikowej dla Oddziałów Polskiej Grupy Górniczej S.A. w ramach składów konsygnacyjnych - nr grupy 281-2",
+     "eng": "Poland – Miscellaneous structures – Dostawa stóp podporowych do obudowy chodnikowej dla Oddziałów Polskiej Grupy Górniczej S.A. w ramach składów konsygnacyjnych - nr grupy 281-2"
+    }
+   },
+   {
+    "description-lot": {
+     "pol": [
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ.",
+      "Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4. Szczegółowy opis przedmiotu zamówienia zawarto w SWZ."
+     ]
+    },
+    "deadline-receipt-tender-date-lot": [
+     "2026-08-14+02:00",
+     "2026-08-14+02:00",
+     "2026-08-14+02:00",
+     "2026-08-14+02:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "529512-2026",
+    "classification-cpv": [
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000",
+     "14622000"
+    ],
+    "buyer-name": {
+     "pol": [
+      "Polska Grupa Górnicza S.A."
+     ]
+    },
+    "publication-date": "2026-07-30+02:00",
+    "links": {
+     "xml": {
+      "MUL": "https://ted.europa.eu/en/notice/529512-2026/xml"
+     },
+     "pdf": {
+      "ENG": "https://ted.europa.eu/en/notice/529512-2026/pdf",
+      "POL": "https://ted.europa.eu/pl/notice/529512-2026/pdf"
+     },
+     "html": {
+      "ENG": "https://ted.europa.eu/en/notice/-/detail/529512-2026",
+      "POL": "https://ted.europa.eu/pl/notice/-/detail/529512-2026"
+     }
+    },
+    "notice-title": {
+     "pol": "Polska – Stal – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4.",
+     "eng": "Poland – Steel – Dostawa blach ze stali specjalnych dla Polskiej Grupy Górniczej S.A. Oddział Zakład Remontowo-Produkcyjny – nr grupy 273-4."
+    }
+   }
+  ],
+  "totalNoticeCount": 57,
+  "iterationNextToken": "AAABor4POD4AAc+QiP06e/EhMn6vN1Xm/Yi1BWbA09GcTFGIphRE1OzQPXVryio1nfLk/as8v2xCJvYSfiSKOocc7GZVp2bdqsh4IvFlZ1rT/orbX19l",
+  "timedOut": false
+ }
+}

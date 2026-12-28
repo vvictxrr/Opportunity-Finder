@@ -1,0 +1,13 @@
+{
+ "source": "https://www.gpw.pl/komunikat?geru_id=502916",
+ "selectors": {
+  "title": "first h1 inside the parent of div.report-data",
+  "meta": "span.date",
+  "body": "div.report-data"
+ },
+ "title": "Podsumowanie subskrypcji akcji emisji nr 16 COGNOR HOLDING SPÓŁKA AKCYJNA (PLCNTSL00014)",
+ "meta": "18-12-2026 17:04:43 | Bieżący | ESPI | 24/2026",
+ "body_start": "Treść raportu: Zarząd Cognor Holding S.A. z siedzibą w Poraju _\"Spółka\"_ niniejszym przedstawia informacje podsumowujące przeprowadzoną przez Spółkę w trybie subskrypcji prywatnej ofertę publiczną akcji zwykłych na okaziciela emisji nr 16, emitowanych na podstawie uchwały nr 3 Nadzwyczajnego Walnego Zgromadzenia Spółki z dnia 07 grudnia 2026 r. _\"Akcje Nowej Emisji\"_. 1. Daty rozpoczęcia i zakończenia subskrypcji Akcji Nowej Emisji: Umowy objęcia Akcji Nowej Emisji były zawierane w dniach 10-12 grudnia 2026 r. 2. Data przydziału Akcji Nowej Emisji: Subskrypcja Akcji Nowej Emisji została przeprowadzona w trybie subskrypcji prywatnej, wobec czego nie dokonywano przydziału akcji w rozumieniu art. 434 Kodeksu spółek handlowych. W dniu 14 grudnia 2026 r. Zarząd Spółki złożył oświadczenie o dookreśleniu kapitału zakładowego w statucie Spółki. 3. Liczba Akcji Nowej Emisji objętych subskrypcją: ",
+ "body_full_length": 6640,
+ "note": "Body cut to the first 900 characters. Contact details and signatories removed. The page carries a PAP copyright notice."
+}

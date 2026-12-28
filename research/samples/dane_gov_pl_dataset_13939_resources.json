@@ -1,0 +1,97 @@
+{
+ "jsonapi": {
+  "version": "1.4"
+ },
+ "data": [
+  {
+   "relationships": {
+    "dataset": {
+     "data": {
+      "id": "13939",
+      "type": "dataset"
+     },
+     "links": {
+      "related": "https://api.dane.gov.pl/1.4/datasets/13939,lista-beneficjentow-projektow-funduszy-europejskich-2021-2027"
+     }
+    },
+    "institution": {
+     "data": {
+      "id": "131",
+      "type": "institution"
+     },
+     "links": {
+      "related": "https://api.dane.gov.pl/1.4/institutions/131,ministerstwo-funduszy-i-polityki-regionalnej"
+     }
+    }
+   },
+   "id": "2912686",
+   "links": {
+    "self": "https://api.dane.gov.pl/1.4/resources/2912686,lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027-1-listopada-2026-r"
+   },
+   "type": "resource",
+   "attributes": {
+    "media_type": "file",
+    "format": "xlsx",
+    "has_high_value_data_from_ec_list": false,
+    "regions": [
+     {
+      "hierarchy_label": "Polska",
+      "region_id": "85633723",
+      "name": "Polska"
+     }
+    ],
+    "csv_file_size": null,
+    "contains_protected_data": false,
+    "views_count": 6,
+    "csv_file_url": null,
+    "verified": "2026-11-02T13:51:57Z",
+    "language": "pl",
+    "created": "2026-11-02T13:37:02Z",
+    "visualization_types": [],
+    "jsonld_download_url": null,
+    "openness_score": 2,
+    "jsonld_file_url": null,
+    "files": [
+     {
+      "openness_score": 2,
+      "format": "xlsx",
+      "file_size": 41169972,
+      "download_url": "https://api.dane.gov.pl/resources/2912686,lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027-1-listopada-2026-r/file"
+     }
+    ],
+    "link": "https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx",
+    "file_size": 41169972,
+    "file_url": "https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx",
+    "csv_download_url": null,
+    "description": "<p>Lista projektów realizowanych z Funduszy Europejskich w Polsce w latach 2021-2027 – 1 listopada 2026 r.</p>",
+    "download_url": "https://api.dane.gov.pl/resources/2912686,lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027-1-listopada-2026-r/file",
+    "special_signs": [],
+    "has_dynamic_data": false,
+    "jsonld_file_size": null,
+    "downloads_count": 8,
+    "modified": "2026-11-02T13:37:02Z",
+    "is_chart_creation_blocked": false,
+    "has_research_data": false,
+    "title": "Lista projektów realizowanych z Funduszy Europejskich w Polsce w latach 2021-2027 – 1 listopada 2026 r.",
+    "has_high_value_data": false,
+    "data_date": "2026-11-02",
+    "supplements": []
+   }
+  }
+ ],
+ "meta": {
+  "server_time": "2026-12-28T19:16:33Z",
+  "path": "/1.4/datasets/13939/resources",
+  "params": {
+   "per_page": "10",
+   "sort": "-data_date"
+  },
+  "relative_uri": "/1.4/datasets/13939/resources?per_page=10&sort=-data_date",
+  "count": 1,
+  "aggregations": {},
+  "language": "pl"
+ },
+ "links": {
+  "self": "https://api.dane.gov.pl/1.4/datasets/13939/resources?per_page=10&sort=-data_date&page=1"
+ }
+}

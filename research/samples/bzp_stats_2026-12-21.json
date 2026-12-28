@@ -1,0 +1,62 @@
+[
+ {
+  "noticeType": "AgreementIntentionNotice",
+  "numberOfNotices": 51
+ },
+ {
+  "noticeType": "AgreementUpdateNotice",
+  "numberOfNotices": 132
+ },
+ {
+  "noticeType": "CircumstancesFulfillmentNotice",
+  "numberOfNotices": 3
+ },
+ {
+  "noticeType": "CompetitionNotice",
+  "numberOfNotices": 0
+ },
+ {
+  "noticeType": "CompetitionResultNotice",
+  "numberOfNotices": 1
+ },
+ {
+  "noticeType": "ContractNotice",
+  "numberOfNotices": 695
+ },
+ {
+  "noticeType": "ContractPerformingNotice",
+  "numberOfNotices": 3239
+ },
+ {
+  "noticeType": "NoticeUpdateNotice",
+  "numberOfNotices": 522
+ },
+ {
+  "noticeType": "SmallContractNotice",
+  "numberOfNotices": 19
+ },
+ {
+  "noticeType": "TenderResultNotice",
+  "numberOfNotices": 1403
+ },
+ {
+  "noticeType": "ConcessionIntentionAgreementNotice",
+  "numberOfNotices": 0
+ },
+ {
+  "noticeType": "ConcessionAgreementNotice",
+  "numberOfNotices": 0
+ },
+ {
+  "noticeType": "ConcessionUpdateAgreementNotice",
+  "numberOfNotices": 0
+ },
+ {
+  "noticeType": "ConcessionNotice",
+  "numberOfNotices": 1
+ },
+ {
+  "noticeType": "NoticeUpdateConcession",
+  "numberOfNotices": 0
+ }
+]

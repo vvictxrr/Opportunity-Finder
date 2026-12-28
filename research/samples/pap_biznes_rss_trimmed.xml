@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://biznes.pap.pl/">
+  <channel>
+    <title>RSS</title>
+    <link>https://biznes.pap.pl/</link>
+    <description/>
+    <language>pl</language>
+    
+    <item>
+  <title>VERCOM SA (20/2026) Zawiadomienie o transakcjach wykonanych na akcjach spółki w trybie art. 19 MAR</title>
+  <link>https://biznes.pap.pl/wiadomosci/firmy/vercom-sa-202026-zawiadomienie-o-transakcjach-wykonanych-na-akcjach-spolki-w</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;VERCOM SA (20/2026) Zawiadomienie o transakcjach wykonanych na akcjach spółki w trybie art. 19 MAR&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://biznes.pap.pl/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2026-12-27T21:31:01+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;ndz., 12/27/2026 - 22:31&lt;/span&gt;
+
+
+</description>
+  <pubDate>Sun, 27 Dec 2026 21:31:01 +0000</pubDate>
+    <dc:creator>admin</dc:creator>
+    <guid isPermaLink="false">39243039 at https://biznes.pap.pl</guid>
+    </item>
+<item>
+  <title>Skrót wiadomości: piątek-sobota-niedziela, 25-27 grudnia</title>
+  <link>https://biznes.pap.pl/wiadomosci/ekonomia-biznes-i-finanse/skrot-wiadomosci-piatek-sobota-niedziela-25-27-grudnia</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Skrót wiadomości: piątek-sobota-niedziela, 25-27 grudnia&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://biznes.pap.pl/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2026-12-27T19:25:24+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;ndz., 12/27/2026 - 20:25&lt;/span&gt;
+
+
+</description>
+  <pubDate>Sun, 27 Dec 2026 19:25:24 +0000</pubDate>
+    <dc:creator>admin</dc:creator>
+    <guid isPermaLink="false">39243038 at https://biznes.pap.pl</guid>
+    </item>
+<item>
+  <title>publikacja raportu finansowego SA-Q3</title>
+  <link>https://biznes.pap.pl/publikacja-raportu-finansowego-sa-q3-5133</link>
+  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;publikacja raportu finansowego SA-Q3&lt;/span&gt;
+&lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;Anonim (niezweryfikowany)&lt;/span&gt;&lt;/span&gt;
+&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;ndz., 12/27/2026 - 02:00&lt;/span&gt;
+
+
+
+  &lt;div class="field field--name-field-company-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Spółka&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/company/1722" hreflang="und"&gt;GameHunters SA&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-event-date field--type-datetime field--label-above"&gt;
+    &lt;div class="field__label"&gt;Data wydarzenia&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;time datetime="2026-11-12T00:00:00Z" class="datetime"&gt;czw., 11/12/2026 - 01:00&lt;/time&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-description field--type-string-long field--label-above"&gt;
+    &lt;div class="field__label"&gt;Opis&lt;/div&gt;
+              &lt;div class="field__item"&gt;SA-Q3&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-type-of-report-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Typ zgłoszenia&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/taxonomy/term/1301" hreflang="pl"&gt;Q&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-calendary-category-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Kategoria kalendarium&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/taxonomy/term/553" hreflang="pl"&gt;Spółki&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-commissioned field--type-boolean field--label-above"&gt;
+    &lt;div class="field__label"&gt;Zlecone&lt;/div&gt;
+              &lt;div class="field__item"&gt;Wyłączony&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-notoria-event-id field--type-integer field--label-above"&gt;
+    &lt;div class="field__label"&gt;notoria_event_id&lt;/div&gt;
+              &lt;div class="field__item"&gt;154287&lt;/div&gt;
+          &lt;/div&gt;
+</description>
+  <pubDate>Sun, 27 Dec 2026 01:00:03 +0000</pubDate>
+    <dc:creator>Anonim</dc:creator>
+    <guid isPermaLink="false">39243036 at https://biznes.pap.pl</guid>
+    </item>
+<item>
+  <title>publikacja raportu finansowego SA-Q2</title>
+  <link>https://biznes.pap.pl/publikacja-raportu-finansowego-sa-q2-4083</link>
+  <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;publikacja raportu finansowego SA-Q2&lt;/span&gt;
+&lt;span class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;Anonim (niezweryfikowany)&lt;/span&gt;&lt;/span&gt;
+&lt;span class="field field--name-created field--type-created field--label-hidden"&gt;ndz., 12/27/2026 - 02:00&lt;/span&gt;
+
+
+
+  &lt;div class="field field--name-field-company-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Spółka&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/company/1722" hreflang="und"&gt;GameHunters SA&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-event-date field--type-datetime field--label-above"&gt;
+    &lt;div class="field__label"&gt;Data wydarzenia&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;time datetime="2026-08-12T00:00:00Z" class="datetime"&gt;Śr., 08/12/2026 - 02:00&lt;/time&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-description field--type-string-long field--label-above"&gt;
+    &lt;div class="field__label"&gt;Opis&lt;/div&gt;
+              &lt;div class="field__item"&gt;SA-Q2&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-type-of-report-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Typ zgłoszenia&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/taxonomy/term/1301" hreflang="pl"&gt;Q&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-calendary-category-id field--type-entity-reference field--label-above"&gt;
+    &lt;div class="field__label"&gt;Kategoria kalendarium&lt;/div&gt;
+              &lt;div class="field__item"&gt;&lt;a href="https://biznes.pap.pl/taxonomy/term/553" hreflang="pl"&gt;Spółki&lt;/a&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-commissioned field--type-boolean field--label-above"&gt;
+    &lt;div class="field__label"&gt;Zlecone&lt;/div&gt;
+              &lt;div class="field__item"&gt;Wyłączony&lt;/div&gt;
+          &lt;/div&gt;
+
+  &lt;div class="field field--name-field-notoria-event-id field--type-integer field--label-above"&gt;
+    &lt;div class="field__label"&gt;notoria_event_id&lt;/div&gt;
+              &lt;div class="field__item"&gt;154286&lt;/div&gt;
+          &lt;/div&gt;
+</description>
+  <pubDate>Sun, 27 Dec 2026 01:00:03 +0000</pubDate>
+    <dc:creator>Anonim</dc:creator>
+    <guid isPermaLink="false">39243035 at https://biznes.pap.pl</guid>
+    </item>
+</channel>
+</rss>

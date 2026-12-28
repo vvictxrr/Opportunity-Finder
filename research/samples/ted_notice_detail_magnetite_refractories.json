@@ -1,0 +1,381 @@
+{
+ "notices": [
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-06-02+02:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "296346-2026",
+   "duration-period-value-lot": [
+    "12"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "value": "12",
+     "unit": "MONTH"
+    }
+   ],
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "document-url-lot": [
+    "https://efo.jsw.pl"
+   ],
+   "description-lot": {
+    "pol": [
+     "Szczegółowy opis przedmiotu zamówienia zawiera Specyfikacja techniczna stanowiąca załącznik nr 1 do SWZ."
+    ]
+   },
+   "procedure-type": "open",
+   "classification-cpv": [
+    "14600000",
+    "14600000",
+    "14611000"
+   ],
+   "publication-date": "2026-04-30+02:00",
+   "buyer-name": {
+    "pol": [
+     "Jastrzębska Spółka Węglowa S.A. z siedzibą w Jastrzębiu-Zdroju, Zakład Wsparcia Produkcji"
+    ]
+   },
+   "notice-title": {
+    "pol": "Polska – Rudy i stopy metali – Dostawy do kopalń JSW S.A. magnetytu w ilości 1 814 t z terminem realizacji 12 miesięcy od daty zawarcia umowy."
+   },
+   "title-lot": {
+    "pol": [
+     "Magnetyt w ilości 1 814 t"
+    ]
+   },
+   "description-proc": {
+    "pol": "Szczegółowy opis przedmiotu zamówienia zawiera Specyfikacja techniczna stanowiąca załącznik nr 1 do SWZ."
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "494958-2026",
+   "contract-conclusion-date": [
+    "2026-07-01+02:00"
+   ],
+   "duration-period-value-lot": [
+    "12"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "total-value": 2503320,
+   "received-submissions-type-val": [
+    "1",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "value": "12",
+     "unit": "MONTH"
+    }
+   ],
+   "tender-value-cur": [
+    "PLN"
+   ],
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "tender-value": [
+    "2503320"
+   ],
+   "description-lot": {
+    "pol": [
+     "Szczegółowy opis przedmiotu zamówienia zawiera Specyfikacja techniczna stanowiąca załącznik nr 1 do SWZ."
+    ]
+   },
+   "procedure-type": "open",
+   "classification-cpv": [
+    "14600000",
+    "14600000",
+    "14611000"
+   ],
+   "received-submissions-type-code": [
+    "tenders",
+    "t-esubm",
+    "t-sme",
+    "t-oth-eea",
+    "t-no-eea"
+   ],
+   "publication-date": "2026-07-17+02:00",
+   "buyer-name": {
+    "pol": [
+     "Jastrzębska Spółka Węglowa S.A. z siedzibą w Jastrzębiu-Zdroju, Zakład Wsparcia Produkcji"
+    ]
+   },
+   "estimated-value-proc": "2492436",
+   "winner-name": {
+    "pol": [
+     "WĘGLOKOKS S.A."
+    ]
+   },
+   "notice-title": {
+    "pol": "Polska – Rudy i stopy metali – Dostawy do kopalń JSW S.A. magnetytu w ilości 1 814 t z terminem realizacji 12 miesięcy od daty zawarcia umowy."
+   },
+   "title-lot": {
+    "pol": [
+     "Magnetyt w ilości 1 814 t"
+    ]
+   },
+   "description-proc": {
+    "pol": "Szczegółowy opis przedmiotu zamówienia zawiera Specyfikacja techniczna stanowiąca załącznik nr 1 do SWZ."
+   }
+  },
+  {
+   "contract-duration-start-date-lot": [
+    "2027-01-11+01:00"
+   ],
+   "notice-type": "pin-rtl",
+   "publication-number": "836655-2026",
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "description-lot": {
+    "pol": [
+     "Magnetyt."
+    ]
+   },
+   "classification-cpv": [
+    "14600000",
+    "14600000"
+   ],
+   "publication-date": "2026-12-02+01:00",
+   "buyer-name": {
+    "pol": [
+     "Jastrzębska Spółka Węglowa S.A. z siedzibą w Jastrzębiu-Zdroju, Zakład Wsparcia Produkcji"
+    ]
+   },
+   "contract-duration-end-date-lot": [
+    "2028-01-11+01:00"
+   ],
+   "notice-title": {
+    "pol": "Polska – Rudy i stopy metali – Magnetyt."
+   },
+   "title-lot": {
+    "pol": [
+     "Magnetyt."
+    ]
+   },
+   "description-proc": {
+    "pol": "Magnetyt."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-11-06+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "720304-2026",
+   "duration-period-value-lot": [
+    "10"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "value": "10",
+     "unit": "WEEK"
+    }
+   ],
+   "duration-period-unit-lot": [
+    "WEEK"
+   ],
+   "document-url-lot": [
+    "https://platformazakupowa.pl/"
+   ],
+   "description-lot": {
+    "pol": [
+     "Przedmiotem zamówienia jest dostawa: • magnezytowo – chromitowych materiałów ogniotrwałych formowanych przed ich wypaleniem do zabudowy w piecach obrotowych do produkcji stopów ołowiu oraz ich komorach dopalania; • wyrobów ogniotrwałych betonowych; • wyrobów szamotowych. Szczegółowy opis przedmiotu zamówienia zawiera SWZ."
+    ]
+   },
+   "procedure-type": "open",
+   "classification-cpv": [
+    "44111000",
+    "44111000"
+   ],
+   "publication-date": "2026-10-19+02:00",
+   "buyer-name": {
+    "pol": [
+     "Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych"
+    ]
+   },
+   "notice-title": {
+    "pol": "Polska – Materiały budowlane – Dostawy materiałów ogniotrwałych formowanych"
+   },
+   "title-lot": {
+    "pol": [
+     "Dostawy materiałów ogniotrwałych formowanych"
+    ]
+   },
+   "description-proc": {
+    "pol": "Przedmiotem zamówienia jest dostawa: • magnezytowo – chromitowych materiałów ogniotrwałych formowanych przed ich wypaleniem do zabudowy w piecach obrotowych do produkcji stopów ołowiu oraz ich komorach dopalania; • wyrobów ogniotrwałych betonowych; • wyrobów szamotowych. Szczegółowy opis przedmiotu zamówienia zawiera SWZ."
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "892263-2026",
+   "contract-conclusion-date": [
+    "2026-11-23+01:00"
+   ],
+   "duration-period-value-lot": [
+    "10"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "total-value": 1613617.24,
+   "received-submissions-type-val": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "value": "10",
+     "unit": "WEEK"
+    }
+   ],
+   "tender-value-cur": [
+    "PLN"
+   ],
+   "duration-period-unit-lot": [
+    "WEEK"
+   ],
+   "tender-value": [
+    "1613617.24"
+   ],
+   "description-lot": {
+    "pol": [
+     "Przedmiotem zamówienia jest dostawa: • magnezytowo – chromitowych materiałów ogniotrwałych formowanych przed ich wypaleniem do zabudowy w piecach obrotowych do produkcji stopów ołowiu oraz ich komorach dopalania; • wyrobów ogniotrwałych betonowych; • wyrobów szamotowych. Szczegółowy opis przedmiotu zamówienia zawiera SWZ."
+    ]
+   },
+   "procedure-type": "open",
+   "classification-cpv": [
+    "44111000",
+    "44111000"
+   ],
+   "received-submissions-type-code": [
+    "tenders",
+    "t-large",
+    "t-small",
+    "t-micro",
+    "t-no-eea",
+    "t-oth-eea",
+    "t-med",
+    "t-verif-inad-low",
+    "t-esubm"
+   ],
+   "publication-date": "2026-12-22+01:00",
+   "buyer-name": {
+    "pol": [
+     "Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-11-19+01:00"
+   ],
+   "winner-name": {
+    "pol": [
+     "Hutnicze Przedsiębiorstwo Remontowe Sp. z o.o."
+    ]
+   },
+   "notice-title": {
+    "pol": "Polska – Materiały budowlane – Dostawy materiałów ogniotrwałych formowanych"
+   },
+   "title-lot": {
+    "pol": [
+     "Dostawy materiałów ogniotrwałych formowanych"
+    ]
+   },
+   "description-proc": {
+    "pol": "Przedmiotem zamówienia jest dostawa: • magnezytowo – chromitowych materiałów ogniotrwałych formowanych przed ich wypaleniem do zabudowy w piecach obrotowych do produkcji stopów ołowiu oraz ich komorach dopalania; • wyrobów ogniotrwałych betonowych; • wyrobów szamotowych. Szczegółowy opis przedmiotu zamówienia zawiera SWZ."
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "550421-2025",
+   "contract-conclusion-date": [
+    "2025-08-21+02:00"
+   ],
+   "duration-period-value-lot": [
+    "12"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "total-value": 7430820,
+   "received-submissions-type-val": [
+    "1"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "value": "12",
+     "unit": "MONTH"
+    }
+   ],
+   "tender-value-cur": [
+    "PLN"
+   ],
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "tender-value": [
+    "7430820"
+   ],
+   "description-lot": {
+    "pol": [
+     "umowa z Wykonawcą WĘGLOKOKS S.A. w zakresie zadania nr 1 na dostawy magnetytowego obciążnika cieczy ciężkiej dla Oddziałów Polskiej Grupy Górniczej S.A."
+    ]
+   },
+   "procedure-type": "open",
+   "classification-cpv": [
+    "14611000",
+    "14611000"
+   ],
+   "received-submissions-type-code": [
+    "t-esubm"
+   ],
+   "publication-date": "2025-08-22+02:00",
+   "buyer-name": {
+    "pol": [
+     "Polska Grupa Górnicza S.A."
+    ]
+   },
+   "winner-decision-date": [
+    "2025-08-12+02:00"
+   ],
+   "winner-name": {
+    "pol": [
+     "WĘGLOKOKS S.A."
+    ]
+   },
+   "notice-title": {
+    "pol": "Polska – Rudy żelaza – Dostawa magnetytowego obciążnika cieczy ciężkiej dla Oddziałów Polskiej Grupy Górniczej S.A. – nr grupy 131-1"
+   },
+   "title-lot": {
+    "pol": [
+     "Umowa nr 702501814"
+    ]
+   },
+   "description-proc": {
+    "pol": "Przedmiotem zamówienia jest dostawa magnetytowego obciążnika cieczy ciężkiej dla Oddziałów Polskiej Grupy Górniczej S.A. - nr grupy 131-1. Rodzaj i ilość szczegółowo określono w Formularzu ofertowym, który stanowi załącznik nr 2 do SWZ."
+   }
+  }
+ ]
+}

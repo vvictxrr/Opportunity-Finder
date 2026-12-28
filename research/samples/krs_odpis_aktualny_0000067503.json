@@ -1,0 +1,313 @@
+{
+ "odpis": {
+  "rodzaj": "Aktualny",
+  "naglowekA": {
+   "rejestr": "RejP",
+   "numerKRS": "0000067503",
+   "dataCzasOdpisu": "28.12.2026 20:00:23",
+   "stanZDnia": "17.12.2026",
+   "dataRejestracjiWKRS": "03.12.2001",
+   "numerOstatniegoWpisu": 101,
+   "dataOstatniegoWpisu": "17.12.2026",
+   "sygnaturaAktSprawyDotyczacejOstatniegoWpisu": "KA.VIII NS-REJ.KRS/39565/26/116",
+   "oznaczenieSaduDokonujacegoOstatniegoWpisu": "SĄD REJONOWY KATOWICE -  WSCHÓD W KATOWICACH, VIII WYDZIAŁ GOSPODARCZY KRAJOWEGO REJESTRU SĄDOWEGO",
+   "stanPozycji": 1
+  },
+  "dane": {
+   "dzial1": {
+    "danePodmiotu": {
+     "formaPrawna": "SPÓŁKA AKCYJNA",
+     "identyfikatory": {
+      "regon": "27344380000000",
+      "nip": "6350000469"
+     },
+     "nazwa": "HUTA ŁAZISKA SPÓŁKA AKCYJNA",
+     "daneOWczesniejszejRejestracji": {
+      "nazwaPoprzedniegoRejestru": "RHB",
+      "numerWPoprzednimRejestrze": "14135",
+      "sadProwadzacyRejestr": "SĄD REJONOWY W KATOWICACH"
+     },
+     "czyProwadziDzialalnoscZInnymiPodmiotami": false,
+     "czyPosiadaStatusOPP": false
+    },
+    "siedzibaIAdres": {
+     "siedziba": {
+      "kraj": "POLSKA",
+      "wojewodztwo": "ŚLĄSKIE",
+      "powiat": "MIKOŁOWSKI",
+      "gmina": "ŁAZISKA GÓRNE",
+      "miejscowosc": "ŁAZISKA GÓRNE"
+     },
+     "adres": {
+      "ulica": "CIESZYŃSKA",
+      "nrDomu": "23",
+      "miejscowosc": "ŁAZISKA GÓRNE",
+      "kodPocztowy": "43-170",
+      "poczta": "ŁAZISKA GÓRNE",
+      "kraj": "POLSKA"
+     },
+     "adresStronyInternetowej": "WWW.HLSILI.PL"
+    },
+    "umowaStatut": {
+     "informacjaOZawarciuZmianieUmowyStatutu": [
+      {
+       "zawarcieZmianaUmowyStatutu": "[trimmed: free text naming the notary]"
+      },
+      {
+       "zawarcieZmianaUmowyStatutu": "[trimmed: free text naming the notary]"
+      },
+      {
+       "zawarcieZmianaUmowyStatutu": "[trimmed: free text naming the notary]"
+      },
+      {
+       "zawarcieZmianaUmowyStatutu": "[trimmed: free text naming the notary]"
+      }
+     ]
+    },
+    "pozostaleInformacje": {
+     "czasNaJakiUtworzonyZostalPodmiot": "NIEOZNACZONY",
+     "czyUmowaStatutPrzyznajeUprawnieniaOsobiste": false,
+     "czyObligatoriuszeMajaPrawoDoUdzialuWZysku": false
+    },
+    "kapital": {
+     "wysokoscKapitaluZakladowego": {
+      "wartosc": "67793193,00",
+      "waluta": "PLN"
+     },
+     "lacznaLiczbaAkcjiUdzialow": "67793193",
+     "wartoscJednejAkcji": {
+      "wartosc": "1,00",
+      "waluta": "PLN"
+     },
+     "czescKapitaluWplaconegoPokrytego": {
+      "wartosc": "67793193,00",
+      "waluta": "PLN"
+     },
+     "wniesioneAporty": {}
+    },
+    "emisjeAkcji": [
+     {
+      "nazwaSeriiAkcji": "AKCJE IMIENNE SERII A",
+      "liczbaAkcjiWSerii": "3500000",
+      "czyAkcjeUprzywilejowaneLiczbaAkcjiRodzajUprzywilejowania": "2 777 734 SZTUK AKCJI UPRZYWILEJOWANYCH (SŁOWNIE: DWA MILIONY SIEDEMSET SIEDEMDZIESIĄT SIEDEM SIEDEMSET TRZYDZIEŚCI CZTERY SZTUK AKCJI UPRZYWILEJOWANYCH) \nAKCJE IMIENNE SERII A O NUMERACH: OD 000000001 DO 001878614, OD 002614583 DO 002615163, OD 002612638 DO 002613337, OD 002492888 DO 002508252, OD 002620337 DO 002620703, OD 003227283 DO 003227560, OD 002624990 DO 002981888, OD 002425531 DO 002465433, OD 001878615 DO 002042456, OD 002042457 DO 002363640 ORAZ NR 003175798 SĄ AKCJAMI UPRZYWILEJOWANYMI W ZAKRESIE PRAWA GŁOSU I POSIADAJĄ PRAWO DO DWÓCH GŁOSÓW NA WALNYM ZGROMADZENIU AKCJONARIUSZY, SĄ AKCJAMI UPRZYWILEJOWANYMI W ZAKRESIE DYWIDENDY I POSIADAJĄ PRAWO DO DYWIDENDY POWIĘKSZONEJ O POŁOWĘ W STOSUNKU DO WYPŁATY PRZEZNACZONEJ DO WYPŁATY AKCJONARIUSZOM UPRAWNIONYM Z AKCJI NIEUPRZYWILEJOWANYCH, SĄ AKCJAMI UPRZYWILEJOWANYMI W ZAKRESIE PODZIAŁU MAJĄTKU I POSIADAJĄ PRAWO DO WYPŁATY 100% KWOT LIKWIDACYJNYCH ORAZ PRAWO PIERWSZEŃSTWA PRZYJĘCIA AKCJI W PRZYPADKU PRZYMUSOWEGO WYKUPU."
+     },
+     {
+      "nazwaSeriiAkcji": "B",
+      "liczbaAkcjiWSerii": "42240312",
+      "czyAkcjeUprzywilejowaneLiczbaAkcjiRodzajUprzywilejowania": "42.240.312 AKCJI NIEMYCH UPRZYWILEJOWANYCH W ZAKRESIE DYWIDENDY, W TEN\nSPOSÓB, ŻE\nAKCJONARIUSZ UPRAWNIONY Z TYCH AKCJI OTRZYMA DYWIDENDĘ W\nWYSOKOŚCI O 60% WIĘKSZĄ W\nSTOSUNKU DO DYWIDENDY PRZEZNACZONEJ DO WYPŁATY\nAKCJONARIUSZOM Z AKCJI NIEUPRZYWILEJOWANYCH\nCO DO DYWIDENDY, Z JEDNOCZESNYM WYŁĄCZENIEM PRAWA GŁOSU Z\nAKCJI SERII B"
+     },
+     {
+      "nazwaSeriiAkcji": "C",
+      "liczbaAkcjiWSerii": "21871069",
+      "czyAkcjeUprzywilejowaneLiczbaAkcjiRodzajUprzywilejowania": "21.871.069 AKCJI NIEMYCH UPRZYWILEJOWANYCH W ZAKRESIE DYWIDENDY, W TEN\nSPOSÓB, ŻE\nAKCJONARIUSZ UPRAWNIONY Z TYCH AKCJI OTRZYMA DYWIDENDĘ W\nWYSOKOŚCI O 60% WIĘKSZĄ W\nSTOSUNKU DO DYWIDENDY PRZEZNACZONEJ DO WYPŁATY AKCJI\nNIEUPRZYWILEJOWANYCH CO DO DYWIDENDY,\nZ JEDNOCZESNYM WYŁĄCZENIEM PRAWA GŁOSU Z AKCJI SERII C"
+     },
+     {
+      "nazwaSeriiAkcji": "D",
+      "liczbaAkcjiWSerii": "181812",
+      "czyAkcjeUprzywilejowaneLiczbaAkcjiRodzajUprzywilejowania": "181.812 AKCJI NIEMYCH UPRZYWILEJOWANYCH W ZAKRESIE DYWIDENDY, W TEN SPOSÓB, ŻE AKCJONARIUSZ UPRAWNIONY DO TYCH AKCJI OTRZYMA DYWIDENDĘ W WYSOKOŚCI O 60% WIĘKSZĄ W STOSUNKU DO DYWIDENDY PRZEZNACZONEJ DO WYPŁATY AKCJI NIEUPRZYWILEJOWANYCH CO DO DYWIDENDY, Z JEDNOCZESNYM WYŁĄCZENIEM PRAWA GŁOSU Z AKCJI SERII D"
+     }
+    ],
+    "wzmiankaOUpowaznieniuDoEmisjiWarrantowSubskrypcyjnych": {
+     "czyZarzadJestUprawnionyDoEmisjiWarrantowSubskrypcyjnych": false
+    }
+   },
+   "dzial2": {
+    "reprezentacja": {
+     "nazwaOrganu": "ZARZĄD",
+     "sposobReprezentacji": "W PRZYPADKU POWOŁANIA ZARZĄDU JEDNOOSOBOWEGO PRAWO DO REPREZENTACJI SPÓŁKI PRZYSŁUGUJE JEDYNEMU CZŁONKOWI ZARZĄDU. W PRZYPADKU POWOŁANIA ZARZĄDU SKŁADAJĄCEGO SIĘ Z DWÓCH LUB WIĘKSZEJ LICZBY OSÓB, DO SKŁADANIA OŚWIADCZEŃ W IMIENIU SPÓŁKI WYMAGANE JEST WSPÓŁDZIAŁANIE DWÓCH CZŁONKÓW ZARZĄDU ALBO JEDNEGO CZŁONKA ZARZĄDU Z PROKURENTEM.",
+     "sklad": [
+      {
+       "nazwisko": {
+        "nazwiskoICzlon": "K*****"
+       },
+       "imiona": {
+        "imie": "M******",
+        "imieDrugie": "S*********"
+       },
+       "funkcjaWOrganie": "PREZES ZARZĄDU",
+       "czyZawieszona": false
+      },
+      {
+       "nazwisko": {
+        "nazwiskoICzlon": "Z*******"
+       },
+       "imiona": {
+        "imie": "P****",
+        "imieDrugie": "W*******"
+       },
+       "funkcjaWOrganie": "CZŁONEK ZARZĄDU",
+       "czyZawieszona": false
+      }
+     ]
+    },
+    "organNadzoru": [
+     {
+      "nazwa": "RADA NADZORCZA",
+      "sklad": [
+       {
+        "nazwisko": {
+         "nazwiskoICzlon": "Z*******"
+        },
+        "imiona": {
+         "imie": "A***",
+         "imieDrugie": "M****"
+        }
+       },
+       {
+        "nazwisko": {
+         "nazwiskoICzlon": "A*****"
+        },
+        "imiona": {
+         "imie": "K********",
+         "imieDrugie": "J******"
+        }
+       },
+       {
+        "nazwisko": {
+         "nazwiskoICzlon": "W****"
+        },
+        "imiona": {
+         "imie": "D*******",
+         "imieDrugie": "J*****"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "dzial3": {
+    "przedmiotDzialalnosci": {
+     "przedmiotPrzewazajacejDzialalnosci": [
+      {
+       "opis": "PRODUKCJA SURÓWKI, ŻELAZOSTOPÓW, ŻELIWA I STALI ORAZ WYROBÓW HUTNICZYCH",
+       "kodDzial": "24",
+       "kodKlasa": "10",
+       "kodPodklasa": "Z"
+      }
+     ],
+     "przedmiotPozostalejDzialalnosci": [
+      {
+       "opis": "PRODUKCJA POZOSTAŁYCH METALI NIEŻELAZNYCH",
+       "kodDzial": "24",
+       "kodKlasa": "45",
+       "kodPodklasa": "Z"
+      },
+      {
+       "opis": "PRODUKCJA POZOSTAŁYCH WYROBÓW CHEMICZNYCH, GDZIE INDZIEJ NIESKLASYFIKOWANA",
+       "kodDzial": "20",
+       "kodKlasa": "59",
+       "kodPodklasa": "Z"
+      },
+      {
+       "opis": "DZIAŁALNOŚĆ AGENTÓW ZAJMUJĄCYCH SIĘ SPRZEDAŻĄ PALIW, RUD, METALI I CHEMIKALIÓW PRZEMYSŁOWYCH",
+       "kodDzial": "46",
+       "kodKlasa": "12",
+       "kodPodklasa": "Z"
+      },
+      {
+       "opis": "POZOSTAŁA FINANSOWA DZIAŁALNOŚĆ USŁUGOWA, GDZIE INDZIEJ NIESKLASYFIKOWANA, Z WYŁĄCZENIEM UBEZPIECZEŃ I FUNDUSZÓW EMERYTALNYCH",
+       "kodDzial": "64",
+       "kodKlasa": "99",
+       "kodPodklasa": "Z"
+      }
+     ]
+    },
+    "wzmiankiOZlozonychDokumentach": {
+     "wzmiankaOZlozeniuRocznegoSprawozdaniaFinansowego": [
+      {
+       "dataZlozenia": "27.06.2002",
+       "zaOkresOdDo": "01.01.2001R. - 31.12.2001R."
+      },
+      {
+       "dataZlozenia": "30.07.2003",
+       "zaOkresOdDo": "01.01.2002-31.12.2002"
+      },
+      {
+       "dataZlozenia": "07.07.2004",
+       "zaOkresOdDo": "01.01.2003 R. - 31.12.2003 R."
+      },
+      {
+       "dataZlozenia": "13.06.2005",
+       "zaOkresOdDo": "01.01.2004R. - 31.12.2004R."
+      }
+     ],
+     "wzmiankaOZlozeniuOpiniiBieglegoRewidentaSprawozdaniaZBadania": [
+      {
+       "zaOkresOdDo": "01.012001R. - 31.12.2001R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2002-31.12.2002"
+      },
+      {
+       "zaOkresOdDo": "01.01.2003 R. - 31.12.2003 R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2004R. - 31.12.2004R."
+      }
+     ],
+     "wzmiankaOZlozeniuUchwalyPostanowieniaOZatwierdzeniuRocznegoSprawozdaniaFinansowego": [
+      {
+       "zaOkresOdDo": "01.01.2001R. - 31.12.2001R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2002-31.12.2002"
+      },
+      {
+       "zaOkresOdDo": "01.01.2003 R. - 31.12.2003 R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2004R. - 31.12.2004R."
+      }
+     ],
+     "wzmiankaOZlozeniuSprawozdaniaZDzialalnosci": [
+      {
+       "zaOkresOdDo": "01.01.2001R. -31.12.2001R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2002-31.12.2002"
+      },
+      {
+       "zaOkresOdDo": "01.01.2003 R. - 31.12.2003 R."
+      },
+      {
+       "zaOkresOdDo": "01.01.2004R. - 31.12.2004R."
+      }
+     ]
+    },
+    "informacjaODniuKonczacymRokObrotowy": {
+     "dzienKonczacyPierwszyRokObrotowy": "31.12.1997"
+    }
+   },
+   "dzial4": {},
+   "dzial5": {},
+   "dzial6": {
+    "postepowanieUpadlosciowe": [
+     {
+      "informacjaOOgloszeniuUpadlosci": {
+       "organWydajacy": "SĄD REJONOWY W KATOWICACH",
+       "sygnatura": "X GU 217/06/1",
+       "data": "19.01.2007"
+      },
+      "opisZakonczeniaProcesuUpadlosci": {
+       "opisSposobuZakonczeniaPostepowania": "POSTANOWIENIE Z DNIA 12 KWIETNIA 2021 R., O ZATWIERDZENIU UKŁADU, SĄD REJONOWY KATOWICE-WSCHÓD W KATOWICACH W SPRAWIE O SYGN. X GUP 27/16/5",
+       "dataZakonczeniaPostepowania": "12.04.2021"
+      },
+      "sposobProwadzeniaPostepowania": "UPADŁOŚĆ Z MOŻLIWOŚCIĄ ZAWARCIA UKŁADU",
+      "informacjaOUchyleniuUkladu": {}
+     }
+    ],
+    "postepowanieUkladowe": [
+     {
+      "otwarciePostepowaniaUkladowego": {
+       "organWydajacy": "SĄD REJONOWY W KATOWICACH WYDZIAŁ X GOSPODARCZY",
+       "sygnatura": "X UKŁ 149/02/8",
+       "dataNadaniaKlauzuliWykonalnosci": "03.12.2002"
+      },
+      "zakonczeniePostepowaniaUkladowego": {},
+      "uchylenieUkladu": {}
+     }
+    ]
+   }
+  }
+ }
+}
