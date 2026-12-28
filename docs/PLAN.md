@@ -135,7 +135,7 @@ Order matters: the fact-checking faults come first, because a Polish scan today 
 | Three EU points not read in law: duty on 2610, CBAM codes for 7202, mining-waste study date | EUR-Lex blocks automated reading. You check these by hand |
 | Inversep's European patent is listed as lapsed in Poland and the UK (Google Patents only) | Check national registers before mentioning it. Sensitive with the director |
 | Allegations around Elemental | Neutral wording, opened sources only, exact company named |
-| Some memo facts came from wnp.pl, whose robots.txt bars Claude | Removed from the supply memo. Still in the demand memo (Ropczyce, Huta Łabędy); re-source or drop before use |
+| Some first-pass facts came from wnp.pl, whose robots.txt bars Claude | Removed from both memos. Re-source from company reports before use |
 | AI extraction has never run on real documents | Try 5 documents first, then label 30 or more |
 | 30 labelled documents cannot prove high accuracy | Report counts and ranges. A person checks every claim in the briefing |
 | The repository is public | Nothing from v2 is pushed until you decide |

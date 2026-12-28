@@ -8,7 +8,7 @@ the plan will be `docs/PLAN.md`.
 | 0 Audit (`docs/AUDIT.md`) | done 28 Dec 2026 |
 | 1 Research R1 to R8 (`research/*.md`) | done, two passes |
 | 1 Synthesis (`docs/PLAN.md`), then check in with the user | **done, waiting for the user's view** |
-| 2 Build B1 to B7 | not started |
+| 2 Build: step 1 and 2 (audit fixes, shared tables), then B1 to B7 in parallel | user approved the plan 28 Dec 2026; steps 1 and 2 in progress |
 | 3 Verification V1 to V4 | not started |
 | 4 Run and deliver | not started |
 
