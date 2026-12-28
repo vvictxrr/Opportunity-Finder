@@ -14,4 +14,4 @@ the plan will be `docs/PLAN.md`.
 
 Branch: `claude/eloquent-rubin-psrf6y`. Shared research rules: `research/README.md`. Agent definitions: `.claude/agents/`.
 
-The GitHub repository was public on 28 Dec 2026, so v2 files are committed locally only. Do not push until the user decides.
+The repository is public. The user confirmed on 29 Dec 2026 that this material may be pushed.
