@@ -65,6 +65,7 @@ place and keeps its data. The database file is not in git.
 | `documents` | the current text of one URL | `url`, `source_type`, `lang`, `published`, `text`, `sha256`, `prefilter_pass`, `read_status` |
 | `document_snapshots` | one version of a document's text. Never changed or deleted | `document_id`, `sha256`, `text`, `fetched_at`, `last_seen_at` |
 | `extractions` | the checked result of reading one document | `method`, `model`, `prompt_version`, `schema_version`, `payload` |
+| `document_triage` | the cheap first pass over one document | `document_id`, `doc_sha`, `relevant`, `reason_code`, `injection_suspected`, `stopped` |
 | `ai_calls` | one paid or attempted AI call | `tier`, `part_sha`, `status`, `raw_json`, tokens, `cost_usd` |
 | `entities` | one company, project or public body | `id` (the watchlist id if there is one), `krs`, `nip`, `regon9`, `identity_status` |
 | `entity_names` | one name of an entity | `name`, `name_key`, `type`, `auto_match` |
@@ -99,7 +100,7 @@ A saved file from the inbox counts as `news_article`, because we cannot tell wha
 `store.evidence_level_for()` turns it into a level.
 
 `read_status` of a document: `keyword hit, not read`; `read by rules, not AI`; `read by AI`; `AI reading failed, will retry`;
-`AI could not read it, needs a person`; or empty (not selected, or changed since it was read).
+`AI could not read it, needs a person`; `AI first pass: not relevant` (the cheap first pass said no, so it was not read in full); or empty (not selected, or changed since it was read).
 
 ## 5. Interfaces
 
