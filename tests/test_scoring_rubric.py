@@ -1,0 +1,464 @@
+"""The rubric model. All companies are FICTIONAL, except the Larvotto check, which
+uses the public December 2024 facts listed in research/group_criteria.md."""
+import copy
+from datetime import date
+
+import pytest
+
+import mock_ai as m
+from cmm import scoring, store
+from cmm.config import load_config
+from cmm.extract_schema import COMMODITY_TERMS
+from cmm.fit import why_it_fits
+
+CFG = load_config()
+RUB = CFG["rubric"]
+TODAY = date(2026, 12, 29)
+LEVELS = ["search_summary", "news_article", "full_document", "register_filing"]
+
+
+@pytest.fixture
+def con(tmp_path):
+    c = m.database(tmp_path)
+    store.upsert_entity(c, id="zorb", legal_name="Zorblax Testowa S.A.", country="PL", identity_status="confirmed",
+                        source_url="https://example.invalid/r", checked_at="2026-12-28")
+    return c
+
+
+def claim(con, ref, field="context", *, entity="zorb", level="full_document", label=None, **kw):
+    label = label or ("unverified" if level == "search_summary" else "stated")
+    return store.save_claim(con, {
+        "origin": "curated", "status": "accepted", "assertion": "asserted", "evidence_ref": ref, "entity_id": entity, "field": field,
+        "evidence_level": level, "label": label, "statement": f"Statement {ref}.", "source_name": f"Source {ref}",
+        "source_url": f"https://example.invalid/{ref}", "accessed_date": "2026-12-28", "published_date": "2026-12-01",
+        **dict.fromkeys(("date_start", "date_end", "counterparty_name", "commodity", "event_key"), ""), **kw})
+
+
+def opp(con, id="o1", inputs=None, businesses=("trading",), entity="zorb", country="PL", **kw):
+    store.upsert_opportunity(con, id=id, entity_id=entity, title=f"Opportunity {id}", country=country, businesses=list(businesses),
+                             inputs={k: {"value": v[0], "evidence": list(v[1:])} for k, v in (inputs or {}).items()}, **kw)
+
+
+def score(con, id="o1", cfg=CFG, **kw):
+    return scoring.score_opportunity(con, id, cfg, today=kw.pop("today", TODAY), **kw)
+
+
+def biz(s, name):
+    return next(b for b in s.businesses if b.business == name)
+
+
+def crit(s, name, key):
+    return next(c for c in biz(s, name).criteria if c.key == key)
+
+
+def gate(s, key, name="trading"):
+    return next((g for g in biz(s, name).gates if g.key == key), None)
+
+
+# ---------------------------------------------------------------- hand-worked scores
+def test_larvotto_december_2024(con):
+    """group_criteria.md gives 88 by adding its own points. Here, all evidence is a filing (factor 1.0):
+      commodity 20 x 20/20 (antimony)                                   = 20
+      actionability 20 x (20 free + 20 stated need) / 40                = 20
+      deal size 15 x 15/15 (US$4.0m)                                    = 15
+      edge 15 x (10 senior + 0 not known) / 20                          = 7.5, high 15 (no market rating for Australia)
+      time 10 x (10 PFS on a former mine + 8 for 22 months) / 25        = 7.2
+      crowding: no rating for Australia                                 = 0, high 10
+      risk 10 x (0 no co-funding + 5 Australia) / 10                    = 5
+    Low 74.7, high 92.2. The 88 lies inside. It is above our low because the memo has no criterion for the
+    market around the deal, which we do not know, and gives security and stage a larger share."""
+    store.upsert_entity(con, id="larvotto", legal_name="Larvotto Resources Limited", country="AU", identity_status="confirmed")
+    reg = dict(entity="larvotto", level="register_filing", published_date="2024-12-11", accessed_date="2026-12-28")
+    for ref in ("sb", "free", "ticket", "stage", "time", "charge", "country", "nogrant"):
+        claim(con, ref, **reg)
+    claim(con, "raise", "financing_need", **reg)
+    opp(con, entity="larvotto", country="AU", businesses=["xcelsior"], inputs={
+        "commodity": ("antimony", "sb"), "offtake_status": ("free", "free"), "funding_need_usd_m": (4.0, "ticket"),
+        "stage": ("pfs_past_producer", "stage"), "months_to_first_sale": (22, "time"), "security_available": ("senior", "charge"),
+        "cofunding": ("none", "nogrant"), "country": ("AU", "country")})
+    s = score(con, today=date(2024, 12, 31))
+    assert [c.low for c in biz(s, "xcelsior").criteria] == [20, 20, 15, 7.5, 7.2, 0, 5]
+    assert (s.low, s.high, s.best_business) == (74.7, 92.2, "xcelsior")
+    assert s.low < 88 < s.high and biz(s, "xcelsior").band == "Approach now"
+    # Two years later the same December 2024 evidence of a need is history.
+    assert score(con).low < s.low and any("raise" in h for h in score(con).history)
+
+
+def test_a_trading_score_by_hand(con):
+    """chrome 25/25 x 0.7 x 20 = 14. Buys chromite: 20/40 x 0.7 x 20 = 7, need not known (+10 high).
+    Crowding 4 of 5: share 0.25 x min(0.45, 0.7) x 10 = 1.1. Edge: 10/20 x 0.5 x 0.45 x 15 = 1.7 (structure +7.5 high).
+    Deal size, time and risk not known: +35 high."""
+    claim(con, "uses", "buys_target_commodity", level="news_article", commodity="chrome")
+    opp(con, inputs={"commodity": ("chromite sand", "uses")})
+    s = score(con)
+    assert [c.low for c in biz(s, "trading").criteria] == pytest.approx([14, 7, 0, 1.6875, 0, 1.125, 0], abs=0.01)
+    assert s.low == 23.8 and s.high == round(23.8 + 10 + 15 + 7.5 + 10 + 10, 1)
+
+
+# ---------------------------------------------------------------- evidence and unknowns
+@pytest.mark.parametrize("label,level,factor", [
+    ("stated", "register_filing", 1.0), ("stated", "full_document", 0.9), ("stated", "news_article", 0.7),
+    ("unverified", "search_summary", 0.25), ("inferred", "register_filing", 0.5), ("inferred", "news_article", 0.35),
+    ("unverified", "full_document", 0.25)])
+def test_evidence_factor(label, level, factor):
+    assert scoring.evidence_factor({"label": label, "evidence_level": level}, CFG) == pytest.approx(factor)
+
+
+def test_better_evidence_never_lowers_a_score(con):
+    opp(con, businesses=["trading", "xcelsior"], inputs={
+        "commodity": ("chrome", "a"), "offtake_status": ("free", "b"), "position_usd_m": (3, "c"), "funding_need_usd_m": (3, "c"),
+        "months_to_first_sale": (5, "b"), "stated_need": ("yes", "b"), "cofunding": ("awarded", "d")})
+    for ref in "abcd":
+        last = -1.0
+        for other in "abcd":
+            claim(con, other, level="news_article")
+        for level in LEVELS:
+            claim(con, ref, level=level)
+            s = score(con)
+            now = biz(s, "trading").low + biz(s, "xcelsior").low
+            assert now >= last
+            last = now
+    before = score(con).low
+    claim(con, "extra", "seeking_offtake", level="search_summary")              # one more weak source
+    assert score(con).low >= before
+
+
+def test_no_and_not_known_never_look_the_same(con):
+    claim(con, "x", level="register_filing")
+    opp(con, "no", {"offtake_status": ("committed", "x"), "cofunding": ("none", "x")}, ["xcelsior"])
+    opp(con, "unknown", {"offtake_status": (None,), "cofunding": ("unknown", "x")}, ["xcelsior"])
+    no, unknown = score(con, "no"), score(con, "unknown")
+    a, b = crit(no, "xcelsior", "risk"), crit(unknown, "xcelsior", "risk")
+    assert (a.known, a.low, a.high) == (True, 0, 5) and (b.known, b.low, b.high) == (False, 0, 10)
+    assert "so no points" in a.reason and "not known" in b.reason
+    assert "not known" in crit(unknown, "xcelsior", "actionability").reason
+    assert "Is the output free to sell?" in unknown.unknowns and "Is the output free to sell?" not in no.unknowns
+
+
+def test_only_accepted_and_asserted_claims_earn_points(con):
+    opp(con, inputs={"position_usd_m": (3, "p"), "route": ("workable", "r")})
+    for status in ("review", "rejected", "superseded"):
+        claim(con, "p", status=status)
+        assert crit(score(con), "trading", "deal_size").low == 0
+    for assertion in ("negated", "planned", "conditional", "ended", "reported_by_others"):
+        claim(con, "p", assertion=assertion)
+        c = crit(score(con), "trading", "deal_size")
+        assert (c.low, c.high, c.known) == (0, 15, False)
+    claim(con, "p")
+    assert crit(score(con), "trading", "deal_size").low == 13.5
+    assert crit(score(con), "trading", "risk").low == 0                # evidence "r" does not exist
+    claim(con, "n", "seeking_offtake", assertion="negated")
+    assert "there is none" in crit(score(con), "trading", "actionability").reason
+
+
+def test_an_unknown_material_is_reported_not_scored_as_zero(con):
+    claim(con, "a")
+    opp(con, inputs={"commodity": ("unobtainium", "a")})
+    s = score(con)
+    c = crit(s, "trading", "commodity_fit")
+    assert (c.known, c.high) == (False, 20) and any("unobtainium" in f for f in s.flags)
+
+
+def test_every_material_the_extractor_knows_has_a_family():
+    assert [k for k in COMMODITY_TERMS if not scoring.families_of([k], RUB)[0]] == []
+    names = [n for ns in RUB["families"].values() for n in ns]
+    assert len(names) == len(set(names))
+    used = {f for t in RUB["commodity_tables"].values() for tier in t for f in tier["families"]}
+    assert used <= set(RUB["families"])
+
+
+def test_a_purchase_of_another_material_does_not_count(con):
+    claim(con, "mg", "buys_target_commodity", commodity="magnesium")
+    claim(con, "cr")
+    opp(con, inputs={"commodity": ("chromite", "cr")})
+    assert crit(score(con), "trading", "actionability").low == 0
+
+
+# ---------------------------------------------------------------- events, expiry, conflicts
+def test_one_event_scores_once(con):
+    for i in range(3):
+        claim(con, f"copy{i}", "seeking_offtake", event_key="zorb-announcement", level="news_article")
+    opp(con, inputs={"trading_product": ("regular", "copy0")})
+    c = crit(score(con), "trading", "actionability")
+    assert c.low == 7 and c.high == 17 and "already counts under" in c.reason
+    claim(con, "other", level="news_article")
+    opp(con, inputs={"trading_product": ("regular", "other")})
+    assert crit(score(con), "trading", "actionability").low == 14
+
+
+def test_an_event_is_used_where_it_is_worth_most(con):
+    claim(con, "e", event_key="one", level="register_filing")
+    opp(con, inputs={"trading_product": ("one_off", "e"), "months_to_first_sale": (3, "e")})
+    s = score(con)                                            # 20 x 8/40 = 4 against 10 x 15/15 = 10
+    assert crit(s, "trading", "time_to_revenue").low == 10 and crit(s, "trading", "actionability").low == 0
+
+
+def test_signals_expire_by_type_and_become_history(con):
+    opp(con, businesses=["xcelsior"])
+    claim(con, "r", "raising_capital", published_date="2026-08-01")
+    assert crit(score(con), "xcelsior", "actionability").low == 9
+    claim(con, "r", "raising_capital", published_date="2026-05-01")
+    s = score(con)
+    assert crit(s, "xcelsior", "actionability").low == 0 and "out of date" in crit(s, "xcelsior", "actionability").reason
+    assert len(s.history) == 1 and "Statement r" in s.history[0]
+    claim(con, "r", "raising_capital", published_date="2026-12-01", date_start="2025-01-10", date_end="2025-01-10")
+    assert score(con).history                                 # a new article about an old event
+    claim(con, "r", "grant_received", published_date="2025-08-01")
+    assert crit(score(con), "xcelsior", "risk").low == 4.5
+    claim(con, "r", "grant_received", published_date="")
+    assert "no date" in crit(score(con), "xcelsior", "risk").reason
+
+
+def test_loans_from_public_banks_count_as_money_alongside(con):
+    opp(con, businesses=["xcelsior"])
+    claim(con, "r", "development_bank_funding", level="register_filing")
+    assert crit(score(con), "xcelsior", "risk").low == 5
+
+
+def test_stated_beats_inferred_newer_beats_older_else_a_person_decides(con):
+    opp(con)
+    claim(con, "yes", "seeking_offtake", level="news_article")
+    claim(con, "no", "seeking_offtake", assertion="negated", label="inferred", level="register_filing")
+    s = score(con)
+    assert crit(s, "trading", "actionability").low == 7 and gate(s, "conflict") is None
+    claim(con, "no", "seeking_offtake", assertion="negated", level="news_article")
+    s = score(con)
+    assert gate(s, "conflict").outcome == "hold" and not s.main_list
+    assert crit(s, "trading", "actionability").low == 0 and "sources disagree" in crit(s, "trading", "actionability").reason
+    claim(con, "yes", "seeking_offtake", level="news_article", published_date="2026-02-01")
+    s = score(con)
+    assert gate(s, "conflict") is None and "there is none" in crit(s, "trading", "actionability").reason
+
+
+def test_two_figures_for_one_event_are_a_conflict(con):
+    opp(con, businesses=["xcelsior"])
+    claim(con, "a", "grant_received", date_start="2026-06-01", value_num=5e6, value_currency="PLN")
+    claim(con, "b", "grant_received", date_start="2026-06-01", value_num=9e6, value_currency="PLN")
+    assert gate(score(con), "conflict", "xcelsior")
+    claim(con, "b", "grant_received", date_start="2026-06-01", value_num=5.1e6, value_currency="PLN")
+    assert not gate(score(con), "conflict", "xcelsior")
+
+
+# ---------------------------------------------------------------- gates
+def test_identity_and_a_read_document_are_needed_for_the_main_list(con):
+    claim(con, "a", level="search_summary")
+    opp(con, inputs={"commodity": ("chrome", "a")})
+    s = score(con)
+    assert not s.main_list and [g.outcome for g in biz(s, "trading").gates][:2] == ["pass", "hold"]
+    claim(con, "land", "country", value_normalised="PL", level="register_filing")
+    assert not score(con).main_list                           # a register entry about the address is not enough
+    claim(con, "a")
+    assert score(con).main_list
+    store.upsert_entity(con, id="new", legal_name="Newco Fikcja", identity_status="unverified")
+    claim(con, "n", entity="new")
+    opp(con, "o2", {"commodity": ("chrome", "n")}, entity="new")
+    s = score(con, "o2")
+    assert not s.main_list and s.low > 0 and "identity is not confirmed" in s.held_because[0]
+
+
+def test_insolvency_and_sanctions_stop(con):
+    claim(con, "a", level="register_filing")
+    opp(con, inputs={"commodity": ("chrome", "a")})
+    claim(con, "i", "insolvency_or_restructuring", level="register_filing")
+    s = score(con)
+    assert s.low == s.high == 0 and gate(s, "insolvency").outcome == "stop" and not s.main_list
+    for change in ({"assertion": "conditional"}, {"level": "search_summary"}, {"published_date": "2020-01-01"}):
+        claim(con, "i", "insolvency_or_restructuring", **{"level": "news_article", **change})
+        s = score(con)
+        assert gate(s, "insolvency").outcome == "hold" and s.low > 0 and not s.main_list
+    claim(con, "i", "insolvency_or_restructuring", assertion="ended")
+    assert gate(score(con), "insolvency").outcome == "pass"
+    assert "Not known" in gate(score(con), "sanctions").reason
+    opp(con, inputs={"commodity": ("chrome", "a"), "sanctions_finding": ("open", "a")})
+    assert score(con).low == 0 and gate(score(con), "sanctions").outcome == "stop"
+
+
+def strong(con, id="o1", **kw):
+    """Scores above every cap for trading."""
+    for r in ("a", "b", "c", "d", "e", "f"):
+        claim(con, r, level="register_filing")
+    opp(con, id, {"commodity": ("chrome", "a"), "trading_product": ("regular", "b"), "stated_need": ("yes", "c"), "position_usd_m": (3, "d"),
+                  "months_to_first_sale": (3, "e"), "structure": ("exclusive_marketing", "f"), "route": ("workable", "a"),
+                  "assay_seen": ("yes", "a"), **kw.pop("inputs", {})}, **kw)
+
+
+def test_a_trading_partner_caps_but_stays_visible(con):
+    strong(con)
+    free = score(con)
+    assert free.low > 80 and free.main_list
+    claim(con, "p", "existing_trading_partner", counterparty_name="Wogen Resources Ltd")
+    s = score(con)
+    assert s.low == s.high == 50 and s.main_list and "Wogen Resources Ltd" in gate(s, "trading_partner").reason
+    assert any("Wogen Resources Ltd" in f and "Check with colleagues" in f for f in s.flags)
+    claim(con, "p", "existing_trading_partner", counterparty_name="Glencore plc")
+    assert any("trader or competitor" in f for f in score(con).flags)
+    claim(con, "p", "existing_trading_partner", counterparty_name="Wogentron Fikcja")
+    assert not any("Wogentron" in f for f in score(con).flags)             # a similar name is not a match
+    claim(con, "p", "existing_trading_partner")
+    assert any("does not name the other side" in f for f in score(con).flags)
+    claim(con, "p", "existing_trading_partner", level="search_summary")
+    s = score(con)
+    assert s.low == 50 and s.high == free.high                             # weak evidence caps the low score only
+
+
+def test_a_buyers_own_sales_contract_does_not_cap_it(con):
+    strong(con, inputs={"role": ("buyer", "a")})
+    claim(con, "p", "offtake_signed", counterparty_name="Someone")
+    assert score(con).low > 80
+    strong(con, inputs={"role": ("producer", "a")})
+    assert score(con).low == 50
+
+
+def test_deal_breakers_from_the_criteria_memo(con):
+    strong(con, inputs={"captive_supply": ("yes", "a")})
+    assert score(con).low == 30 and gate(score(con), "T-X3").cap == 30
+    strong(con, inputs={"captive_supply": (True, "a")})
+    assert score(con).low == 30
+    claim(con, "mine")
+    opp(con, "coal", {"commodity": ("coal", "mine")}, ["xcelsior"])
+    assert gate(score(con, "coal"), "X-X4", "xcelsior").outcome == "stop"
+    opp(con, "heap", {"target_mineral": ("chromite", "mine"), "mineral_class": ("metal_slag", "mine")}, ["finetech"])
+    assert score(con, "heap").high == 0
+
+
+def test_finetech_needs_measured_data_and_rules_have_edges(con):
+    claim(con, "a", level="register_filing")
+    opp(con, inputs={"target_mineral": ("chromite", "a"), "feed_grade_pct": (20, "a")}, businesses=["finetech"])
+    assert gate(score(con), "F-0", "finetech").cap == 50
+    s = scoring.Scorer(con, store.get_opportunity(con, "o1"), CFG, TODAY)
+    f2 = RUB["businesses"]["finetech"]["criteria"]["risk"][0]
+    read = s._reader(f2["from"][0], 20)
+    assert [read(v)[0] for v in (9, 10, 106, 107, 250, 251)] == [0, 1, 1, 0.25, 0.25, 0]
+    x3 = RUB["businesses"]["xcelsior"]["criteria"]["deal_size"][0]
+    read = s._reader(x3["from"][0], 15)
+    assert [round(read(v)[0] * 15) for v in (0.9, 1, 1.9, 2, 8, 8.1, 15, 16, 25, 26)] == [0, 8, 8, 15, 15, 10, 10, 4, 4, 0]
+    assert read(9)[2] and read("4 million") is None
+
+
+# ---------------------------------------------------------------- final check
+def verdict(monkeypatch, **kw):
+    v = {"verdict": "downgrade", "problems": [{"code": "x", "text": "the case rests on one weak source", "claim_ids": [], "words": ""}],
+         "score_factor": 0.75, "hold": False, "up_to_date": True, "model": "m", "created_at": "2026-12-29T00:00:00", **kw}
+    monkeypatch.setattr(scoring, "_final_check", lambda *a: v)
+
+
+def test_the_final_check_can_only_lower(con, monkeypatch):
+    strong(con)
+    free = score(con)
+    assert gate(free, "final_check") is None
+    verdict(monkeypatch)
+    s = score(con)
+    assert s.low == pytest.approx(free.low * 0.75, abs=0.1) and "one weak source" in gate(s, "final_check").reason
+    verdict(monkeypatch, score_factor=1.6, verdict="confirm")
+    assert score(con).low == free.low
+    verdict(monkeypatch, up_to_date=False, hold=True)
+    s = score(con)
+    assert s.low == free.low and s.main_list and "no effect" in gate(s, "final_check").reason
+    verdict(monkeypatch, verdict="flag", hold=True, score_factor=0.5)
+    assert not score(con).main_list
+
+
+# ---------------------------------------------------------------- weights, ranking, flags
+def test_slider_weights_do_not_touch_the_config(con):
+    strong(con)
+    before = copy.deepcopy(CFG["rubric"])
+    s = score(con, weights={"commodity_fit": 80, "deal_size": 0})
+    assert crit(s, "trading", "deal_size").weight == 0 and crit(s, "trading", "commodity_fit").weight == pytest.approx(80 / 145 * 100, abs=0.01)
+    assert sum(c.weight for c in biz(s, "trading").criteria) == pytest.approx(100, abs=0.05)
+    assert CFG["rubric"] == before
+    for bad in ({"colour": 5}, {"deal_size": -1}, {"deal_size": float("nan")}, dict.fromkeys(RUB["criteria"], 0)):
+        with pytest.raises(ValueError):
+            scoring.rubric_weights(CFG, bad)
+
+
+def test_ranks_and_their_range_are_repeatable(con):
+    strong(con, "best")
+    claim(con, "weak1", level="news_article")
+    opp(con, "commodity-only", {"commodity": ("chrome", "weak1")})
+    opp(con, "size-only", {"position_usd_m": (3, "weak1"), "route": ("workable", "weak1")})
+    a, b = (scoring.score_opportunities(con, CFG, today=TODAY) for _ in range(2))
+    assert [s.to_dict() for s in a] == [s.to_dict() for s in b]
+    assert [s.rank for s in a] == [1, 2, 3] and a[0].opportunity_id == "best" and a[0].rank_low == a[0].rank_high == 1
+    assert all(s.rank_low <= s.rank <= s.rank_high for s in a) and a[2].rank_low == 2 and a[1].rank_high == 3
+    assert scoring.score_opportunity(con, "size-only", CFG, today=TODAY).rank == next(s.rank for s in a if s.opportunity_id == "size-only")
+
+
+def test_larvotto_pattern_needs_both_sides(con):
+    extra = {"offtake_status": ("free", "b"), "funding_need_usd_m": (3, "d"), "stage": ("restart", "e"), "security_available": ("senior", "f"),
+             "cofunding": ("awarded", "d"), "country": ("PL", "a")}
+    strong(con, businesses=["trading", "xcelsior"], inputs=extra)
+    s = score(con)
+    assert min(biz(s, "trading").low, biz(s, "xcelsior").low) >= 60 and any("Larvotto pattern" in f for f in s.flags)
+    strong(con)
+    assert not any("Larvotto" in f for f in score(con).flags)
+
+
+def test_only_listed_businesses_can_be_the_headline(con):
+    claim(con, "a", level="register_filing")
+    opp(con, inputs={"commodity": ("tin", "a")}, businesses=["trading"])
+    s = score(con)
+    assert biz(s, "xcelsior").low > biz(s, "trading").low and s.best_business == "trading"
+    assert biz(s, "xcelsior").band == RUB["not_proposed_label"]
+
+
+def test_rejected_leads_flag_similar_weak_ones_without_a_cut(con):
+    claim(con, "s1", level="search_summary")
+    claim(con, "s2", level="register_filing")
+    opp(con, "bad", {"commodity": ("chrome", "s1")})
+    opp(con, "like", {"commodity": ("chromite sand", "s1")})
+    opp(con, "other", {"target_mineral": ("cassiterite", "s2")}, ["finetech"])
+    before = score(con, "like").low
+    store.set_pipeline_status(con, "bad", "Rejected", reason="Evidence too thin")
+    s = score(con, "like")
+    assert s.low == before
+    flag = next(f for f in s.flags if "rejected" in f)
+    assert "Evidence too thin" in flag and "weak evidence" in flag and "chrome" in flag and "not changed" in flag
+    assert not any("rejected" in f for f in score(con, "other").flags)
+    assert not score(con, "bad").main_list and not any("Similar" in f for f in score(con, "bad").flags)
+
+
+def test_not_recommended_is_kept_off_the_main_list(con):
+    strong(con, not_recommended="No market")
+    s = score(con)
+    assert not s.main_list and "No market" in s.held_because[-1]
+
+
+# ---------------------------------------------------------------- why it fits
+def test_the_paragraph_names_its_evidence_and_the_reason_against(con):
+    claim(con, "uses", "buys_target_commodity", level="news_article", commodity="chrome", statement="Zorblax buys chromite sand.")
+    opp(con, inputs={"commodity": ("chromite sand", "uses")})
+    text = score(con).why_it_fits
+    assert text.startswith("Zorblax buys chromite sand (Source uses, published 2026-12-01; news article read).")
+    assert "https://acruxresources.co.za/acrux-trading/" in text
+    assert "No accepted source says that the company needs this." in text
+    assert "The strongest reason against: " in text and "—" not in text
+    claim(con, "uses", "buys_target_commodity", label="inferred", commodity="chrome", statement="Zorblax may use chromite.")
+    assert "our inference, not stated by the source" in score(con).why_it_fits
+    claim(con, "want", "seeking_feedstock", statement="Zorblax seeks a chromite supplier.")
+    assert "Zorblax seeks a chromite supplier (" in score(con).why_it_fits and "needs this" not in score(con).why_it_fits
+    claim(con, "p", "existing_trading_partner", counterparty_name="Glencore")
+    assert "strongest reason against: Existing trading partner: Glencore" in score(con).why_it_fits
+
+
+def test_the_paragraph_uses_accepted_claims_only(con):
+    claim(con, "a", status="review", statement="Secret claim.")
+    opp(con, inputs={"commodity": ("chrome", "a")}, evidence_refs=["a"])
+    assert "Secret" not in score(con).why_it_fits and "No accepted evidence" in score(con).why_it_fits
+    o = store.get_opportunity(con, "o1")
+    assert "Secret" not in why_it_fits(o, store.list_claims(con, status=None), CFG)
+    claim(con, "a", statement="Open claim.")
+    assert why_it_fits(o, store.list_claims(con), CFG).startswith("Open claim (")
+
+
+# ---------------------------------------------------------------- the command
+def test_the_leads_command(con, monkeypatch, capsys):
+    from cmm import db, pipeline
+
+    strong(con)
+    monkeypatch.setattr(db, "connect", lambda *a, **k: con)
+    assert pipeline.main(["leads"]) == 0
+    assert "Opportunity o1" in capsys.readouterr().out
+    assert pipeline.main(["leads", "--id", "o1", "--weight", "deal_size=30"]) == 0
+    out = capsys.readouterr().out
+    assert "strongest reason against" in out and "[pass] Identity confirmed" in out
+    assert pipeline.main(["leads", "--weight", "nonsense=3"]) == 2

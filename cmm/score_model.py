@@ -58,6 +58,8 @@ class OpportunityScore:
     rank_low: int = 0            # best and worst rank when weights move by 25%
     rank_high: int = 0
     rubric_version: str = ""
+    flags: list[str] = field(default_factory=list)       # neutral notes for a person; they never change the score
+    history: list[str] = field(default_factory=list)     # expired signals: shown, not scored
 
     def to_dict(self) -> dict:
         """Plain dict, ready for JSON."""

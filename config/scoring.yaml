@@ -1,0 +1,413 @@
+# How opportunities are scored. Read by cmm/scoring.py and cmm/fit.py.
+#
+# ALL WEIGHTS, POINTS, SHARES, CAPS, BANDS AND EXPIRY TIMES HERE ARE PROPOSALS. No public source gives them.
+# They need a director's view. The rules behind them, with sources: research/group_criteria.md (ids such as T1, X3)
+# and docs/PLAN.md section 1.
+#
+# How a score is built, for each business separately, 0 to 100:
+#   criterion points = weight x (share of the rule's points earned) x evidence factor
+#   low  = unknown counts as nothing.  high = unknown counts as full.  Leads rank by low.
+# If a criterion has several rules, they share its weight in proportion to their `points`.
+# The old `scoring:` block in config.yaml belongs to the old lead list and is not used here.
+
+rubric:
+  version: "2026-12-29.1"
+
+  criteria:                                # the seven weights; the dashboard sliders change a copy, never this file
+    commodity_fit: {label: "Commodity fit", weight: 20}
+    actionability: {label: "Actionability", weight: 20}
+    deal_size: {label: "Deal size fit", weight: 15}
+    strategic_edge: {label: "Strategic edge", weight: 15}
+    time_to_revenue: {label: "Time to revenue", weight: 10}
+    competitive_intensity: {label: "Competitive intensity", weight: 10}
+    risk: {label: "Risk", weight: 10}
+
+  evidence_factor: {register_filing: 1.0, full_document: 0.9, news_article: 0.7, search_summary: 0.25}
+  inferred_factor: 0.5                     # an inferred claim earns half
+  # A claim labelled "unverified" never earns more than a search summary, whatever its source.
+
+  bands:                                   # by the low score; first line that fits
+    - {min: 70, label: "Approach now"}
+    - {min: 50, label: "Get the missing facts"}
+    - {min: 0, label: "Watch"}
+  not_proposed_label: "Not proposed for this business"
+  larvotto_pattern_min: 60                 # finance and trade both at or above this
+
+  stability: {swing: 0.25, draws: 1000, seed: 20261228}
+  conflict_window_days: 180                # opposite reports further apart than this: the newer one stands
+  number_tolerance: 0.05                   # two figures for one event may differ by this much
+
+  # Months until a claim is history. Counted from the event's date, else the publication date.
+  # `undated`: hold = an event without a date earns nothing; accessed = a standing statement on a page, true when we read it.
+  expiry:
+    default: {months: 36, undated: accessed}
+    raising_capital: {months: 6, undated: hold}
+    funding_gap: {months: 12, undated: hold}
+    financing_need: {months: 12, undated: accessed}
+    seeking_offtake: {months: 12, undated: accessed}
+    seeking_feedstock: {months: 12, undated: accessed}
+    seeking_investor: {months: 12, undated: accessed}
+    tender_issued: {months: 12, undated: hold}
+    production_within_24m: {months: 24, undated: hold}
+    expansion_plan: {months: 24, undated: accessed}
+    grant_received: {months: 24, undated: hold}
+    development_bank_funding: {months: 24, undated: hold}
+    stage: {months: 24, undated: accessed}
+    current_supplier: {months: 24, undated: accessed}
+    purchase_volume: {months: 24, undated: accessed}
+    buys_target_commodity: {months: 24, undated: accessed}
+    commodity_purchased: {months: 24, undated: accessed}
+    feasibility_study_completed: {months: 36, undated: hold}
+    offtake_signed: {months: 36, undated: accessed}
+  # What a thing is does not go out of date. Claims cited for these inputs do not expire.
+  lasting_inputs: [commodity, target_mineral, sorting_material, mineral_class, particle_p80_um, top_size_mm, density_gap,
+                   feed_grade_pct, tonnage_t, country, role]
+  lasting_fields: [commodity, recovered_product, country, location, feedstock, ticker, exchange]
+
+  # Other names accepted for an input in opportunities.yaml.
+  input_aliases:
+    position_usd_m: [working_capital_usd_m, trade_position_usd_m]
+    funding_need_usd_m: [ticket_usd_m]
+    sorting_material: [material]
+
+  # ---------------------------------------------------------------- materials
+  # Every name we accept, by family. A name that is not here counts as not known, and is reported.
+  families:
+    chrome: [chrome, chrome ore, chromium, chromite, chromite sand, foundry chromite, chromite concentrate, chrome concentrate, chromite ore]
+    ferrochrome: [ferrochrome, high-carbon ferrochrome, low-carbon ferrochrome, ferrochromium]
+    ferrosilicon: [ferrosilicon]
+    ferroalloys: [ferroalloys, ferroalloy, ferro-alloys, ferromanganese, silicomanganese, ferrotitanium]
+    vanadium: [vanadium, ferrovanadium, vanadium pentoxide, vanadium oxide, vanadium products]
+    manganese: [manganese, manganese ore, manganese oxide]
+    antimony: [antimony, antimony metal, antimony trioxide, antimony oxide, antimony concentrate, antimonial lead, lead-antimony alloys]
+    magnesium: [magnesium, magnesium metal, magnesium alloys]
+    magnesite: [magnesite, magnesia, dolomite]
+    coal: [coal, coking coal, thermal coal, coke, metallurgical coal]
+    tungsten: [tungsten, wolfram, tungsten concentrate, ferrotungsten]
+    molybdenum: [molybdenum, ferromolybdenum, molybdenum concentrate]
+    niobium: [niobium, ferroniobium]
+    titanium: [titanium, ilmenite, rutile, titanium scrap]
+    tantalum: [tantalum, tantalite, coltan]
+    graphite: [graphite]
+    bismuth: [bismuth]
+    tin: [tin, cassiterite, solder, tin alloys]
+    mineral sands: [mineral sands, zircon]
+    black mass: [black mass, battery metals, battery scrap]
+    lithium: [lithium]
+    nickel: [nickel]
+    cobalt: [cobalt, recycled cobalt]
+    silicon: [silicon, silicon metal]
+    indium: [indium]
+    rare earths: [rare earths, rare earth oxides, ndpr]
+    industrial minerals: [industrial minerals, fluorspar]
+    gallium: [gallium]
+    germanium: [germanium]
+    scandium: [scandium]
+    iron ore: [iron ore, magnetite, hematite]
+    copper: [copper, copper scrap, copper cathode]
+    zinc: [zinc]
+    lead: [lead, refined lead, lead alloys]
+    aluminium: [aluminium, aluminum, bauxite]
+    gold: [gold]
+    silver: [silver]
+    platinum group metals: [platinum group metals, platinum, palladium, rhodium]
+    e-waste: [e-waste, weee, electronic scrap, catalysts]
+  # A claim about the broad family also speaks for the narrow ones, and the other way round.
+  broader: {ferroalloys: [ferrochrome, ferrosilicon, vanadium, molybdenum, niobium, tungsten], ferrosilicon: [silicon],
+            black mass: [lithium, nickel, cobalt]}
+
+  # `basis` is the sentence used in "why it fits". It must be supported by the source beside it.
+  commodity_tables:
+    trading:                               # T1
+      - points: 25
+        families: [chrome, manganese, vanadium, antimony, magnesium]
+        basis: "Acrux Trading names {name} on its own list of commodities"
+        source: "Acrux Trading website, https://acruxresources.co.za/acrux-trading/, read 28 December 2026"
+      - points: 18
+        families: [ferrochrome, ferrosilicon, ferroalloys, tungsten, titanium, molybdenum, niobium, tantalum, graphite, bismuth]
+        basis: "{Name} is among the products that Wogen, the group's trading partner, lists"
+        source: "Wogen website, https://www.wogen.com/metals-minerals/ferro-alloys/ and /critical-metals/, read 28 December 2026"
+      - points: 12
+        families: [coal]
+        basis: "Acrux Trading names {name} on its own list of commodities, but Wogen does not list it"
+        source: "Acrux Trading website, https://acruxresources.co.za/acrux-trading/, read 28 December 2026"
+    xcelsior:                              # X1
+      - points: 20
+        families: [antimony, tungsten, vanadium, chrome, ferrochrome, magnesium, tin, mineral sands, graphite]
+        basis: "{Name} is a material that Xcelsior has said it looks at, or has already financed"
+        source: "Acrux interview with Xcelsior, https://acruxresources.co.za/qa-xcelsior-aims-to-derisk-minor-metals-investment/, read 28 December 2026"
+      - points: 14
+        families: [lithium, manganese, nickel, titanium, molybdenum, niobium, silicon, ferrosilicon, bismuth, indium, rare earths, tantalum,
+                   industrial minerals, magnesite, black mass]
+        basis: "{Name} is, or contains, a material on Xcelsior's published list"
+        source: "Xcelsior website, https://xcelsiorcapital.com/, read 28 December 2026"
+      - points: 8
+        families: [gallium, germanium, scandium, cobalt]     # cobalt from recycling: name it as black mass (14)
+        basis: "{Name} is a material that Xcelsior has mentioned"
+        source: "Xcelsior website, https://xcelsiorcapital.com/, read 28 December 2026"
+
+  # ---------------------------------------------------------------- the market around each material
+  # From research/competitors.md section 8. All ratings are inferred there, so they earn 0.9 x 0.5 at most.
+  # crowding: 1 empty, 5 crowded. edge: none | weak | some | strong (our reading of the memo's "group edge" column).
+  market_rating: {evidence_level: full_document, inferred: true, source: "our rating in research/competitors.md, section 8"}
+  crowding_share: {1: 1.0, 2: 0.75, 3: 0.5, 4: 0.25, 5: 0.0}
+  edge_share: {none: 0.0, weak: 0.25, some: 0.5, strong: 1.0}
+  markets:
+    PL:
+      - {area: "chrome ore and foundry chromite", families: [chrome], crowding: 4, edge: some}
+      - {area: "manganese ore", families: [manganese], crowding: 2, edge: weak}
+      - {area: "bulk ferroalloys", families: [ferroalloys, ferrochrome, ferrosilicon], crowding: 5, edge: weak}
+      - {area: "coal", families: [coal], crowding: 5, edge: none}
+      - {area: "vanadium", families: [vanadium], crowding: 3, edge: some}
+      - {area: "antimony", families: [antimony], crowding: 2, edge: some}
+      - {area: "magnesium", families: [magnesium], crowding: 4, edge: weak}
+      - {area: "black mass and battery metals", families: [black mass, lithium, nickel, cobalt], crowding: 4, edge: some}
+      - {area: "e-waste and catalysts", families: [e-waste, platinum group metals], crowding: 5, edge: none}
+      - {area: "rare earths", families: [rare earths], crowding: 2, edge: weak}
+      - {area: "waste heaps and fines", businesses: [finetech, ast], crowding: 3, edge: some}
+
+  # ---------------------------------------------------------------- the rules, per business
+  # Sources of a rule: input = a curated input; claims = facts; signals = events and needs; months_to = time left to a claimed date;
+  # market = the table above. `trait: true` marks what a thing is; the other rules spend an event, and an event is spent once.
+  # bands: the first line whose `max` is not exceeded, or whose `below` is above the value; the last line catches the rest.
+  businesses:
+    trading:
+      label: "Acrux Trading"
+      purpose: "buys and places physical tonnes"
+      criteria:
+        commodity_fit:
+          - {id: T1, label: "Commodity", points: 25, trait: true, ask: "Which material is it?",
+             from: [{input: commodity, commodity_table: trading},
+                    {claims: [buys_target_commodity, commodity_purchased, purchase_volume, commodity, recovered_product], commodity_table: trading}]}
+        actionability:
+          - id: T2
+            label: "Regular flow"
+            points: 20
+            ask: "Is the output free to sell, or is this a regular buyer?"
+            from:
+              - {input: trading_product, choice: {regular: 20, one_off: 8}}
+              - {input: offtake_status, choice: {free: 20, part_free: 12, committed: 0}}
+              - {signals: {purchase_volume: 20, buys_target_commodity: 20, commodity_purchased: 20}}
+          - &need
+            id: N1
+            label: "Stated need"
+            points: 20
+            need: true
+            pool: true
+            ask: "Does the company itself say it needs this?"
+            from:
+              - {signals: {seeking_offtake: 20, tender_issued: 20, seeking_feedstock: 20}}
+              - {input: stated_need, choice: {"yes": 20, implied: 10, "no": 0}}
+        deal_size:
+          - {id: T4, label: "Position size, USD million", points: 15, trait: true, ask: "How many tonnes a year, at what price?",
+             from: [{input: position_usd_m, bands: &t4 [{below: 0.5, points: 5}, {max: 5, points: 15}, {max: 10, points: 10}, {max: 15, points: 5}, {points: 0}]},
+                    {input: funding_need_usd_m, bands: *t4}]}
+        strategic_edge:
+          - {id: T5, label: "Deal structure", points: 10, ask: "Would they accept exclusive marketing, or a profit share?",
+             from: [{input: structure, choice: {exclusive_marketing: 10, profit_share: 8, prepayment: 8, spot: 3}}]}
+          - {id: E1, label: "Group edge in this market", points: 10, trait: true, ask: "What can the group offer that the present suppliers cannot?",
+             from: [{market: edge}]}
+        time_to_revenue:
+          - id: T3
+            label: "Time to first sale"
+            points: 15
+            ask: "When could the first tonnes move?"
+            from:
+              - {input: months_to_first_sale, bands: &t3 [{max: 6, points: 15}, {max: 12, points: 10}, {max: 24, points: 5}, {points: 0}]}
+              - {claims: [stage], choice: {operating: 15}}
+              - {months_to: [production_within_24m], bands: *t3}
+        competitive_intensity: &crowding
+          - {id: C1, label: "Crowding", points: 5, trait: true, ask: "Who supplies or finances this today?", from: [{market: crowding}]}
+        risk:
+          - {id: T6, label: "Route", points: 10, trait: true, ask: "Is there a workable delivery route?",
+             from: [{input: route, choice: {workable: 10, unclear: 4}}]}
+          - {id: T7, label: "Product proof", points: 5, trait: true, ask: "Can we see an assay and a specification?",
+             from: [{input: assay_seen, choice: {"yes": 5, "no": 0}}, {claims: [specification], any_value: 5}]}
+
+    xcelsior:
+      label: "Xcelsior Capital"
+      purpose: "lends against security in return for sales rights"
+      criteria:
+        commodity_fit:
+          - {id: X1, label: "Commodity", points: 20, trait: true, ask: "Which material is it?",
+             from: [{input: commodity, commodity_table: xcelsior}, {claims: [commodity, recovered_product], commodity_table: xcelsior}]}
+        actionability:
+          - {id: X2, label: "Sales rights available", points: 20, ask: "Is the output free to sell?",
+             from: [{input: offtake_status, choice: {free: 20, part_free: 12, committed: 0}}]}
+          - id: N1
+            label: "Stated need"
+            points: 20
+            need: true
+            pool: true
+            ask: "Does the company itself say it needs money or a sales partner?"
+            from:
+              - {signals: {financing_need: 20, funding_gap: 20, raising_capital: 20, seeking_investor: 20, seeking_offtake: 20, expansion_plan: 10}}
+              - {input: stated_need, choice: {"yes": 20, implied: 10, "no": 0}}
+        deal_size:
+          - {id: X3, label: "Ticket, USD million", points: 15, trait: true, ask: "How much is needed to reach first sale?",
+             from: [{input: funding_need_usd_m,
+                     bands: [{below: 1, points: 0}, {below: 2, points: 8}, {max: 8, points: 15},
+                             {max: 15, points: 10, tag: "Ticket above USD 8 million: Wogen or a co-investor would be needed"},
+                             {max: 25, points: 4, tag: "Ticket above USD 15 million: a syndicate would be needed"}, {points: 0}]}]}
+        strategic_edge:
+          - {id: X6, label: "Security", points: 10, trait: true, ask: "Can a senior charge be given?",
+             from: [{input: security_available, choice: {senior: 10, junior: 3, none: 0}}]}
+          - {id: E1, label: "Group edge in this market", points: 10, trait: true, ask: "What can the group offer that other lenders cannot?",
+             from: [{market: edge}]}
+        time_to_revenue:
+          - id: X4
+            label: "Stage"
+            points: 15
+            trait: true
+            ask: "What stage is it at?"
+            from:
+              - {input: stage, choice: {restart: 15, construction: 15, expansion: 15, operating: 15, dfs: 12, pfs: 4, pfs_past_producer: 10, planned: 0, idea: 0, exploration: 0}}
+              - {claims: [stage], choice: {construction: 15, operating: 15, dfs: 12, pfs: 4, planned: 0, idea: 0, exploration: 0}}
+          - id: X5
+            label: "Time to first sale"
+            points: 10
+            ask: "When is the first sale?"
+            from:
+              - {input: months_to_first_sale, bands: &x5 [{max: 12, points: 10}, {max: 24, points: 8}, {max: 36, points: 3}, {points: 0}]}
+              - {months_to: [production_within_24m], bands: *x5}
+        competitive_intensity: *crowding
+        risk:
+          - id: X7
+            label: "Public or larger money alongside"
+            points: 5
+            ask: "Is there a grant, a public loan or an anchor investor?"
+            from:
+              - {input: cofunding, choice: {awarded: 5, applied: 2, none: 0}}
+              - {signals: {grant_received: 5, development_bank_funding: 5}}
+          - id: X8
+            label: "Geography"
+            points: 5
+            trait: true
+            ask: "Which country is it in?"
+            from: &x8
+              - input: country
+                tiers: &countries
+                  - {points: 5, values: [PL, AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PT, RO, SK, SI, ES, SE, GB, AU, CA, US]}
+                  - {points: 4, values: [ZA, NA, BW, ZW, MZ, ZM, RW, TR]}
+                  - {points: 2}
+              - {claims: [country], tiers: *countries}
+
+    finetech:
+      label: "FineTech Minerals"
+      purpose: "funds and runs plants that recover fine minerals, for a share of revenue"
+      criteria:
+        commodity_fit:
+          - {id: F1, label: "Target mineral", points: 25, trait: true, ask: "Which mineral is in the fines?",
+             from: [{input: target_mineral, choice: {chromite: 25, cassiterite: 15, ferrochrome fines: 15, hematite: 10, ilmenite: 8, rutile: 8,
+                     tantalite: 8, manganese oxide: 8, other dense oxide: 8, other: 0}}]}
+        actionability:
+          - {id: F6, label: "Host terms", points: 10, ask: "Would the owner share revenue, with slurry, water and power on site?",
+             from: [{input: host_terms, choice: {revenue_share_on_site: 10, dry_heap: 5, refused: 0}}]}
+          - &site_need
+            id: N1
+            label: "Stated need"
+            points: 10
+            need: true
+            pool: true
+            ask: "Does the owner say it wants a partner for this material?"
+            from: [{signals: {seeking_investor: 10, tender_issued: 10, financing_need: 10}},
+                   {input: stated_need, choice: {"yes": 10, implied: 5, "no": 0}}]
+        deal_size:
+          - {id: F5, label: "Volume, tonnes", points: 15, trait: true, pool: true, ask: "How many tonnes are there, and how many arise each year?",
+             from: [{input: tonnage_t, bands: [{below: 400000, points: 0}, {below: 800000, points: 8}, {points: 15}]},
+                    {input: arisings_tpa, bands: [{below: 80000, points: 0}, {below: 160000, points: 8}, {points: 15}]}]}
+        strategic_edge:
+          - {id: E1, label: "Group edge in this market", points: 10, trait: true, ask: "Has the process been shown to work on this mineral?", from: [{market: edge}]}
+        time_to_revenue:
+          - {id: F7, label: "Source of the material", points: 5, ask: "Is it fresh plant waste, or an old dam with permits?",
+             from: [{input: waste_source, choice: {current_arisings: 5, old_dam_with_permits: 3, old_dam_no_permits: 0}}]}
+        competitive_intensity: *crowding
+        risk:
+          - {id: F2, label: "Particle size, micrometres", points: 20, trait: true, ask: "What is the measured particle size?",
+             from: [{input: particle_p80_um, bands: [{below: 10, points: 0}, {max: 106, points: 20}, {max: 250, points: 5}, {points: 0}]}]}
+          - {id: F3, label: "Grade, % Cr2O3", points: 15, trait: true, ask: "What is the measured grade?",
+             from: [{input: feed_grade_pct, only_if: {target_mineral: [chromite]}, bands: [{below: 10, points: 0}, {below: 20, points: 4}, {below: 25, points: 10}, {points: 15}]}]}
+          - {id: F4, label: "Density gap, g/cm3", points: 10, trait: true, ask: "How much denser is the target mineral than the waste?",
+             from: [{input: density_gap, bands: [{below: 0.8, points: 0}, {below: 1.5, points: 4}, {points: 10}]}]}
+
+    ast:
+      label: "Acrux Sorting Technology"
+      purpose: "funds, builds and runs dry sorting plants"
+      criteria:
+        commodity_fit:
+          - {id: A1, label: "Material", points: 20, trait: true, ask: "Which rock or coal would be sorted?",
+             from: [{input: sorting_material, choice: {coal: 20, manganese: 18, chrome: 18, gold: 14, lithium: 14, magnesium: 14, magnesite: 14, fluorspar: 14,
+                     copper: 14, zinc: 14, lead: 14, magnetite: 14, other ore with contrast: 6, other: 0}}]}
+        actionability:
+          - {id: A6, label: "Host and contract", points: 10, ask: "Would a solvent owner pay a processing fee or share value?",
+             from: [{input: host_solvent, choice: {"yes": 10, "no": 0}}]}
+          - *site_need
+        deal_size:
+          - {id: A5, label: "Volume, tonnes", points: 10, trait: true, pool: true, ask: "How many tonnes could be sorted a year?",
+             from: [{input: arisings_tpa, bands: [{below: 250000, points: 0}, {below: 500000, points: 5}, {points: 10}]},
+                    {input: tonnage_t, bands: [{below: 1250000, points: 0}, {below: 2500000, points: 5}, {points: 10}]}]}
+        strategic_edge:
+          - {id: E1, label: "Group edge in this market", points: 10, trait: true, ask: "Why would the owner choose AST over a machine seller?", from: [{market: edge}]}
+        time_to_revenue:
+          - {id: A7, label: "Site status", points: 10, ask: "Is the site running, or when could it restart?",
+             from: [{input: site_status, choice: {operating: 10, dump_with_rights: 7, restart_within_12m: 5, closed: 0}}, {claims: [stage], choice: {operating: 10}}]}
+        competitive_intensity: *crowding
+        risk:
+          - {id: A2, label: "Share of mass at 10 to 100 mm, %", points: 20, trait: true, ask: "What share of the rock is 10 to 100 mm?",
+             from: [{input: mass_10_100mm_pct, bands: [{below: 30, points: 0}, {max: 50, points: 10}, {points: 20}]}]}
+          - {id: A3, label: "Measured contrast", points: 15, trait: true, ask: "Has a sorting test been done?",
+             from: [{input: sort_test, choice: {bulk_test: 15, assays_by_size: 8, none: 0}}]}
+          - {id: A4, label: "Value gain", points: 15, trait: true, ask: "How much does sorting raise the grade?",
+             from: [{input: value_gain, choice: {full: 15, half: 7, none: 0}}]}
+
+  # ---------------------------------------------------------------- gates
+  read_levels: [register_filing, full_document, news_article]      # a search summary is not a document that was read
+  not_about_the_deal: [country, location, ticker, exchange]        # reading these does not count as reading about the deal
+  insolvency_fields: [insolvency_or_restructuring]
+  partner_gate:
+    cap: 50                                # an existing trading partner; the lead stays visible
+    committed_cap: 25                      # G2: all output already sold to someone else
+    businesses: [trading, xcelsior]
+    fields: [existing_trading_partner, offtake_signed, recovered_product_offtake]
+    fields_for_buyers: [existing_trading_partner]      # selling its own output does not stop a company from buying
+  # Deal-breakers from group_criteria.md. They act only when the input has a value with evidence.
+  # A cap resting on inferred or unverified evidence limits the low score only.
+  input_gates:
+    - {key: G3, label: "Named owner", businesses: [trading, xcelsior, finetech, ast], input: owner_known, values: ["no"], cap: 40, reason: "Nobody is named as the owner of the material"}
+    - {key: G4, label: "Exploration only", businesses: [trading, finetech, ast], input: stage, values: [exploration, idea], cap: 20, reason: "The project is still at the exploration stage"}
+    - {key: G4x, label: "Exploration only", businesses: [xcelsior], input: stage, values: [exploration, idea], cap: 30, reason: "The project is still at the exploration stage: advisory work only"}
+    - {key: T-X1, label: "Bulk metals only", businesses: [trading], input: commodity, only_families: [copper, zinc, aluminium, iron ore], cap: 20, reason: "Only bulk copper, zinc, aluminium or iron ore, which the group's lists leave out"}
+    - {key: T-X2, label: "Export rule risk", businesses: [trading], input: sa_chrome_export, values: [needed_no_permit_plan], cap: 60, reason: "It needs South African chrome ore exports and has no permit plan. The export rule is proposed, not confirmed in force"}
+    - {key: T-X3, label: "Own mine supply", businesses: [trading], input: captive_supply, values: ["yes"], cap: 30, reason: "The buyer has its own mine supply of the same material"}
+    - {key: X-X1, label: "Sales rights refused", businesses: [xcelsior], input: offtake_refused, values: ["yes"], stop: true, reason: "The owner refuses any sales right"}
+    - {key: X-X2, label: "Security taken", businesses: [xcelsior], input: security_all_pledged, values: ["yes"], cap: 35, reason: "Another lender holds all the security"}
+    - {key: X-X3, label: "Crisis prices", businesses: [xcelsior], input: needs_crisis_prices, values: ["yes"], cap: 40, reason: "The case works only at crisis prices"}
+    - {key: X-X4, label: "Outside the finance scope", businesses: [xcelsior], input: commodity, only_families: [coal, iron ore, gold], stop: true, reason: "Coal, iron ore or gold alone is outside what Xcelsior finances"}
+    - {key: X-X5, label: "Cheap borrower", businesses: [xcelsior], input: state_owned_giant, values: ["yes"], cap: 30, reason: "A large state-owned company can borrow more cheaply"}
+    - {key: F-X1, label: "Unsuitable mineral", businesses: [finetech], input: mineral_class, values: [sulphide, soluble_salt, metal_slag, coal], stop: true, reason: "The process is for free fine oxide minerals, not sulphides, salts, coal or metal locked in slag"}
+    - {key: F-X2, label: "Technology only", businesses: [finetech], input: wants_licence_only, values: ["yes"], cap: 20, reason: "The host wants only the technology"}
+    - {key: F-X3, label: "Needs mineralogy", businesses: [finetech], input: chromium_as_total_only, values: ["yes"], cap: 40, reason: "Chromium is known only as total chromium, not as chromite"}
+    - {key: F-X4, label: "Hazardous waste", businesses: [finetech], input: hazardous_no_permit, values: ["yes"], cap: 30, reason: "The waste is hazardous and no permit route is known"}
+    - {key: A-X1, label: "Too fine to sort", businesses: [ast], input: material_form, values: [slurry, sludge, ash, fine_tailings], stop: true, reason: "Slurry, sludge, ash or fine tailings cannot be sorted piece by piece. Check FineTech"}
+    - {key: A-X3, label: "Machine only", businesses: [ast], input: wants_machine_only, values: ["yes"], cap: 25, reason: "The host wants to buy a machine only"}
+    - {key: A-X4, label: "Coal closure", businesses: [ast], input: thermal_coal_closing_5y, values: ["yes"], cap: 40, reason: "An EU thermal coal site that closes within five years"}
+  # "Cannot pass 50" without measured grade and size (group_criteria.md section 3). Limits the low score only.
+  finetech_unmeasured_cap: {cap: 50, inputs: [particle_p80_um, feed_grade_pct]}
+
+  # ---------------------------------------------------------------- names for the neutral partner note
+  # Compared as whole names, without the legal form. A match is a prompt to check, not a finding.
+  known_names:
+    group: [Wogen, Wogen Resources, Wogen Pacific, Wogen Resources Europe, Acrux, Acrux Trading, Acrux Resources, Xcelsior, Xcelsior Capital, XCLR Commodities]
+    competitor: [Mercuria, Mercuria Energy, Trafigura, Glencore, Traxys, Traxys Europe, Vitol, Gunvor, Hartree, IXM, Luma Trading, Stalmag, Alkor, Gemi, Cronimet,
+                 JAP Industries, Sibelco, Cremer Erzkontor, PMS, Tradium, Węglokoks, KGHM Metraco, Kinterra, Kinterra Capital, SungEel, POSCO]
+
+  # ---------------------------------------------------------------- learning from rejected leads
+  # Words in the user's reason for a rejection -> the weakness to look for in other leads. A flag only; no score changes.
+  rejection_reasons:
+    too_small: {label: "small deal size", words: [small, tiny, size, tonnage, ticket]}
+    partner: {label: "an existing trading partner", words: [partner, trader, offtake, committed]}
+    weak_evidence: {label: "weak evidence", words: [evidence, source, unverified, proof, thin]}
+    no_need: {label: "no stated need", words: [need, interest, demand]}
+    insolvency: {label: "insolvency", words: [insolvent, insolvency, bankrupt, bankruptcy, restructuring]}
+    crowded: {label: "a crowded market", words: [crowded, competitor, competitors, competition]}
+    too_slow: {label: "a long wait for revenue", words: [slow, late, early, timing, years]}
