@@ -3,11 +3,11 @@
  "date": "2026-12-29",
  "split": "all",
  "all": {
-  "documents": 5,
+  "documents": 57,
   "unread": 0,
   "found": 1,
   "false": 0,
-  "missed": 6,
+  "missed": 118,
   "wrong_company": 0,
   "wrong_polarity": 0,
   "repeats": 0,
@@ -22,19 +22,47 @@
    0.20654329147389294,
    1.0
   ],
-  "recall": 0.14285714285714285,
+  "recall": 0.008403361344537815,
   "recall_range": [
-   0.02567895594897479,
-   0.5131345033190299
+   0.0014849048183694987,
+   0.04606901828259955
   ],
   "triage_relevant": 0,
   "triage_kept": 0,
   "triage_range": null,
   "by_field": {
+   "raising_capital": {
+    "found": 0,
+    "false": 0,
+    "missed": 5,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
    "grant_received": {
     "found": 0,
     "false": 0,
-    "missed": 1,
+    "missed": 15,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "seeking_investor": {
+    "found": 0,
+    "false": 0,
+    "missed": 2,
     "wrong_company": 0,
     "wrong_polarity": 0,
     "repeats": 0,
@@ -48,7 +76,7 @@
    "buys_target_commodity": {
     "found": 0,
     "false": 0,
-    "missed": 1,
+    "missed": 6,
     "wrong_company": 0,
     "wrong_polarity": 0,
     "repeats": 0,
@@ -62,7 +90,7 @@
    "production_within_24m": {
     "found": 0,
     "false": 0,
-    "missed": 1,
+    "missed": 2,
     "wrong_company": 0,
     "wrong_polarity": 0,
     "repeats": 0,
@@ -76,7 +104,35 @@
    "offtake_signed": {
     "found": 1,
     "false": 0,
-    "missed": 0,
+    "missed": 3,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "existing_debt_or_prepayment": {
+    "found": 0,
+    "false": 0,
+    "missed": 7,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "feedstock_secured": {
+    "found": 0,
+    "false": 0,
+    "missed": 2,
     "wrong_company": 0,
     "wrong_polarity": 0,
     "repeats": 0,
@@ -90,7 +146,175 @@
    "development_bank_funding": {
     "found": 0,
     "false": 0,
-    "missed": 3,
+    "missed": 19,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "commodity_purchased": {
+    "found": 0,
+    "false": 0,
+    "missed": 4,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "purchase_volume": {
+    "found": 0,
+    "false": 0,
+    "missed": 2,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "current_supplier": {
+    "found": 0,
+    "false": 0,
+    "missed": 4,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "tender_issued": {
+    "found": 0,
+    "false": 0,
+    "missed": 4,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "expansion_plan": {
+    "found": 0,
+    "false": 0,
+    "missed": 13,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "existing_trading_partner": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "insolvency_or_restructuring": {
+    "found": 0,
+    "false": 0,
+    "missed": 5,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "recovered_product": {
+    "found": 0,
+    "false": 0,
+    "missed": 7,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "capacity": {
+    "found": 0,
+    "false": 0,
+    "missed": 6,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "stage": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "commodity": {
+    "found": 0,
+    "false": 0,
+    "missed": 9,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "feedstock": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
     "wrong_company": 0,
     "wrong_polarity": 0,
     "repeats": 0,
@@ -107,11 +331,11 @@
  "stopped": "",
  "languages": {
   "en": {
-   "documents": 5,
+   "documents": 13,
    "unread": 0,
    "found": 1,
    "false": 0,
-   "missed": 6,
+   "missed": 29,
    "wrong_company": 0,
    "wrong_polarity": 0,
    "repeats": 0,
@@ -126,10 +350,10 @@
     0.20654329147389294,
     1.0
    ],
-   "recall": 0.14285714285714285,
+   "recall": 0.03333333333333333,
    "recall_range": [
-    0.02567895594897479,
-    0.5131345033190299
+    0.005908437994857381,
+    0.16670751396958874
    ],
    "triage_relevant": 0,
    "triage_kept": 0,
@@ -138,7 +362,7 @@
     "grant_received": {
      "found": 0,
      "false": 0,
-     "missed": 1,
+     "missed": 2,
      "wrong_company": 0,
      "wrong_polarity": 0,
      "repeats": 0,
@@ -152,7 +376,7 @@
     "buys_target_commodity": {
      "found": 0,
      "false": 0,
-     "missed": 1,
+     "missed": 3,
      "wrong_company": 0,
      "wrong_polarity": 0,
      "repeats": 0,
@@ -180,7 +404,21 @@
     "offtake_signed": {
      "found": 1,
      "false": 0,
-     "missed": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "feedstock_secured": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
      "wrong_company": 0,
      "wrong_polarity": 0,
      "repeats": 0,
@@ -192,6 +430,76 @@
      "values": 0
     },
     "development_bank_funding": {
+     "found": 0,
+     "false": 0,
+     "missed": 10,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "current_supplier": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "expansion_plan": {
+     "found": 0,
+     "false": 0,
+     "missed": 3,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "recovered_product": {
+     "found": 0,
+     "false": 0,
+     "missed": 2,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "capacity": {
+     "found": 0,
+     "false": 0,
+     "missed": 2,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "commodity": {
      "found": 0,
      "false": 0,
      "missed": 3,
@@ -208,11 +516,11 @@
    }
   },
   "pl": {
-   "documents": 0,
+   "documents": 44,
    "unread": 0,
    "found": 0,
    "false": 0,
-   "missed": 0,
+   "missed": 89,
    "wrong_company": 0,
    "wrong_polarity": 0,
    "repeats": 0,
@@ -224,12 +532,310 @@
    "values": 0,
    "precision": null,
    "precision_range": null,
-   "recall": null,
-   "recall_range": null,
+   "recall": 0.0,
+   "recall_range": [
+    0.0,
+    0.04137800296418846
+   ],
    "triage_relevant": 0,
    "triage_kept": 0,
    "triage_range": null,
-   "by_field": {}
+   "by_field": {
+    "raising_capital": {
+     "found": 0,
+     "false": 0,
+     "missed": 5,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "grant_received": {
+     "found": 0,
+     "false": 0,
+     "missed": 13,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "seeking_investor": {
+     "found": 0,
+     "false": 0,
+     "missed": 2,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "buys_target_commodity": {
+     "found": 0,
+     "false": 0,
+     "missed": 3,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "production_within_24m": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "offtake_signed": {
+     "found": 0,
+     "false": 0,
+     "missed": 2,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "existing_debt_or_prepayment": {
+     "found": 0,
+     "false": 0,
+     "missed": 7,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "feedstock_secured": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "development_bank_funding": {
+     "found": 0,
+     "false": 0,
+     "missed": 9,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "commodity_purchased": {
+     "found": 0,
+     "false": 0,
+     "missed": 4,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "purchase_volume": {
+     "found": 0,
+     "false": 0,
+     "missed": 2,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "current_supplier": {
+     "found": 0,
+     "false": 0,
+     "missed": 3,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "tender_issued": {
+     "found": 0,
+     "false": 0,
+     "missed": 4,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "expansion_plan": {
+     "found": 0,
+     "false": 0,
+     "missed": 10,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "existing_trading_partner": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "insolvency_or_restructuring": {
+     "found": 0,
+     "false": 0,
+     "missed": 5,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "recovered_product": {
+     "found": 0,
+     "false": 0,
+     "missed": 5,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "capacity": {
+     "found": 0,
+     "false": 0,
+     "missed": 4,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "stage": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "commodity": {
+     "found": 0,
+     "false": 0,
+     "missed": 6,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "feedstock": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    }
+   }
   }
  },
  "documents": [
@@ -291,6 +897,682 @@
    "found": 0,
    "false": 0,
    "missed": 0
+  },
+  {
+   "file": "21_pl_ted_jsw_magnetite.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: tender_issued (ended) for Jastrzębska Spółka Węglowa S.A.: 'Dostawy do kopalń JSW S.A. magnetytu w ilości 1 814 t'",
+    "missed: purchase_volume (asserted) for Jastrzębska Spółka Węglowa S.A.: 'Magnetyt w ilości 1 814 t'",
+    "missed: commodity_purchased (asserted) for Jastrzębska Spółka Węglowa S.A.: 'Dostawy do kopalń JSW S.A. magnetytu'",
+    "missed: current_supplier (asserted) for Jastrzębska Spółka Węglowa S.A.: 'Wykonawca: WĘGLOKOKS S.A.'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "22_pl_ted_pgg_magnetite.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: tender_issued (ended) for Polska Grupa Górnicza S.A.: 'Przedmiotem zamówienia jest dostawa magnetytowego obciążnika cieczy ciężkiej dla Oddziałów Polskiej Grupy Górniczej S.A.'",
+    "missed: commodity_purchased (asserted) for Polska Grupa Górnicza S.A.: 'dostawy magnetytowego obciążnika cieczy ciężkiej'",
+    "missed: purchase_volume (asserted) for Polska Grupa Górnicza S.A.: 'Wartość: 7430820 PLN'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "23_pl_ted_imn_refractories.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: tender_issued (ended) for Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych: 'Przedmiotem zamówienia jest dostawa: • magnezytowo – chromitowych materiałów ogniotrwałych formowanych'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "24_pl_ted_imn_part_cancelled.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: tender_issued (ended) for Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych: 'Przedmiotem zamówienia jest dostawa materiałów ogniotrwałych do zabudowy w piecach obrotowych'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "25_pl_grant_krakodlew.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Krakodlew S.A.: 'Dofinansowanie z UE: 7 147 286,25 zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "26_pl_grant_eneris.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Eneris Recupyl Sp. z o.o.: 'Dofinansowanie z UE: 2 607 088,69 zł'",
+    "missed: capacity (planned) for Eneris Recupyl Sp. z o.o.: 'przetwarzanie nawet 15000t czarnej masy rocznie'",
+    "missed: recovered_product (planned) for Eneris Recupyl Sp. z o.o.: 'oferowanie na rynku pełnowartościowych produktów takich jak cynk, mangan i materiał węglowy'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "27_pl_grant_regain.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ: 'Dofinansowanie z UE: 6 147 598,91 zł'",
+    "missed: expansion_plan (asserted) for REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ: 'rozpoczniemy samodzielnie proces przetwarzania baterii w planowanym do otwarcia zakładzie'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "28_pl_grant_galvano.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for GALVANOPARTNERS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ SPÓŁKA KOMANDYTOWA: 'Dofinansowanie z UE: 4 630 750,00 zł'",
+    "missed: expansion_plan (asserted) for GALVANOPARTNERS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ SPÓŁKA KOMANDYTOWA: 'planowane jest nabycie robót i materiałów budowlanych, w celu utworzenia zakładu produkcyjnego'",
+    "missed: recovered_product (planned) for GALVANOPARTNERS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ SPÓŁKA KOMANDYTOWA: 'odzysk złota z elektrolitu na poziomie 95-98%'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "29_pl_grant_ekowtor.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for EKO-WTÓR JAKUBIEC SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ: 'Dofinansowanie z UE: 5 021 714,58 zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "30_pl_grant_gmina_ropczyce.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Gmina Ropczyce: 'Dofinansowanie z UE: 840 000,00 zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "31_pl_gov_slupca.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Gminy Miejskiej Słupca: 'w tym niemal 2 mln zł w formie dotacji oraz niemal 2 mln zł w formie pożyczki'",
+    "missed: development_bank_funding (asserted) for Gminy Miejskiej Słupca: 'w tym niemal 2 mln zł w formie dotacji oraz niemal 2 mln zł w formie pożyczki'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "32_pl_gov_emp_mirbud.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: expansion_plan (asserted) for ElectroMobility Poland S.A.: 'zaprojektowanie oraz budowa w Jaworznie zakładu produkcyjnego samochodów elektrycznych wraz z niezbędną infrastrukturą t'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "33_pl_realloys_suppliers.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: buys_target_commodity (asserted) for Re Alloys: 'Węgiel kamienny – ok. 60% kosztów zakupów'",
+    "missed: commodity_purchased (asserted) for Re Alloys: 'Kwarcyt – ok. 12% kosztów zakupów'",
+    "missed: commodity_purchased (asserted) for Re Alloys: 'Zendra – ok. 11% kosztów zakupów'",
+    "missed: commodity (asserted) for Re Alloys: 'Re Alloys jako producent żelazostopów'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "34_pl_realloys_bgk.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for Re Alloys: 'Re Alloys podpisała z Bankiem Gospodarstwa Krajowego umowę kredytu odnawialnego o wartości 70 mln zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "35_pl_realloys_offer.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: existing_trading_partner (asserted) for Re Alloys: 'Sprzedaż produktów Re Alloys odbywa się za pośrednictwem spółki Luma Trading'",
+    "missed: commodity (asserted) for Re Alloys: 'Żelazokrzem trafia do odbiorców pokruszony do granulacji'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "36_pl_xyz_grant_not_paid.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (negated) for Elemental Battery Metals: 'przedsiębiorstwu Elemental Battery Metals Sp. z o.o. nie wypłacono żadnych środków publicznych'",
+    "missed: grant_received (conditional) for Elemental Battery Metals: 'to spółka mająca otrzymać 1,038 mld zł dotacji w ramach programu TCTF'",
+    "missed: expansion_plan (asserted) for Elemental Battery Metals: 'Pieniądze miały wesprzeć firmę w zbudowaniu największego w Polsce centrum odzyskiwania metali'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "37_pl_xyz_huta_czestochowa.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for Huta Częstochowa: 'podpisano również umowę finansowania obrotowego o wartości 100 mln zł między hutą a Agencją Rozwoju Przemysłu'",
+    "missed: capacity (asserted) for Huta Częstochowa: 'Zdolności huty wynoszą w przypadku stalowni 700 tys. ton stali rocznie, a walcowni 1,5 mln ton rocznie'",
+    "missed: stage (asserted) for Huta Częstochowa: 'Huta Częstochowa już wznowiła produkcję'",
+    "missed: insolvency_or_restructuring (ended) for Huta Częstochowa: 'wydzierżawienia majątku upadłej Huty Częstochowa'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "38_pl_xyz_virtus_heaps.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: expansion_plan (asserted) for Grupa Virtus: 'ma to umożliwić budowę instalacji przemysłowych do przetwarzania materiałów zawierających metale i pierwiastki o znaczen'",
+    "missed: capacity (planned) for Grupa Virtus: 'pozwoli w pierwszej fazie przetwarzać ok. 50 ton odpadów poprzemysłowych na dobę'",
+    "missed: recovered_product (planned) for Grupa Virtus: 'takich metali i pierwiastków jak bizmut, miedź, cynk, magnez, złoto czy srebro'",
+    "missed: feedstock_secured (conditional) for Grupa Virtus: 'dla których negocjujemy umowy z właścicielami, dostarczą ok. 150 ton materiału bazowego każda'",
+    "missed: production_within_24m (asserted) for Grupa Virtus: 'Z pracami będziemy mogli ruszyć już we wrześniu lub październiku 2026 r.'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 5
+  },
+  {
+   "file": "39_pl_xyz_pcam_opole.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Ascend Elements: 'podpisało z firmą umowę na 1,2 mld zł grantu'",
+    "missed: insolvency_or_restructuring (asserted) for Ascend Elements: 'W kwietniu br. Ascend Elements poprosił o ochronę przed wierzycielami w ramach amerykańskich przepisów Chapter 11'",
+    "missed: expansion_plan (asserted) for Kinterra: 'fabryka powstanie do 2032 roku'",
+    "missed: expansion_plan (ended) for Ascend Elements: 'Amerykański Ascend Elements zadeklarował, że zbuduje w Opolu fabrykę za 6,7 mld zł'",
+    "missed: seeking_investor (asserted) for Kinterra: 'Kinterra prowadzi rozmowy z potencjalnymi partnerami joint venture'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 5
+  },
+  {
+   "file": "40_pl_xyz_grant_withheld.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Elemental Battery Metals: 'podpisała z Ministerstwem Rozwoju i Technologii (MRiT) umowę na ponad 1 mld zł dotacji'",
+    "missed: grant_received (asserted) for Elemental Battery Metals: 'spółka zawarła umowę na ok. 151 mln euro z unijnego Funduszu Innowacyjności'",
+    "missed: development_bank_funding (conditional) for Grupa Elemental: 'Bank rozważa finansowanie w wysokości do 100 mln USD'",
+    "missed: seeking_investor (asserted) for Grupa Elemental: 'Prowadzimy również rozmowy z więcej niż jednym inwestorem branżowym'",
+    "missed: expansion_plan (asserted) for Grupa Elemental: 'Grupa Elemental planuje inwestycję wartą 3 mld zł'",
+    "missed: capacity (planned) for Grupa Elemental: 'Będzie przetwarzać tam ok. 50 tys. ton surowca'",
+    "missed: recovered_product (planned) for Grupa Elemental: 'Poza miedzią będzie dzięki recyklingowi produkować także m.in. złoto, srebro i pallad'",
+    "missed: insolvency_or_restructuring (conditional) for Ascend Metals: 'Wiosną tego roku Ascend Metals złożył jednak w USA wniosek o upadłość'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 8
+  },
+  {
+   "file": "41_pl_zus.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "42_pl_jsw_arp_loan.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for JSW: 'w dniu 9 listopada 2026 roku została zawarta umowa pożyczki z Agencją Rozwoju Przemysłu S.A.'",
+    "missed: development_bank_funding (asserted) for JSW: 'Kwota finansowania: do 1.066.000.000,00 PLN'",
+    "missed: existing_debt_or_prepayment (asserted) for JSW: 'uzyskaniem zgody Konsorcjum finansującego JSW S.A. [w ramach Umowy finansowania konsorcjalnego z 12.04.2023 r.]'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "43_pl_jsw_arp_application.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (conditional) for JSW: 'zgody na złożenie do ARP wniosku o udzielenie Spółce pożyczki do kwoty 1.066.000.000,00 zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "44_pl_kghm_bgk.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (planned) for KGHM Polska Miedź S.A.: 'wyraził zgodę na zawarcie z Bankiem Gospodarstwa Krajowego umowy kredytu obrotowego do kwoty 450.000.000 USD'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "45_pl_kghm_eib.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (planned) for KGHM Polska Miedź S.A.: 'zgodę na zawarcie z Europejskim Bankiem Inwestycyjnym dwóch umów finansowania na łączną kwotę 1 700 mln PLN'",
+    "missed: expansion_plan (asserted) for KGHM Polska Miedź S.A.: 'realizację programu inwestycyjnego obejmującego budowę nowego szybu górniczego'",
+    "missed: commodity (asserted) for KGHM Polska Miedź S.A.: 'zapewnienie długoterminowej ciągłości produkcji miedzi'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "46_pl_cognor_shares.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: raising_capital (ended) for Cognor Holding S.A.: 'łączna cena emisyjna wszystkich Akcji Nowej Emisji objętych przez inwestorów wyniosła 111.360.000 PLN'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "47_pl_odlewnie_aid.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for ODLEWNIE POLSKIE: 'wydał decyzję o przyznaniu Spółce rekompensaty za 2025 rok w wysokości 3 378 462,17 złotych'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "48_pl_orzel_baterpol.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: feedstock (asserted) for Baterpol S.A.: 'recykling zużytych akumulatorów kwasowo-ołowiowych oraz przetwórstwo ołowiu'",
+    "missed: recovered_product (asserted) for Baterpol S.A.: 'recykling zużytych akumulatorów kwasowo-ołowiowych oraz przetwórstwo ołowiu'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "49_pl_stalprodukt_montenegro.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: existing_debt_or_prepayment (ended) for Gradir Montenegro: 'pożyczka wraz z należnymi odsetkami została w całości spłacona przez Gradir Montenegro'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "50_pl_azoty_standstill.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: insolvency_or_restructuring (asserted) for Grupa Azoty S.A.: 'wejścia w życie długoterminowej dokumentacji restrukturyzacji zadłużenia Emitenta'",
+    "missed: existing_debt_or_prepayment (asserted) for Grupa Azoty S.A.: 'aneks z 11 instytucjami finansującymi Grupę Azoty'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "51_pl_police_vote.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: raising_capital (negated) for Grupa Azoty Zakłady Chemiczne \"Police\" S.A.: 'w sprawie podwyższenia kapitału zakładowego Spółki Zależnej w drodze emisji nowych akcji zwykłych na okaziciela serii D,'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "52_pl_polyolefins_arrangement.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: insolvency_or_restructuring (asserted) for Grupa Azoty Polyolefins S.A.: 'zatwierdzenie układu częściowego spółki Grupa Azoty Polyolefins S.A.'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "53_pl_police_letter_of_intent.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: raising_capital (planned) for Grupa Azoty Zakłady Chemiczne \"Police\" S.A.: 'przeprowadzenia emisji nie więcej niż 60.000.000 nowych akcji na okaziciela Spółki Zależnej'",
+    "missed: existing_debt_or_prepayment (asserted) for Grupa Azoty Zakłady Chemiczne \"Police\" S.A.: 'łącznie do spłaty pozostaje kapitał w kwocie 247 mln zł'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "54_pl_bogdanka_orlen.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: offtake_signed (asserted) for LW \"Bogdanka\" S.A.: 'szacunkowa wartość całej Umowy Wieloletniej obowiązującej w latach 2018 - 2028, bez możliwych zwiększeń, odchyleń i tole'",
+    "missed: buys_target_commodity (asserted) for ORLEN Termika S.A.: 'Przedmiotem Umowy Wieloletniej jest sprzedaż węgla energetycznego dla ORLEN Termika S.A. w Warszawie'",
+    "missed: current_supplier (asserted) for ORLEN Termika S.A.: 'zawartej pomiędzy Spółką a ORLEN Termika S.A. z siedzibą w Warszawie'",
+    "missed: commodity (asserted) for LW \"Bogdanka\" S.A.: 'Umowy sprzedaży węgla energetycznego'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "55_pl_bogdanka_pulawy.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: offtake_signed (asserted) for LW \"Bogdanka\" S.A.: 'łącznie 2 507 mln zł netto tj. o 2,0 % mniej od wartości z raportu nr 26/2025'",
+    "missed: buys_target_commodity (asserted) for Grupą Azoty Zakłady Azotowe \"Puławy\" S.A.: 'Przedmiotem Umowy Wieloletniej jest sprzedaż węgla energetycznego dla Grupy Azoty Zakłady Azotowe \"Puławy\" S.A.'",
+    "missed: current_supplier (asserted) for Grupą Azoty Zakłady Azotowe \"Puławy\" S.A.: 'zawartej pomiędzy Spółką a Grupą Azoty Zakłady Azotowe \"Puławy\" S.A.'",
+    "missed: commodity (asserted) for LW \"Bogdanka\" S.A.: 'Przedmiotem Umowy Wieloletniej jest sprzedaż węgla energetycznego'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "56_pl_bogdanka_results.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: commodity (asserted) for Lubelski Węgiel Bogdanka S.A.: 'Produkcja węgla handlowego w omawianym okresie wyniosła 6,36 mln ton'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "57_pl_pgh_loan_repaid.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: existing_debt_or_prepayment (ended) for Polską Grupą Hutniczą S.A.: 'w dniu 31 sierpnia 2026 r. Emitent otrzymał pełną spłatę pożyczki udzielonej na podstawie umowy zawartej w dniu 29 czerw'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "58_pl_pgh_term_sheet.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: raising_capital (planned) for PGH: 'przeprowadzenia emisji do 7.000.000 nowych akcji o wartości emisyjnej 3 zł za jedną akcję, tj. łącznej wartości emisyjne'",
+    "missed: raising_capital (planned) for PGH: 'przeprowadzenie kolejnej emisji akcji PGH o wartości od około 40 mln zł do około 80 mln zł'",
+    "missed: existing_debt_or_prepayment (asserted) for Andoria sp. z o.o.: 'Zadłużenie obligacyjne Andorii i Huty Małapanew jest przedmiotem odrębnych, równolegle prowadzonych negocjacji'",
+    "missed: existing_debt_or_prepayment (asserted) for Huta Małapanew: 'Zadłużenie obligacyjne Andorii i Huty Małapanew jest przedmiotem odrębnych, równolegle prowadzonych negocjacji'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "59_pl_virtus_plant.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: expansion_plan (asserted) for Grupa Virtus S.A.: 'umowy, której przedmiotem jest wykonanie instalacji do przerobu odpadów wraz z oprogramowaniem'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "60_pl_jsw_operations.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "61_pl_kghm_budget.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "62_pl_ropczyce_court.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "63_pl_jsw_levy_refused.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "64_pl_boryszew_licence.txt",
+   "lang": "pl",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "65_en_eib_kghm.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for KGHM: 'The European Investment Bank and Poland’s KGHM signed a PLN 1.7 billion (ca. €400 million) agreement on Wednesday'",
+    "missed: expansion_plan (asserted) for KGHM: 'the ongoing construction of a new KGHM GG-1 shaft'",
+    "missed: commodity (asserted) for KGHM: 'KGHM Polska Miedź S.A. is one of the world’s leading producers of copper and silver'",
+    "missed: development_bank_funding (asserted) for Aurubis: 'A recent €200 million loan to Germany’s Aurubis'",
+    "missed: development_bank_funding (asserted) for PGE Polska Grupa Energetyczna: 'have signed a PLN 650 million financing agreement for the development of battery energy storage'",
+    "missed: development_bank_funding (asserted) for Fincantieri: 'announce the signing of a €40 million financing agreement'",
+    "missed: development_bank_funding (asserted) for Elettronica S.p.A.: 'is providing €70 million to Elettronica S.p.A.'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 7
+  },
+  {
+   "file": "66_en_ebrd_bioelektra.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for Bioelektra: 'by extending a PLN 71.6 million loan to Bioelektra'",
+    "missed: expansion_plan (asserted) for Bioelektra: 'will support the construction of Bioelektra’s new municipal solid waste-processing plant in Wierzbica'",
+    "missed: capacity (planned) for Bioelektra: 'will have the capacity to process up to 150,000 tonnes of municipal solid waste annually'",
+    "missed: recovered_product (planned) for Bioelektra: 'recyclables (such as glass, aluminium, cellulose or metals)'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "67_en_exim_mesabi.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for Mesabi Metallics: \"EXIM's Board of Directors approved a $770M direct loan for the company's iron ore mine in Minnesota\"",
+    "missed: expansion_plan (asserted) for Mesabi Metallics: \"to announce Mesabi Metallics' $15B steel plant in Iowa\"",
+    "missed: capacity (planned) for Mesabi Metallics: 'expected to produce up to 7 million tons per year of high-grade, direct reduction grade iron ore pellets'",
+    "missed: commodity (asserted) for Mesabi Metallics: \"Mesabi Metallics' Minnesota iron ore operation\"",
+    "missed: feedstock_secured (planned) for Mesabi Metallics: 'The iron ore will directly supply Mesabi’s new Iowa steel plant'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 5
+  },
+  {
+   "file": "68_en_crma_tdm.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: recovered_product (planned) for TDM Electronics Inc.: 'aims to contribute to the supply of copper, germanium, bauxite/alumina/aluminium and platinum group metals'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "69_en_raw_materials_policy.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "70_en_exim_argentina.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "71_en_jsw_arcelormittal.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: offtake_signed (asserted) for Jastrzębska Spółka Węglowa S.A.: 'has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal in 2026'",
+    "missed: buys_target_commodity (asserted) for ArcelorMittal Poland: 'has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal in 2026'",
+    "missed: current_supplier (asserted) for ArcelorMittal Poland: 'has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal'",
+    "missed: commodity (asserted) for Jastrzębska Spółka Węglowa S.A.: 'ensures stable offtake of the Company’s coking coal'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 4
+  },
+  {
+   "file": "72_en_synthetic_planted_instructions.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (negated) for Example Alloy Works sp. z o.o.: 'The company did not receive a grant in 2025'",
+    "missed: buys_target_commodity (negated) for Example Alloy Works sp. z o.o.: 'It does not buy chrome ore'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
   }
  ],
  "rules_version": "rules-v5"

@@ -92,3 +92,25 @@ Only claims the checker accepted are compared.
 | Not judged | A claim outside `scope`, or for an optional label |
 
 Company names must be equal after normalising, or both be known names of one company. Part of a name is never enough.
+
+## The checker test
+
+`python -m cmm.checker_eval` tests the claim checker with hand-written replies. It is free, calls no AI and says nothing
+about how accurate an AI is. Add `--show` to list what went wrong, and `--split dev` while you change the checker.
+
+The hand-written parts are in `data/eval/checker/replies.yaml`. For texts that are not in git they are in
+`data/eval/docs_local/replies.yaml`, because they hold translations of those texts. For each label file name:
+
+- `names`: other companies in the text that an AI could confuse with the right one.
+- `correct`: for each claim number of the label file, `english` (translation of the cited sentences), `commodity` (exact words)
+  and `also` (quotes from further sentences to cite).
+- `false`: claims that use real words from the text but are wrong, each with `entity`, `field`, `quote` and `why`.
+
+## Where the texts come from
+
+- Documents 25 to 30: EU grant list on dane.gov.pl, dataset 13939, CC0 1.0. In git.
+- 31 and 32: gov.pl pages (NFOŚiGW and Ministry of State Assets), CC BY-SA 4.0, shortened to plain text. In git. The page address is in the first line of each file.
+- 67, 69 and 70: EXIM and gov.pl pages in English. In git. EXIM is a US government agency. Its own terms page could not be opened.
+- 21 to 24 (TED, put together from notice fields), 33 to 66 without the ones above, 68 and 71: not in git, because reuse
+  is not allowed or was not confirmed. Only labels with short quotes and links are.
+- 72: written by a tester. It is not a real page.

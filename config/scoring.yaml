@@ -110,6 +110,8 @@ rubric:
     scandium: [scandium]
     iron ore: [iron ore, hematite]
     magnetite: [magnetite]                 # washing-grade magnetite is a small niche, not bulk iron ore
+    quartzite: [quartzite]
+    mill scale: [mill scale]
     chromium chemicals: [chromium chemicals, dichromate, sodium dichromate, chrome chemicals]      # on none of the group's lists
     copper: [copper, copper scrap, copper cathode]
     zinc: [zinc]

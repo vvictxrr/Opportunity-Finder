@@ -58,13 +58,14 @@ def test_validator_rejects_unsupported_signal_and_commodity():
         claim("commodity", [3], "odzysk litu", value_text="litu, niklu i kobaltu"),
         claim("commodity", [3], "odzysk litu", value_text="wolframu")])              # tungsten is not there
     out, notes = validate_payload(raw, DOC, lang="pl")
-    assert [c["status"] for c in out["claims"]] == ["accepted", "rejected", "rejected", "review", "rejected"]
-    assert "not named in the cited sentence" in out["claims"][3]["reasons"][0]       # nobody is named near sentence 3
+    assert [c["status"] for c in out["claims"]] == ["accepted", "rejected", "rejected", "accepted", "rejected"]
+    # Sentence 3 names no company. The last one named before it is taken, unless the reply lists another in between:
+    # tests/test_checker_eval.py.
     lead = out["leads"][0]
     assert lead["signals"]["grant_received"]["value"] and lead["signals"]["grant_received"]["amount"] == "150,692 mln euro"
     assert not lead["signals"]["seeking_offtake"]["value"] and not lead["signals"]["raising_capital"]["value"]
     assert out["claims"][3]["commodity"] == "lithium, nickel, cobalt"
-    assert lead["opportunity_types"] == [] and len(notes) >= 4
+    assert lead["opportunity_types"] == [] and len(notes) >= 3
 
 
 def test_validator_drops_company_not_in_document():

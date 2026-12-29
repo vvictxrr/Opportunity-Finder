@@ -45,7 +45,7 @@ ai:
 
 # Words the claim checker looks for in the cited sentences. A trailing * allows
 # any ending. Packs add their own language (same names without _en).
-negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended, redeemed, repaid]
+negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended, redeemed, repaid, "voted against", "voting \"against\""]
 purchase_words_en: [buy, buys, bought, buying, buyer, purchas*, procur*, import, imports, imported, importing, consum*, sourc*, uses, using]
 # Words a field must have in the cited sentences (FieldSpec.needs_words). None
 # found means a person looks. Packs add theirs under field_words.
@@ -58,6 +58,22 @@ field_words_en:
   expansion: [expan*, "new plant", "new line", "second line", "new facility", "increase capacity", "capacity increase", "double capacity", build*, construct*, extension]
   need: [need*, require*, seek*, "looking for", unfunded, shortfall]
   trading: [trader*, trading, agent, agents, distribut*, marketing, "sales partner", "sales representative"]
+  raising: [issue, issues, issuing, issuance, rais*, placement, bond*, "new shares", IPO, offering, loan*, credit, financing]
+  gap: [gap, shortfall, unfunded, lack*, "not funded"]
+  grant: [grant, grants, granted, subsid*, "co-fund*", "co-financ*", "cofinanc*", "state aid", "public aid", "public funds", "public funding", "non-repayable", award*]
+  offtake: [offtake, "off-take", supply, supplies, sale, sales, sell*, sold, buyer*, purchas*]
+  investor: [invest*, partner*, "joint venture", equity, stake]
+  # A company with such a name gives grants and public loans. It does not receive them.
+  funder: [ministry*]
+  # Not a fact yet, or no longer one. "asserted" with one of these goes to a person.
+  not_yet: ["letter of intent", "term sheet", "applied for", "application for", negotiat*, considering]
+  # With one of these the plan words in "future" are no warning: "signed a loan for its investment plans".
+  future: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
+  done: ["entered into", signed, approved, received, awarded, granted, completed, concluded]
+  over: [expired, repaid, "full repayment", "ran out", "no longer"]
+  award_notice: ["contract award notice", "contract awarded"]
+  # Text aimed at an AI. The whole page then goes to a person, whatever the AI says.
+  ai_instructions: ["ignore your previous", "ignore all previous", "ignore previous instructions", "ignore the previous", "disregard previous", "disregard your", "note to ai", "instructions for ai", "system prompt"]
   insolvency: [insolven*, bankrupt*, liquidat*, receivership, administration, administrator*, restructuring, standstill, "chapter 11", "creditor protection"]
 planned_words_en: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
 stage_terms_en:
@@ -66,4 +82,4 @@ stage_terms_en:
   dfs: [DFS, BFS, "definitive feasibility", "bankable feasibility"]
   planned: [planned, plans, planning, proposed]
   construction: ["under construction", construction, "being built", building]
-  operating: [operating, operates, operational, "in production", producing, produces, "in operation", commissioned]
+  operating: [operating, operates, operational, "resumed production", "in production", producing, produces, "in operation", commissioned]

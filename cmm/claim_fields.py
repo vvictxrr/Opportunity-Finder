@@ -8,7 +8,7 @@ Then bump nothing: the prompt and schema versions are hashes, so documents are
 read again automatically. That costs money, so add fields in one go."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,7 @@ class FieldSpec:
     lead_type: str = ""                     # opportunity type it implies: financing | offtake | supply | feedstock
     evidence: str = ""                      # for the AI: what counts, what does not, and which field to use instead
     needs_words: str = ""                   # a word list (field_words in ai.yaml and the packs); none found means review
+    states_now: bool = True                 # False: "asserted" can be about a plan, so plan words are no warning
     needs_counterparty: bool = False        # worthless without the other side's name, so review if it is missing
 
 
@@ -36,16 +37,19 @@ TARGETS = ("chrome", "manganese", "ferroalloys", "coal", "vanadium", "antimony",
 
 FIELD_SPECS = (
     FieldSpec("raising_capital", "Raising capital",
-              "Company is raising capital (share issue, bonds, loan, private placement)", lead_type="financing"),
-    FieldSpec("funding_gap", "Funding gap stated", "A funding gap or unfunded capex is stated", lead_type="financing"),
-    FieldSpec("grant_received", "Grant received", "A grant or public subsidy was awarded (give amount if stated)",
+              "Company is raising capital (share issue, bonds, loan, private placement)", lead_type="financing",
+              needs_words="raising"),
+    FieldSpec("funding_gap", "Funding gap stated", "A funding gap or unfunded capex is stated", lead_type="financing",
+              needs_words="gap"),
+    FieldSpec("grant_received", "Grant received", "A grant or public subsidy was awarded (give amount if stated)", needs_words="grant",
               evidence="Must not have to be repaid. A public loan is development_bank_funding."),
     FieldSpec("seeking_offtake", "Seeking offtake / trading partner",
               "Company is seeking offtake buyers or a trading/marketing partner", lead_type="offtake"),
     FieldSpec("seeking_feedstock", "Seeking feedstock",
               "Company is seeking feedstock (scrap, black mass, concentrate, waste)"),
     FieldSpec("seeking_investor", "Seeking investor / partner",
-              "Company is seeking a strategic investor or partner for equity", lead_type="financing"),
+              "Company is seeking a strategic investor or partner for equity", lead_type="financing",
+              needs_words="investor"),
     FieldSpec("buys_target_commodity", "Buys the JV's commodities",
               "Company buys chrome ore/chromite, manganese ore, ferroalloys, coal, vanadium, antimony or magnesium",
               needs_commodity=TARGETS, needs_purchase_word=True, lead_type="supply"),
@@ -55,7 +59,7 @@ FIELD_SPECS = (
     FieldSpec("feasibility_study_completed", "Feasibility study (PFS/DFS) completed",
               "A pre-feasibility (PFS) or definitive/bankable feasibility study (DFS/BFS) has been completed"),
     FieldSpec("offtake_signed", "Offtake already signed",
-              "An offtake agreement has already been signed (name the buyer in counterparty)",
+              "An offtake agreement has already been signed (name the buyer in counterparty)", needs_words="offtake",
               evidence="Not: a letter of intent, a preliminary agreement or a term sheet."),
     FieldSpec("existing_debt_or_prepayment", "Existing debt or prepayment",
               "The company already has debt, a prepayment, stream or royalty financing (name the lender in counterparty)"),
@@ -119,6 +123,10 @@ FIELD_SPECS = (
     FieldSpec("ticker", "Ticker", "Stock ticker as stated", signal=False, value="text"),
     FieldSpec("exchange", "Exchange", "Stock exchange as stated", signal=False, value="text"),
 )
+
+PLAN_FIELDS = ("funding_gap", "seeking_offtake", "seeking_feedstock", "seeking_investor", "production_within_24m", "tender_issued",
+               "expansion_plan", "financing_need", "specification", "stage", "country", "location", "ticker", "exchange")
+FIELD_SPECS = tuple(replace(f, states_now=f.name not in PLAN_FIELDS) for f in FIELD_SPECS)
 
 SPECS = {f.name: f for f in FIELD_SPECS}
 SIGNALS = {f.name: f.description for f in FIELD_SPECS if f.signal}

@@ -20,7 +20,7 @@ from functools import lru_cache
 from .claim_fields import SIGNALS, SPECS
 from .entities import is_generic, name_key, valid_krs, valid_nip
 from .prefilter import fold
-from .quantities import guess_lang, norm, parse_date, parse_quantities, phrase_in, quantity_for, same_number
+from .quantities import guess_lang, norm, parse_date, parse_quantities, phrase_in, quantity_for, same_number, take_out_dates
 from .textextract import sentence_spans
 
 OPPORTUNITY_TYPES = ["financing", "offtake", "supply", "feedstock", "peer"]
@@ -41,6 +41,7 @@ ASSERTIONS = ("asserted", "negated", "planned", "conditional", "ended", "reporte
 ENTITY_KINDS = ("company", "project", "site", "public_body", "other")
 DOCUMENT_FLAGS = ("contains_instructions", "too_garbled", "not_about_a_company")
 MAX_CITED_SENTENCES = 6
+MAX_LOOK_BACK = 12       # sentences between a claim and the company name it belongs to
 
 # English commodity name -> English words that support it in a source. Whole
 # words only. Country packs add the forms used in their own language.
@@ -65,6 +66,10 @@ COMMODITY_TERMS = {
     "tin": ["tin", "cassiterite"],
     "tantalum": ["tantalum", "tantalite", "coltan"],
     "scandium": ["scandium"],
+    "iron ore": ["iron ore"],
+    "magnetite": ["magnetite"],
+    "quartzite": ["quartzite"],
+    "mill scale": ["mill scale"],
     "copper": ["copper"],
     "silver": ["silver"],
     "gold": ["gold"],
@@ -237,8 +242,11 @@ def check_translation(original: str, english: str, cfg: dict | None = None, lang
     if not english.strip():
         return []
     lang = lang or guess_lang(original)
-    a, b = parse_quantities(original, lang), parse_quantities(english, "en")
+    (a, dates_a), (b, dates_b) = take_out_dates(original), take_out_dates(english)
+    a, b = parse_quantities(a, lang), parse_quantities(b, "en")
     out = []
+    if dates_a != dates_b:
+        out.append("translation has other dates than the original")
     if any(not any(same_number(x, y) for y in a) for x in b):
         out.append("translation has a number or currency that is not in the original")
     if any(not any(same_number(x, y) for y in b) for x in a):
@@ -246,6 +254,39 @@ def check_translation(original: str, english: str, cfg: dict | None = None, lang
     if negation_flag(original, cfg) != negation_flag(english, cfg):
         out.append("negation differs between original and translation")
     return out
+
+
+def _same_name(a: str, b: str) -> bool:
+    """One name is the other, or a part of it ("JSW", "JSW S.A.")."""
+    return name_key(a) == name_key(b) or phrase_in(a, b) or phrase_in(b, a)
+
+
+def subject_problem(name: str, others: list[str], ids: list[int], source: Source) -> str:
+    """'' if the text makes clear that the cited sentences are about `name`:
+    named there, or the last company named before them. `others` are the other
+    companies the reply lists, without the counterparty."""
+    cited = [source.sentence(i) for i in ids]
+    if any(phrase_in(name, s) for s in cited):
+        return ""
+    other_in = lambda s: next((o for o in others if phrase_in(o, s)), "")          # noqa: E731
+    close = next(filter(None, map(other_in, cited)), "")
+    if close:
+        return f"the cited sentence names '{close}', not this company"
+    for i in range(ids[0] - 1, max(0, ids[0] - 1 - MAX_LOOK_BACK), -1):
+        s = source.sentence(i)
+        if phrase_in(name, s):
+            if i < ids[0] - 1 and other_in(s):
+                return f"'{other_in(s)}' is named next to this company, so the subject is not clear"
+            return ""
+        if other_in(s):
+            return f"'{other_in(s)}' is named closer to the cited sentence than this company"
+    return "company is not named in the cited sentence or shortly before it"
+
+
+def _delivered_to(name: str, text: str) -> bool:
+    """"sale of coal to X", "dostawy do kopalń X": X is the buyer."""
+    t, n = norm(text), re.escape(norm(name))
+    return bool(re.search(rf"(?:sprzedaż\w*|dostaw\w*|sale|sales|supply|deliver\w*)\b[^.;]{{0,80}}?\b(?:dla|do|to|with)\s(?:\S+\s){{0,2}}{n}", t))
 
 
 def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: dict | None = None) -> dict:
@@ -305,8 +346,15 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
     if is_generic(name):
         return done("rejected", reject + [f"'{name}' does not identify a company"])
     nearby = sentences + [source.sentence(i - 1) for i in ids if i > 1]
-    if not any(phrase_in(name, s) for s in nearby):
-        review.append("company is not named in the cited sentence or the one before it")
+    partner = str((entities.get(get("counterparty_ref")) or {}).get("name_as_written") or "")
+    others = [n for n in (str(e.get("name_as_written") or "").strip() for e in entities.values())
+              if n and not is_generic(n) and not _same_name(n, name) and not (partner and _same_name(n, partner))]
+    problem = subject_problem(name, others, ids, source)
+    if problem:
+        review.append(problem)
+    if fieldname in ("grant_received", "development_bank_funding") \
+            and has_word(name, field_words("public_lender", cfg) + field_words("funder", cfg)):
+        review.append("this name is that of a public funder, not of a recipient")
 
     # 3. Values, word for word in the cited sentences.
     for key, what in (("value_text", "value"), ("date_text", "date"), ("commodity_text", "commodity")):
@@ -351,9 +399,12 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
         elif out["commodity"] and "*" not in spec.needs_commodity \
                 and not set(out["commodity"].split(", ")) & set(spec.needs_commodity):
             review.append("not one of the target commodities")
-    if spec.needs_purchase_word and not has_word(out["quote_original"], cfg.get("purchase_words") or []):
+    if spec.needs_purchase_word and not has_word(out["quote_original"], cfg.get("purchase_words") or []) \
+            and not _delivered_to(name, out["quote_original"]):
         review.append("no word for buying or using in the cited sentences")
-    if spec.needs_words and not has_word(out["quote_original"], field_words(spec.needs_words, cfg)):
+    # The company's own name proves nothing: "Grant Thornton" is no grant.
+    without_name = re.sub(re.escape(norm(name)), " ", norm(out["quote_original"]))
+    if spec.needs_words and not has_word(without_name, field_words(spec.needs_words, cfg)):
         review.append(f"no word for '{spec.label.lower()}' in the cited sentences")
 
     if out["date_text"] and not reject:
@@ -387,6 +438,15 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
     # 4. Negation. Only 'asserted' can score, so only 'asserted' needs the check.
     if assertion == "asserted" and any(negation_flag(s, cfg) for s in sentences):
         review.append("negative word in the cited sentences")
+    if assertion == "asserted" and fieldname == "tender_issued" and has_word(source.text, field_words("award_notice", cfg)):
+        review.append("the document is an award notice, so the tender is over")
+    # A plan, or something that is over, told as a fact.
+    if assertion == "asserted" and spec.states_now:
+        if any(has_word(s, field_words("not_yet", cfg)) or (has_word(s, field_words("future", cfg)) and not has_word(s, field_words("done", cfg)))
+               for s in sentences):
+            review.append("the cited sentences speak of a plan, a condition or talks")
+        if any(has_word(s, field_words("over", cfg)) for s in sentences):
+            review.append("the cited sentences speak of something that has ended")
 
     # 5. Translation. The original stays the evidence either way.
     english = get("english")
@@ -435,6 +495,8 @@ def validate_payload(payload: dict, doc_text: str, cfg: dict | None = None, *, l
     entities = clean_entities(payload.get("entities"), source)
     flags = [f for f in (str(x).lower() for x in payload.get("document_flags") or []) if f in DOCUMENT_FLAGS]
     claims = [validate_claim(c, entities, source, cfg) for c in payload.get("claims") or [] if isinstance(c, dict)]
+    if "contains_instructions" not in flags and has_word(doc_text, field_words("ai_instructions", cfg)):
+        flags.append("contains_instructions")                  # found by code; the AI may have been taken in
     if "contains_instructions" in flags:
         for c in claims:
             if c["status"] == "accepted":

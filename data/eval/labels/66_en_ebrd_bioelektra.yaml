@@ -69,3 +69,10 @@ claims:
   quote: will support the construction of Bioelektra’s new municipal solid waste-processing plant
   value_text: construction
   optional: true
+- entity: Bioelektra
+  field: existing_debt_or_prepayment
+  status: asserted
+  quote: provided through a syndicated financing facility with mBank and Bank Ochrony Srodowiska
+  counterparty: mBank
+  optional: true
+  note: Added on the second reading.

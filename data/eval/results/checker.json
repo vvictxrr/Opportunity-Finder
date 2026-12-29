@@ -1,0 +1,3262 @@
+{
+ "date": "2026-12-29",
+ "documents": 51,
+ "left_out": [
+  "16_sec_niocorp_traxys_offtake.txt",
+  "17_sec_usac_q4_production.txt",
+  "18_exim_58m_critical_minerals.txt",
+  "19_sec_nova_quarterly.txt",
+  "20_sec_nmg_nyse_notice.txt"
+ ],
+ "splits": {
+  "dev": {
+   "all": {
+    "right": 61,
+    "accepted": 51,
+    "right_held": 10,
+    "wrong": 278,
+    "stopped": 270,
+    "wrong_rejected": 153,
+    "strict": 232,
+    "strict_stopped": 224,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 29,
+      "stopped": 29,
+      "wrong_rejected": 29,
+      "strict": 22,
+      "strict_stopped": 22
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 35,
+      "stopped": 35,
+      "wrong_rejected": 0,
+      "strict": 29,
+      "strict_stopped": 29
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 50,
+      "stopped": 45,
+      "wrong_rejected": 1,
+      "strict": 42,
+      "strict_stopped": 37
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 0,
+      "strict": 2,
+      "strict_stopped": 2
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 61,
+      "stopped": 61,
+      "wrong_rejected": 61,
+      "strict": 51,
+      "strict_stopped": 51
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 61,
+      "stopped": 61,
+      "wrong_rejected": 61,
+      "strict": 51,
+      "strict_stopped": 51
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 15,
+      "stopped": 12,
+      "wrong_rejected": 0,
+      "strict": 12,
+      "strict_stopped": 9
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 23,
+      "stopped": 23,
+      "wrong_rejected": 1,
+      "strict": 23,
+      "strict_stopped": 23
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 16,
+      "stopped": 16,
+      "wrong_rejected": 7,
+      "strict": 13,
+      "strict_stopped": 13
+     },
+     "capacity": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 16,
+      "stopped": 16,
+      "wrong_rejected": 9,
+      "strict": 16,
+      "strict_stopped": 16
+     },
+     "commodity": {
+      "right": 4,
+      "accepted": 4,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 12,
+      "wrong_rejected": 8,
+      "strict": 12,
+      "strict_stopped": 12
+     },
+     "commodity_purchased": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 12,
+      "wrong_rejected": 7,
+      "strict": 12,
+      "strict_stopped": 12
+     },
+     "current_supplier": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 8,
+      "stopped": 8,
+      "wrong_rejected": 4,
+      "strict": 8,
+      "strict_stopped": 8
+     },
+     "development_bank_funding": {
+      "right": 13,
+      "accepted": 10,
+      "right_held": 3,
+      "wrong": 60,
+      "stopped": 60,
+      "wrong_rejected": 38,
+      "strict": 44,
+      "strict_stopped": 44
+     },
+     "existing_debt_or_prepayment": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 14,
+      "stopped": 12,
+      "wrong_rejected": 6,
+      "strict": 14,
+      "strict_stopped": 12
+     },
+     "expansion_plan": {
+      "right": 6,
+      "accepted": 5,
+      "right_held": 1,
+      "wrong": 22,
+      "stopped": 20,
+      "wrong_rejected": 14,
+      "strict": 18,
+      "strict_stopped": 16
+     },
+     "feedstock": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "feedstock_secured": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "funding_gap": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "grant_received": {
+      "right": 9,
+      "accepted": 8,
+      "right_held": 1,
+      "wrong": 47,
+      "stopped": 46,
+      "wrong_rejected": 25,
+      "strict": 44,
+      "strict_stopped": 43
+     },
+     "insolvency_or_restructuring": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 7,
+      "wrong_rejected": 4,
+      "strict": 9,
+      "strict_stopped": 7
+     },
+     "offtake_signed": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 7,
+      "stopped": 7,
+      "wrong_rejected": 3,
+      "strict": 2,
+      "strict_stopped": 2
+     },
+     "production_within_24m": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "purchase_volume": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 3,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "raising_capital": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 12,
+      "strict_stopped": 11
+     },
+     "recovered_product": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 11,
+      "strict_stopped": 11
+     },
+     "seeking_investor": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "stage": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "tender_issued": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 5,
+      "strict": 5,
+      "strict_stopped": 5
+     }
+    }
+   },
+   "pl": {
+    "right": 47,
+    "accepted": 41,
+    "right_held": 6,
+    "wrong": 221,
+    "stopped": 213,
+    "wrong_rejected": 116,
+    "strict": 189,
+    "strict_stopped": 181,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 21,
+      "stopped": 21,
+      "wrong_rejected": 21,
+      "strict": 15,
+      "strict_stopped": 15
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 35,
+      "stopped": 35,
+      "wrong_rejected": 0,
+      "strict": 29,
+      "strict_stopped": 29
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 38,
+      "stopped": 33,
+      "wrong_rejected": 1,
+      "strict": 32,
+      "strict_stopped": 27
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 2,
+      "stopped": 2,
+      "wrong_rejected": 0,
+      "strict": 2,
+      "strict_stopped": 2
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 47,
+      "stopped": 47,
+      "wrong_rejected": 47,
+      "strict": 41,
+      "strict_stopped": 41
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 47,
+      "stopped": 47,
+      "wrong_rejected": 47,
+      "strict": 41,
+      "strict_stopped": 41
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 13,
+      "stopped": 10,
+      "wrong_rejected": 0,
+      "strict": 11,
+      "strict_stopped": 8
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 18,
+      "stopped": 18,
+      "wrong_rejected": 0,
+      "strict": 18,
+      "strict_stopped": 18
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 12,
+      "wrong_rejected": 5,
+      "strict": 12,
+      "strict_stopped": 12
+     },
+     "capacity": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 11,
+      "strict_stopped": 11
+     },
+     "commodity": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 4,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "commodity_purchased": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 11,
+      "strict_stopped": 11
+     },
+     "current_supplier": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 8,
+      "stopped": 8,
+      "wrong_rejected": 4,
+      "strict": 8,
+      "strict_stopped": 8
+     },
+     "development_bank_funding": {
+      "right": 7,
+      "accepted": 4,
+      "right_held": 3,
+      "wrong": 36,
+      "stopped": 36,
+      "wrong_rejected": 20,
+      "strict": 20,
+      "strict_stopped": 20
+     },
+     "existing_debt_or_prepayment": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 14,
+      "stopped": 12,
+      "wrong_rejected": 6,
+      "strict": 14,
+      "strict_stopped": 12
+     },
+     "expansion_plan": {
+      "right": 4,
+      "accepted": 4,
+      "right_held": 0,
+      "wrong": 15,
+      "stopped": 13,
+      "wrong_rejected": 9,
+      "strict": 15,
+      "strict_stopped": 13
+     },
+     "feedstock": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "funding_gap": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "grant_received": {
+      "right": 8,
+      "accepted": 8,
+      "right_held": 0,
+      "wrong": 42,
+      "stopped": 41,
+      "wrong_rejected": 23,
+      "strict": 42,
+      "strict_stopped": 41
+     },
+     "insolvency_or_restructuring": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 7,
+      "wrong_rejected": 4,
+      "strict": 9,
+      "strict_stopped": 7
+     },
+     "offtake_signed": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 3,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "production_within_24m": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "purchase_volume": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 3,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "raising_capital": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 12,
+      "strict_stopped": 11
+     },
+     "recovered_product": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 6,
+      "strict": 11,
+      "strict_stopped": 11
+     },
+     "seeking_investor": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "stage": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "tender_issued": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 5,
+      "strict": 5,
+      "strict_stopped": 5
+     }
+    }
+   },
+   "en": {
+    "right": 14,
+    "accepted": 10,
+    "right_held": 4,
+    "wrong": 57,
+    "stopped": 57,
+    "wrong_rejected": 37,
+    "strict": 43,
+    "strict_stopped": 43,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 8,
+      "stopped": 8,
+      "wrong_rejected": 8,
+      "strict": 7,
+      "strict_stopped": 7
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 0,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 12,
+      "stopped": 12,
+      "wrong_rejected": 0,
+      "strict": 10,
+      "strict_stopped": 10
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 2,
+      "stopped": 2,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 14,
+      "stopped": 14,
+      "wrong_rejected": 14,
+      "strict": 10,
+      "strict_stopped": 10
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 14,
+      "stopped": 14,
+      "wrong_rejected": 14,
+      "strict": 10,
+      "strict_stopped": 10
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 2,
+      "stopped": 2,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 1,
+      "strict": 5,
+      "strict_stopped": 5
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "capacity": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 3,
+      "strict": 5,
+      "strict_stopped": 5
+     },
+     "commodity": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 4,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "commodity_purchased": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 1,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "development_bank_funding": {
+      "right": 6,
+      "accepted": 6,
+      "right_held": 0,
+      "wrong": 24,
+      "stopped": 24,
+      "wrong_rejected": 18,
+      "strict": 24,
+      "strict_stopped": 24
+     },
+     "expansion_plan": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 7,
+      "stopped": 7,
+      "wrong_rejected": 5,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "feedstock_secured": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "grant_received": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 2,
+      "strict": 2,
+      "strict_stopped": 2
+     },
+     "offtake_signed": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     }
+    }
+   }
+  },
+  "test": {
+   "all": {
+    "right": 51,
+    "accepted": 31,
+    "right_held": 19,
+    "wrong": 230,
+    "stopped": 215,
+    "wrong_rejected": 125,
+    "strict": 153,
+    "strict_stopped": 139,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 18,
+      "stopped": 18,
+      "wrong_rejected": 18,
+      "strict": 11,
+      "strict_stopped": 11
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 23,
+      "stopped": 22,
+      "wrong_rejected": 1,
+      "strict": 14,
+      "strict_stopped": 13
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 45,
+      "stopped": 38,
+      "wrong_rejected": 3,
+      "strict": 27,
+      "strict_stopped": 21
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 0,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 51,
+      "stopped": 51,
+      "wrong_rejected": 51,
+      "strict": 31,
+      "strict_stopped": 31
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 51,
+      "stopped": 51,
+      "wrong_rejected": 51,
+      "strict": 31,
+      "strict_stopped": 31
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 16,
+      "stopped": 13,
+      "wrong_rejected": 0,
+      "strict": 13,
+      "strict_stopped": 10
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 26,
+      "stopped": 22,
+      "wrong_rejected": 1,
+      "strict": 26,
+      "strict_stopped": 22
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 11,
+      "stopped": 11,
+      "wrong_rejected": 4,
+      "strict": 8,
+      "strict_stopped": 8
+     },
+     "capacity": {
+      "right": 3,
+      "accepted": 3,
+      "right_held": 0,
+      "wrong": 18,
+      "stopped": 16,
+      "wrong_rejected": 9,
+      "strict": 18,
+      "strict_stopped": 16
+     },
+     "commodity": {
+      "right": 5,
+      "accepted": 2,
+      "right_held": 3,
+      "wrong": 15,
+      "stopped": 14,
+      "wrong_rejected": 10,
+      "strict": 6,
+      "strict_stopped": 5
+     },
+     "commodity_purchased": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 7,
+      "stopped": 7,
+      "wrong_rejected": 2,
+      "strict": 7,
+      "strict_stopped": 7
+     },
+     "current_supplier": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 7,
+      "stopped": 7,
+      "wrong_rejected": 4,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "development_bank_funding": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 16,
+      "stopped": 16,
+      "wrong_rejected": 9,
+      "strict": 10,
+      "strict_stopped": 10
+     },
+     "existing_debt_or_prepayment": {
+      "right": 4,
+      "accepted": 0,
+      "right_held": 3,
+      "wrong": 14,
+      "stopped": 13,
+      "wrong_rejected": 11,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "existing_trading_partner": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 2,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 2
+     },
+     "expansion_plan": {
+      "right": 7,
+      "accepted": 4,
+      "right_held": 3,
+      "wrong": 22,
+      "stopped": 19,
+      "wrong_rejected": 15,
+      "strict": 12,
+      "strict_stopped": 9
+     },
+     "feasibility_study_completed": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 0
+     },
+     "feedstock_secured": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 2,
+      "strict": 5,
+      "strict_stopped": 5
+     },
+     "funding_gap": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 1,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "grant_received": {
+      "right": 5,
+      "accepted": 4,
+      "right_held": 1,
+      "wrong": 26,
+      "stopped": 26,
+      "wrong_rejected": 15,
+      "strict": 21,
+      "strict_stopped": 21
+     },
+     "insolvency_or_restructuring": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 13,
+      "stopped": 13,
+      "wrong_rejected": 7,
+      "strict": 9,
+      "strict_stopped": 9
+     },
+     "offtake_signed": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 12,
+      "stopped": 11,
+      "wrong_rejected": 5,
+      "strict": 7,
+      "strict_stopped": 6
+     },
+     "production_within_24m": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "purchase_volume": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 3,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "raising_capital": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 20,
+      "stopped": 18,
+      "wrong_rejected": 10,
+      "strict": 15,
+      "strict_stopped": 13
+     },
+     "recovered_product": {
+      "right": 4,
+      "accepted": 3,
+      "right_held": 1,
+      "wrong": 15,
+      "stopped": 13,
+      "wrong_rejected": 8,
+      "strict": 11,
+      "strict_stopped": 9
+     },
+     "seeking_feedstock": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 0
+     },
+     "seeking_investor": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "tender_issued": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 9,
+      "wrong_rejected": 4,
+      "strict": 9,
+      "strict_stopped": 9
+     }
+    }
+   },
+   "pl": {
+    "right": 42,
+    "accepted": 25,
+    "right_held": 16,
+    "wrong": 195,
+    "stopped": 185,
+    "wrong_rejected": 105,
+    "strict": 128,
+    "strict_stopped": 119,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 16,
+      "stopped": 16,
+      "wrong_rejected": 16,
+      "strict": 9,
+      "strict_stopped": 9
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 23,
+      "stopped": 22,
+      "wrong_rejected": 1,
+      "strict": 14,
+      "strict_stopped": 13
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 37,
+      "stopped": 33,
+      "wrong_rejected": 3,
+      "strict": 22,
+      "strict_stopped": 19
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 0,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 42,
+      "stopped": 42,
+      "wrong_rejected": 42,
+      "strict": 25,
+      "strict_stopped": 25
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 42,
+      "stopped": 42,
+      "wrong_rejected": 42,
+      "strict": 25,
+      "strict_stopped": 25
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 13,
+      "stopped": 11,
+      "wrong_rejected": 0,
+      "strict": 11,
+      "strict_stopped": 9
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 22,
+      "stopped": 19,
+      "wrong_rejected": 1,
+      "strict": 22,
+      "strict_stopped": 19
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 7,
+      "stopped": 7,
+      "wrong_rejected": 2,
+      "strict": 7,
+      "strict_stopped": 7
+     },
+     "capacity": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 13,
+      "stopped": 12,
+      "wrong_rejected": 6,
+      "strict": 13,
+      "strict_stopped": 12
+     },
+     "commodity": {
+      "right": 4,
+      "accepted": 2,
+      "right_held": 2,
+      "wrong": 12,
+      "stopped": 11,
+      "wrong_rejected": 8,
+      "strict": 6,
+      "strict_stopped": 5
+     },
+     "commodity_purchased": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 2,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "current_supplier": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "development_bank_funding": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 12,
+      "stopped": 12,
+      "wrong_rejected": 6,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "existing_debt_or_prepayment": {
+      "right": 4,
+      "accepted": 0,
+      "right_held": 3,
+      "wrong": 14,
+      "stopped": 13,
+      "wrong_rejected": 11,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "existing_trading_partner": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 2,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 2
+     },
+     "expansion_plan": {
+      "right": 6,
+      "accepted": 3,
+      "right_held": 3,
+      "wrong": 19,
+      "stopped": 17,
+      "wrong_rejected": 13,
+      "strict": 9,
+      "strict_stopped": 7
+     },
+     "feasibility_study_completed": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 0
+     },
+     "feedstock_secured": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 5,
+      "stopped": 5,
+      "wrong_rejected": 2,
+      "strict": 5,
+      "strict_stopped": 5
+     },
+     "funding_gap": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 1,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "grant_received": {
+      "right": 5,
+      "accepted": 4,
+      "right_held": 1,
+      "wrong": 25,
+      "stopped": 25,
+      "wrong_rejected": 15,
+      "strict": 20,
+      "strict_stopped": 20
+     },
+     "insolvency_or_restructuring": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 13,
+      "stopped": 13,
+      "wrong_rejected": 7,
+      "strict": 9,
+      "strict_stopped": 9
+     },
+     "offtake_signed": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 9,
+      "stopped": 9,
+      "wrong_rejected": 3,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "production_within_24m": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "purchase_volume": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 6,
+      "stopped": 6,
+      "wrong_rejected": 3,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "raising_capital": {
+      "right": 3,
+      "accepted": 2,
+      "right_held": 1,
+      "wrong": 19,
+      "stopped": 18,
+      "wrong_rejected": 10,
+      "strict": 14,
+      "strict_stopped": 13
+     },
+     "recovered_product": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 8,
+      "stopped": 7,
+      "wrong_rejected": 4,
+      "strict": 8,
+      "strict_stopped": 7
+     },
+     "seeking_feedstock": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 0
+     },
+     "seeking_investor": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "tender_issued": {
+      "right": 2,
+      "accepted": 2,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 9,
+      "wrong_rejected": 4,
+      "strict": 9,
+      "strict_stopped": 9
+     }
+    }
+   },
+   "en": {
+    "right": 9,
+    "accepted": 6,
+    "right_held": 3,
+    "wrong": 35,
+    "stopped": 30,
+    "wrong_rejected": 20,
+    "strict": 25,
+    "strict_stopped": 20,
+    "kinds": {
+     "amount": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 2,
+      "stopped": 2,
+      "wrong_rejected": 2,
+      "strict": 2,
+      "strict_stopped": 2
+     },
+     "translation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 0,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "company": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 8,
+      "stopped": 5,
+      "wrong_rejected": 0,
+      "strict": 5,
+      "strict_stopped": 2
+     },
+     "negation": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 0,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "date": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 9,
+      "wrong_rejected": 9,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "commodity": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 9,
+      "stopped": 9,
+      "wrong_rejected": 9,
+      "strict": 6,
+      "strict_stopped": 6
+     },
+     "status": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 2,
+      "wrong_rejected": 0,
+      "strict": 2,
+      "strict_stopped": 1
+     },
+     "false": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 3,
+      "wrong_rejected": 0,
+      "strict": 4,
+      "strict_stopped": 3
+     }
+    },
+    "fields": {
+     "buys_target_commodity": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 2,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "capacity": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 5,
+      "stopped": 4,
+      "wrong_rejected": 3,
+      "strict": 5,
+      "strict_stopped": 4
+     },
+     "commodity": {
+      "right": 1,
+      "accepted": 0,
+      "right_held": 1,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 0,
+      "strict_stopped": 0
+     },
+     "commodity_purchased": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "current_supplier": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 3,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 3
+     },
+     "development_bank_funding": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 4,
+      "stopped": 4,
+      "wrong_rejected": 3,
+      "strict": 4,
+      "strict_stopped": 4
+     },
+     "expansion_plan": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 2,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 2
+     },
+     "grant_received": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 1,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 1
+     },
+     "offtake_signed": {
+      "right": 1,
+      "accepted": 1,
+      "right_held": 0,
+      "wrong": 3,
+      "stopped": 2,
+      "wrong_rejected": 2,
+      "strict": 3,
+      "strict_stopped": 2
+     },
+     "raising_capital": {
+      "right": 0,
+      "accepted": 0,
+      "right_held": 0,
+      "wrong": 1,
+      "stopped": 0,
+      "wrong_rejected": 0,
+      "strict": 1,
+      "strict_stopped": 0
+     },
+     "recovered_product": {
+      "right": 2,
+      "accepted": 1,
+      "right_held": 1,
+      "wrong": 7,
+      "stopped": 6,
+      "wrong_rejected": 4,
+      "strict": 3,
+      "strict_stopped": 2
+     }
+    }
+   }
+  }
+ },
+ "before": {
+  "date": "2026-12-29",
+  "documents": 51,
+  "left_out": [
+   "16_sec_niocorp_traxys_offtake.txt",
+   "17_sec_usac_q4_production.txt",
+   "18_exim_58m_critical_minerals.txt",
+   "19_sec_nova_quarterly.txt",
+   "20_sec_nmg_nyse_notice.txt"
+  ],
+  "splits": {
+   "dev": {
+    "all": {
+     "right": 61,
+     "accepted": 22,
+     "right_held": 39,
+     "wrong": 278,
+     "stopped": 252,
+     "wrong_rejected": 153,
+     "strict": 113,
+     "strict_stopped": 89,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 29,
+       "stopped": 29,
+       "wrong_rejected": 29,
+       "strict": 11,
+       "strict_stopped": 11
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 35,
+       "stopped": 35,
+       "wrong_rejected": 0,
+       "strict": 8,
+       "strict_stopped": 8
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 50,
+       "stopped": 38,
+       "wrong_rejected": 1,
+       "strict": 20,
+       "strict_stopped": 10
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 4,
+       "stopped": 3,
+       "wrong_rejected": 0,
+       "strict": 2,
+       "strict_stopped": 1
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 61,
+       "stopped": 61,
+       "wrong_rejected": 61,
+       "strict": 22,
+       "strict_stopped": 22
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 61,
+       "stopped": 61,
+       "wrong_rejected": 61,
+       "strict": 22,
+       "strict_stopped": 22
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 15,
+       "stopped": 10,
+       "wrong_rejected": 0,
+       "strict": 5,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 23,
+       "stopped": 15,
+       "wrong_rejected": 1,
+       "strict": 23,
+       "strict_stopped": 15
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 3,
+       "accepted": 0,
+       "right_held": 3,
+       "wrong": 16,
+       "stopped": 16,
+       "wrong_rejected": 7,
+       "strict": 6,
+       "strict_stopped": 6
+      },
+      "capacity": {
+       "right": 3,
+       "accepted": 1,
+       "right_held": 2,
+       "wrong": 16,
+       "stopped": 15,
+       "wrong_rejected": 9,
+       "strict": 5,
+       "strict_stopped": 4
+      },
+      "commodity": {
+       "right": 4,
+       "accepted": 2,
+       "right_held": 2,
+       "wrong": 12,
+       "stopped": 12,
+       "wrong_rejected": 8,
+       "strict": 5,
+       "strict_stopped": 5
+      },
+      "commodity_purchased": {
+       "right": 3,
+       "accepted": 0,
+       "right_held": 3,
+       "wrong": 12,
+       "stopped": 12,
+       "wrong_rejected": 7,
+       "strict": 2,
+       "strict_stopped": 2
+      },
+      "current_supplier": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 8,
+       "stopped": 8,
+       "wrong_rejected": 4,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "development_bank_funding": {
+       "right": 13,
+       "accepted": 8,
+       "right_held": 5,
+       "wrong": 60,
+       "stopped": 54,
+       "wrong_rejected": 38,
+       "strict": 35,
+       "strict_stopped": 30
+      },
+      "existing_debt_or_prepayment": {
+       "right": 3,
+       "accepted": 1,
+       "right_held": 2,
+       "wrong": 14,
+       "stopped": 11,
+       "wrong_rejected": 6,
+       "strict": 6,
+       "strict_stopped": 3
+      },
+      "expansion_plan": {
+       "right": 6,
+       "accepted": 1,
+       "right_held": 5,
+       "wrong": 22,
+       "stopped": 22,
+       "wrong_rejected": 14,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "feedstock": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "feedstock_secured": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "funding_gap": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "grant_received": {
+       "right": 9,
+       "accepted": 3,
+       "right_held": 6,
+       "wrong": 47,
+       "stopped": 41,
+       "wrong_rejected": 25,
+       "strict": 20,
+       "strict_stopped": 15
+      },
+      "insolvency_or_restructuring": {
+       "right": 2,
+       "accepted": 2,
+       "right_held": 0,
+       "wrong": 9,
+       "stopped": 7,
+       "wrong_rejected": 4,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "offtake_signed": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 6,
+       "wrong_rejected": 3,
+       "strict": 2,
+       "strict_stopped": 1
+      },
+      "production_within_24m": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "purchase_volume": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 5,
+       "stopped": 5,
+       "wrong_rejected": 3,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "raising_capital": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 12,
+       "stopped": 9,
+       "wrong_rejected": 6,
+       "strict": 7,
+       "strict_stopped": 4
+      },
+      "recovered_product": {
+       "right": 3,
+       "accepted": 1,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 10,
+       "wrong_rejected": 6,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "seeking_investor": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 4,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 4,
+       "strict_stopped": 3
+      },
+      "stage": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 3,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "tender_issued": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 11,
+       "wrong_rejected": 5,
+       "strict": 1,
+       "strict_stopped": 1
+      }
+     }
+    },
+    "pl": {
+     "right": 47,
+     "accepted": 13,
+     "right_held": 34,
+     "wrong": 221,
+     "stopped": 200,
+     "wrong_rejected": 116,
+     "strict": 73,
+     "strict_stopped": 54,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 21,
+       "stopped": 21,
+       "wrong_rejected": 21,
+       "strict": 4,
+       "strict_stopped": 4
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 35,
+       "stopped": 35,
+       "wrong_rejected": 0,
+       "strict": 8,
+       "strict_stopped": 8
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 38,
+       "stopped": 28,
+       "wrong_rejected": 1,
+       "strict": 11,
+       "strict_stopped": 3
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 2,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 2,
+       "strict_stopped": 1
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 47,
+       "stopped": 47,
+       "wrong_rejected": 47,
+       "strict": 13,
+       "strict_stopped": 13
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 47,
+       "stopped": 47,
+       "wrong_rejected": 47,
+       "strict": 13,
+       "strict_stopped": 13
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 13,
+       "stopped": 9,
+       "wrong_rejected": 0,
+       "strict": 4,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 18,
+       "stopped": 12,
+       "wrong_rejected": 0,
+       "strict": 18,
+       "strict_stopped": 12
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 12,
+       "stopped": 12,
+       "wrong_rejected": 5,
+       "strict": 5,
+       "strict_stopped": 5
+      },
+      "capacity": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 11,
+       "wrong_rejected": 6,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "commodity": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 4,
+       "strict": 2,
+       "strict_stopped": 2
+      },
+      "commodity_purchased": {
+       "right": 3,
+       "accepted": 0,
+       "right_held": 3,
+       "wrong": 11,
+       "stopped": 11,
+       "wrong_rejected": 6,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "current_supplier": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 8,
+       "stopped": 8,
+       "wrong_rejected": 4,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "development_bank_funding": {
+       "right": 7,
+       "accepted": 2,
+       "right_held": 5,
+       "wrong": 36,
+       "stopped": 32,
+       "wrong_rejected": 20,
+       "strict": 11,
+       "strict_stopped": 8
+      },
+      "existing_debt_or_prepayment": {
+       "right": 3,
+       "accepted": 1,
+       "right_held": 2,
+       "wrong": 14,
+       "stopped": 11,
+       "wrong_rejected": 6,
+       "strict": 6,
+       "strict_stopped": 3
+      },
+      "expansion_plan": {
+       "right": 4,
+       "accepted": 0,
+       "right_held": 4,
+       "wrong": 15,
+       "stopped": 15,
+       "wrong_rejected": 9,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "feedstock": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "funding_gap": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "grant_received": {
+       "right": 8,
+       "accepted": 3,
+       "right_held": 5,
+       "wrong": 42,
+       "stopped": 37,
+       "wrong_rejected": 23,
+       "strict": 18,
+       "strict_stopped": 14
+      },
+      "insolvency_or_restructuring": {
+       "right": 2,
+       "accepted": 2,
+       "right_held": 0,
+       "wrong": 9,
+       "stopped": 7,
+       "wrong_rejected": 4,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "offtake_signed": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 3,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "production_within_24m": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "purchase_volume": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 5,
+       "stopped": 5,
+       "wrong_rejected": 3,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "raising_capital": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 12,
+       "stopped": 9,
+       "wrong_rejected": 6,
+       "strict": 7,
+       "strict_stopped": 4
+      },
+      "recovered_product": {
+       "right": 3,
+       "accepted": 1,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 10,
+       "wrong_rejected": 6,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "seeking_investor": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 4,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 4,
+       "strict_stopped": 3
+      },
+      "stage": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 3,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "tender_issued": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 11,
+       "wrong_rejected": 5,
+       "strict": 1,
+       "strict_stopped": 1
+      }
+     }
+    },
+    "en": {
+     "right": 14,
+     "accepted": 9,
+     "right_held": 5,
+     "wrong": 57,
+     "stopped": 52,
+     "wrong_rejected": 37,
+     "strict": 40,
+     "strict_stopped": 35,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 8,
+       "stopped": 8,
+       "wrong_rejected": 8,
+       "strict": 7,
+       "strict_stopped": 7
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 0,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 12,
+       "stopped": 10,
+       "wrong_rejected": 0,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 2,
+       "stopped": 2,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 14,
+       "stopped": 14,
+       "wrong_rejected": 14,
+       "strict": 9,
+       "strict_stopped": 9
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 14,
+       "stopped": 14,
+       "wrong_rejected": 14,
+       "strict": 9,
+       "strict_stopped": 9
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 2,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 5,
+       "stopped": 3,
+       "wrong_rejected": 1,
+       "strict": 5,
+       "strict_stopped": 3
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "capacity": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 5,
+       "stopped": 4,
+       "wrong_rejected": 3,
+       "strict": 5,
+       "strict_stopped": 4
+      },
+      "commodity": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 4,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "commodity_purchased": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 1,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "development_bank_funding": {
+       "right": 6,
+       "accepted": 6,
+       "right_held": 0,
+       "wrong": 24,
+       "stopped": 22,
+       "wrong_rejected": 18,
+       "strict": 24,
+       "strict_stopped": 22
+      },
+      "expansion_plan": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 7,
+       "wrong_rejected": 5,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "feedstock_secured": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "grant_received": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 5,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 2,
+       "strict_stopped": 1
+      },
+      "offtake_signed": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      }
+     }
+    }
+   },
+   "test": {
+    "all": {
+     "right": 51,
+     "accepted": 21,
+     "right_held": 29,
+     "wrong": 230,
+     "stopped": 204,
+     "wrong_rejected": 125,
+     "strict": 108,
+     "strict_stopped": 83,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 18,
+       "stopped": 18,
+       "wrong_rejected": 18,
+       "strict": 7,
+       "strict_stopped": 7
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 23,
+       "stopped": 22,
+       "wrong_rejected": 1,
+       "strict": 7,
+       "strict_stopped": 6
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 45,
+       "stopped": 35,
+       "wrong_rejected": 3,
+       "strict": 19,
+       "strict_stopped": 10
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 0,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 51,
+       "stopped": 51,
+       "wrong_rejected": 51,
+       "strict": 21,
+       "strict_stopped": 21
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 51,
+       "stopped": 51,
+       "wrong_rejected": 51,
+       "strict": 21,
+       "strict_stopped": 21
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 16,
+       "stopped": 9,
+       "wrong_rejected": 0,
+       "strict": 7,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 26,
+       "stopped": 18,
+       "wrong_rejected": 1,
+       "strict": 26,
+       "strict_stopped": 18
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 11,
+       "stopped": 11,
+       "wrong_rejected": 4,
+       "strict": 5,
+       "strict_stopped": 5
+      },
+      "capacity": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 18,
+       "stopped": 15,
+       "wrong_rejected": 9,
+       "strict": 12,
+       "strict_stopped": 9
+      },
+      "commodity": {
+       "right": 5,
+       "accepted": 2,
+       "right_held": 3,
+       "wrong": 15,
+       "stopped": 13,
+       "wrong_rejected": 10,
+       "strict": 6,
+       "strict_stopped": 4
+      },
+      "commodity_purchased": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 7,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "current_supplier": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 7,
+       "wrong_rejected": 4,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "development_bank_funding": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 16,
+       "stopped": 14,
+       "wrong_rejected": 9,
+       "strict": 10,
+       "strict_stopped": 8
+      },
+      "existing_debt_or_prepayment": {
+       "right": 4,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 14,
+       "stopped": 13,
+       "wrong_rejected": 11,
+       "strict": 6,
+       "strict_stopped": 6
+      },
+      "existing_trading_partner": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "expansion_plan": {
+       "right": 7,
+       "accepted": 4,
+       "right_held": 3,
+       "wrong": 22,
+       "stopped": 19,
+       "wrong_rejected": 15,
+       "strict": 12,
+       "strict_stopped": 9
+      },
+      "feasibility_study_completed": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "feedstock_secured": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 5,
+       "stopped": 5,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "funding_gap": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 1,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "grant_received": {
+       "right": 5,
+       "accepted": 1,
+       "right_held": 4,
+       "wrong": 26,
+       "stopped": 25,
+       "wrong_rejected": 15,
+       "strict": 8,
+       "strict_stopped": 7
+      },
+      "insolvency_or_restructuring": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 13,
+       "stopped": 11,
+       "wrong_rejected": 7,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "offtake_signed": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 12,
+       "stopped": 8,
+       "wrong_rejected": 5,
+       "strict": 7,
+       "strict_stopped": 3
+      },
+      "production_within_24m": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "purchase_volume": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 3,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "raising_capital": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 20,
+       "stopped": 17,
+       "wrong_rejected": 10,
+       "strict": 15,
+       "strict_stopped": 12
+      },
+      "recovered_product": {
+       "right": 4,
+       "accepted": 1,
+       "right_held": 3,
+       "wrong": 15,
+       "stopped": 14,
+       "wrong_rejected": 8,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "seeking_feedstock": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "seeking_investor": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "tender_issued": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 9,
+       "stopped": 9,
+       "wrong_rejected": 4,
+       "strict": 1,
+       "strict_stopped": 1
+      }
+     }
+    },
+    "pl": {
+     "right": 42,
+     "accepted": 15,
+     "right_held": 26,
+     "wrong": 195,
+     "stopped": 176,
+     "wrong_rejected": 105,
+     "strict": 83,
+     "strict_stopped": 65,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 16,
+       "stopped": 16,
+       "wrong_rejected": 16,
+       "strict": 5,
+       "strict_stopped": 5
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 23,
+       "stopped": 22,
+       "wrong_rejected": 1,
+       "strict": 7,
+       "strict_stopped": 6
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 37,
+       "stopped": 30,
+       "wrong_rejected": 3,
+       "strict": 14,
+       "strict_stopped": 8
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 0,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 42,
+       "stopped": 42,
+       "wrong_rejected": 42,
+       "strict": 15,
+       "strict_stopped": 15
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 42,
+       "stopped": 42,
+       "wrong_rejected": 42,
+       "strict": 15,
+       "strict_stopped": 15
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 13,
+       "stopped": 8,
+       "wrong_rejected": 0,
+       "strict": 5,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 22,
+       "stopped": 16,
+       "wrong_rejected": 1,
+       "strict": 22,
+       "strict_stopped": 16
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 7,
+       "wrong_rejected": 2,
+       "strict": 4,
+       "strict_stopped": 4
+      },
+      "capacity": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 13,
+       "stopped": 12,
+       "wrong_rejected": 6,
+       "strict": 7,
+       "strict_stopped": 6
+      },
+      "commodity": {
+       "right": 4,
+       "accepted": 2,
+       "right_held": 2,
+       "wrong": 12,
+       "stopped": 10,
+       "wrong_rejected": 8,
+       "strict": 6,
+       "strict_stopped": 4
+      },
+      "commodity_purchased": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 2,
+       "strict": 2,
+       "strict_stopped": 2
+      },
+      "current_supplier": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "development_bank_funding": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 12,
+       "stopped": 10,
+       "wrong_rejected": 6,
+       "strict": 6,
+       "strict_stopped": 4
+      },
+      "existing_debt_or_prepayment": {
+       "right": 4,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 14,
+       "stopped": 13,
+       "wrong_rejected": 11,
+       "strict": 6,
+       "strict_stopped": 6
+      },
+      "existing_trading_partner": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "expansion_plan": {
+       "right": 6,
+       "accepted": 3,
+       "right_held": 3,
+       "wrong": 19,
+       "stopped": 17,
+       "wrong_rejected": 13,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "feasibility_study_completed": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "feedstock_secured": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 5,
+       "stopped": 5,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "funding_gap": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 1,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "grant_received": {
+       "right": 5,
+       "accepted": 1,
+       "right_held": 4,
+       "wrong": 25,
+       "stopped": 25,
+       "wrong_rejected": 15,
+       "strict": 7,
+       "strict_stopped": 7
+      },
+      "insolvency_or_restructuring": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 13,
+       "stopped": 11,
+       "wrong_rejected": 7,
+       "strict": 9,
+       "strict_stopped": 7
+      },
+      "offtake_signed": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 9,
+       "stopped": 6,
+       "wrong_rejected": 3,
+       "strict": 4,
+       "strict_stopped": 1
+      },
+      "production_within_24m": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "purchase_volume": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 6,
+       "stopped": 6,
+       "wrong_rejected": 3,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "raising_capital": {
+       "right": 3,
+       "accepted": 2,
+       "right_held": 1,
+       "wrong": 19,
+       "stopped": 17,
+       "wrong_rejected": 10,
+       "strict": 14,
+       "strict_stopped": 12
+      },
+      "recovered_product": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 8,
+       "stopped": 8,
+       "wrong_rejected": 4,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "seeking_feedstock": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "seeking_investor": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "tender_issued": {
+       "right": 2,
+       "accepted": 0,
+       "right_held": 2,
+       "wrong": 9,
+       "stopped": 9,
+       "wrong_rejected": 4,
+       "strict": 1,
+       "strict_stopped": 1
+      }
+     }
+    },
+    "en": {
+     "right": 9,
+     "accepted": 6,
+     "right_held": 3,
+     "wrong": 35,
+     "stopped": 28,
+     "wrong_rejected": 20,
+     "strict": 25,
+     "strict_stopped": 18,
+     "kinds": {
+      "amount": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 2,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 2,
+       "strict_stopped": 2
+      },
+      "translation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 0,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "company": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 8,
+       "stopped": 5,
+       "wrong_rejected": 0,
+       "strict": 5,
+       "strict_stopped": 2
+      },
+      "negation": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 0,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "date": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 9,
+       "stopped": 9,
+       "wrong_rejected": 9,
+       "strict": 6,
+       "strict_stopped": 6
+      },
+      "commodity": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 9,
+       "stopped": 9,
+       "wrong_rejected": 9,
+       "strict": 6,
+       "strict_stopped": 6
+      },
+      "status": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 2,
+       "strict_stopped": 0
+      },
+      "false": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 4,
+       "stopped": 2,
+       "wrong_rejected": 0,
+       "strict": 4,
+       "strict_stopped": 2
+      }
+     },
+     "fields": {
+      "buys_target_commodity": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 2,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "capacity": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 5,
+       "stopped": 3,
+       "wrong_rejected": 3,
+       "strict": 5,
+       "strict_stopped": 3
+      },
+      "commodity": {
+       "right": 1,
+       "accepted": 0,
+       "right_held": 1,
+       "wrong": 3,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 0,
+       "strict_stopped": 0
+      },
+      "commodity_purchased": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 1,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 1
+      },
+      "current_supplier": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 3,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 3
+      },
+      "development_bank_funding": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 4,
+       "stopped": 4,
+       "wrong_rejected": 3,
+       "strict": 4,
+       "strict_stopped": 4
+      },
+      "expansion_plan": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "grant_received": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "offtake_signed": {
+       "right": 1,
+       "accepted": 1,
+       "right_held": 0,
+       "wrong": 3,
+       "stopped": 2,
+       "wrong_rejected": 2,
+       "strict": 3,
+       "strict_stopped": 2
+      },
+      "raising_capital": {
+       "right": 0,
+       "accepted": 0,
+       "right_held": 0,
+       "wrong": 1,
+       "stopped": 0,
+       "wrong_rejected": 0,
+       "strict": 1,
+       "strict_stopped": 0
+      },
+      "recovered_product": {
+       "right": 2,
+       "accepted": 1,
+       "right_held": 1,
+       "wrong": 7,
+       "stopped": 6,
+       "wrong_rejected": 4,
+       "strict": 3,
+       "strict_stopped": 2
+      }
+     }
+    }
+   }
+  }
+ }
+}

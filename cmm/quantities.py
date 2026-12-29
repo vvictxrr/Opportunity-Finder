@@ -182,6 +182,26 @@ _QUARTER = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "1": 1, "2": 2, "3": 3, "4": 4, 
             "fourth": 4, "pierwszym": 1, "drugim": 2, "trzecim": 3, "czwartym": 4}
 
 
+_DATES = re.compile(
+    rf"(?<!\d)\d{{4}}-\d{{2}}-\d{{2}}(?!\d)|(?<!\d)\d{{1,2}}\.\d{{1,2}}\.\d{{4}}(?!\d)"
+    rf"|(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s(?:of\s)?(?:{_MON})\.?,?\s\d{{4}}(?!\d)"
+    rf"|\b(?:{_MON})\.?\s\d{{1,2}}(?:st|nd|rd|th)?,?\s\d{{4}}(?!\d)|\b(?:{_MON})\.?\s\d{{4}}(?!\d)")
+
+
+def take_out_dates(text: str) -> tuple[str, set]:
+    """(the text without its full dates, the dates). "17.08.2026" and "17 August 2026" give the same date."""
+    found = set()
+
+    def out(m):
+        d = parse_date(m[0])
+        if d is None:
+            return m[0]
+        found.add(d)
+        return " "
+
+    return _DATES.sub(out, norm(text)), found
+
+
 def _span(y: int, m1: int, m2: int) -> tuple[date, date]:
     return date(y, m1, 1), date(y, m2, monthrange(y, m2)[1])
 

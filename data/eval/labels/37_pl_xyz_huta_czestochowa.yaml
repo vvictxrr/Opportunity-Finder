@@ -76,3 +76,12 @@ claims:
   quote: w tym zakup surowców oraz materiałów wspierających rozwój produkcji stali
   aliases: *id001
   optional: true
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: commodity
+  status: asserted
+  quote: Zdolności huty wynoszą w przypadku stalowni 700 tys. ton stali rocznie
+  value_text: stali
+  aliases: *id001
+  optional: true
+  note: Added on the second reading.

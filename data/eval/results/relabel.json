@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-29",
+ "documents": [
+  26,
+  31,
+  34,
+  37,
+  45,
+  57,
+  59,
+  66
+ ],
+ "first": 19,
+ "same": 19,
+ "added": 2,
+ "text": "- Eight documents (26, 31, 34, 37, 45, 57, 59, 66) were labelled a second time from the text alone. All 19 facts that count from the first reading were found again with the same field and status. The second reading added 2 (steel as the product of Huta Częstochowa, mBank as co-lender to Bioelektra). So the two readings agreed on 19 of 21 facts, 90%. It was the same reader on the same day, who still remembered the first labels: read this as the best case, not as proof."
+}

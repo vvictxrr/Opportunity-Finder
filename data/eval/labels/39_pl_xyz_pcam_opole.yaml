@@ -1,7 +1,7 @@
 file: 39_pl_xyz_pcam_opole.txt
 url: https://xyz.pl/mialy-byc-konkrety-o-fabryce-pcam-w-opolu-fundusz-kinterra-kupil-dzialke-i-analizuje/
 lang: pl
-split: test
+split: dev
 labelled_by: V3 checker (an AI agent that did not build the reader)
 labelled_on: '2026-12-29'
 note: The project changed hands. The grant was agreed with the first owner, which then went into Chapter 11.

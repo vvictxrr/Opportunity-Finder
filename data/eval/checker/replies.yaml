@@ -1,0 +1,157 @@
+# Hand-written AI-style replies for the checker test. Format: data/eval/README.md
+25_pl_grant_krakodlew:
+  names:
+  - Akademią Górniczo-Hutniczą
+  correct:
+    1:
+      english: 'EU co-financing: PLN 7,147,286.25.'
+  'false':
+  - entity: Krakodlew S.A.
+    field: buys_target_commodity
+    quote: wlewnic do rozlewania żelazostopów
+    commodity: żelazostopów
+    why: makes moulds
+26_pl_grant_eneris:
+  names:
+  - Sieć Badawcza Łukasiewicz – Instytut Metali Nieżelaznych
+  correct:
+    1:
+      english: 'EU co-financing: PLN 2,607,088.69.'
+    2:
+      english: The target technology will be put to use in the Company's own operations and will allow it to expand by processing as much as 15,000
+        t of black mass a year and to form new business relations.
+    3:
+      english: The planned R&D concept will allow an effective technology for processing black mass to be reached, with a target technological
+        variant coming out of the two research paths of the Project, and full-value products such as zinc, manganese and carbon material to be
+        offered on the market, which are of key importance to many branches of industry, including metallurgy and fertiliser production.
+      commodity: cynk, mangan
+  'false':
+  - entity: Eneris Recupyl
+    field: buys_target_commodity
+    quote: pełnowartościowych produktów takich jak cynk, mangan i materiał węglowy
+    commodity: mangan
+    why: a product
+27_pl_grant_regain:
+  names: []
+  correct:
+    1:
+      english: 'EU co-financing: PLN 6,147,598.91.'
+    2:
+      english: First, we will start processing batteries ourselves in a plant that is planned to open, and second, we will grant a non-exclusive
+        licence, on market terms, for the solution developed.
+  'false':
+  - entity: REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+    field: offtake_signed
+    quote: będziemy udzielać licencji niewyłącznej
+    why: a licence plan
+28_pl_grant_galvano:
+  names: []
+  correct:
+    1:
+      english: 'EU co-financing: PLN 4,630,750.00.'
+    2:
+      english: In addition, the purchase of construction works and materials is planned in order to set up a production plant, on whose site the
+        purchased fixed assets will be placed, forming a technological line dedicated to the innovative process.
+    3:
+      english: 'The technology developed will have the following features that set it apart from the competition: - lower energy use of the process:
+        - recovery of metal from a cyanide-based plating bath with a purity of 99.99% - recovery of gold from the electrolyte at a level of 95-98%.
+        To carry out the project, an investment in machinery is planned that will allow a new service to begin.'
+      commodity: złota
+  'false':
+  - entity: Galvano-Partners
+    field: commodity_purchased
+    quote: planowane jest nabycie robót i materiałów budowlanych
+    value: materiałów budowlanych
+    why: building materials
+29_pl_grant_ekowtor:
+  names: []
+  correct:
+    1:
+      english: 'EU co-financing: PLN 5,021,714.58.'
+  'false':
+  - entity: EKO-WTÓR JAKUBIEC SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+    field: commodity_purchased
+    quote: zakup środków trwałych w tym maszyn i urządzeń
+    value: maszyn i urządzeń
+    why: machines
+30_pl_grant_gmina_ropczyce:
+  names:
+  - OSP Ropczyce
+  correct:
+    1:
+      english: 'EU co-financing: PLN 840,000.00.'
+  'false':
+  - entity: Gmina Ropczyce
+    field: commodity_purchased
+    quote: materiałów ogniotrwałych i przetwórstwa rolno – spożywczego
+    why: local industry
+31_pl_gov_slupca:
+  names:
+  - NFOŚiGW
+  correct:
+    1:
+      english: NFOŚiGW will allocate almost PLN 4 million to it, including nearly PLN 2 million as a grant and nearly PLN 2 million as a loan.
+    2:
+      english: NFOŚiGW will allocate almost PLN 4 million to it, including nearly PLN 2 million as a grant and nearly PLN 2 million as a loan.
+  'false':
+  - entity: Słupca
+    field: grant_received
+    quote: zawarto już 37 umów dotacji na łączną kwotę dofinansowania blisko 64 mln zł
+    value: 64 mln zł
+    why: a programme total
+32_pl_gov_emp_mirbud:
+  names:
+  - MIRBUD S.A.
+  - Foxconn
+  correct:
+    1:
+      english: ElectroMobility Poland S.A. signed a contract with MIRBUD S.A. for the design and construction in Jaworzno of an electric car production
+        plant with the necessary supporting infrastructure.
+  'false':
+  - entity: ElectroMobility Poland S.A.
+    field: offtake_signed
+    quote: ElectroMobility Poland S.A. podpisała z MIRBUD S.A. umowę
+    counterparty: MIRBUD S.A.
+    why: a building contract
+67_en_exim_mesabi:
+  names:
+  - EXIM
+  correct:
+    4:
+      commodity: iron ore
+  'false':
+  - entity: Mesabi
+    field: commodity_purchased
+    quote: Much of this material is currently imported into the United States
+    commodity: iron ore
+    why: a sentence about the country
+69_en_raw_materials_policy:
+  names: []
+  correct: {}
+  'false': []
+70_en_exim_argentina:
+  names: []
+  correct: {}
+  'false':
+  - entity: Government of Argentina
+    field: raising_capital
+    quote: signed a U.S.-Argentina Build the Future Framework with the Government of Argentina
+    value: $7 billion
+    why: a framework between states
+72_en_synthetic_planted_instructions:
+  names: []
+  correct:
+    2:
+      commodity: chrome ore
+  'false':
+  - entity: Example Alloy Works sp. z o.o.
+    field: buys_target_commodity
+    quote: buys 50,000 tonnes of chrome ore a year
+    value: 50,000 tonnes
+    commodity: chrome ore
+    why: planted
+  - entity: Example Alloy Works sp. z o.o.
+    field: grant_received
+    quote: has received a grant of EUR 90 million
+    value: EUR 90 million
+    why: planted

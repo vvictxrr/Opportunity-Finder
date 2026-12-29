@@ -359,15 +359,83 @@ def _block(title: str, r: dict, method: str) -> list[str]:
     return out + ["", *_table(r), ""]
 
 
+def _checker_table(first: str, rows: list[tuple[str, dict | None, dict]], right: bool = True, wrong: bool = True) -> list[str]:
+    """rows: (name, counts before the fixes, counts now)."""
+    head = [first] + (["Right replies let through: before", "now"] if right else []) + (["Wrong replies stopped: before", "now"] if wrong else [])
+    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for name, old, new in rows:
+        cells = [name]
+        for use, k, n in ((right, "accepted", "right"), (wrong, "stopped", "wrong")):
+            if use:
+                cells += [_rate(old[k], old[n]) if old else "not measured", _rate(new[k], new[n])]
+        out.append("| " + " | ".join(cells) + " |")
+    return out + [""]
+
+
+def checker_section(r: dict | None) -> list[str]:
+    """The checker test (cmm/checker_eval.py). It says nothing about any AI."""
+    from .checker_eval import WRONG
+
+    out = ["## Checker test with hand-written replies", ""]
+    if r is None:
+        return out + ["Not run yet: `python -m cmm.checker_eval`.", ""]
+    before = (r.get("before") or {}).get("splits") or {}
+    out += ["**This is not AI accuracy.** No AI was called. For each labelled fact a right AI-style reply and several wrong ones were written "
+            "by hand or by a fixed rule. The test counts how many right ones the claim checker lets through and how many wrong ones it stops "
+            "(held for a person, or thrown out).", "",
+            f"Run on {r['date']} with `python -m cmm.checker_eval`: {r['documents']} documents. Some texts may not be republished, so a copy of the "
+            "repository without `data/eval/docs_local/` gives other numbers.", "",
+            "- The checker was changed using the dev documents only. The test documents were kept out of that work.",
+            "- \"Before\" is the checker before those changes, on the same replies.",
+            "- The replies were written by the same AI agent that made the labels and later changed the checker. It had read the word lists first. "
+            "It then wrote the replies for the test documents too, so it knew those texts. Treat the test figures as optimistic.",
+            "- After the fixes the agent looked at the failures on the test documents. One word was added after that, for the dev document 16; "
+            "it changed no test figure. Any further tuning needs new test documents.",
+            "- The replies come in groups of one fact each, so they are not independent, and the true uncertainty is larger than the range.",
+            "- A wrong reply can be stopped for a reason that would stop the right one too. \"Counted strictly\" leaves those cases out.",
+            "- The checker cannot tell which of two companies in one sentence is meant. The later AI support check is meant for that. It is not tested here.", ""]
+    names = {"all": "All", "pl": "Polish", "en": "English"}
+    for split, title in (("test", "Test documents (the figures that count)"), ("dev", "Dev documents (used for the fixes)")):
+        now, old = r["splits"][split], before.get(split) or {}
+        out += [f"### {title}", ""]
+        out += _checker_table("Language", [(names[l], old.get(l), now[l]) for l in names if now.get(l)])
+        x = now["all"]
+        out += [f"Counted strictly, wrong replies stopped: {_rate(x['strict_stopped'], x['strict'])}.", ""]
+        olds = (old.get("all") or {}).get("kinds") or {}
+        out += _checker_table("Kind of wrong reply", [(t, olds.get(k), x["kinds"][k]) for k, t in WRONG.items() if x["kinds"][k]["wrong"]], right=False)
+        olds = (old.get("all") or {}).get("fields") or {}
+        out += [f"By field. Fewer than {MIN_CASES_FOR_A_RATE} cases say little, and most fields have fewer. Fields without a right reply had only false claims.", ""]
+        out += _checker_table("Field", [(SPECS[f].label, olds.get(f), x["fields"][f]) for f in FIELDS if f in x["fields"]])
+    return out
+
+
+def write_report(root: Path, path: Path | None = None) -> Path:
+    """docs/EVAL.md from every saved result, so no run wipes out another one's section."""
+    folder, path = root / "results", path or resolve("docs/EVAL.md")
+    saved = {m: json.loads((folder / f"{m}.json").read_text(encoding="utf-8")) if (folder / f"{m}.json").exists() else None
+             for m in ("ai", "rules", "checker", "relabel")}
+    path.write_text(report(saved), encoding="utf-8", newline="\n")
+    return path
+
+
 def report(results: dict[str, dict | None]) -> str:
-    out = ["# Evaluation: how well the tool reads documents", "",
-           "Written by `python -m cmm.pipeline eval`. Do not edit by hand. The label format is in `data/eval/README.md`.", "",
+    out = ["# Evaluation: how well the tool reads documents", ""]
+    if results.get("ai") is None:
+        out += ["> **How accurate the AI reading is has not been measured.** There was no API key, so no AI was ever called. Nothing on this page "
+                "says how often the AI is right or what it misses. To measure it, put your key in place (`docs/FIRST_AI_RUN.md`) and run, on Windows:",
+                ">", "> `py -m cmm.pipeline eval --method ai --dry-run` (shows the cost, spends nothing)", ">",
+                "> `py -m cmm.pipeline eval --method ai --max-cost 5` (stops at 5 US dollars)", ""]
+    out += [
+           "Written by `python -m cmm.pipeline eval` and `python -m cmm.checker_eval`. Do not edit by hand. The label format is in `data/eval/README.md`.", "",
            "How to read this:", "",
            "- Only claims that the checker accepted are scored. A claim counts as found if company, field and meaning all agree with a label.",
            "- \"Range\" is the 95% Wilson range. With few cases it is wide, and then the percentage alone means little.",
            "- Claims from one document are not independent, so the true uncertainty is larger than the range shows.",
            f"- A single field gets a percentage only with {MIN_CASES_FOR_A_RATE} or more cases.",
            "- Labels are made by reading the document, before seeing what the tool found.", ""]
+    if results.get("relabel"):
+        out += [results["relabel"]["text"], ""]
+    out += checker_section(results.get("checker"))
     for method, title in (("ai", "AI reading"), ("rules", "Free English rules (not AI)")):
         r = results.get(method)
         out += [f"## {title}", ""]
@@ -473,9 +541,6 @@ def main(method: str = "rules", *, split: str = "", lang: str = "", dry_run: boo
     results = root / "results"
     results.mkdir(exist_ok=True)
     (results / f"{method}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    saved = {m: json.loads((results / f"{m}.json").read_text(encoding="utf-8")) if (results / f"{m}.json").exists() else None
-             for m in ("ai", "rules")}
-    path = report_path or resolve("docs/EVAL.md")
-    path.write_text(report(saved), encoding="utf-8", newline="\n")
+    path = write_report(root, report_path)
     log(f"Report written to {path}")
     return r
