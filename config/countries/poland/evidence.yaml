@@ -89,6 +89,35 @@ evidence:
   accessed_date: 2026-12-29
   counterparty: polska-grupa-hutnicza
   date_start: 2026-10-30
+- id: pgh-share-issue-registered-2026
+  entity: polska-grupa-hutnicza
+  field: context
+  statement: "The court register shows the 33,333,333 series N6 shares that PGH issued in exchange for Małapanew and a second foundry company, Andoria. They were entered on 30 November 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: '"nazwaSeriiAkcji": "N6", "liczbaAkcjiWSerii": "33333333"'
+  quote_lang: pl
+  quote_english: '"name of the share series": "N6", "number of shares in the series": "33333333"'
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000396780"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisPelny/0000396780?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+- id: pgh-next-share-issue-2026
+  entity: polska-grupa-hutnicza
+  field: context
+  assertion: planned
+  statement: "PGH, the owner of Małapanew, planned a further share issue of about PLN 40 to 80 million. This comes from a non-binding outline of terms signed in July 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Planowane jest również przeprowadzenie kolejnej emisji akcji PGH o wartości od około 40 mln zł do około 80 mln zł"
+  quote_lang: pl
+  quote_english: "A further issue of PGH shares worth from about PLN 40 million to about PLN 80 million is also planned."
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=494112
+  published_date: 2026-07-22
+  accessed_date: 2026-12-29
 - id: malapanew-bond-debt-2026
   entity: huta-malapanew
   field: existing_debt_or_prepayment

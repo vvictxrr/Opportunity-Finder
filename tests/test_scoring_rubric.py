@@ -565,7 +565,7 @@ def test_a_project_is_identified_through_the_company_that_runs_it(con):
     assert "Abroad Ltd., is identified (Abroad, SEC filing)" in g.reason
     company(con, "op", "Opco sp. z o.o.", krs="0000999999")
     g = gate(score(con), "identity_confirmed")
-    assert g.outcome == "pass" and "is a project of Opco sp. z o.o., which is confirmed in the register (KRS 0000999999)" in g.reason
+    assert g.outcome == "pass" and "is a project of Opco sp. z o.o., which is confirmed (KRS 0000999999)" in g.reason
 
 
 def test_linked_claims_reach_the_lead_with_their_companys_name(con):

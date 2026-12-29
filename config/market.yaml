@@ -57,11 +57,11 @@ market:
       would_change_it: "Current output by plant, the coal blend, and closure of the Jadwiga plant, which the press says may come in 2027."
       caution: "This is total use, not open demand. JSW Koks mainly uses coal from its own group."
 
-    - buyer: Polish steel foundries (Huta Małapanew, Specodlew and others)
+    - buyer: Polish steel foundries (Huta Małapanew is the one confirmed user)
       commodity: chrome ore and foundry chromite sand
       hs_codes: ["2610"]
       why: "No opened source gives chromite use per tonne of casting. It varies with casting size and with how much sand is reclaimed. No foundry's chromite tonnage was found."
-      next_step: "Ask Małapanew and Specodlew for yearly tonnes. Until then, total Polish imports are the only measure of the market."
+      next_step: "Ask Małapanew for yearly tonnes, and ask other steel foundries whether they use chromite. Until then, total Polish imports are the only measure of the market."
 
     - buyer: Huta Częstochowa
       commodity: manganese and chromium alloys

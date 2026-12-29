@@ -43,6 +43,8 @@ opportunities:
   - malapanew-chromite-quality-2024
   - malapanew-chromite-spec-2024
   - malapanew-owner-2026
+  - pgh-share-issue-registered-2026
+  - pgh-next-share-issue-2026
   - malapanew-bond-debt-2026
   - malapanew-defence-plan-2026
   - metalodlew-bankruptcy-2026
@@ -72,7 +74,8 @@ opportunities:
     - "Tonnes a year, so the size of a position is not known"
     - "Names of the two suppliers"
     - "To check by phone: whether the foundry Specodlew at Skawina buys chromite sand too. No page that we opened says so"
-    - "Whether the change of owner is in the court register"
+    - "Who the register names as owner now: Małapanew's own entry of 3 December 2026 still showed the previous shareholder"
+    - "Whether the bond debt was put off, and whether the further share issue went ahead"
 - id: re-alloys-ferrochrome
   entity: re-alloys
   title: "Raw material supply to the ferrosilicon maker Re Alloys"
@@ -233,7 +236,7 @@ opportunities:
     commodity: {value: [magnetite], evidence: [jsw-magnetite-award-2026]}
     role: {value: buyer, evidence: [jsw-magnetite-award-2026]}
     trading_product: {value: regular, evidence: [jsw-magnetite-award-2026, jsw-magnetite-supplier-2025]}
-    position_usd_m: {value: 0.66, evidence: [jsw-magnetite-award-2026], note: "Value of the last yearly order: 1,814 tonnes for PLN 2,503,320, at PLN 3.774 to the dollar on 1 July 2026, the day the contract was signed. The rate is worked out from Eurostat euro rates (fx-pln-usd-2026-07-01). Money tied up at any time would be less."}
+    # position_usd_m is left out: USD 0.66m is a full year of orders. The money tied up at any one time would be less, and is not known.
     months_to_first_sale: {value: 1, evidence: [jsw-magnetite-next-2027], note: "The advance notice plans the contract to start on 11 January 2027. We have not seen the tender itself, and a new supplier may well miss this date. The next contract would then follow about a year later."}
     main_risk: {value: "yes", evidence: [jsw-magnetite-supplier-2026, jsw-loss-2026]}
   details:

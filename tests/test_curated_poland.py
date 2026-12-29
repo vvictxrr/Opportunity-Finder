@@ -72,7 +72,12 @@ def test_no_register_number_is_used_twice(poland):
 def test_a_confirmed_polish_company_carries_its_register_link(poland):
     confirmed = [e for e in poland.entities if e["identity_status"] == "confirmed"]
     assert len(confirmed) > 40
+    abroad = [e for e in confirmed if e.get("country", "PL") != "PL"]
+    assert [e["id"] for e in abroad] == ["mkango-rare-earths"]        # confirmed from its own securities filing
+    assert abroad[0]["source_url"].startswith("https://www.sec.gov/Archives/") and "not from a Polish register" in abroad[0]["notes"]
     for e in confirmed:
+        if e in abroad:
+            continue
         assert e["krs"] and e["nip"] and e["regon"] and e["krs"] in e["source_url"], e["id"]
         assert e["source_url"].startswith("https://api-krs.ms.gov.pl/"), e["id"]
     assert not [e["id"] for e in poland.entities if e["identity_status"] != "confirmed" and e.get("krs")]
@@ -170,12 +175,9 @@ def test_a_company_we_could_not_check_is_not_part_of_the_case(poland):
     assert "target_mineral" not in by["alventa-chromium"]["inputs"]        # the heap mineral is unknown
 
 
-def test_the_magnetite_order_in_dollars_follows_from_its_sources(poland):
-    ev = {e["id"]: e for e in poland.evidence}
-    pln_eur, usd_eur = (float(x.split(":")[1]) for x in ev["fx-pln-usd-2026-07-01"]["quote_original"].split(" [...] "))
-    pln = float(ev["jsw-magnetite-award-2026"]["quote_original"].rsplit(":", 1)[1])
+def test_a_year_of_magnetite_orders_is_not_scored_as_one_position(poland):
     o = next(o for o in poland.opportunities if o["id"] == "coal-washing-magnetite")
-    assert o["inputs"]["position_usd_m"]["value"] == round(pln / (pln_eur / usd_eur) / 1e6, 2)
+    assert "position_usd_m" not in o["inputs"]
 
 
 def test_the_debt_of_grupa_azoty_reaches_the_plant_as_a_linked_fact(loaded):

@@ -793,8 +793,8 @@ entities:
   country: VG
   source_url: "https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm"
   checked_at: "2026-12-29"
-  identity_status: unverified
-  notes: "The company that files with the US SEC (CIK 0002052373, prospectus file number 333-296089). British Virgin Islands company number 1423524, as printed in its prospectus. It calls Mkango Polska its subsidiary and says it leases the Puławy plant site through it. The transfer of Mkango Polska to it is part of the merger that was still open on 11 December 2026."
+  identity_status: confirmed
+  notes: "Confirmed from its own SEC filing, not from a Polish register. The company that files with the US SEC (CIK 0002052373, prospectus file number 333-296089). British Virgin Islands company number 1423524, as printed in its prospectus. It calls Mkango Polska its subsidiary and says it leases the Puławy plant site through it. The transfer of Mkango Polska to it is part of the merger that was still open on 11 December 2026."
   names:
   - {name: "Lancaster Exploration Limited", type: former}
   links:
@@ -831,8 +831,12 @@ entities:
   legal_name: "Polska Grupa Hutnicza S.A."
   kind: company
   country: PL
-  identity_status: unverified
-  notes: "KRS number not looked up yet."
+  krs: "0000396780"
+  nip: "5252382713"
+  regon: "140778886"
+  source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000396780?rejestr=P&format=json"
+  checked_at: "2026-12-29"
+  identity_status: confirmed
   names:
   - {name: "Hemp & Health S.A.", type: former}
   links:

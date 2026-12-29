@@ -57,7 +57,7 @@ def words_for(role_words: str) -> str:
 
 
 def _register(e: dict) -> str:
-    return f"KRS {e['krs']}" if e.get("krs") else f"register checked {e['checked_at']}" if e.get("checked_at") else "register entry on file"
+    return f"KRS {e['krs']}" if e.get("krs") else f"official filing read {e['checked_at']}" if e.get("checked_at") else "register entry on file"
 
 
 def identity(con, entity: dict, claims: list[dict]) -> tuple[bool, str]:
@@ -65,7 +65,7 @@ def identity(con, entity: dict, claims: list[dict]) -> tuple[bool, str]:
     that runs it. A parent's identity never stands in for a missing operator."""
     name = entity.get("legal_name", "This company")
     if entity.get("identity_status") == "confirmed":
-        return True, f"{name} is confirmed in the register ({_register(entity)})."
+        return True, f"{name} is confirmed ({_register(entity)})."
     if entity.get("identity_status") == "rejected":
         return False, f"The recorded identity of {name} was rejected."
     if entity.get("kind") == "other":
@@ -84,7 +84,7 @@ def identity(con, entity: dict, claims: list[dict]) -> tuple[bool, str]:
         owners = [e for e in linked(entity["id"], "parent_of", "owns_share") if e]
         for e in operators + ([] if operators else owners):
             if e["identity_status"] == "confirmed":
-                return True, f"{name} is a project of {e['legal_name']}, which is confirmed in the register ({_register(e)})."
+                return True, f"{name} is a project of {e['legal_name']}, which is confirmed ({_register(e)})."
             if e["identity_status"] != "rejected" and not operators and filing(e):
                 return True, f"{name} is a project of {e['legal_name']}, which is identified by its own filing ({filing(e)})."
         if not operators and not owners:
