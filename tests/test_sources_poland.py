@@ -262,11 +262,24 @@ def test_krs_extract(con, cfg):
     assert e["board"] == {"PREZES ZARZĄDU": 1, "CZŁONEK ZARZĄDU": 1, "RADA NADZORCZA": 3}
     assert [(p["kind"], p["opened"], p["closed"]) for p in e["proceedings"]] == [("bankruptcy", "2007-01-19", "2021-04-12"),
                                                                                 ("arrangement", "2002-12-03", "")]
-    claims = {c["date_start"]: c for c in store.list_claims(con, field="insolvency_or_restructuring", status=None)}
+    claims = {c["date_start"]: c for c in store.list_claims(con, field="insolvency_or_restructuring", status=None, origin="register")}
     assert claims["2007-01-19"]["assertion"] == "ended"
     assert claims["2002-12-03"]["status"] == "review"           # old, and no end recorded: a person decides
     krs.save_proceedings(con, e)                                # read again: updated, not doubled
-    assert len(store.list_claims(con, field="insolvency_or_restructuring", status=None)) == 2
+    assert len(store.list_claims(con, field="insolvency_or_restructuring", status=None, origin="register")) == 2
+
+
+def test_krs_extract_of_an_unlisted_company_makes_no_company_record(con, cfg):
+    js = sample("krs_odpis_aktualny_0000067503.json")
+    js["odpis"]["naglowekA"]["numerKRS"] = "0000000001"
+    web = Web(lambda method, url, body: js if "0000000001" in url else None)
+    run(krs, con, web, cfg, source("pl_krs") | {"krs_numbers": ["0000000001"]})
+    assert registers.krs_extract(con, krs="0000000001")["entity_id"] == ""
+    assert not con.execute("SELECT 1 FROM entities WHERE krs='0000000001'").fetchone()
+    store.upsert_entity(con, id="later", legal_name="Later S.A.", krs="0000000001", country="PL")       # added by a person afterwards
+    run(krs, con, web, cfg, source("pl_krs"))
+    assert registers.krs_extract(con, krs="0000000001")["entity_id"] == "later"
+    assert len(store.list_claims(con, entity_id="later", status=None)) == 2
 
 
 def test_krs_keeps_no_names_even_masked():
@@ -317,7 +330,7 @@ def test_concessions_follow_the_newest_links(con, cfg):
     r = next(r for r in rows if r["number"] == "7/2013/p")
     assert (r["mineral"], r["operator"], r["decision_date"]) == ("rudy miedzi", "KGHM Polska Miedź S.A.", "2016-06-19")
     assert "Mining licences are not in this source" in log(con)[-1][1]
-    assert not store.list_claims(con, field="stage")
+    assert not store.list_claims(con, field="stage", origin="register")
 
 
 # ---------------------------------------------------------------- GPW
@@ -338,6 +351,13 @@ def test_gpw_report_text_drops_contacts_and_signatures():
     assert "magnetytu" in t and "Przykładowy" not in t and "@" not in t
 
 
+def test_gpw_adds_listed_companies_from_the_pack(con):
+    store.upsert_entity(con, id="n", legal_name="Nowa S.A.", country="PL")
+    con.execute("INSERT INTO entity_listings(entity_id, isin, exchange, ticker) VALUES ('n','PLNOWA000011','NewConnect','')")
+    got = gpw.companies(con, {"country": "PL", "companies": [{"name": "JSW", "isin": "PLJSW0000015"}]})
+    assert [(c["isin"], c.get("market", "gpw")) for c in got] == [("PLJSW0000015", "gpw"), ("PLNOWA000011", "newconnect")]
+
+
 def test_gpw_skips_formalities(con, cfg):
     def item(n, title):
         return (f'<li><span class="date">{date.today():%d-%m-%Y} 10:00:00 | Bieżący | ESPI | {n}/2026</span>'
@@ -346,7 +366,7 @@ def test_gpw_skips_formalities(con, cfg):
     src = source("pl_gpw") | {"companies": [{"name": "Test", "isin": "PLTEST000011"}], "market_days": 0}
     ids = run(gpw, con, Web(lambda method, url, body: listing if method == "POST" else REPORT), cfg, src)
     assert len(ids) == 1
-    assert log(con) == [("ok", "Test: 3 reports listed, 1 chosen, 1 new")]
+    assert ("ok", "Test: 3 reports listed, 1 chosen, 1 new") in log(con)
 
 
 # ---------------------------------------------------------------- grants, projects, news

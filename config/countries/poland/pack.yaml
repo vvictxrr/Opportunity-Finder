@@ -160,10 +160,8 @@ sources:
   enabled: true
   label: "KRS court register"
   refresh_days: 7
-  # Numbers normally come from entities.yaml. These are extra ones, from research/poland-supply.md.
-  krs_numbers: ["0000808182", "0000375737", "0000027895", "0000067503", "0000206889", "0000343625", "0000950676", "0000421128",
-                "0000099792", "0000373339", "0000317740", "0000158739", "0000508672", "0000197025", "0000193278", "0000055209",
-                "0000479012", "0000290409", "0000880152", "0000454603", "0000114240", "0000023302", "0000011737", "0000036048"]
+  # Numbers come from entities.yaml. Extra ones, in quotes, can be listed here.
+  krs_numbers: []
 
 - id: pl_ted
   module: ted

@@ -2,7 +2,8 @@
 
 Free, no login. There is no search by name, so the numbers come from the
 country's entities.yaml, the database (the VAT list supplies some), and the
-source's own `krs_numbers`.
+source's own `krs_numbers`. No company record is created here: an extract whose
+number is in none of our files is kept without a link, and linked once it is added.
 
 The register masks people's names ("K*****"). We keep roles and head counts only
 and never try to undo the masking. Some free-text entries still name notaries or
@@ -19,7 +20,7 @@ import yaml
 from .. import db, store
 from ..config import resolve
 from .base import register_claim
-from .registers import upsert
+from .registers import krs_extract, upsert
 
 URL = "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/{krs}?rejestr={part}&format=json"
 MONTHS = {"STYCZNIA": 1, "LUTEGO": 2, "MARCA": 3, "KWIETNIA": 4, "MAJA": 5, "CZERWCA": 6, "LIPCA": 7, "SIERPNIA": 8,
@@ -180,14 +181,21 @@ def numbers(con, cfg, src) -> dict[str, str]:
 
 
 def collect(con, fetcher, run_id, cfg, src):
-    from ..entities import name_key, new_entity_id
+    from ..entities import name_key
     from .base import entity_index
 
     label, today = src.get("label", "KRS"), date.today()
     entity_index(con, cfg)                             # loads the curated companies first
     recent = (today - timedelta(days=int(src.get("refresh_days", 7)))).isoformat()
     fresh = {r["krs"] for r in con.execute("SELECT krs FROM krs_extracts WHERE accessed_date>?", (recent,))}
-    todo = {k: v for k, v in numbers(con, cfg, src).items() if k not in fresh}
+    known = numbers(con, cfg, src)
+    # A company added to entities.yaml after its extract was read gets linked now.
+    for r in con.execute("SELECT krs, entity_id FROM krs_extracts").fetchall():
+        eid = known.get(r["krs"], "")
+        if eid and eid != r["entity_id"]:
+            con.execute("UPDATE krs_extracts SET entity_id=? WHERE krs=?", (eid, r["krs"]))
+            save_proceedings(con, krs_extract(con, krs=r["krs"]))
+    todo = {k: v for k, v in known.items() if k not in fresh}
     if not todo:
         db.log_source(con, run_id, label, "", "ok", f"nothing to do: {len(fresh)} extracts are newer than {recent}")
     for krs, eid in todo.items():
@@ -209,14 +217,10 @@ def collect(con, fetcher, run_id, cfg, src):
             e = store.get_entity(con, eid)
             if e and name_key(e["legal_name"]) != name_key(row["name"]):
                 note = f"; our file calls it {e['legal_name']!r}"
-        else:
-            eid = new_entity_id(row["name"])
-            store.upsert_entity(con, id=eid, legal_name=row["name"], country=src.get("country", ""), krs=krs, nip=row["nip"],
-                                regon=row["regon"], identity_status="confirmed", source_url=url, checked_at=today.isoformat(),
-                                origin="register")
         row["entity_id"] = eid
         upsert(con, "krs_extracts", "krs", row)
-        save_proceedings(con, row)
+        if eid:
+            save_proceedings(con, row)
         db.log_source(con, run_id, label, url, res.status,
                       f"{row['name']}: accounts {row['accounts_period'] or 'none listed'}, {len(row['proceedings'])} proceedings{note}")
     return []

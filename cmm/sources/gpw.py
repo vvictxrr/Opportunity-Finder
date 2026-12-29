@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup
 from .. import db
 from ..prefilter import fold
 from ..textextract import normalise
-from .base import names_target_commodity, store_text, strip_contacts
+from .base import entity_index, names_target_commodity, store_text, strip_contacts
 
 MARKETS = {"gpw": ("https://www.gpw.pl/", "komunikaty", "GPW"), "newconnect": ("https://newconnect.pl/", "spolki-komunikaty-spolek", "NewConnect")}
 PAGE = 50
@@ -97,6 +97,9 @@ def _store(con, fetcher, run_id, cfg, src, item, market, label, *, need_commodit
         db.log_source(con, run_id, label, item["url"], res.status, res.detail)
         return None
     text = report_text(res.text)
+    if len(text) < 80 and "report-data" in res.text:
+        db.log_source(con, run_id, label, item["url"], "no_items", f"{item['title'][:80]}: the report is only an attached file; open the link")
+        return None
     if len(text) < 80:
         db.log_source(con, run_id, label, item["url"], "parse_error", "no report text found on the page")
         return None
@@ -109,10 +112,23 @@ def _store(con, fetcher, run_id, cfg, src, item, market, label, *, need_commodit
     return doc_id if is_new else None
 
 
+def companies(con, src) -> list[dict]:
+    """The source's own list, then listed companies from the pack's entities.yaml that are not on it."""
+    out = list(src.get("companies") or [])
+    have = {c["isin"] for c in out}
+    for r in con.execute("SELECT l.isin, l.exchange, e.legal_name FROM entity_listings l JOIN entities e ON e.id=l.entity_id"
+                         " WHERE l.isin<>'' AND e.country=? ORDER BY e.legal_name", (src.get("country", ""),)):
+        if r["isin"] not in have and re.search(r"warsaw|gpw|newconnect", r["exchange"] or "", re.I):
+            out.append({"name": r["legal_name"], "isin": r["isin"],
+                        "market": "newconnect" if "newconnect" in r["exchange"].lower() else "gpw"})
+    return out
+
+
 def collect(con, fetcher, run_id, cfg, src):
     label, new_ids = src.get("label", "GPW reports"), []
     since = (date.today() - timedelta(days=int(src.get("lookback_days", 180)))).isoformat()
-    for c in src.get("companies") or []:
+    entity_index(con, cfg)                             # loads entities.yaml first
+    for c in companies(con, src):
         base, page, market = MARKETS[c.get("market", "gpw")]
         res = fetcher.post(base + "ajaxindex.php", form=form(page, search=c["isin"]))
         if not res.ok:
