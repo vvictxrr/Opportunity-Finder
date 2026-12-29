@@ -278,6 +278,8 @@ def summary_page(rep: Report, level: int, notes: Notes) -> list:
         ready = [l for l in main if l.score.low >= float(top["min"])]
         lead_in += (" None is ready for a deal, and being on this list is not advice to deal. Each is a question worth asking." if not ready else
                     " Being on this list is not advice to deal. Read the strongest reason against each one.")
+        if n > 1 and main[0].score.rank_high >= main[1].score.rank:
+            lead_in += " The first two score too close together to say which is better."
     out = [("title", f"{rep.country}: openings in metals and minerals"),
            ("sub", f"Briefing note, {rep.today.day} {rep.today:%B %Y}. Based on public sources only."), ("p", lead_in)]
     if main:
@@ -467,7 +469,7 @@ def appendix(rep: Report, notes: Notes, letter: str) -> list:
     for l in rep.leads:
         s = l.score
         state = (f"Page {l.page}" if l.page else "Qualifies, not shown for space") if s.main_list and not l.opp["not_recommended"] else \
-            "Advised against" if l.opp["not_recommended"] else "Held. " + (first_sentence(s.held_because[0]) if s.held_because else "")
+            "Advised against" if l.opp["not_recommended"] else "Held. " + (first_sentence(s.held_because[0]).removeprefix("Held after review ").replace("(our view): ", "Our view: ", 1) if s.held_because else "")
         spread = f"{s.rank} ({s.rank_low} to {s.rank_high})" if s.rank else "not ranked"
         rows.append([[spread], [l.opp["title"]], [rep.business(s.best_business)], [f"{s.low:.0f}"], [f"{s.high:.0f}"], [state]])
     out = [("h1", f"Appendix {letter}. Full ranked list"),
