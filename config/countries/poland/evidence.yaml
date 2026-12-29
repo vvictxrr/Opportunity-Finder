@@ -23,4 +23,1836 @@
 #     # Optional: value_text (exact words from the quote), value_num, value_unit, value_currency,
 #     # value_per_year, value_normalised, commodity, counterparty (entity id), counterparty_name,
 #     # date_text, date_start, date_end, event_key (same key = same real event, scored once)
-evidence: []
+#
+# Rules for this file:
+# - Every quote was compared by a script with a copy of the source read on 28 or 29 December 2026.
+#   ` [...] ` joins separate passages, or separate data fields, of one source.
+# - Quotes from data services (TED, Comtrade, Comext, the grant list) are the values as the service sent them.
+# - A page without a date has no published_date, and its source_name says "undated".
+# - Translations are by machine. A person should check any quote before it goes into a document for others.
+# - Facts against a lead are kept on purpose.
+evidence:
+# ---- Foundry chromite sand
+- id: malapanew-chromite-use-2024
+  entity: huta-malapanew
+  field: buys_target_commodity
+  statement: "Huta Małapanew took sixteen batches of chromite sand from two suppliers in six months."
+  label: stated
+  evidence_level: full_document
+  quote_original: "The scope of studies comprised the quality assessment of sixteen chromite sand batches delivered for six months by two suppliers."
+  quote_lang: en
+  source_name: "Archives of Foundry Engineering 4/2024"
+  source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
+  published_date: 2024-12-24
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: malapanew-chromite-quality-2024
+  entity: huta-malapanew
+  field: context
+  statement: "Six of the sixteen chromite batches were judged unacceptable."
+  label: stated
+  evidence_level: full_document
+  quote_original: "For five chromite sand batches, very good quality was found, for five it was good, and for the remaining six it was unacceptable."
+  quote_lang: en
+  source_name: "Archives of Foundry Engineering 4/2024"
+  source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
+  published_date: 2024-12-24
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: malapanew-chromite-spec-2024
+  entity: huta-malapanew
+  field: specification
+  statement: "The chromite sand that was tested held 47.8 to 48.5% Cr2O3."
+  label: stated
+  evidence_level: full_document
+  quote_original: "they contained Cr2O3 = 47.8÷48.5 wt.%"
+  quote_lang: en
+  source_name: "Archives of Foundry Engineering 4/2024"
+  source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
+  published_date: 2024-12-24
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: malapanew-owner-2026
+  entity: huta-malapanew
+  field: context
+  assertion: reported_by_others
+  statement: "Małapanew became a wholly owned subsidiary of Polska Grupa Hutnicza (PGH), according to a filing by its co-investor Grupa Virtus."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Andoria oraz Huta Małapanew stały się spółkami w 100% zależnymi od PGH."
+  quote_lang: pl
+  quote_english: "Andoria and Huta Małapanew became wholly owned subsidiaries of PGH."
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=499747
+  published_date: 2026-10-30
+  accessed_date: 2026-12-29
+  counterparty: polska-grupa-hutnicza
+  date_start: 2026-10-30
+- id: malapanew-bond-debt-2026
+  entity: huta-malapanew
+  field: existing_debt_or_prepayment
+  statement: "Małapanew has bond debt, and talks were under way to put off its repayment."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Zadłużenie obligacyjne Andorii i Huty Małapanew jest przedmiotem odrębnych, równolegle prowadzonych negocjacji dotyczących rolowania _przedłużenia terminu wykupu_."
+  quote_lang: pl
+  quote_english: "The bond debt of Andoria and Huta Małapanew is the subject of separate, parallel negotiations on rolling it over (extending the redemption date)."
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=494112
+  published_date: 2026-07-22
+  accessed_date: 2026-12-29
+- id: malapanew-defence-plan-2026
+  entity: huta-malapanew
+  field: expansion_plan
+  assertion: planned
+  statement: "The new group plans to make bomb bodies and castings for 155 mm ammunition."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "sfinansowanie uruchomienia i rozwoju produkcji korpusów MK82, korpusów rakietowych oraz komponentów odlewniczych do amunicji kal. 155 mm"
+  quote_lang: pl
+  quote_english: "financing the start and development of production of MK82 bodies, rocket bodies and cast components for 155 mm ammunition"
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=494112
+  published_date: 2026-07-22
+  accessed_date: 2026-12-29
+- id: specodlew-foundry-register
+  entity: specodlew
+  field: context
+  statement: "The main business of Specodlew is casting steel."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "ODLEWNICTWO STALIWA"
+  quote_lang: pl
+  quote_english: "Casting of steel"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000153058"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000153058?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+- id: specodlew-chromite-summary
+  entity: specodlew
+  field: buys_target_commodity
+  statement: "Specodlew is reported to have published a chromite sand specification in 2020-21. We could not open its site."
+  label: unverified
+  evidence_level: search_summary
+  source_name: "Specodlew (undated; search summary only)"
+  source_url: https://specodlew.pl/
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: metalodlew-bankruptcy-2026
+  entity: metalodlew
+  field: insolvency_or_restructuring
+  statement: "A Kraków court declared the foundry Metalodlew bankrupt on 21 August 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Z DNIA 21.08.2026 R., SYGN. AKT KR1S/GU/412/2026"
+  quote_lang: pl
+  quote_english: "of 21 August 2026, case KR1S/GU/412/2026"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000071401"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000071401?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+  date_start: 2026-08-21
+- id: pl-chrome-ore-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported 7,464 tonnes of chrome ore and concentrate in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 7463840.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=261000&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: "chrome ore"
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: pl-chrome-ore-za-2025
+  entity: poland-market
+  field: context
+  statement: "South Africa was the origin of 5,062 tonnes of the chrome ore Poland imported in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 5061760.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=261000&partnerCode=710&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: "chrome ore"
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+# ---- Re Alloys
+- id: realloys-capacity
+  entity: re-alloys
+  field: capacity
+  statement: "Re Alloys says it makes up to 80,000 tonnes of ferrosilicon a year, about 15% of European output."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Re Alloys rocznie wytwarza do 80 000 ton tego produktu, czyli ok. 15% całej produkcji europejskiej."
+  quote_lang: pl
+  quote_english: "Re Alloys makes up to 80,000 tonnes of this product a year, about 15% of all European production."
+  translation_status: machine
+  source_name: "Re Alloys, company page"
+  source_url: https://realloys.pl/o-nas/
+  published_date: 2026-10-29
+  accessed_date: 2026-12-29
+  value_text: "80 000 ton"
+  value_num: 80000
+  value_unit: t
+  value_per_year: true
+  commodity: ferrosilicon
+- id: realloys-luma-trading
+  entity: re-alloys
+  field: existing_trading_partner
+  statement: "Re Alloys sells its products through its sister company Luma Trading."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Sprzedaż produktów Re Alloys odbywa się za pośrednictwem spółki Luma Trading należącej, tak jak Re Alloys, do portfolio Grupy Kapitałowej Luma Holding."
+  quote_lang: pl
+  quote_english: "Re Alloys products are sold through Luma Trading, which, like Re Alloys, belongs to the Luma Holding group."
+  translation_status: machine
+  source_name: "Re Alloys, products page"
+  source_url: https://realloys.pl/oferta/
+  published_date: 2026-07-14
+  accessed_date: 2026-12-29
+  commodity: ferrosilicon
+  counterparty: luma-trading
+  counterparty_name: "Luma Trading"
+- id: realloys-raw-materials
+  entity: re-alloys
+  field: buys_target_commodity
+  statement: "Re Alloys lists quartzite, coal, wood chips and mill scale as its raw materials."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Kwarcyt Węgiel Zrębki drewna Zendra"
+  quote_lang: pl
+  quote_english: "(under the heading Raw materials) quartzite, coal, wood chips, mill scale"
+  translation_status: machine
+  source_name: "Re Alloys ESG report for 2024 (undated; uploaded November 2026)"
+  source_url: https://realloys.pl/wp-content/uploads/2026/11/REA_Raport_ESG_2024-PL.pdf
+  accessed_date: 2026-12-29
+  commodity: coal
+- id: realloys-fesicr-lc
+  entity: re-alloys
+  field: commodity
+  statement: "Re Alloys also makes low-carbon alloys of silicon and chromium."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Wytwarzane są również ultraniskowęglowe stopy krzemu z chromem jak FeSiCr LC"
+  quote_lang: pl
+  quote_english: "Ultra-low-carbon alloys of silicon with chromium, such as FeSiCr LC, are also made"
+  translation_status: machine
+  source_name: "Re Alloys ESG report for 2024 (undated; uploaded November 2026)"
+  source_url: https://realloys.pl/wp-content/uploads/2026/11/REA_Raport_ESG_2024-PL.pdf
+  accessed_date: 2026-12-29
+  commodity: ferroalloys
+- id: realloys-crosimax-spec
+  entity: re-alloys
+  field: context
+  statement: "The Crosimax alloy was designed to hold at least 21% chromium."
+  label: stated
+  evidence_level: full_document
+  quote_original: "o zawartości Si min. 60%, Cr min. 21%, Al max. 4%, Ca max 2%, C max. 0,02%"
+  quote_lang: pl
+  quote_english: "with Si min 60%, Cr min 21%, Al max 4%, Ca max 2%, C max 0.02%"
+  translation_status: machine
+  source_name: "Re Alloys, project page"
+  source_url: https://realloys.pl/2021/09/crosimax-innowacyjny-stop-krzemu-z-chromem-zelazem-aluminium-i-wapniem-jako-kompleksowy-i-efektywny-reduktor-o-zwiekszonym-potencjale-odtleniajacym/
+  published_date: 2021-09-23
+  accessed_date: 2026-12-29
+  commodity: ferroalloys
+- id: realloys-chromium-purchase-inferred
+  entity: re-alloys
+  field: buys_target_commodity
+  statement: "Re Alloys probably buys a chromium input, such as ferrochrome, for its silicon-chromium alloys. No source that we opened names the input or its supplier."
+  label: inferred
+  evidence_level: full_document
+  basis: [realloys-fesicr-lc, realloys-crosimax-spec]
+  source_name: "Re Alloys ESG report for 2024 (undated; uploaded November 2026)"
+  source_url: https://realloys.pl/wp-content/uploads/2026/11/REA_Raport_ESG_2024-PL.pdf
+  accessed_date: 2026-12-29
+  commodity: ferrochrome
+- id: realloys-suppliers-portal
+  entity: re-alloys
+  field: context
+  statement: "Re Alloys invites suppliers and runs its purchases on the Logintrade platform."
+  label: stated
+  evidence_level: full_document
+  quote_original: "poznania się z aktualnie prowadzonymi postępowaniami zakupowymi, dostępnymi na platformie zakupowej Logintrade."
+  quote_lang: pl
+  quote_english: "(to look at) the purchasing procedures now under way, available on the Logintrade purchasing platform."
+  translation_status: machine
+  source_name: "Re Alloys, supplier page"
+  source_url: https://realloys.pl/strefa-dostawcy/
+  published_date: 2025-12-23
+  accessed_date: 2026-12-29
+- id: realloys-bgk-loan-2025
+  entity: re-alloys
+  field: development_bank_funding
+  statement: "The state development bank BGK gave Re Alloys a PLN 70 million revolving loan for running costs."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Re Alloys podpisała z Bankiem Gospodarstwa Krajowego umowę kredytu odnawialnego o wartości 70 mln zł."
+  quote_lang: pl
+  quote_english: "Re Alloys signed a revolving credit agreement worth PLN 70 million with Bank Gospodarstwa Krajowego."
+  translation_status: machine
+  source_name: "Re Alloys, company news"
+  source_url: https://realloys.pl/2025/09/re-alloys-z-umowa-kredytu-odnawialnego-z-bgk-o-wartosci-70-mln-zl/
+  published_date: 2025-09-26
+  accessed_date: 2026-12-29
+  value_text: "70 mln zł"
+  value_num: 70000000
+  value_currency: "PLN"
+  counterparty_name: "Bank Gospodarstwa Krajowego"
+  date_start: 2025-09-26
+- id: realloys-biochar-grant
+  entity: re-alloys
+  field: grant_received
+  statement: "Re Alloys has an EU grant of PLN 35.2 million to replace fossil reductants with biochar, ending on 30 June 2027."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Biokarbonizat jako alternatywa dla reduktorów pochodzenia kopalnego w procesie wytwarzania wysokoprocentowych stopów krzemu [...] 35220874.76"
+  quote_lang: pl
+  quote_english: "Biochar as an alternative to fossil reductants in making high-grade silicon alloys [...] EU money: PLN 35,220,874.76"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "35220874.76"
+  value_num: 35220874.76
+  value_currency: "PLN"
+  date_start: 2024-11-01
+  date_end: 2027-06-30
+- id: realloys-coal-replacement
+  entity: re-alloys
+  field: expansion_plan
+  assertion: planned
+  statement: "Re Alloys plans to replace the hard coal and coke it uses, so coal sales to it may not last."
+  label: stated
+  evidence_level: full_document
+  quote_original: "używane reduktory kopalne – węgiel kamienny i koks"
+  quote_lang: pl
+  quote_english: "the fossil reductants used: hard coal and coke"
+  translation_status: machine
+  source_name: "Re Alloys ESG report for 2024 (undated; uploaded November 2026)"
+  source_url: https://realloys.pl/wp-content/uploads/2026/11/REA_Raport_ESG_2024-PL.pdf
+  accessed_date: 2026-12-29
+  commodity: coal
+- id: realloys-plasma-grant-2026
+  entity: re-alloys
+  field: grant_received
+  statement: "Re Alloys has an EU grant of PLN 13.2 million for a plasma-arc furnace project that began in November 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Zwiększenie efektywności energetycznej procesu wytwarzania stopów krzemu w piecu rezystancyjno-łukowym poprzez zastosowanie łuku plazmowego [...] 13187338.72"
+  quote_lang: pl
+  quote_english: "Raising the energy efficiency of making silicon alloys in a resistance-arc furnace by using a plasma arc [...] EU money: PLN 13,187,338.72"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "13187338.72"
+  value_num: 13187338.72
+  value_currency: "PLN"
+  date_start: 2026-11-01
+  date_end: 2029-11-30
+# ---- Ferrovanadium and ferrochrome for Polish mills
+- id: cognor-share-issue-2026
+  entity: cognor
+  field: raising_capital
+  assertion: ended
+  statement: "Cognor Holding placed 27.84 million new shares privately for PLN 111.36 million. The raise is finished."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "łączna cena emisyjna wszystkich Akcji Nowej Emisji objętych przez inwestorów wyniosła 111.360.000 PLN."
+  quote_lang: pl
+  quote_english: "the total issue price of all the new shares taken up by investors was PLN 111,360,000."
+  translation_status: machine
+  source_name: "Cognor Holding, stock-exchange report 24/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=502916
+  published_date: 2026-12-18
+  accessed_date: 2026-12-29
+  value_text: "111.360.000 PLN"
+  value_num: 111360000
+  value_currency: "PLN"
+  date_start: 2026-12-18
+- id: cognor-money-purpose-2026
+  entity: cognor
+  field: context
+  statement: "Cognor says the money may also go into more trading and sales."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "możliwość przeznaczenia ich na zwiększenie skali aktywności handlowej i rozwój sprzedaży grupy kapitałowej Spółki"
+  quote_lang: pl
+  quote_english: "the option to use it to increase trading activity and develop the sales of the group"
+  translation_status: machine
+  source_name: "Cognor Holding, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=502174
+  published_date: 2026-12-08
+  accessed_date: 2026-12-29
+- id: cognor-result-2026
+  entity: cognor
+  field: context
+  statement: "Cognor made a small profit in the second quarter of 2026, after seven quarters without one."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Od siedmiu kwartałów nie notowaliśmy pozytywnego wyniku finansowego, a w drugim kwartale tego roku mamy wreszcie zysk."
+  quote_lang: pl
+  quote_english: "For seven quarters we had no positive result, and in the second quarter of this year we at last have a profit."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/polski-przemysl-stalowy-odzywa-nowe-regulacje-ue-przynosza-milionowe-oszczednosci/
+  published_date: 2026-09-07
+  accessed_date: 2026-12-29
+- id: cognor-sa-steel-register
+  entity: cognor-sa
+  field: context
+  statement: "The main business of Cognor S.A., the operating company, is iron, ferroalloys and steel."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "PRODUKCJA SURÓWKI, ŻELAZOSTOPÓW, ŻELIWA I STALI ORAZ WYROBÓW HUTNICZYCH"
+  quote_lang: pl
+  quote_english: "Manufacture of pig iron, ferroalloys, cast iron, steel and mill products"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000211496"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000211496?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+- id: czestochowa-working-capital-2026
+  entity: huta-czestochowa
+  field: development_bank_funding
+  statement: "Huta Częstochowa signed a PLN 100 million working-capital agreement with the state Industrial Development Agency, partly for raw materials."
+  label: stated
+  evidence_level: news_article
+  quote_original: "podpisano również umowę finansowania obrotowego o wartości 100 mln zł między hutą a Agencją Rozwoju Przemysłu. Pieniądze zostaną przeznaczone na bieżącą działalność zakładu, w tym zakup surowców"
+  quote_lang: pl
+  quote_english: "a working-capital agreement worth PLN 100 million was also signed between the mill and the Industrial Development Agency. The money will go to the day-to-day running of the plant, including the purchase of raw materials"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+  published_date: 2026-05-18
+  accessed_date: 2026-12-29
+  value_text: "100 mln zł"
+  value_num: 100000000
+  value_currency: "PLN"
+  counterparty_name: "Agencja Rozwoju Przemysłu"
+  date_start: 2026-05-18
+- id: czestochowa-owners-2026
+  entity: huta-czestochowa
+  field: context
+  statement: "The state trader Węglokoks owns 50.1% of Huta Częstochowa."
+  label: stated
+  evidence_level: news_article
+  quote_original: "50,1 proc. udziałów przejął Węglokoks, a 49,9 proc. – Agencja"
+  quote_lang: pl
+  quote_english: "Węglokoks took 50.1% of the shares, and the (Military Property) Agency 49.9%"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+  published_date: 2026-05-18
+  accessed_date: 2026-12-29
+  counterparty: weglokoks
+- id: czestochowa-plate-2026
+  entity: huta-czestochowa
+  field: context
+  statement: "Huta Częstochowa is the only Polish plant able to make hardened heavy plate."
+  label: stated
+  evidence_level: news_article
+  quote_original: "jedynym w kraju zakładem mającym zdolności produkcyjne hartowanych blach grubych"
+  quote_lang: pl
+  quote_english: "the only plant in the country with the capacity to make hardened heavy plate"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+  published_date: 2026-05-18
+  accessed_date: 2026-12-29
+- id: pl-fev-total-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported 939 tonnes of ferrovanadium in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 938738.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=720292&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: pl-fev-za-2025
+  entity: poland-market
+  field: context
+  statement: "South Africa supplied 77 tonnes of ferrovanadium in 2025, about 8% of the total."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 77000.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=720292&partnerCode=710&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: pl-fev-total-2022
+  entity: poland-market
+  field: context
+  statement: "Poland imported 642 tonnes of ferrovanadium in 2022."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 641772.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2022 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2022&cmdCode=720292&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+  date_start: 2022-01-01
+  date_end: 2022-12-31
+- id: pl-fev-za-2022
+  entity: poland-market
+  field: context
+  statement: "South Africa supplied 181 tonnes of ferrovanadium in 2022, about 28% of the total."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 181000.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2022 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2022&cmdCode=720292&partnerCode=710&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+  date_start: 2022-01-01
+  date_end: 2022-12-31
+- id: pl-fecr-za-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported only 25 tonnes of high-carbon ferrochrome of South African origin in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 24960.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=720241&partnerCode=710&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: ferrochrome
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: cognor-alloys-inferred
+  entity: cognor
+  field: buys_target_commodity
+  statement: "Cognor probably buys ferrovanadium and ferrochrome, because it makes steel. No source that we opened says so."
+  label: inferred
+  evidence_level: register_filing
+  basis: [cognor-sa-steel-register, pl-fev-total-2025]
+  source_name: "Polish court register (KRS), entry 0000211496"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000211496?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+- id: czestochowa-alloys-inferred
+  entity: huta-czestochowa
+  field: buys_target_commodity
+  statement: "Huta Częstochowa probably buys ferrovanadium and ferrochrome for its hardened plate. No source that we opened says so."
+  label: inferred
+  evidence_level: news_article
+  basis: [czestochowa-plate-2026, pl-fev-total-2025]
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+  published_date: 2026-05-18
+  accessed_date: 2026-12-29
+  commodity: ferrovanadium
+# ---- Elemental and Polvolt. Allegations are reported in neutral words, with the company they concern
+- id: polvolt-partner-2026
+  entity: polvolt
+  field: seeking_investor
+  statement: "Elemental says it wants a partner for capital, technology, sales markets and operating experience."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Partnera szukamy nie tylko ze względu na kapitał, ale i na dostęp do technologii, rynków zbytu i doświadczenia w prowadzeniu takich zakładów"
+  quote_lang: pl
+  quote_english: "We are looking for a partner not only for capital, but also for access to technology, sales markets and experience in running such plants"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+  event_key: "polvolt|partner-search|2026"
+- id: polvolt-copper-talks-2026
+  entity: polvolt
+  field: seeking_investor
+  statement: "The most advanced partner talks concern the copper smelter. Elemental wanted to sign by the end of 2026."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Najbardziej zaawansowane dotyczą huty miedzi i do końca roku chcemy podpisać umowę."
+  quote_lang: pl
+  quote_english: "The most advanced ones concern the copper smelter, and we want to sign an agreement by the end of the year."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+  commodity: copper
+  event_key: "polvolt|partner-search|2026"
+- id: polvolt-start-2030
+  entity: polvolt
+  field: stage
+  statement: "The plant is planned to start in 2030."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Uruchomienie zakładu jest planowane na 2030 rok."
+  quote_lang: pl
+  quote_english: "The plant is planned to start in 2030."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+  value_text: planowane
+  value_normalised: planned
+  date_text: "2030 rok"
+  date_start: 2030-01-01
+- id: polvolt-black-mass-2031
+  entity: polvolt
+  field: expansion_plan
+  assertion: planned
+  statement: "The black mass refinery is planned for the year after the copper smelter."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Na kolejny rok przewidujemy uruchomienie zakładu rafinerii czarnej masy."
+  quote_lang: pl
+  quote_english: "We expect the black mass refinery to start the following year."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+  commodity: "black mass"
+  date_start: 2031-01-01
+- id: polvolt-grant-on-hold-2026
+  entity: polvolt
+  field: context
+  statement: "The government is holding back a PLN 1 billion grant until suspicions about another company of the group are cleared up."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Dopóki nie wyjaśnią się podejrzenia dotyczące fikcyjnych odpadów w jednej ze spółek Grupy Elemental, rząd nie udzieli 1 mld zł grantu"
+  quote_lang: pl
+  quote_english: "Until the suspicions about fictitious waste at one of the companies of the Elemental Group are cleared up, the government will not provide the PLN 1 billion grant"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+  date_start: 2026-11-18
+- id: polvolt-company-position-2026
+  entity: polvolt
+  field: context
+  statement: "The company says the state-aid agreement is still in force."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Umowa o pomoc publiczną obowiązuje."
+  quote_lang: pl
+  quote_english: "The state-aid agreement is in force."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+- id: polvolt-allegations-scope-2026
+  entity: elemental-battery-metals
+  field: context
+  statement: "The group spokesperson says the press report was not about Elemental Battery Metals, the company behind Polvolt."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Materiał nie dotyczył Elemental Battery Metals, która odpowiada za realizację projektu Polvolt"
+  quote_lang: pl
+  quote_english: "The report did not concern Elemental Battery Metals, which is responsible for the Polvolt project"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+- id: terra-prosecutor-2026
+  entity: terra-recycling
+  field: context
+  statement: "The press report was about Terra Recycling. The National Prosecutor’s Office does not give out details of its waste investigation or the names of the companies in it."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Referent postępowania nie wyraża zgody na podawanie szczegółowych informacji o śledztwie oraz na podawanie nazw spółek nim objętych"
+  quote_lang: pl
+  quote_english: "The prosecutor in charge does not agree to give details of the investigation or the names of the companies it covers"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
+- id: polvolt-no-money-paid-2026
+  entity: elemental-battery-metals
+  field: grant_received
+  assertion: negated
+  statement: "The ministry says no public money had been paid to Elemental Battery Metals by 11 August 2026."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Do dnia 11 sierpnia 2026 r. przedsiębiorstwu Elemental Battery Metals Sp. z o.o. nie wypłacono żadnych środków publicznych"
+  quote_lang: pl
+  quote_english: "By 11 August 2026 no public money had been paid to Elemental Battery Metals"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/powazne-zarzuty-pod-adresem-elemental-holding-mrit-odpowiada-na-material-tvn-3430
+  published_date: 2026-08-11
+  accessed_date: 2026-12-29
+  date_start: 2026-08-11
+- id: polvolt-innovation-fund-2026
+  entity: elemental-battery-metals
+  field: grant_received
+  statement: "Elemental Battery Metals was awarded EUR 150.692 million from the EU Innovation Fund."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Elemental Battery Metals otrzyma grant w wysokości 150,692 mln euro."
+  quote_lang: pl
+  quote_english: "Elemental Battery Metals will receive a grant of EUR 150.692 million."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/dzieje-sie/elemental-z-duzym-finansowaniem-od-komisji-europejskiej-ponad-600-mln-zl-na-odzysk-surowcow-1624
+  published_date: 2026-03-24
+  accessed_date: 2026-12-29
+  value_text: "150,692 mln euro"
+  value_num: 150692000
+  value_currency: "EUR"
+  date_start: 2026-03-24
+- id: polvolt-eib-2026
+  entity: polvolt
+  field: development_bank_funding
+  assertion: conditional
+  statement: "The European Investment Bank is looking at a loan of about USD 100 million. It is not approved."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Under appraisal [...] USD 100 million (EUR 87 million)"
+  quote_lang: en
+  source_name: "European Investment Bank, project page"
+  source_url: https://www.eib.org/en/projects/all/20260061
+  published_date: 2026-04-01
+  accessed_date: 2026-12-29
+  value_text: "USD 100 million"
+  value_num: 100000000
+  value_currency: "USD"
+  counterparty_name: "European Investment Bank"
+- id: polvolt-second-stage-partner-2025
+  entity: polvolt
+  field: seeking_investor
+  statement: "The group chief executive said in December 2025 that it wants a strategic partner for the battery metals stage."
+  label: stated
+  evidence_level: news_article
+  quote_original: "That is why we want to find a strategic partner for the second stage."
+  quote_lang: en
+  source_name: "xyz.pl, interview"
+  source_url: https://xyz.pl/poland-unpacked/elemental-group-faces-important-decisions-a-new-partner-the-stock-exchange-and-succession-interview-7884/
+  published_date: 2025-12-07
+  accessed_date: 2026-12-29
+  commodity: "black mass"
+  event_key: "polvolt|partner-search|2025"
+# ---- Magnetite for coal washing
+- id: jsw-magnetite-award-2026
+  entity: jsw
+  field: purchase_volume
+  statement: "JSW ordered 1,814 tonnes of magnetite for 12 months on 1 July 2026, for PLN 2,503,320."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Dostawy do kopalń JSW S.A. magnetytu w ilości 1 814 t z terminem realizacji 12 miesięcy od daty zawarcia umowy. [...] \"total-value\": 2503320"
+  quote_lang: pl
+  quote_english: "Deliveries of 1,814 t of magnetite to the mines of JSW S.A., within 12 months of the contract date [...] total value: 2,503,320"
+  translation_status: machine
+  source_name: "TED tender notice 494958-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/494958-2026
+  published_date: 2026-07-17
+  accessed_date: 2026-12-29
+  value_text: "1 814 t"
+  value_num: 1814
+  value_unit: t
+  commodity: magnetite
+  counterparty: weglokoks
+  date_start: 2026-07-01
+  event_key: "jsw|magnetite|2026"
+- id: jsw-magnetite-supplier-2026
+  entity: jsw
+  field: current_supplier
+  statement: "The state trader Węglokoks won that JSW order. Only one bid came in."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"winner-name\": {\"pol\": [\"WĘGLOKOKS S.A.\"]} [...] \"received-submissions-type-val\": [\"1\""
+  quote_lang: pl
+  quote_english: "winner: WĘGLOKOKS S.A. [...] bids received: 1"
+  translation_status: machine
+  source_name: "TED tender notice 494958-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/494958-2026
+  published_date: 2026-07-17
+  accessed_date: 2026-12-29
+  commodity: magnetite
+  counterparty: weglokoks
+  counterparty_name: "WĘGLOKOKS S.A."
+  date_start: 2026-07-01
+  event_key: "jsw|magnetite|2026"
+- id: jsw-magnetite-supplier-2025
+  entity: jsw
+  field: current_supplier
+  assertion: ended
+  statement: "Węglokoks was also the only bidder and the winner in 2025, for 2,016 tonnes."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Dostawa do kopalń JSW S.A. magnetytu w ilości 2 016 t [...] WĘGLOKOKS S.A."
+  quote_lang: pl
+  quote_english: "Delivery of 2,016 t of magnetite to the mines of JSW S.A. [...] (winner) WĘGLOKOKS S.A."
+  translation_status: machine
+  source_name: "TED tender notice 154936-2025 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/154936-2025
+  published_date: 2025-03-10
+  accessed_date: 2026-12-29
+  commodity: magnetite
+  counterparty: weglokoks
+  counterparty_name: "WĘGLOKOKS S.A."
+  date_start: 2025-02-24
+- id: jsw-magnetite-next-2027
+  entity: jsw
+  field: tender_issued
+  assertion: planned
+  statement: "JSW gave advance notice of its next magnetite contract, from 11 January 2027 to 11 January 2028. We have not seen the tender itself."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Magnetyt. [...] 2027-01-11 [...] 2028-01-11"
+  quote_lang: pl
+  quote_english: "Magnetite [...] start 2027-01-11 [...] end 2028-01-11"
+  translation_status: machine
+  source_name: "TED tender notice 836655-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/836655-2026
+  published_date: 2026-12-02
+  accessed_date: 2026-12-29
+  commodity: magnetite
+  date_start: 2027-01-11
+  date_end: 2028-01-11
+- id: pgg-magnetite-award-2025
+  entity: pgg
+  field: current_supplier
+  assertion: ended
+  statement: "Węglokoks won the PLN 7.43 million magnetite order of PGG, signed on 21 August 2025 for 12 months. That term has run out."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "umowa z Wykonawcą WĘGLOKOKS S.A. w zakresie zadania nr 1 na dostawy magnetytowego obciążnika cieczy ciężkiej [...] \"total-value\": 7430820"
+  quote_lang: pl
+  quote_english: "contract with WĘGLOKOKS S.A. for lot 1, supplies of magnetite heavy-medium material [...] total value: 7,430,820"
+  translation_status: machine
+  source_name: "TED tender notice 550421-2025 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/550421-2025
+  published_date: 2025-08-22
+  accessed_date: 2026-12-29
+  value_text: "7430820"
+  value_num: 7430820
+  value_currency: "PLN"
+  commodity: magnetite
+  counterparty: weglokoks
+  counterparty_name: "WĘGLOKOKS S.A."
+  date_start: 2025-08-21
+  date_end: 2026-08-21
+- id: pgg-magnetite-award-2024
+  entity: pgg
+  field: current_supplier
+  assertion: ended
+  statement: "Węglokoks also won the PGG magnetite order in 2024, for PLN 7.97 million."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Umowa z Wykonawcą WĘGLOKOKS S.A. w zakresie zadania nr 1 [...] \"total-value\": 7974175"
+  quote_lang: pl
+  quote_english: "Contract with WĘGLOKOKS S.A. for lot 1 [...] total value: 7,974,175"
+  translation_status: machine
+  source_name: "TED tender notice 185173-2024 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/185173-2024
+  published_date: 2024-03-28
+  accessed_date: 2026-12-29
+  value_text: "7974175"
+  value_num: 7974175
+  value_currency: "PLN"
+  commodity: magnetite
+  counterparty: weglokoks
+  counterparty_name: "WĘGLOKOKS S.A."
+  date_start: 2024-03-26
+- id: jsw-loss-2026
+  entity: jsw
+  field: context
+  statement: "JSW lost PLN 1.33 billion in the first nine months of 2026 (its own estimate)."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "strata netto: _1 329,4_ mln PLN"
+  quote_lang: pl
+  quote_english: "net loss: PLN 1,329.4 million"
+  translation_status: machine
+  source_name: "JSW, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=500829
+  published_date: 2026-11-19
+  accessed_date: 2026-12-29
+  date_start: 2026-01-01
+  date_end: 2026-09-30
+- id: jsw-state-loan-2026
+  entity: jsw
+  field: development_bank_funding
+  statement: "The state Industrial Development Agency agreed to lend JSW up to PLN 1.066 billion, in stages and with conditions."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Kwota finansowania: do 1.066.000.000,00 PLN"
+  quote_lang: pl
+  quote_english: "Amount of financing: up to PLN 1,066,000,000.00"
+  translation_status: machine
+  source_name: "JSW, stock-exchange report 74/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=500238
+  published_date: 2026-11-09
+  accessed_date: 2026-12-29
+  value_text: "1.066.000.000,00 PLN"
+  value_num: 1066000000
+  value_currency: "PLN"
+  counterparty_name: "Agencja Rozwoju Przemysłu"
+  date_start: 2026-11-09
+- id: jsw-repair-plan-2026
+  entity: jsw
+  field: context
+  statement: "The supervisory board of JSW approved a repair programme for 2026 to 2035."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Rada Nadzorcza Spółki zatwierdziła przedłożony przez Zarząd Spółki \"Program Naprawczy Jastrzębskiej Spółki Węglowej S.A. na lata 2026-2035"
+  quote_lang: pl
+  quote_english: "The supervisory board approved the \"Repair Programme of Jastrzębska Spółka Węglowa S.A. for 2026-2035\" put forward by the management board"
+  translation_status: machine
+  source_name: "JSW, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=497790
+  published_date: 2026-09-28
+  accessed_date: 2026-12-29
+  date_start: 2026-09-28
+# ---- Wastes Service Group
+- id: wsg-capacity-2025
+  entity: wastes-service-group
+  field: capacity
+  statement: "The new line of Wastes Service Group can take over 20,000 tonnes of batteries a year."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Jej moce to ponad 20 tys. ton baterii rocznie."
+  quote_lang: pl
+  quote_english: "Its capacity is over 20,000 tonnes of batteries a year."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+  value_text: "20 tys. ton"
+  value_num: 20000
+  value_unit: t
+  value_per_year: true
+  commodity: "battery scrap"
+- id: wsg-seeks-feed-2025
+  entity: wastes-service-group
+  field: seeking_feedstock
+  statement: "Wastes Service Group has contracts with producers in Poland and was trying to sign some in the rest of Europe."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Mamy umowy z producentami w Polsce, teraz staramy się podpisać umowy z firmami w Europie"
+  quote_lang: pl
+  quote_english: "We have contracts with producers in Poland; now we are trying to sign contracts with companies in Europe"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+  commodity: "battery scrap"
+- id: wsg-operating-2025
+  entity: wastes-service-group
+  field: stage
+  statement: "Wastes Service Group had been recycling car batteries for three years by October 2025."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Od trzech lat firma prowadzi recykling baterii samochodowych."
+  quote_lang: pl
+  quote_english: "For three years the company has been recycling car batteries."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+  value_text: "prowadzi recykling"
+  value_normalised: operating
+  commodity: "battery scrap"
+- id: wsg-results-2024
+  entity: wastes-service-group
+  field: context
+  statement: "Wastes Service Group had sales of PLN 32.1 million and a net profit of PLN 4.6 million in 2024, both lower than in 2023."
+  label: stated
+  evidence_level: news_article
+  quote_original: "W ubiegłym roku miała 32,1 mln zł przychodów i 4,6 mln zł zysku netto. Rok wcześniej było to odpowiednio 50,2 mln zł i 8,5 mln zł."
+  quote_lang: pl
+  quote_english: "Last year it had revenue of PLN 32.1 million and net profit of PLN 4.6 million. The year before the figures were PLN 50.2 million and PLN 8.5 million."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+  date_start: 2024-01-01
+  date_end: 2024-12-31
+- id: wsg-owner-2025
+  entity: wastes-service-group
+  field: context
+  statement: "The founder of Wastes Service Group has put about PLN 60 million into the Wszemirów plant."
+  label: stated
+  evidence_level: news_article
+  quote_original: "zainwestował w zakład recyklingu odpadów we Wszemirowie łącznie ok. 60 mln zł"
+  quote_lang: pl
+  quote_english: "invested about PLN 60 million in total in the waste recycling plant at Wszemirów"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+# ---- Mkango, Puławy
+- id: mkango-capex-2026
+  entity: pulawy-ree
+  field: context
+  statement: "Mkango puts the starting cost of the Puławy plant at about USD 212.4 million."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "management estimates that the aggregate initial capital expenditure required to construct the proposed Pulawy Separation Plant would be approximately US$212.4 million."
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  value_text: "US$212.4 million"
+  value_num: 212400000
+  value_currency: "USD"
+  commodity: "rare earths"
+- id: mkango-financing-need-2026
+  entity: pulawy-ree
+  field: financing_need
+  statement: "Mkango warns of substantial doubt about its future without more money."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "face substantial doubt about its ability to continue as a going concern without additional financing"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
+- id: mkango-no-revenue-2026
+  entity: mkango-resources
+  field: context
+  statement: "The Mkango company that is going public has little operating history and no revenue."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "The Company has limited operating history and no revenues."
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+- id: mkango-offtake-open-2026
+  entity: pulawy-ree
+  field: offtake_signed
+  assertion: planned
+  statement: "Mkango speaks of sales contracts for Puławy only as something for the future."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "future offtake agreements for REO separated at the Proposed Pulawy Separation Plant will be executed with reputable companies"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
+- id: mkango-pfs
+  entity: pulawy-ree
+  field: feasibility_study_completed
+  statement: "A pre-feasibility study for Puławy was finished in 2022 and has been updated since."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "The PFS for the Proposed Pulawy Separation Plant was completed by Carester in 2022"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
+- id: mkango-spac-open-2026
+  entity: mkango-resources
+  field: context
+  statement: "The merger that is to bring Mkango money still depended on a listing and a minimum cash sum on 11 December 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "including conditional approval of MKAR’s initial listing application by the Nasdaq Stock Market (“Nasdaq”) and a minimum cash condition."
+  quote_lang: en
+  source_name: "Crown PropTech Acquisitions, SEC form 8-K"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026128671/ea0315230-8k425_crown.htm
+  published_date: 2026-12-11
+  accessed_date: 2026-12-29
+  counterparty: crown-proptech
+- id: mkango-feed-2026
+  entity: songwe-hill
+  field: context
+  statement: "The Songwe Hill mine in Malawi, which is to feed Puławy, has not been built."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "the Company has not commenced construction or commissioning of the mine nor related facilities"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
+- id: mkango-lease-end-2026
+  entity: pulawy-ree
+  field: context
+  statement: "The land lease ends if, among other things, no financing is secured before the end of 2030."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "if any of the following events occurs prior to December 31, 2030, the Lease shall terminate: [...] Financing for construction of the Plant is not secured"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  date_end: 2030-12-31
+- id: mkango-build-2027
+  entity: pulawy-ree
+  field: expansion_plan
+  assertion: planned
+  statement: "In March 2025 building was expected to take 18 months in 2027 and 2028."
+  label: stated
+  evidence_level: news_article
+  quote_original: "budowa rafinerii potrwa 18 miesięcy w latach 2027-2028"
+  quote_lang: pl
+  quote_english: "building the refinery will take 18 months, in 2027-2028"
+  translation_status: machine
+  source_name: "Biznesradar, on the Grupa Azoty statement"
+  source_url: https://www.biznesradar.pl/a/134301,mkango-zbuduje-rafinerie-metali-ziem-rzadkich-na-terenie-grupy-azoty
+  published_date: 2025-03-26
+  accessed_date: 2026-12-29
+  date_start: 2027-01-01
+- id: azoty-debt-restructured-2026
+  entity: grupa-azoty
+  field: insolvency_or_restructuring
+  statement: "Grupa Azoty, the parent of the site owner, signed long-term debt papers with its lenders on 24 December 2026. They put off final repayment to the end of 2030."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "wydłużenie terminów ostatecznej spłaty Finansowania do dnia 31 grudnia 2030 roku"
+  quote_lang: pl
+  quote_english: "extension of the final repayment dates of the financing to 31 December 2030"
+  translation_status: machine
+  source_name: "Grupa Azoty, stock-exchange report 99/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=503260
+  published_date: 2026-12-24
+  accessed_date: 2026-12-29
+  date_start: 2026-12-24
+# ---- Orzeł Biały and Baterpol
+- id: orzel-baterpol-notice-2026
+  entity: orzel-bialy
+  field: context
+  statement: "The owner of Orzeł Biały told the competition office that it intends to take control of the lead recycler Baterpol."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "zamiaru koncentracji polegającej na przejęciu kontroli nad Baterpol S.A. z siedzibą w Katowicach, spółką z grupy kapitałowej Boryszew S.A."
+  quote_lang: pl
+  quote_english: "the intention of a concentration consisting in taking control of Baterpol S.A. of Katowice, a company of the Boryszew S.A. group"
+  translation_status: machine
+  source_name: "Orzeł Biały, stock-exchange report 17/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=503273
+  published_date: 2026-12-28
+  accessed_date: 2026-12-29
+  counterparty: baterpol
+  date_start: 2026-12-28
+- id: orzel-baterpol-open-2026
+  entity: orzel-bialy
+  field: context
+  statement: "No terms had been agreed for the Baterpol deal by 28 December 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Na dzień przekazania raportu nie uzgodniono warunków przeprowadzenia potencjalnej transakcji"
+  quote_lang: pl
+  quote_english: "On the date of this report the terms of the potential transaction had not been agreed"
+  translation_status: machine
+  source_name: "Orzeł Biały, stock-exchange report 17/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=503273
+  published_date: 2026-12-28
+  accessed_date: 2026-12-29
+  counterparty: baterpol
+  date_start: 2026-12-28
+- id: baterpol-business-2026
+  entity: baterpol
+  field: context
+  statement: "Baterpol mainly recycles spent lead-acid batteries and processes lead."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Baterpol S.A. prowadzi przede wszystkim recykling zużytych akumulatorów kwasowo-ołowiowych oraz przetwórstwo ołowiu."
+  quote_lang: pl
+  quote_english: "Baterpol S.A. mainly recycles spent lead-acid batteries and processes lead."
+  translation_status: machine
+  source_name: "Orzeł Biały, stock-exchange report 17/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=503273
+  published_date: 2026-12-28
+  accessed_date: 2026-12-29
+  commodity: lead
+- id: orzel-owner-2026
+  entity: orzel-bialy
+  field: context
+  statement: "ZAP Sznajder Batterien owns 74.13% of Orzeł Biały."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "ZAP Sznajder Batterien S.A. 12 343 456 74,13"
+  quote_lang: pl
+  quote_english: "ZAP Sznajder Batterien S.A.: 12,343,456 shares, 74.13%"
+  translation_status: machine
+  source_name: "Orzeł Biały, Q3 2026 report"
+  source_url: https://www.biznesradar.pl/storage/a/55/56/55566699-zal01-ob-qsr-iii-kw-2026-signed-5e2e7fe.pdf
+  published_date: 2026-11-20
+  accessed_date: 2026-12-29
+  counterparty: zap-sznajder
+- id: orzel-strategy-2026
+  entity: orzel-bialy
+  field: context
+  statement: "Orzeł Biały is reviewing its strategy because battery technology is changing."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "zmiany w technologii produkcji akumulatorów i pojawienie się alternatywnych dla akumulatorów kwasowo - ołowiowych rodzajów baterii istotnie wpływają na otoczenie rynkowe przedsiębiorstwa"
+  quote_lang: pl
+  quote_english: "changes in battery technology and the arrival of alternatives to lead-acid batteries have a significant effect on the market of the company"
+  translation_status: machine
+  source_name: "Orzeł Biały, stock-exchange report 9/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=491236
+  published_date: 2026-06-11
+  accessed_date: 2026-12-29
+- id: orzel-antimony-inferred
+  entity: orzel-bialy
+  field: buys_target_commodity
+  statement: "Orzeł Biały may buy antimony, because lead alloys for batteries often contain it. No source that we opened says that it does, and its Q3 2026 report does not mention antimony."
+  label: inferred
+  evidence_level: register_filing
+  basis: [orzel-strategy-2026, orzel-owner-2026]
+  source_name: "Orzeł Biały, Q3 2026 report"
+  source_url: https://www.biznesradar.pl/storage/a/55/56/55566699-zal01-ob-qsr-iii-kw-2026-signed-5e2e7fe.pdf
+  published_date: 2026-11-20
+  accessed_date: 2026-12-29
+  commodity: antimony
+# ---- ZM Ropczyce and other refractories
+- id: ropczyce-refractories-register
+  entity: zm-ropczyce
+  field: context
+  statement: "The main business of ZM Ropczyce is making refractory products."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "PRODUKCJA WYROBÓW OGNIOTRWAŁYCH"
+  quote_lang: pl
+  quote_english: "Manufacture of refractory products"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000036048"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000036048?rejestr=P&format=json
+  published_date: 2026-12-03
+  accessed_date: 2026-12-29
+- id: ropczyce-chromite-inferred
+  entity: zm-ropczyce
+  field: buys_target_commodity
+  statement: "ZM Ropczyce may buy chromite, because it makes refractories. No source that we opened says so."
+  label: inferred
+  evidence_level: register_filing
+  basis: [ropczyce-refractories-register]
+  source_name: "Polish court register (KRS), entry 0000036048"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000036048?rejestr=P&format=json
+  published_date: 2026-12-03
+  accessed_date: 2026-12-29
+  commodity: chromite
+- id: ropczyce-delisting-2026
+  entity: zm-ropczyce
+  field: context
+  statement: "ZM Ropczyce still wants to take its shares off the stock exchange, so public information may dry up."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Spółka podtrzymuje zamiar realizacji procesu wycofania akcji z obrotu na rynku regulowanym"
+  quote_lang: pl
+  quote_english: "The company maintains its intention to withdraw its shares from trading on the regulated market"
+  translation_status: machine
+  source_name: "ZM Ropczyce, stock-exchange report 11/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=496132
+  published_date: 2026-08-31
+  accessed_date: 2026-12-29
+- id: ropczyce-injunction-lifted-2026
+  entity: zm-ropczyce
+  field: context
+  statement: "On 24 November 2026 a Warsaw court lifted the injunction linked to the shareholder vote."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "postanowieniem z 24 listopada 2026 r. uchylił ww. zabezpieczenie"
+  quote_lang: pl
+  quote_english: "by an order of 24 November 2026 lifted the above injunction"
+  translation_status: machine
+  source_name: "ZM Ropczyce, stock-exchange report 12/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=501464
+  published_date: 2026-11-27
+  accessed_date: 2026-12-29
+  date_start: 2026-11-24
+- id: imn-chrome-bricks-2026
+  entity: lukasiewicz-imn
+  field: commodity_purchased
+  statement: "Łukasiewicz-IMN bought magnesia-chrome bricks and other refractories for PLN 1.61 million. Such bricks are still used in its lead furnaces."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "magnezytowo – chromitowych materiałów ogniotrwałych formowanych przed ich wypaleniem do zabudowy w piecach obrotowych do produkcji stopów ołowiu [...] 1613617.24"
+  quote_lang: pl
+  quote_english: "magnesia-chrome refractories, shaped before firing, for rotary furnaces that make lead alloys [...] value: 1,613,617.24"
+  translation_status: machine
+  source_name: "TED tender notice 892263-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/892263-2026
+  published_date: 2026-12-22
+  accessed_date: 2026-12-29
+  value_text: "1613617.24"
+  value_num: 1613617.24
+  value_currency: "PLN"
+  commodity: refractories
+  counterparty: hpr
+  date_start: 2026-11-23
+# ---- Magnezyty Grochów
+- id: grochow-optical-sorting-2026
+  entity: magnezyty-grochow
+  field: context
+  statement: "The Grochów mine has an optical sorting building. A conveyor fire broke out in it on 18 July 2026."
+  label: stated
+  evidence_level: full_document
+  quote_original: "o pożarze przenośników taśmowych, do którego doszło w dniu 18 lipca 2026 r. ok. godz. 010 w budynku sortowania optycznego odkrywkowego zakładu górniczego Kopalnia Magnezytu w Grochowej"
+  quote_lang: pl
+  quote_english: "about a fire of belt conveyors on 18 July 2026 in the optical sorting building of the open-pit mine Kopalnia Magnezytu at Grochowa"
+  translation_status: machine
+  source_name: "State Mining Authority (WUG), notice 30/2026/EW"
+  source_url: https://www.gov.pl/attachment/14db6b04-fc15-4d6c-af58-6afd38a793a4
+  published_date: 2026-08-03
+  accessed_date: 2026-12-29
+  commodity: magnesite
+  date_start: 2026-07-18
+- id: grochow-shutdown-2026
+  entity: magnezyty-grochow
+  field: context
+  statement: "The mining office stopped work in the optical sorting building after the fire. We do not know if it runs again."
+  label: stated
+  evidence_level: full_document
+  quote_original: "wstrzymał ruch odkrywkowego zakładu górniczego Kopalnia Magnezytu, w części dotyczącej eksploatacji budynku sortowania optycznego"
+  quote_lang: pl
+  quote_english: "stopped the operation of the open-pit mine Kopalnia Magnezytu in the part concerning the optical sorting building"
+  translation_status: machine
+  source_name: "State Mining Authority (WUG), notice 30/2026/EW"
+  source_url: https://www.gov.pl/attachment/14db6b04-fc15-4d6c-af58-6afd38a793a4
+  published_date: 2026-08-03
+  accessed_date: 2026-12-29
+  commodity: magnesite
+  date_start: 2026-07-18
+# ---- Comex Polska
+- id: comex-mobile-sorter-grant
+  entity: comex-polska
+  field: grant_received
+  statement: "Comex Polska has an EU grant of PLN 5.29 million for a mobile X-ray and optical sorter for mine heaps. The project ends on 31 March 2027."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "dedykowany do efektywnej utylizacji hałd górniczych [...] FEMP.01.01-IP.01-0322/23 [...] 5285685.22"
+  quote_lang: pl
+  quote_english: "meant for the effective use of mine waste heaps [...] contract FEMP.01.01-IP.01-0322/23 [...] EU money: PLN 5,285,685.22"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "5285685.22"
+  value_num: 5285685.22
+  value_currency: "PLN"
+  date_start: 2024-04-01
+  date_end: 2027-03-31
+- id: comex-ree-grant-2026
+  entity: comex-polska
+  field: grant_received
+  statement: "Comex Polska also has an EU grant of PLN 6.7 million to pre-sort rare earth ores."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "REESTART - Opracowanie metody wstępnego uszlachetniania rud metali ziem rzadkich (REE), poprzez separację [...] 6702242.05"
+  quote_lang: pl
+  quote_english: "REESTART: a method of pre-concentrating rare earth ores by sorting [...] EU money: PLN 6,702,242.05"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "6702242.05"
+  value_num: 6702242.05
+  value_currency: "PLN"
+  commodity: "rare earths"
+  date_start: 2026-01-01
+  date_end: 2029-08-31
+# ---- Alventa and the Alwernia heap
+- id: alventa-acid-grant-2026
+  entity: alventa
+  field: grant_received
+  statement: "Alventa has an EU grant of PLN 18.8 million to make electronic-grade phosphoric acid. That is not a chromium project."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "zwiększenie produkcji wewnątrzwspólnotowej kwasu fosforowego jakości elektronicznej (SEMI) [...] 18780786.9"
+  quote_lang: pl
+  quote_english: "raising EU production of electronic-grade (SEMI) phosphoric acid [...] EU money: PLN 18,780,786.90"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "18780786.9"
+  value_num: 18780786.9
+  value_currency: "PLN"
+  date_start: 2026-07-01
+  date_end: 2029-06-30
+- id: alventa-chemicals-register
+  entity: alventa
+  field: context
+  statement: "The main business of Alventa is making chemicals."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "PRODUKCJA CHEMIKALIÓW I WYROBÓW CHEMICZNYCH"
+  quote_lang: pl
+  quote_english: "Manufacture of chemicals and chemical products"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000049603"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000049603?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+- id: pl-dichromate-za-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported 420 tonnes of sodium dichromate (code 284130) of South African origin in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 420000.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=284130&partnerCode=710&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: chromium
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: alventa-dichromate-inferred
+  entity: alventa
+  field: commodity_purchased
+  statement: "Alventa may be the buyer of the South African dichromate, because it is a chemicals maker. No source that we opened names the buyer."
+  label: inferred
+  evidence_level: register_filing
+  basis: [pl-dichromate-za-2025, alventa-chemicals-register]
+  source_name: "Polish court register (KRS), entry 0000049603"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000049603?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+  commodity: chromium
+- id: alwernia-heap-summary
+  entity: alwernia-chrome-heap
+  field: context
+  statement: "Papers are reported to give over 3 million tonnes of chromium waste, with up to 15% Cr2O3 and up to 2% toxic hexavalent chromium. We could not open them."
+  label: unverified
+  evidence_level: search_summary
+  source_name: "Paper on the Alwernia waste (undated; search summary only)"
+  source_url: https://link.springer.com/article/10.1023/A:1010393405345
+  accessed_date: 2026-12-29
+  commodity: chromium
+# ---- Grupa Virtus
+- id: virtus-partners-2026
+  entity: grupa-virtus
+  field: seeking_investor
+  statement: "The strategy of Grupa Virtus includes finding technology, industry and finance partners, and joint ventures."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "joint venture z partnerami krajowymi i zagranicznymi; pozyskiwanie partnerów technologicznych, przemysłowych i finansowych"
+  quote_lang: pl
+  quote_english: "joint ventures with Polish and foreign partners; finding technology, industry and finance partners"
+  translation_status: machine
+  source_name: "Grupa Virtus, report 58/2026 (Biznesradar copy)"
+  source_url: https://www.biznesradar.pl/a/151174,grupa-virtus-sa-58-2026-przyjecie-aktualizacji-strategii-grupy-virtus-s-a-w-zakresie-rozwoju-dzialalnosci-w-sektorze-surowcow-kr
+  published_date: 2026-09-03
+  accessed_date: 2026-12-29
+- id: virtus-no-rights-2026
+  entity: grupa-virtus
+  field: context
+  statement: "Grupa Virtus says its strategy does not mean that it holds rights to deposits, permits, grants or finance."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "przyjęcie Strategii nie oznacza uzyskania przez Emitenta praw do konkretnych złóż, koncesji, grantów, dotacji, finansowania ani statusu projektu strategicznego w rozumieniu CRMA"
+  quote_lang: pl
+  quote_english: "adopting the strategy does not mean that the issuer has gained rights to particular deposits, concessions, grants, subsidies, financing or the status of a strategic project under the CRMA"
+  translation_status: machine
+  source_name: "Grupa Virtus, report 58/2026 (Biznesradar copy)"
+  source_url: https://www.biznesradar.pl/a/151174,grupa-virtus-sa-58-2026-przyjecie-aktualizacji-strategii-grupy-virtus-s-a-w-zakresie-rozwoju-dzialalnosci-w-sektorze-surowcow-kr
+  published_date: 2026-09-03
+  accessed_date: 2026-12-29
+- id: virtus-canada-nothing-signed-2026
+  entity: grupa-virtus
+  field: context
+  statement: "Its new Canadian company had no agreements with heap owners, funders or buyers."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Na dzień publikacji raportu Virtus Canada nie zawarła umów z właścicielami hałd, partnerami finansowymi ani potencjalnymi odbiorcami oraz nie pozyskała finansowania publicznego."
+  quote_lang: pl
+  quote_english: "On the date of the report Virtus Canada had not signed agreements with heap owners, finance partners or potential buyers, and had not obtained public funding."
+  translation_status: machine
+  source_name: "Grupa Virtus, report 59/2026 (Biznesradar copy)"
+  source_url: https://www.biznesradar.pl/a/164092,grupa-virtus-sa-59-2026-utworzenie-spolki-zaleznej-virtus-canada-operations-ltd-i-rozwoj-dzialalnosci-na-rynku-kanadyjskim-w-zak
+  published_date: 2026-10-27
+  accessed_date: 2026-12-29
+- id: virtus-no-revenue-2026
+  entity: grupa-virtus
+  field: context
+  statement: "Grupa Virtus had no sales in the first nine months of 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Przychody ze sprzedaży 0,00"
+  quote_lang: pl
+  quote_english: "Sales revenue 0.00"
+  translation_status: machine
+  source_name: "Grupa Virtus, Q3 2026 report (Biznesradar copy)"
+  source_url: https://www.biznesradar.pl/a/171216,grupa-virtus-sa-raport-okresowy-kwartalny-3-2026-q
+  published_date: 2026-11-19
+  accessed_date: 2026-12-29
+  date_start: 2026-01-01
+  date_end: 2026-09-30
+- id: virtus-raise-2026
+  entity: grupa-virtus
+  field: raising_capital
+  assertion: ended
+  statement: "Grupa Virtus raised PLN 15 million by April 2026, by selling 10 million new shares. The raise is finished."
+  label: stated
+  evidence_level: news_article
+  quote_original: "wyemitowała 10 mln nowych akcji po cenie emisyjnej 1,5 zł"
+  quote_lang: pl
+  quote_english: "issued 10 million new shares at an issue price of PLN 1.5"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/?p=198954
+  published_date: 2026-04-30
+  accessed_date: 2026-12-29
+  date_start: 2026-04-30
+- id: virtus-heap-tonnage-2026
+  entity: grupa-virtus
+  field: feedstock
+  statement: "Press puts the first site at about 120,000 tonnes."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Szacowany wolumen materiału objętego projektem wynosi obecnie około 120 tys. ton."
+  quote_lang: pl
+  quote_english: "The estimated volume of material covered by the project is now about 120,000 tonnes."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/?p=198954
+  published_date: 2026-04-30
+  accessed_date: 2026-12-29
+  value_text: "120 tys. ton"
+- id: virtus-heap-tonnage-conflict-2026
+  entity: grupa-virtus
+  field: context
+  statement: "A month earlier the chief executive spoke of about 150 tonnes from each heap. The two figures do not match."
+  label: stated
+  evidence_level: news_article
+  quote_original: "dostarczą ok. 150 ton materiału bazowego każda"
+  quote_lang: pl
+  quote_english: "will supply about 150 tonnes of base material each"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/
+  published_date: 2026-03-26
+  accessed_date: 2026-12-29
+- id: virtus-plant-order-2026
+  entity: grupa-virtus
+  field: expansion_plan
+  statement: "Grupa Virtus ordered a waste-processing plant for PLN 1.75 million net."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Wynagrodzenie Wykonawcy za wykonanie przedmiotu umowy, świadczenie usług serwisu gwarancyjnego oraz udzielenie licencji wynosi 1.750.000 zł netto"
+  quote_lang: pl
+  quote_english: "The fee of the contractor for the work, warranty service and licence is PLN 1,750,000 net"
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report 47/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=493675
+  published_date: 2026-07-13
+  accessed_date: 2026-12-29
+  value_text: "1.750.000 zł"
+  value_num: 1750000
+  value_currency: "PLN"
+  date_start: 2026-07-13
+# ---- Fenix Metals
+- id: fenix-tin-register
+  entity: fenix-metals
+  field: commodity
+  statement: "The main business of Fenix Metals is making lead, zinc and tin."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "PRODUKCJA OŁOWIU, CYNKU I CYNY"
+  quote_lang: pl
+  quote_english: "Manufacture of lead, zinc and tin"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000158739"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000158739?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+  commodity: tin
+- id: fenix-owners-register
+  entity: fenix-metals
+  field: context
+  statement: "Fenix Metals belongs to three foreign companies. Dan-Engineering of Denmark holds the most shares."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "139855 UDZIAŁÓW"
+  quote_lang: pl
+  quote_english: "139,855 shares"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000158739"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000158739?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+# ---- Łukasiewicz-IMN
+- id: imn-lead-tender-2026
+  entity: lukasiewicz-imn
+  field: tender_issued
+  assertion: ended
+  statement: "Łukasiewicz-IMN ran a public tender for lead-bearing material with at least 50% lead. It closed on 29 May 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Przedmiotem zamówienia są dostawy materiałów ołowionośnych o zawartości Pb min. 50%."
+  quote_lang: pl
+  quote_english: "The subject of the order is supplies of lead-bearing materials with at least 50% Pb."
+  translation_status: machine
+  source_name: "TED tender notice 328927-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/328927-2026
+  published_date: 2026-05-13
+  accessed_date: 2026-12-29
+  commodity: lead
+  date_start: 2026-05-13
+  date_end: 2026-05-29
+- id: imn-crm-recycling-grant-2026
+  entity: lukasiewicz-imn
+  field: grant_received
+  statement: "Łukasiewicz-IMN has an EU grant of PLN 47.5 million for equipment to recover critical raw materials from waste."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Wzmocnienie kompetencji w obszarze recyklingu odpadów surowcowych pod kątem odzysku materiałów krytycznych i strategicznych przez rozbudowę infrastruktury badawczej [...] 47517120.32"
+  quote_lang: pl
+  quote_english: "Building skills in recycling waste to recover critical and strategic materials, by extending research equipment [...] EU money: PLN 47,517,120.32"
+  translation_status: machine
+  source_name: "EU grant list 2021-2027, as at 1 November 2026"
+  source_url: https://api.dane.gov.pl/media/resources/20261102/Lista_projektow_FE_2021_2027_01112026.xlsx
+  published_date: 2026-11-01
+  accessed_date: 2026-12-29
+  value_text: "47517120.32"
+  value_num: 47517120.32
+  value_currency: "PLN"
+  date_start: 2026-01-02
+  date_end: 2029-01-01
+- id: imn-products-summary
+  entity: lukasiewicz-imn
+  field: commodity
+  statement: "The Legnica site is reported to sell tungsten, molybdenum and vanadium products. We could not open its pages."
+  label: unverified
+  evidence_level: search_summary
+  source_name: "Institute web site (undated; search summary only)"
+  source_url: https://imn.lukasiewicz.gov.pl/
+  accessed_date: 2026-12-29
+  commodity: tungsten
+# ---- EU strategic projects and Kinterra
+- id: tdm-crma-2026
+  entity: tdm-urban-mining
+  field: expansion_plan
+  statement: "TDM Electronics has EU strategic project status for expanding an electronic-waste plant."
+  label: stated
+  evidence_level: full_document
+  quote_original: "The project involves expanding an existing facility that specializes in processing waste electronic equipment and increasing the capacity to recover raw materials from such waste."
+  quote_lang: en
+  source_name: "Polish climate ministry, news page"
+  source_url: https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals
+  published_date: 2026-10-14
+  accessed_date: 2026-12-29
+  commodity: e-waste
+  date_start: 2026-10-14
+- id: leonardo-crma-2026
+  entity: leonardo-crm4defence
+  field: expansion_plan
+  statement: "Leonardo has EU strategic project status for recycling titanium, aluminium and magnesium scrap in Poland."
+  label: stated
+  evidence_level: full_document
+  quote_original: "The project aims to establish a European value chain for the recovery and recycling of titanium, aluminium and magnesium alloy scrap from the aerospace and defence industries."
+  quote_lang: en
+  source_name: "Polish climate ministry, news page"
+  source_url: https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals
+  published_date: 2026-10-14
+  accessed_date: 2026-12-29
+  commodity: magnesium
+  date_start: 2026-10-14
+- id: kghm-crma-2026
+  entity: kghm
+  field: expansion_plan
+  statement: "KGHM has EU strategic project status for a recycling smelter in Legnica."
+  label: stated
+  evidence_level: full_document
+  quote_original: "KGHM – Integrated Recycling Smelter in Legnica"
+  quote_lang: en
+  source_name: "Polish climate ministry, news page"
+  source_url: https://www.gov.pl/web/climate/four-projects-implemented-in-poland-with-the-status-of-strategic-projects-under-the-second-crma-call-for-proposals
+  published_date: 2026-10-14
+  accessed_date: 2026-12-29
+  commodity: copper
+  date_start: 2026-10-14
+- id: kinterra-opole-2026
+  entity: kinterra-walbrzych
+  field: context
+  statement: "Kinterra has bought the land in Opole and is still doing technical and economic studies."
+  label: stated
+  evidence_level: news_article
+  quote_original: "sfinalizował zakup działki w Opolu i kontynuuje prace techniczne oraz analizy ekonomiczne"
+  quote_lang: pl
+  quote_english: "completed the purchase of the plot in Opole and is continuing technical work and economic analysis"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/mialy-byc-konkrety-o-fabryce-pcam-w-opolu-fundusz-kinterra-kupil-dzialke-i-analizuje/
+  published_date: 2026-10-28
+  accessed_date: 2026-12-29
+- id: kinterra-jv-talks-2026
+  entity: kinterra-walbrzych
+  field: seeking_investor
+  statement: "Kinterra says it is talking to possible joint-venture partners."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Kinterra prowadzi rozmowy z potencjalnymi partnerami joint venture"
+  quote_lang: pl
+  quote_english: "Kinterra is in talks with potential joint-venture partners"
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/mialy-byc-konkrety-o-fabryce-pcam-w-opolu-fundusz-kinterra-kupil-dzialke-i-analizuje/
+  published_date: 2026-10-28
+  accessed_date: 2026-12-29
+# ---- Facts behind the not recommended page
+- id: pl-chromite-rock-2012
+  entity: poland-market
+  field: context
+  statement: "A study of the Braszowice massif found the chromium ore there too poor and too small to mine at a profit."
+  label: stated
+  evidence_level: full_document
+  quote_original: "Massif are insufficient to allow for profitable exploitation"
+  quote_lang: en
+  source_name: "Gospodarka Surowcami Mineralnymi 28/1, 2012 (day undated)"
+  source_url: https://www.czasopisma.pan.pl/Content/85631/PDF/art-02-delura.pdf
+  accessed_date: 2026-12-29
+  commodity: chromite
+- id: waste-heaps-suicidal-2025
+  entity: elemental-holding
+  field: context
+  statement: "The head of Elemental, a large recycler, called recovering metals from heaps \"suicidal\"."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Entering the market for recovering metals from waste heaps or ash would be suicidal."
+  quote_lang: en
+  source_name: "xyz.pl, interview"
+  source_url: https://xyz.pl/poland-unpacked/elemental-group-faces-important-decisions-a-new-partner-the-stock-exchange-and-succession-interview-7884/
+  published_date: 2025-12-07
+  accessed_date: 2026-12-29
+- id: pl-mn-ore-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported only 1,221 tonnes of manganese ore in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 1220590.803"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=260200&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: "manganese ore"
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: pl-mn-ore-2022
+  entity: poland-market
+  field: context
+  statement: "Poland imported 69,611 tonnes of manganese ore in 2022."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 69611197.0"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2022 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2022&cmdCode=260200&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: "manganese ore"
+  date_start: 2022-01-01
+  date_end: 2022-12-31
+- id: pl-v-oxide-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported about 0.13 tonnes of vanadium oxides in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"netWgt\": 133.977"
+  quote_lang: en
+  source_name: "UN Comtrade data service, year 2025 (undated reply)"
+  source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=282530&partnerCode=0&flowCode=M
+  accessed_date: 2026-12-29
+  commodity: "vanadium oxide"
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: pl-coking-coal-2025
+  entity: poland-market
+  field: context
+  statement: "Poland imported 1.26 million tonnes of coking coal in 2025. The United States sent the most, 566,551 tonnes. The data give no figure for South Africa."
+  label: stated
+  evidence_level: full_document
+  quote_original: "12598197.89 [...] 5665510.21"
+  quote_lang: en
+  source_name: "Eurostat Comext data service, year 2025"
+  source_url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=PL&product=27011210&flow=1&indicators=QUANTITY_IN_100KG&time=2025
+  published_date: 2026-12-16
+  accessed_date: 2026-12-29
+  commodity: "coking coal"
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: jsw-amp-coal-2026
+  entity: jsw
+  field: context
+  statement: "JSW supplies ArcelorMittal Poland under a PLN 2.1 billion coking coal contract for 2026."
+  label: stated
+  evidence_level: full_document
+  quote_original: "has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal in 2026. The contract is valued at PLN 2.1 billion."
+  quote_lang: en
+  source_name: "JSW, company news"
+  source_url: https://www.jsw.pl/en/press-office/news/article/jsw-and-arcelormittal-poland-sign-a-pln-21-billion-contract
+  published_date: 2026-03-13
+  accessed_date: 2026-12-29
+  commodity: "coking coal"
+  counterparty: arcelormittal-poland
+  date_start: 2026-01-01
+  date_end: 2026-12-31
+- id: pl-simn-senders-2025
+  entity: poland-market
+  field: context
+  statement: "Ukraine (24,124 tonnes) and Norway (23,155 tonnes) sent most of the 68,688 tonnes of silicomanganese that Poland imported in 2025."
+  label: stated
+  evidence_level: full_document
+  quote_original: "686880.8 [...] 241238.9 [...] 231550"
+  quote_lang: en
+  source_name: "Eurostat Comext data service, year 2025"
+  source_url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=PL&product=720230&flow=1&indicators=QUANTITY_IN_100KG&time=2025
+  published_date: 2026-12-16
+  accessed_date: 2026-12-29
+  commodity: silicomanganese
+  date_start: 2025-01-01
+  date_end: 2025-12-31
+- id: eu-ferroalloy-safeguard-2025
+  entity: poland-market
+  field: context
+  statement: "EU import quotas on ferromanganese, ferrosilicon and silicomanganese run until 17 November 2028."
+  label: stated
+  evidence_level: news_article
+  quote_original: "The measures will remain in force for three years, expiring on November 17, 2028."
+  quote_lang: en
+  source_name: "SteelOrbis"
+  source_url: https://www.steelorbis.com/steel-news/latest-news/eu-adopts-definitive-trq-safeguard-on-ferroalloy-imports-1420317.htm
+  published_date: 2025-11-19
+  accessed_date: 2026-12-29
+  commodity: ferroalloys
+  date_start: 2025-11-18
+  date_end: 2028-11-17

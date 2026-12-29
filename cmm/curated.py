@@ -7,6 +7,8 @@ which is not in git. Loading twice changes nothing, and never overwrites the
 user's own work (pipeline status, notes, reviewed claims)."""
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -23,7 +25,7 @@ FILES = ("entities", "evidence", "opportunities")
 CONTEXT_FIELD = "context"     # evidence that supports the story but is not one of the scored fields
 
 _ENTITY = {"id", "legal_name", "kind", "legal_form", "country", "krs", "nip", "regon", "lei", "identity_status",
-           "source_url", "checked_at", "notes", "names", "links"}
+           "source_url", "checked_at", "notes", "names", "links", "isin", "exchange", "ticker"}
 _NAME = {"name", "type", "auto_match", "source_url", "valid_from", "valid_to"}
 _LINK = {"to", "relation", "share_pct", "source_url", "as_of"}
 _EVIDENCE = {"id", "entity", "field", "assertion", "statement", "label", "evidence_level", "basis", "quote_original",
@@ -31,7 +33,12 @@ _EVIDENCE = {"id", "entity", "field", "assertion", "statement", "label", "eviden
              "published_date", "accessed_date", "value_text", "value_normalised", "value_num", "value_unit", "value_currency",
              "value_per_year", "commodity", "counterparty_name", "counterparty", "date_text", "date_start", "date_end", "event_key"}
 _OPPORTUNITY = {"id", "entity", "title", "country", "businesses", "summary", "first_question", "inputs", "evidence",
-                "not_recommended", "pipeline_status"}
+                "not_recommended", "pipeline_status", "details"}
+# What the briefing and dashboard show next to an opportunity, beyond the shared table's columns.
+# Read back with opportunity_details().
+_DETAILS = {"type", "commodity", "region", "lat", "lon", "coordinates_source", "next_step", "questions", "risks",
+            "unknowns", "checked_at"}
+_LISTING = ("isin", "exchange", "ticker")
 _RELATIONS = ("parent_of", "operates", "owns_share", "formerly", "partner_of")
 
 
@@ -118,6 +125,8 @@ def _check_entity(e: dict, ids: set) -> list[str]:
             p.append(f"{key} must be in quotes, or leading zeros are lost")
         elif v and not ok(v):
             p.append(f"{key} {v!r} is not {what}")
+    if e.get("isin") and not valid_isin(str(e["isin"])):
+        p.append(f"isin {e['isin']!r} fails its check digit")
     if e.get("identity_status") == "confirmed" and not (e.get("source_url") and e.get("checked_at")):
         p.append("a confirmed identity needs source_url and checked_at")
     for n in e.get("names") or []:
@@ -129,6 +138,14 @@ def _check_entity(e: dict, ids: set) -> list[str]:
         if l.get("to") not in ids:
             p.append(f"link to unknown entity {l.get('to')!r}")
     return p
+
+
+def valid_isin(s: str) -> bool:
+    """Two letters, nine characters and a check digit (letters count as 10 to 35)."""
+    if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}[0-9]", s):
+        return False
+    digits = [int(d) for c in s for d in str(int(c, 36))][::-1]
+    return sum(d if i % 2 == 0 else sum(divmod(2 * d, 10)) for i, d in enumerate(digits)) % 10 == 0
 
 
 def _check_evidence(e: dict, ids: set, evidence: dict) -> list[str]:
@@ -161,8 +178,30 @@ def _check_evidence(e: dict, ids: set, evidence: dict) -> list[str]:
     return p
 
 
+def _check_details(d) -> list[str]:
+    if d is None:
+        return []
+    if not isinstance(d, dict):
+        return ["details must be a list of keys and values"]
+    p = _unknown(d, _DETAILS) + _check_url(d, "coordinates_source")
+    for key in ("questions", "risks", "unknowns", "commodity"):
+        v = d.get(key)
+        if v is not None and not (isinstance(v, list) and all(isinstance(x, str) and x for x in v)):
+            p.append(f"details.{key} must be a list of texts")
+    lat, lon = d.get("lat"), d.get("lon")
+    if (lat is None) != (lon is None):
+        p.append("details needs both lat and lon, or neither")
+    elif lat is not None:
+        if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and abs(lat) <= 90 and abs(lon) <= 180):
+            p.append("details.lat and details.lon must be decimal degrees")
+        if not d.get("coordinates_source"):
+            p.append("coordinates need coordinates_source: a public page that gives them")
+    return p
+
+
 def _check_opportunity(o: dict, ids: set, evidence: dict) -> list[str]:
     p = _unknown(o, _OPPORTUNITY) + _one_of(o, "pipeline_status", store.PIPELINE_STATUSES)
+    p += _check_details(o.get("details"))
     if o.get("entity") not in ids:
         p.append(f"unknown entity {o.get('entity')!r}")
     if not o.get("title"):
@@ -201,8 +240,9 @@ def sync_curated(con, cfg: dict, data: dict[str, Curated] | None = None) -> dict
     packs = list(data.values())
     for c in packs:
         for e in c.entities:
-            fields = {k: v for k, v in e.items() if k not in ("names", "links") and v is not None}
+            fields = {k: v for k, v in e.items() if k not in ("names", "links", *_LISTING) and v is not None}
             store.upsert_entity(con, names=e.get("names") or [], origin="curated", **fields)
+            _save_listing(con, e)
             n["entities"] += 1
     for c in packs:
         for e in c.entities:
@@ -222,15 +262,38 @@ def sync_curated(con, cfg: dict, data: dict[str, Curated] | None = None) -> dict
     kept = set()
     for c in packs:
         for o in c.opportunities:
-            fields = {k: v for k, v in o.items() if k not in ("id", "entity", "title", "evidence") and v is not None}
+            fields = {k: v for k, v in o.items() if k not in ("id", "entity", "title", "evidence", "details") and v is not None}
             store.upsert_opportunity(con, id=o["id"], entity_id=o["entity"], title=o["title"],
                                      evidence_refs=o.get("evidence") or [], origin="curated", **fields)
+            con.execute("INSERT OR REPLACE INTO opportunity_details(opportunity_id, details) VALUES (?,?)",
+                        (o["id"], json.dumps(o.get("details") or {}, ensure_ascii=False)))
             kept.add(o["id"])
             n["opportunities"] += 1
     gone = [o["id"] for o in store.list_opportunities(con) if o["origin"] == "curated" and o["id"] not in kept]
     if gone:
         n["no_longer_in_files"] = gone
+    con.commit()
     return n
+
+
+def _save_listing(con, e: dict) -> None:
+    if any(e.get(k) for k in _LISTING):
+        con.execute("INSERT OR REPLACE INTO entity_listings(entity_id, isin, exchange, ticker) VALUES (?,?,?,?)",
+                    (e["id"], *(e.get(k) or "" for k in _LISTING)))
+    else:
+        con.execute("DELETE FROM entity_listings WHERE entity_id=?", (e["id"],))
+
+
+def opportunity_details(con, opportunity_id: str) -> dict:
+    """Type, commodity, region, coordinates, next step, questions, risks and unknowns. {} if none."""
+    r = con.execute("SELECT details FROM opportunity_details WHERE opportunity_id=?", (opportunity_id,)).fetchone()
+    return json.loads(r["details"]) if r else {}
+
+
+def entity_listing(con, entity_id: str) -> dict:
+    """{isin, exchange, ticker} of a listed company. {} if no listing is on file."""
+    r = con.execute("SELECT isin, exchange, ticker FROM entity_listings WHERE entity_id=?", (entity_id,)).fetchone()
+    return dict(r) if r else {}
 
 
 def _claim(e: dict) -> dict:

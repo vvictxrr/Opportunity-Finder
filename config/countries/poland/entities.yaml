@@ -11,6 +11,9 @@
 #     identity_status: confirmed     # confirmed | unverified | rejected
 #     source_url: https://...        # the register page. Required for confirmed
 #     checked_at: 2026-12-28         # required for confirmed
+#     isin: PL0000000000           # listed companies only; the check digit is tested
+#     exchange: "..."
+#     ticker: "..."
 #     notes: ""
 #     names:                         # other names documents may use
 #       - {name: "Example", type: short, auto_match: false}
@@ -20,4 +23,933 @@
 #     links:
 #       - {to: other-id, relation: parent_of, share_pct: 100, source_url: https://..., as_of: 2026-12-28}
 #         # relation: parent_of | operates | owns_share | formerly | partner_of
-entities: []
+#
+# Rules for this file (read on 29 December 2026):
+# - One record per company, project or site. A company, its parent, its project and its heap are separate records.
+# - A company is `confirmed` only if its number was read in the court register service (api-krs.ms.gov.pl) that day.
+#   Everything else is `unverified`, and its notes say what is missing. We never guess a number.
+# - Share figures come from the register, or from the source next to the link.
+entities:
+# ---- Polish companies confirmed in the court register
+- id: re-alloys
+  legal_name: "Re Alloys S.A."
+  kind: company
+  country: PL
+  krs: "0001270289"
+  nip: "6292135648"
+  regon: "27609911900000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001270289?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Ferrosilicon maker at Łaziska Górne. Turned into a joint-stock company on 23 October 2026; the old entry was KRS 0000027895, with the same NIP and REGON. Not the same company as Huta Łaziska S.A., which has the same street address."
+  names:
+  - {name: "Re Alloys sp. z o.o.", type: former}
+- id: huta-laziska
+  legal_name: "Huta Łaziska S.A."
+  kind: company
+  country: PL
+  krs: "0000067503"
+  nip: "6350000469"
+  regon: "27344380000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000067503?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "NOT the ferrosilicon producer: that is Re Alloys S.A., a separate company. Bankruptcy declared on 19 January 2007 and ended by a court order of 12 April 2021 approving an arrangement (register). Kept so that old reports are not pinned on Re Alloys."
+- id: elemental-global-services
+  legal_name: "Elemental Global Services S.A."
+  kind: company
+  country: PL
+  krs: "0000375737"
+  nip: "5291756419"
+  regon: "14153444200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000375737?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Has the same head-office address in Grodzisk Mazowiecki as the other Elemental companies."
+  links:
+  - {to: elemental-strategic-metals, relation: parent_of, share_pct: 85, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000808182?rejestr=P&format=json", as_of: 2026-12-29}
+- id: elemental-strategic-metals
+  legal_name: "Elemental Strategic Metals sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000808182"
+  nip: "5291828202"
+  regon: "38460067900000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000808182?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Runs the existing Zawiercie plants (press). 85% Elemental Global Services, 15% Polmet Innotech (register)."
+  names:
+  - {name: "ESM", type: short, auto_match: false}
+- id: elemental-battery-metals
+  legal_name: "Elemental Battery Metals sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0001071136"
+  nip: "5291850839"
+  regon: "52702066400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001071136?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Company behind the Polvolt project. 85% Elemental Holding S.A. (a foreign company), 15% BMZ Fundacja Rodzinna (register)."
+  links:
+  - {to: polvolt, relation: operates}
+- id: terra-recycling
+  legal_name: "Terra Recycling sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000839516"
+  nip: "7732439377"
+  regon: "10076030500000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000839516?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Company of the Elemental group. Sole shareholder in the register: Elemental Luxembourg SARL. The 2026 press report concerns this company, not Elemental Battery Metals."
+- id: wastes-service-group
+  legal_name: "Wastes Service Group sp. z o.o. sp.k."
+  kind: company
+  country: PL
+  krs: "0000343625"
+  nip: "8961495001"
+  regon: "02113117700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000343625?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Limited partnership. Its general partner is a separate company with nearly the same name (KRS 0000308332). Plant at Wszemirów, office at Kiełczów near Wrocław."
+  names:
+  - {name: "Wastes Service", type: brand}
+- id: rare-metals
+  legal_name: "Rare Metals sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000950676"
+  nip: "9910543452"
+  regon: "52115674700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000950676?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Recycler at Ozimek. A press article counts it in the Wastes Service Group group; the register shows a person as shareholder."
+  names:
+  - {name: "Rare Metals", type: short, auto_match: false}
+- id: huta-malapanew
+  legal_name: "Huta Małapanew sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000000733"
+  nip: "9910217818"
+  regon: "53218189200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000000733?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Steel foundry at Ozimek. A stock-exchange notice of 30 October 2026 says it became a wholly owned subsidiary of Polska Grupa Hutnicza S.A. The register extract of 3 December 2026 still showed RSJ Fundacja Rodzinna as shareholder, so check who owns it now."
+  names:
+  - {name: "Małapanew", type: short, auto_match: true}
+- id: specodlew
+  legal_name: "Przedsiębiorstwo Innowacyjne Odlewnictwa Specodlew sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000153058"
+  nip: "6792772602"
+  regon: "35669621800000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000153058?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Steel foundry, registered at Skawina. A state research institute (Łukasiewicz, Kraków) is a shareholder (register)."
+  names:
+  - {name: "Specodlew", type: short, auto_match: true}
+- id: krakodlew
+  legal_name: "Krakodlew S.A."
+  kind: company
+  country: PL
+  krs: "0000189762"
+  nip: "6781010225"
+  regon: "35082105900000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000189762?rejestr=P&format=json
+  checked_at: 2026-12-29
+  names:
+  - {name: "Krakodlew", type: short, auto_match: true}
+- id: metalodlew
+  legal_name: "Metalodlew S.A."
+  kind: company
+  country: PL
+  krs: "0000071401"
+  nip: "6780035737"
+  regon: "35064900500000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000071401?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "In bankruptcy since 21 August 2026 (register)."
+  names:
+  - {name: "Metalodlew", type: short, auto_match: true}
+- id: odlewnie-polskie
+  legal_name: "Odlewnie Polskie S.A."
+  kind: company
+  country: PL
+  krs: "0000024126"
+  nip: "6640005475"
+  regon: "29063976300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000024126?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLODLPL00013"
+  exchange: "Warsaw Stock Exchange"
+  notes: "The register still shows an old bankruptcy entry."
+- id: pgo
+  legal_name: "PGO S.A."
+  kind: company
+  country: PL
+  krs: "0000305325"
+  nip: "7712374309"
+  regon: "59072238300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000305325?rejestr=P&format=json
+  checked_at: 2026-12-29
+  names:
+  - {name: "PGO", type: short, auto_match: false}
+- id: szar
+  legal_name: "Szar S.A."
+  kind: company
+  country: PL
+  krs: "0000309711"
+  nip: "5731034358"
+  regon: "15014322300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000309711?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Wholesale of metals and ores (register), Częstochowa."
+  names:
+  - {name: "Szar", type: short, auto_match: false}
+- id: cognor
+  legal_name: "Cognor Holding S.A."
+  kind: company
+  country: PL
+  krs: "0000071799"
+  nip: "5840304383"
+  regon: "19002894000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000071799?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLCNTSL00014"
+  exchange: "Warsaw Stock Exchange"
+  ticker: "COG"
+  notes: "Listed parent. The mills belong to Cognor S.A."
+  links:
+  - {to: cognor-sa, relation: parent_of}
+- id: cognor-sa
+  legal_name: "Cognor S.A."
+  kind: company
+  country: PL
+  krs: "0000211496"
+  nip: "1181234296"
+  regon: "01285976000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000211496?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Operating company. HSJ in Stalowa Wola is its branch, not a company of its own (register). \"Cognor Holding\" is the listed parent, a separate record."
+  names:
+  - {name: "HSJ", type: short, auto_match: false}
+- id: huta-czestochowa
+  legal_name: "Huta Częstochowa sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0001138626"
+  nip: "6343048280"
+  regon: "54019884000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001138626?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "State-controlled plate mill. Shares: Węglokoks 3,538,202; State Treasury (Agencja Mienia Wojskowego) 3,524,077 (register)."
+- id: weglokoks
+  legal_name: "Węglokoks S.A."
+  kind: company
+  country: PL
+  krs: "0000095342"
+  nip: "6340017095"
+  regon: "27188356400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000095342?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "State-owned trader. Sole shareholder: State Treasury (register)."
+  names:
+  - {name: "Węglokoks", type: short, auto_match: true}
+  links:
+  - {to: huta-czestochowa, relation: parent_of, share_pct: 50.1, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001138626?rejestr=P&format=json", as_of: 2026-12-29}
+- id: arcelormittal-poland
+  legal_name: "ArcelorMittal Poland S.A."
+  kind: company
+  country: PL
+  krs: "0000115891"
+  nip: "6342463083"
+  regon: "27783965300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000115891?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: cmc-poland
+  legal_name: "CMC Poland sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000443829"
+  nip: "6490001173"
+  regon: "27281931500000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000443829?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: celsa-ostrowiec
+  legal_name: "Celsa \"Huta Ostrowiec\" sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000123124"
+  nip: "5272312319"
+  regon: "01636420900000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000123124?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: jsw
+  legal_name: "Jastrzębska Spółka Węglowa S.A."
+  kind: company
+  country: PL
+  krs: "0000072093"
+  nip: "6330005110"
+  regon: "27174763100000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000072093?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLJSW0000015"
+  exchange: "Warsaw Stock Exchange"
+  ticker: "JSW"
+  notes: "Coking coal miner. Buys magnetite for coal washing."
+  names:
+  - {name: "JSW", type: short, auto_match: true}
+- id: jsw-koks
+  legal_name: "JSW Koks S.A."
+  kind: company
+  country: PL
+  krs: "0000445684"
+  nip: "6292256576"
+  regon: "27809321000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000445684?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: pgg
+  legal_name: "Polska Grupa Górnicza S.A."
+  kind: company
+  country: PL
+  krs: "0000709363"
+  nip: "6342834728"
+  regon: "36061598400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000709363?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "State-owned coal miner. Sole shareholder: State Treasury (register)."
+  names:
+  - {name: "PGG", type: short, auto_match: true}
+- id: grupa-azoty
+  legal_name: "Grupa Azoty S.A."
+  kind: company
+  country: PL
+  krs: "0000075450"
+  nip: "8730006829"
+  regon: "85000226800000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000075450?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLZATRM00012"
+  exchange: "Warsaw Stock Exchange"
+  links:
+  - {to: grupa-azoty-pulawy, relation: parent_of}
+- id: grupa-azoty-pulawy
+  legal_name: "Grupa Azoty Zakłady Azotowe \"Puławy\" S.A."
+  kind: company
+  country: PL
+  krs: "0000011737"
+  nip: "7160001822"
+  regon: "43052890000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000011737?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Site partner of the planned rare earth plant."
+  names:
+  - {name: "Grupa Azoty Puławy", type: brand}
+- id: orzel-bialy
+  legal_name: "Orzeł Biały S.A."
+  kind: company
+  country: PL
+  krs: "0000099792"
+  nip: "6260003139"
+  regon: "27064715200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000099792?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLORZBL00013"
+  exchange: "Warsaw Stock Exchange"
+  notes: "Lead recycler. 74.13% owned by ZAP Sznajder Batterien S.A. (Q3 2026 report)."
+- id: baterpol
+  legal_name: "Baterpol S.A."
+  kind: company
+  country: PL
+  krs: "0000373339"
+  nip: "6271267706"
+  regon: "27316117700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000373339?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Lead recycler, Katowice. Sole shareholder: Polski Cynk (register)."
+  names:
+  - {name: "Baterpol", type: short, auto_match: true}
+- id: polski-cynk
+  legal_name: "Polski Cynk sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000317740"
+  nip: "9121840399"
+  regon: "02085824000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000317740?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Sole shareholder: Boryszew (register)."
+  links:
+  - {to: baterpol, relation: parent_of, share_pct: 100, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000373339?rejestr=P&format=json", as_of: 2026-12-29}
+- id: boryszew
+  legal_name: "Boryszew S.A."
+  kind: company
+  country: PL
+  krs: "0000063824"
+  nip: "8370000634"
+  regon: "75001099200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000063824?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLBRSZW00011"
+  exchange: "Warsaw Stock Exchange"
+  notes: "Also the name of a place, so the bare word goes to review."
+  names:
+  - {name: "Boryszew", type: short, auto_match: false}
+  links:
+  - {to: polski-cynk, relation: parent_of, share_pct: 100, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000317740?rejestr=P&format=json", as_of: 2026-12-29}
+- id: zm-ropczyce
+  legal_name: "Zakłady Magnezytowe \"Ropczyce\" S.A."
+  kind: company
+  country: PL
+  krs: "0000036048"
+  nip: "8180002127"
+  regon: "69002606000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000036048?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLROPCE00017"
+  exchange: "Warsaw Stock Exchange"
+  ticker: "RPC"
+  notes: "Refractories maker, registered in Warsaw. Still intends to leave the stock exchange. Ropczyce is also a town, so the bare word goes to review."
+  names:
+  - {name: "ZM Ropczyce", type: brand}
+  - {name: "Ropczyce", type: short, auto_match: false}
+- id: pco-zarow
+  legal_name: "Polska Ceramika Ogniotrwała \"Żarów\" sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000763040"
+  nip: "5223144767"
+  regon: "38196510400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000763040?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Refractories maker."
+  names:
+  - {name: "PCO Żarów", type: brand}
+- id: magnezyty-grochow
+  legal_name: "Magnezyty \"Grochów\" S.A."
+  kind: company
+  country: PL
+  krs: "0000206889"
+  nip: "8871349738"
+  regon: "89048115400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000206889?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Magnesite mine at Grochowa, Lower Silesia."
+  links:
+  - {to: grochow-mine, relation: operates}
+- id: comex-polska
+  legal_name: "Comex Polska sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000276678"
+  nip: "6772289185"
+  regon: "12044963200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000276678?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Maker of sensor sorters, Kraków. Sole shareholder: COMEX AS (register)."
+- id: alventa
+  legal_name: "Alventa S.A."
+  kind: company
+  country: PL
+  krs: "0000049603"
+  nip: "6750000266"
+  regon: "35053433100000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000049603?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Chemicals maker at Alwernia. Sole shareholder: Alventa Invest (KRS 0000371178). The former name and the link to the heap come from search summaries."
+  names:
+  - {name: "Zakłady Chemiczne Alwernia S.A.", type: former}
+  links:
+  - {to: alwernia-chrome-heap, relation: operates}
+- id: grupa-virtus
+  legal_name: "Grupa Virtus S.A."
+  kind: company
+  country: PL
+  krs: "0000290409"
+  nip: "1132682830"
+  regon: "14106437300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000290409?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLIQPRT00017"
+  exchange: "Warsaw Stock Exchange"
+  ticker: "GVT"
+  notes: "Main market of the Warsaw exchange, not NewConnect (reports go through ESPI). The former name Raen comes from a search summary."
+  names:
+  - {name: "Raen S.A.", type: former, auto_match: true}
+  - {name: "Virtus", type: short, auto_match: false}
+- id: fenix-metals
+  legal_name: "Fenix Metals sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000158739"
+  nip: "8671933792"
+  regon: "83046207000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000158739?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Lead, zinc and tin production (register), Chmielów. Foreign shareholders: Dan-Engineering A/S, Stoop N.V., Wildshaw Ltd (register)."
+- id: lukasiewicz-imn
+  legal_name: "Sieć Badawcza Łukasiewicz - Instytut Metali Nieżelaznych"
+  kind: public_body
+  country: PL
+  krs: "0000853498"
+  nip: "6310200771"
+  regon: "00002754200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000853498?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "State research institute, Gliwice."
+  names:
+  - {name: "Łukasiewicz-IMN", type: brand}
+  - {name: "Instytut Metali Nieżelaznych", type: former}
+- id: tdm-electronics
+  legal_name: "TDM Electronics S.A."
+  kind: company
+  country: PL
+  krs: "0000421128"
+  nip: "5342333322"
+  regon: "14054396000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000421128?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "An EU factsheet calls it \"TDM Electronics Inc.\"; the Polish register calls it S.A."
+  links:
+  - {to: tdm-urban-mining, relation: operates}
+- id: kghm
+  legal_name: "KGHM Polska Miedź S.A."
+  kind: company
+  country: PL
+  krs: "0000023302"
+  nip: "6920000013"
+  regon: "39002176400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000023302?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLKGHM000017"
+  exchange: "Warsaw Stock Exchange"
+  ticker: "KGH"
+  names:
+  - {name: "KGHM", type: short, auto_match: true}
+  links:
+  - {to: kghm-metraco, relation: parent_of, share_pct: 100, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000268433?rejestr=P&format=json", as_of: 2026-12-29}
+  - {to: zelazny-most, relation: operates}
+- id: kghm-metraco
+  legal_name: "KGHM Metraco S.A."
+  kind: company
+  country: PL
+  krs: "0000268433"
+  nip: "6920001194"
+  regon: "39050395400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000268433?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Metals and scrap trading company of KGHM. A separate company: never merge it with KGHM."
+  names:
+  - {name: "Metraco", type: short, auto_match: true}
+- id: eneris-surowce
+  legal_name: "Eneris Surowce sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000479012"
+  nip: "5213656230"
+  regon: "14689208600000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000479012?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Sole shareholder: Eneris Alpha S.A. (foreign). The bare name \"Eneris\" covers several companies."
+  links:
+  - {to: eneris-baterie, relation: parent_of, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001067480?rejestr=P&format=json", as_of: 2026-12-29}
+- id: eneris-baterie
+  legal_name: "Eneris Baterie sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0001067480"
+  nip: "7011172731"
+  regon: "52686013200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001067480?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Battery company of the Eneris group."
+- id: sungeel-bukowice
+  legal_name: "SungEelHiTech Poland sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000880152"
+  nip: "8992892111"
+  regon: "38800072300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000880152?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Battery recycler at Bukowice. Shareholder: SungEel Hitech Europe Kft."
+  names:
+  - {name: "SungEel Hitech Poland", type: brand}
+  - {name: "SungEel Hitech", type: brand}
+- id: umicore-poland
+  legal_name: "Umicore Battery Materials Poland sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000739966"
+  nip: "8992847719"
+  regon: "38079511400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000739966?rejestr=P&format=json
+  checked_at: 2026-12-29
+  links:
+  - {to: umicore-nysa, relation: operates}
+- id: royal-bees
+  legal_name: "Royal Bees sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000454603"
+  nip: "6912500528"
+  regon: "02206861800000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000454603?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: unimetal-recycling
+  legal_name: "Unimetal Recycling sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000508672"
+  nip: "6282261630"
+  regon: "12310987100000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000508672?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: stalprodukt
+  legal_name: "Stalprodukt S.A."
+  kind: company
+  country: PL
+  krs: "0000055209"
+  nip: "8680000775"
+  regon: "85000814700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000055209?rejestr=P&format=json
+  checked_at: 2026-12-29
+  isin: "PLSTLPD00017"
+  exchange: "Warsaw Stock Exchange"
+  names:
+  - {name: "Stalprodukt", type: short, auto_match: true}
+- id: zgh-boleslaw
+  legal_name: "Zakłady Górniczo-Hutnicze \"Bolesław\" S.A."
+  kind: company
+  country: PL
+  krs: "0000193278"
+  nip: "6370102196"
+  regon: "00002690400000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000193278?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Zinc producer, Bukowno."
+  names:
+  - {name: "ZGH Bolesław", type: brand}
+  links:
+  - {to: zgh-boleslaw-tailings, relation: operates}
+- id: hc-miasteczko
+  legal_name: "Huta Cynku \"Miasteczko Śląskie\" S.A."
+  kind: company
+  country: PL
+  krs: "0000197025"
+  nip: "6450005934"
+  regon: "00002692700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000197025?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Zinc and lead smelter."
+  names:
+  - {name: "HC Miasteczko Śląskie", type: brand}
+- id: pcc-silicium
+  legal_name: "PCC Silicium S.A."
+  kind: company
+  country: PL
+  krs: "0000114240"
+  nip: "6630002156"
+  regon: "00003092300000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000114240?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: cronimet-pl
+  legal_name: "Cronimet PL sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000154675"
+  nip: "5562304251"
+  regon: "09250035000000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000154675?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: stalmag
+  legal_name: "Stalmag sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000174994"
+  nip: "5262725801"
+  regon: "01556269200000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000174994?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "Ferroalloy trader."
+  names:
+  - {name: "Stalmag", type: short, auto_match: true}
+- id: energizer-poland
+  legal_name: "Energizer Poland S.A."
+  kind: company
+  country: PL
+  krs: "0000040325"
+  nip: "7641003272"
+  regon: "57013315900000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000040325?rejestr=P&format=json
+  checked_at: 2026-12-29
+- id: local-recycling-center
+  legal_name: "\"Local Recycling\" Center sp. z o.o."
+  kind: company
+  country: PL
+  krs: "0000128474"
+  nip: "8961363179"
+  regon: "93281982700000"
+  identity_status: confirmed
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000128474?rejestr=P&format=json
+  checked_at: 2026-12-29
+  notes: "In liquidation (register). Worked the Siechnice ferrochrome slag heap (press)."
+  links:
+  - {to: siechnice-slag, relation: operates}
+# ---- Projects, sites, and companies whose identity is not confirmed
+- id: elemental-holding
+  legal_name: "Elemental Holding S.A."
+  kind: company
+  country: LU
+  identity_status: unverified
+  notes: "Foreign parent. It appears in the Polish register only as a shareholder; its own register entry was not opened. Luxembourg comes from a search summary."
+  names:
+  - {name: "Elemental Holding société anonyme", type: brand}
+  - {name: "Grupa Elemental", type: brand}
+  - {name: "Elemental Group", type: brand}
+  links:
+  - {to: elemental-battery-metals, relation: parent_of, share_pct: 85, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001071136?rejestr=P&format=json", as_of: 2026-12-29}
+- id: polvolt
+  legal_name: "Polvolt project, Zawiercie"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "Planned copper smelter and later black mass refinery. The company is Elemental Battery Metals."
+  names:
+  - {name: "Polvolt", type: short, auto_match: true}
+- id: mkango-resources
+  legal_name: "Mkango Resources Ltd."
+  kind: company
+  identity_status: unverified
+  notes: "Foreign parent of the Puławy project. Its register entry was not opened."
+  names:
+  - {name: "Mkango", type: short, auto_match: true}
+  links:
+  - {to: mkango-polska, relation: parent_of}
+  - {to: songwe-hill, relation: operates}
+- id: mkango-polska
+  legal_name: "Mkango Polska sp. z o.o."
+  kind: company
+  country: PL
+  identity_status: unverified
+  notes: "Named in a US SEC filing as a Polish company. No KRS number found."
+  links:
+  - {to: pulawy-ree, relation: operates}
+- id: pulawy-ree
+  legal_name: "Puławy rare earth separation plant"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "Planned plant on leased land of Grupa Azoty Puławy."
+- id: songwe-hill
+  legal_name: "Songwe Hill rare earth mine project"
+  kind: project
+  country: MW
+  identity_status: unverified
+  notes: "Planned source of feed for Puławy."
+- id: crown-proptech
+  legal_name: "Crown PropTech Acquisitions"
+  kind: company
+  identity_status: unverified
+  notes: "US-listed shell company that is to merge with the Mkango rare earth businesses."
+  names:
+  - {name: "CPTK", type: short, auto_match: false}
+- id: polska-grupa-hutnicza
+  legal_name: "Polska Grupa Hutnicza S.A."
+  kind: company
+  country: PL
+  identity_status: unverified
+  notes: "KRS number not looked up yet."
+  names:
+  - {name: "Hemp & Health S.A.", type: former}
+  links:
+  - {to: huta-malapanew, relation: parent_of, share_pct: 100, source_url: "https://www.gpw.pl/komunikat?geru_id=499747", as_of: 2026-10-30}
+  - {to: andoria, relation: parent_of, share_pct: 100, source_url: "https://www.gpw.pl/komunikat?geru_id=499747", as_of: 2026-10-30}
+- id: andoria
+  legal_name: "Andoria sp. z o.o."
+  kind: company
+  country: PL
+  identity_status: unverified
+  notes: "KRS number not looked up yet."
+  names:
+  - {name: "Andoria", type: short, auto_match: false}
+- id: zap-sznajder
+  legal_name: "ZAP Sznajder Batterien S.A."
+  kind: company
+  country: PL
+  identity_status: unverified
+  notes: "KRS number not looked up yet."
+  names:
+  - {name: "ZAP Sznajder", type: brand}
+  links:
+  - {to: orzel-bialy, relation: parent_of, share_pct: 74.13, source_url: "https://www.biznesradar.pl/storage/a/55/56/55566699-zal01-ob-qsr-iii-kw-2026-signed-5e2e7fe.pdf", as_of: 2026-11-20}
+- id: luma-holding
+  legal_name: "Luma Holding Limited"
+  kind: company
+  identity_status: unverified
+  notes: "Foreign holder of all but one share of the former Re Alloys sp. z o.o. (register)."
+  links:
+  - {to: re-alloys, relation: parent_of, source_url: "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000027895?rejestr=P&format=json", as_of: 2026-12-29}
+  - {to: luma-trading, relation: parent_of}
+- id: luma-trading
+  legal_name: "Luma Trading Limited"
+  kind: company
+  identity_status: unverified
+  notes: "Sister company through which Re Alloys sells its products. Foreign; not in the Polish register."
+  names:
+  - {name: "Luma Trading", type: brand}
+  links:
+  - {to: re-alloys, relation: partner_of, source_url: "https://realloys.pl/oferta/", as_of: 2026-12-29}
+- id: hpr
+  legal_name: "Hutnicze Przedsiębiorstwo Remontowe sp. z o.o."
+  kind: company
+  country: PL
+  nip: "6911797710"
+  identity_status: unverified
+  notes: "Won the magnesia-chrome brick tenders of Łukasiewicz-IMN. NIP as printed in the EU tender notices; KRS number not looked up."
+- id: ae-elemental
+  legal_name: "AE Elemental sp. z o.o."
+  kind: company
+  country: PL
+  identity_status: unverified
+  notes: "Joint venture of Elemental and Ascend Elements in Zawiercie. No KRS number found. Ascend has been in US bankruptcy since April 2026, so who owns its half is unclear."
+  names:
+  - {name: "AE Elemental", type: short, auto_match: false}
+- id: ascend-elements
+  legal_name: "Ascend Elements, Inc."
+  kind: company
+  country: US
+  identity_status: unverified
+  notes: "Asked for protection from creditors in the US in April 2026."
+- id: kinterra-capital
+  legal_name: "Kinterra Capital"
+  kind: company
+  country: CA
+  identity_status: unverified
+  notes: "Investment firm. The name of its Polish company was not found."
+  names:
+  - {name: "Kinterra", type: short, auto_match: true}
+  links:
+  - {to: kinterra-walbrzych, relation: operates}
+- id: kinterra-walbrzych
+  legal_name: "Kinterra battery materials plant, Opole"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "The site is in Opole. Wałbrzych is only the name of the special economic zone that sold the land. The id is kept because other files use it."
+- id: umicore-nysa
+  legal_name: "Umicore / IONWAY cathode materials plant, Nysa"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "IONWAY Poland was not found in the register."
+- id: tdm-urban-mining
+  legal_name: "TDM Electronics urban mining project"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "EU strategic project."
+- id: leonardo-crm4defence
+  legal_name: "CRM4Defence recycling project (Leonardo)"
+  kind: project
+  country: PL
+  identity_status: unverified
+  notes: "EU strategic project for titanium, aluminium and magnesium scrap. The Polish company and site were not identified."
+- id: grochow-mine
+  legal_name: "Kopalnia Magnezytu w Grochowej"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "Open-pit magnesite mine."
+- id: alwernia-chrome-heap
+  legal_name: "Alwernia chromium waste heap"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "Waste heap of the Alwernia chemical works. All figures on it are search summaries."
+- id: siechnice-slag
+  legal_name: "Siechnice ferrochrome slag heap"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "Mostly processed into aggregate, according to press."
+- id: zelazny-most
+  legal_name: "Żelazny Most tailings facility"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "Copper tailings of KGHM."
+  names:
+  - {name: "Żelazny Most", type: brand, auto_match: true}
+- id: zgh-boleslaw-tailings
+  legal_name: "ZGH Bolesław zinc-lead tailings, Olkusz district"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "The company is ZGH \"Bolesław\" S.A., a separate record."
+- id: silesian-coal-heaps
+  legal_name: "Upper Silesian coal mining waste heaps"
+  kind: site
+  country: PL
+  identity_status: unverified
+  notes: "Many sites and owners, not one asset."
+- id: poland-market
+  legal_name: "Poland, import market"
+  kind: other
+  country: PL
+  identity_status: unverified
+  notes: "Carries country trade figures. Not a company."
