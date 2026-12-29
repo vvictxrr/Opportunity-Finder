@@ -62,6 +62,7 @@ def test_every_page_with_the_polish_facts(use, con, tmp_path, name):  # noqa: F8
     use(tmp_path / "t.sqlite")
     app = page(name)
     assert not app.error and FOOTER in text(app)
+    assert not re.search(r"\de\+\d", text(app))                          # 3,200,000 and not 3.2e+06
 
 
 def test_the_list_filters_and_trial_weights(use, con, tmp_path):  # noqa: F811

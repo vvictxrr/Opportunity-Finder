@@ -310,7 +310,7 @@ def render_estimates(con, cfg):
                 st.markdown(f":material/calculate: **{num(e['low'])} to {num(e['high'])} {esc(e['unit'])}** (middle {num(e['base'])}). **Our inference**, not a stated fact.")
                 st.caption(f"Formula: {esc(e['formula'])}")
                 for i in e["inputs"]:
-                    st.markdown(f"- {esc(i['name'])}: {i['low']:,.4g} to {i['high']:,.4g} {esc(i['unit'])}. {link(i['source_name'], i['source_url'])}, read {esc(i['accessed_date'])}"
+                    st.markdown(f"- {esc(i['name'])}: {round(i['low'], 3):,.10g} to {round(i['high'], 3):,.10g} {esc(i['unit'])}. {link(i['source_name'], i['source_url'])}, read {esc(i['accessed_date'])}"
                                 + (f". “{esc(i['quote'])}”" if i["quote"] else "") + (f" {esc(i['note'])}" if i["note"] else ""))
                 if e["would_change_it"]:
                     st.markdown(f"**What would change it:** {esc(e['would_change_it'])}")
