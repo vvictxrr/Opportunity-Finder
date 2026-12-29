@@ -10,3 +10,9 @@ gatherUsageStats = false
 address = "localhost"
 # No question about an email address in the console on first use.
 showEmailPrompt = false
+# The only upload is a saved copy of notes, in megabytes.
+maxUploadSize = 20
+
+[client]
+# No "Deploy" button: this tool stays on your computer.
+toolbarMode = "minimal"

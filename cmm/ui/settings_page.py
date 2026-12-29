@@ -39,8 +39,9 @@ def key_part():
             st.warning("This key comes from the settings of your computer (an environment variable), not from this page. That one is used first when the dashboard starts.")
     else:
         st.markdown(":material/key_off: No key is saved. Everything except AI reading works without one.")
+    st.html("<style>.st-key-new_key button {display: none}</style>")          # no eye button: a key is never shown in full
     with st.form("key", clear_on_submit=True):
-        new = st.text_input("Paste a new key", type="password", autocomplete="off", help="You get one in the Anthropic Console, under API keys.")
+        new = st.text_input("Paste a new key", type="password", autocomplete="off", key="new_key", help="You get one in the Anthropic Console, under API keys.")
         if st.form_submit_button("Save key"):
             wrong = keys.problem(new.strip())
             if wrong:

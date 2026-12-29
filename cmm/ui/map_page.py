@@ -58,9 +58,12 @@ def render(con, cfg):
 
 
 def lead_line(r):
-    if st.button(f"{r['score'].rank}. {esc(r['opp']['title'])}", key=f"map_{r['id']}", type="tertiary"):
-        common.open_lead(r["id"])
-    st.caption(f"{score_words(r['score'].low, r['score'].high)} of 100 · {STATE_WORDS[r['state']]}")
+    text, button = st.columns([4, 1], vertical_alignment="center")
+    with text:
+        st.markdown(f"{r['score'].rank}. {esc(r['opp']['title'])}  \n:small[{score_words(r['score'].low, r['score'].high)} of 100 · {STATE_WORDS[r['state']]}]")
+    with button:
+        if st.button("Open", key=f"map_{r['id']}"):
+            common.open_lead(r["id"])
 
 
 def chart(shapes, rows, placed):

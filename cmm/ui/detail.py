@@ -39,9 +39,12 @@ def show(con, cfg, r):
         ids.append(f"{r['listing']['exchange']}: {r['listing']['ticker']}".strip(": "))
     st.markdown(f"{company}{' (' + esc(', '.join(ids)) + ')' if ids else ''} · {esc(r['type'])} · {esc(', '.join(r['commodities']))} · {esc(r['region'])}")
     common.trial_banner(cfg, "detail")
-    st.markdown(f"{STATE_WORDS[r['state']]}" + (f" · Rank **{s.rank}**, between {s.rank_low} and {s.rank_high} if the weights move by 25%" if s.rank else ""))
+    st.markdown(f"{STATE_WORDS[r['state']]}" + (f" · Rank **{s.rank}**" + (f", between {s.rank_low} and {s.rank_high} if the weights move by 25%" if s.rank_low != s.rank_high else
+                                                                                       ", also if the weights move by 25%") if s.rank else ""))
     if r["state"] == AGAINST and o["not_recommended"]:
         st.error(f"Why we advise against it: {esc(o['not_recommended'])}")
+    elif r["state"] == common.ASIDE:
+        st.info(f"You set this lead aside. Its status is {esc(r['status'])}. You can change it below.")
     elif s.held_because:
         st.warning("**Check this first:**\n" + "\n".join(f"- {esc(x)}" for x in s.held_because))
     common.score_bar(s.low, s.high)
@@ -82,7 +85,7 @@ def breakdown(cfg, s, opp):
     order = sorted(s.businesses, key=lambda b: (b.business != s.best_business, b.business not in opp["businesses"]))
     for tab, b in zip(st.tabs([f"{business_label(cfg, b.business)}: {score_words(b.low, b.high)}" for b in order]), order):
         with tab:
-            st.markdown(f"{esc(b.band)}.")
+            st.markdown(f"What to do: **{esc(b.band)}**")
             for c in b.criteria:
                 st.markdown(f"**{esc(c.label)}**: {score_words(c.low, c.high)} of {common.points(c.weight)}")
                 common.score_bar(c.low, c.high, c.weight)

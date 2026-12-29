@@ -116,7 +116,7 @@ def partner_chart(rows, world, top=8):
     bar_chart(df, "Partner", "Tonnes", tooltip=["Partner:N", alt.Tooltip("Tonnes:Q", format=",.1f"), alt.Tooltip("Share:Q", format=".1f", title="Share, %")],
               alt_text=f"Tonnes by partner. {'; '.join(f'{a} {b}' for a, b in zip(df['Partner'], df['Label']))}")
     rest = len(known) - len([r for r in shown if r["quantity_t"]])
-    st.caption("★ South Africa, in blue. Tonnes at the end of each bar." + (f" {rest} smaller partners are only in the table." if rest else ""))
+    st.caption("★ South Africa, in blue. Tonnes at the end of each bar." + (f" Smaller partners that are only in the table: {rest}." if rest else ""))
 
 
 def bar_chart(df, name, value, *, tooltip, alt_text, title=None):

@@ -5,7 +5,7 @@ import streamlit as st
 
 from ..leads import load_policy
 from ..safe import esc, link
-from .common import LABELS, LEVELS
+from .common import LABELS, LEVELS, small
 
 
 def render(con, cfg):
@@ -27,16 +27,16 @@ def render(con, cfg):
             with st.container(border=True):
                 st.markdown(esc(p.get("text") or p.get("statement")))
                 if p.get("quote_original"):
-                    st.markdown(f"> Original: “{esc(p['quote_original'])}”")
+                    st.markdown(f"Original: “{esc(p['quote_original'])}”")
                 if p.get("quote_english"):
-                    st.markdown(f"> English, **{'translated by a person' if p.get('translation_status') == 'human' else 'machine translation'}**: “{esc(p['quote_english'])}”")
+                    st.markdown(f"English, **{'translated by a person' if p.get('translation_status') == 'human' else 'machine translation'}**: “{esc(p['quote_english'])}”")
                 lv = level(p)
                 label = LABELS.get(p.get("label"), LABELS["unverified"] if lv == "search_summary" else "")
                 published, read = p.get("published") or p.get("published_date"), p.get("captured") or p.get("accessed_date")
-                st.caption("  \n".join([" · ".join(x for x in (label, LEVELS.get(lv) or esc(lv)) if x),
+                small([" · ".join(x for x in (label, LEVELS.get(lv) or esc(lv)) if x),
                                         f"{link(p.get('source') or p.get('source_name') or 'Source', p.get('url') or p.get('source_url'))} · "
                                         + (f"published {esc(published)}" if published else "publication date not recorded") + f" · read {esc(read or 'on an unknown date')}"
-                                        + (" · the exact page is not certain" if p.get("url_uncertain") else "")]))
+                                        + (" · the exact page is not certain" if p.get("url_uncertain") else "")])
 
 
 def level(p: dict) -> str:

@@ -15,7 +15,9 @@ def esc(text) -> str:
     """Show text exactly as written: no HTML, links, images, formatting, maths or emoji codes."""
     s = html.escape(re.sub(r"\s+", " ", str(text if text is not None else "")).strip(), quote=False)
     s = _MARKDOWN.sub(r"\\\1", s)
-    s = re.sub(r"(?i)\b(www)\.", r"\1\\.", s)                 # no automatic links
+    # A backslash does not stop automatic links, icons and emoji codes. An invisible joiner does.
+    s = re.sub(r":(?=//|[a-zA-Z_+-])", ":\u2060", s)
+    s = re.sub(r"(?i)\b(www)\.", "\\1\u2060\\.", s)
     return re.sub(r"^([-=]|\d+(?=\.))", lambda m: "\\" + m[0] if not m[0].isdigit() else m[0] + "\\", s)
 
 

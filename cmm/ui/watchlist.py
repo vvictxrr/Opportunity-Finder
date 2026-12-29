@@ -7,6 +7,7 @@ import streamlit as st
 from ..extract_schema import STAGE_LABELS
 from ..leads import build_leads
 from ..safe import esc, link
+from .common import LEVELS
 
 
 def render(con, cfg):
@@ -26,7 +27,7 @@ def render(con, cfg):
     st.subheader(esc(l["name"]))
     st.markdown(esc(l.get("summary") or l.get("what_it_does")))
     for e in l.get("evidence", []):
-        st.markdown(f"- {esc(e['claim'])} ({link(e.get('source') or 'source', e['url'])}, {esc(e.get('basis'))}, {esc(e.get('captured'))})")
+        st.markdown(f"- {esc(e['claim'])} ({link(e.get('source') or 'source', e['url'])}, {esc(LEVELS.get(e.get('basis'), e.get('basis')))}, {esc(e.get('captured'))})")
     for key, s in l["signals"].items():
         for ev in s.get("evidence", []) if s.get("value") else []:
             if ev.get("kind") == "document":

@@ -25,9 +25,9 @@ TYPES = {"offtake": "Sell to them", "supply": "Buy from or supply them", "financ
 KINDS = {"company": "Private company", "project": "Project", "site": "Site", "public_body": "Public body", "other": "Market, no single company"}
 NOT_STATED = "Not stated"
 
-MAIN, HELD, AGAINST = "main", "held", "against"
+MAIN, HELD, ASIDE, AGAINST = "main", "held", "aside", "against"
 STATE_WORDS = {MAIN: ":material/check_circle: On the main list", HELD: ":material/pause_circle: Idea to check first",
-               AGAINST: ":material/block: Not recommended"}
+               ASIDE: ":material/inventory_2: Set aside by you", AGAINST: ":material/block: Not recommended"}
 
 
 def connect():
@@ -89,7 +89,7 @@ def rows(con, cfg: dict) -> list[dict]:
         used = [levels[i] for i in s.claim_ids if i in levels]
         out.append({
             "id": o["id"], "score": s, "opp": o, "entity": e, "details": d, "listing": listed, "status": o["pipeline_status"],
-            "state": AGAINST if o["not_recommended"] or not s.rank else MAIN if s.main_list else HELD,
+            "state": AGAINST if o["not_recommended"] or not s.rank else ASIDE if o["pipeline_status"] in ("Parked", "Rejected") else MAIN if s.main_list else HELD,
             "type": TYPES.get(d.get("type"), d.get("type") or NOT_STATED),
             "company_type": "Listed company" if listed else KINDS.get(e.get("kind"), NOT_STATED),
             "commodities": d.get("commodity") or [], "region": d.get("region") or NOT_STATED,
@@ -129,19 +129,24 @@ def dates(c: dict) -> str:
 def fact(c: dict, about: str = "") -> None:
     """Fact, quote, translation, label, evidence level, dates, link. `about` names the company if it is another one."""
     head = f"**About {esc(about)}:** " if about else ""
-    st.markdown(head + esc(c["statement"] or c["value_text"] or field_label(c["field"])))
+    st.markdown(f"{head}**{esc(c['statement'] or c['value_text'] or field_label(c['field']))}**")
     if c["quote_original"]:
         lang = f" ({esc(c['quote_lang'])})" if c["quote_lang"] and c["quote_lang"] != "en" else ""
-        st.markdown(f"> Original{lang}: “{esc(c['quote_original'])}”")
+        st.markdown(f"Original{lang}: “{esc(c['quote_original'])}”")
     if c["quote_english"] and c["quote_english"] != c["quote_original"]:
         how = "translated by a person" if c["translation_status"] == "human" else "machine translation"
-        st.markdown(f"> English, **{how}**: “{esc(c['quote_english'])}”")
+        st.markdown(f"English, **{how}**: “{esc(c['quote_english'])}”")
     said = ASSERTIONS.get(c["assertion"], c["assertion"])
-    st.caption("  \n".join([
+    small([
         " · ".join(x for x in (field_label(c["field"]), LABELS[c["label"]], LEVELS[c["evidence_level"]], said and f"**{said}**") if x),
         f"{link(c['source_name'] or 'Source', c['source_url'])} · {esc(dates(c))}"
         + (" · the exact page is not certain" if c["url_uncertain"] else "")
-        + (f" · checked by {esc(c['reviewed_by'])}" if c["reviewed_by"] else "")]))
+        + (f" · checked by {esc(c['reviewed_by'])}" if c["reviewed_by"] else "")])
+
+
+def small(lines) -> None:
+    """Small but dark text, for what the reader must be able to check. (Captions are pale.)"""
+    st.markdown("  \n".join(f":small[{x}]" for x in lines if x))
 
 
 def bullets(items) -> None:

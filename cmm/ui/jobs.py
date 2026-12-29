@@ -83,7 +83,7 @@ def start(kind: str, options: dict | None = None) -> str:
             raise Busy("A run is already going. Wait for it, or stop it first.")
         job_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
         path = folder() / f"{job_id}.json"
-        job = {"id": job_id, "kind": kind, "label": KINDS[kind][0], "options": options or {}, "command": command(kind, options or {}),
+        job = {"id": job_id, "kind": kind, "label": (options or {}).get("label") or KINDS[kind][0], "options": options or {}, "command": command(kind, options or {}),
                "status": "starting", "started_at": now()}
         write_text(path, json.dumps(job, ensure_ascii=False))
         # Its own hidden console on Windows, its own session elsewhere: closing the dashboard does not end it.

@@ -6,7 +6,7 @@ import streamlit as st
 
 from ..safe import esc
 from . import common
-from .common import AGAINST, HELD, LEVELS, MAIN, business_label, score_words
+from .common import AGAINST, ASIDE, HELD, LEVELS, MAIN, business_label, score_words
 
 
 def render(con, cfg):
@@ -16,8 +16,9 @@ def render(con, cfg):
     sliders(cfg)
     common.trial_banner(cfg, "list")
     rows = common.rows(con, cfg)
-    n = {s: sum(r["state"] == s for r in rows) for s in (MAIN, HELD, AGAINST)}
-    st.markdown(f"**{n[MAIN]}** on the main list, **{n[HELD]}** ideas to check first, **{n[AGAINST]}** not recommended. "
+    n = {s: sum(r["state"] == s for r in rows) for s in (MAIN, HELD, ASIDE, AGAINST)}
+    st.markdown(f"**{n[MAIN]}** on the main list, **{n[HELD]}** ideas to check first, **{n[AGAINST]}** not recommended"
+                + (f", **{n[ASIDE]}** set aside by you" if n[ASIDE] else "") + ". "
                 "The score is a range from 0 to 100. The low end counts everything unknown as nothing, the high end counts it as full marks. "
                 "Leads rank by the low end.")
     chosen = filters(rows, cfg)
@@ -26,6 +27,7 @@ def render(con, cfg):
     section(cfg, shown, MAIN, "Main list", "A source states a reason to talk, and nothing holds the lead back.", as_table)
     section(cfg, shown, HELD, "Ideas to check first", "Ranked together with the main list, but something must be checked before they go into a "
             "briefing. Each one says what.", as_table)
+    section(cfg, shown, ASIDE, "Set aside by you", "You parked or rejected these. Open one to change that.", as_table)
     section(cfg, shown, AGAINST, "Not recommended", "We looked at these and advise against them. They have no rank.", as_table)
     if not shown:
         st.info("No lead matches these filters. Press 'Clear filters' to see all of them.")
@@ -91,6 +93,8 @@ def section(cfg, rows, state, title, explain, as_table):
 
 
 def why_held(r) -> list[str]:
+    if r["state"] == ASIDE:
+        return [f"You set the status to {r['status']}."]
     return [r["opp"]["not_recommended"]] if r["state"] == AGAINST and r["opp"]["not_recommended"] else r["score"].held_because
 
 
@@ -103,10 +107,10 @@ def card(cfg, r):
             common.score_bar(s.low, s.high)
             st.markdown(f"**{score_words(s.low, s.high)}** of 100, best for {esc(business_label(cfg, s.best_business))}"
                         + (f". Rank {s.rank_low} to {s.rank_high} if the weights move" if s.rank and s.rank_low != s.rank_high else ""))
-            st.caption(" · ".join(esc(x) for x in (r["type"], r["company_type"], ", ".join(r["commodities"]), r["region"],
-                                                   LEVELS.get(r["level"], "No evidence used"), f"Status: {r['status']}") if x))
+            common.small([" · ".join(esc(x) for x in (r["type"], r["company_type"], ", ".join(r["commodities"]), r["region"],
+                                                   LEVELS.get(r["level"], "No evidence used"), f"Status: {r['status']}") if x)])
             for why in why_held(r):
-                st.markdown(f"{':material/block: Why not' if r['state'] == AGAINST else ':material/pause_circle: Check first'}: {esc(why)}")
+                st.markdown(f"{':material/block: Why not' if r['state'] == AGAINST else ':material/inventory_2: Set aside' if r['state'] == ASIDE else ':material/pause_circle: Check first'}: {esc(why)}")
             if any(x.startswith("Similar to ") for x in s.flags):
                 st.markdown(":material/flag: Similar to a lead you rejected. See its detail page.")
         if right.button("Open", key=f"open_{o['id']}", width="stretch", icon=":material/arrow_forward:"):

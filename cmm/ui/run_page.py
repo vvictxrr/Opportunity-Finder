@@ -190,13 +190,14 @@ def reports(cfg, busy, p):
     for name, parser in have.items():
         if st.button(REPORTS[name], key=f"report_{name}", disabled=busy):
             args = [name] + (["--no-draft"] if not p["draft"] and "--no-draft" in parser._option_string_actions else [])
-            go("report", {"args": args})
+            go("report", {"args": args, "label": REPORTS[name]})
     folders = {resolve(p) for p in (cfg["briefing"].get("reports_dir"), cfg["paths"]["output_dir"]) if p}
     files = sorted((f for d in folders for f in d.glob("*") if f.suffix.lower() in (".pdf", ".docx", ".html", ".md", ".txt", ".eml")),
                    key=lambda f: f.stat().st_mtime, reverse=True)[:12]
     if files:
         with st.expander(f"Reports on this computer ({len(files)} newest)"):
-            st.caption("New reports are kept in a private folder that git ignores. The repository is public, so do not put them there.")
+            st.caption(f"The country briefing, digest and email go to the folder {esc(cfg['briefing'].get('reports_dir', ''))}, which git ignores. The global top 10 goes to "
+                       f"{esc(cfg['paths']['output_dir'])}, which is part of the public repository.")
             for f in files:
                 made = datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
                 st.download_button(f"{esc(f.name)}, {made}", f.read_bytes(), file_name=f.name, key=f"file_{f.parent.name}_{f.name}", icon=":material/download:", on_click="ignore")

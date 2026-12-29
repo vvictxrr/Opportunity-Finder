@@ -10,6 +10,15 @@ from .common import score_words
 from .tenders import card
 
 SHOW = 25
+BACKGROUND = ("context", "country")
+
+
+def show(claims, names):
+    for c in claims[::-1][:SHOW]:
+        with st.container(border=True):
+            common.fact(c, names.get(c["entity_id"]) or c["name_as_written"])
+    if len(claims) > SHOW:
+        st.caption(f"{len(claims) - SHOW} older ones are not shown.")
 
 
 def render(con, cfg):
@@ -27,14 +36,14 @@ def render(con, cfg):
     waiting = sum(c["status"] == "review" for c in x["claims"])
     good = [c for c in x["claims"] if c["status"] == "accepted"]
     if waiting:
-        st.markdown(f"{waiting} of them wait for your decision.")
+        st.markdown(f"Waiting for your decision: **{waiting}**")
         if st.button("Go to the Review page"):
             common.goto("review")
-    for c in good[::-1][:SHOW]:
-        with st.container(border=True):
-            common.fact(c, names.get(c["entity_id"]) or c["name_as_written"])
-    if len(good) > SHOW:
-        st.caption(f"{len(good) - SHOW} older ones are not shown.")
+    show([c for c in good if c["field"] not in BACKGROUND], names)
+    plain = [c for c in good if c["field"] in BACKGROUND]
+    if plain:
+        with st.expander(f"Background and register facts ({len(plain)})"):
+            show(plain, names)
     if not x["claims"]:
         st.caption("No new facts. To look for some, use the Run page.")
 

@@ -27,11 +27,14 @@ def render(con, cfg):
     def state(t):
         if t["deadline"] and t["deadline"][:10] >= today:
             return "open"
+        if (t["notice_type"] or "").startswith("pin") and max(t["contract_end"], t["contract_start"], t["deadline"])[:10] >= today:
+            return "planned"
         return "ending" if t["contract_end"] and today <= t["contract_end"][:10] <= soon else "past"
-    groups = {k: [t for t in rows if state(t) == k] for k in ("open", "ending", "past")}
+    groups = {k: [t for t in rows if state(t) == k] for k in ("open", "planned", "ending", "past")}
     materials = sorted({c.strip() for t in rows for c in (t["commodity"] or "").split(",") if c.strip()})
     pick = st.multiselect("Material", materials)
     for k, title, why in (("open", "Open now", "The deadline has not passed."),
+                          ("planned", "Announced in advance", "The buyer says that a tender is coming."),
                           ("ending", f"Contract ends within {cfg['ui']['tender_ending_months']} months", "The buyer may run a new tender."),
                           ("past", "Past tenders", "Useful to see who buys, how much and from whom.")):
         found = [t for t in groups[k] if not pick or set(pick) & {c.strip() for c in t["commodity"].split(",")}]
@@ -58,5 +61,5 @@ def card(t):
                  ("Bids", str(t["bids_received"]) if t["bids_received"] is not None else ""), ("Deadline", esc(t["deadline"])),
                  ("Contract", esc(" to ".join(x for x in (t["contract_start"], t["contract_end"]) if x)))]
         st.markdown(" · ".join(f"{k}: **{v}**" for k, v in facts if v) or "The notice gives no details that we could read.")
-        st.caption(f"{common.LEVELS['register_filing']} · {link(SOURCES.get(t['source'], t['source']), t['source_url'])}, notice {esc(t['notice_id'])} · "
-                   f"published {esc(t['published_date'] or 'on an unknown date')} · read {esc(t['accessed_date'])}")
+        common.small([f"{common.LEVELS['register_filing']} · {link(SOURCES.get(t['source'], t['source']), t['source_url'])}, notice {esc(t['notice_id'])} · "
+                   f"published {esc(t['published_date'] or 'on an unknown date')} · read {esc(t['accessed_date'])}"])
