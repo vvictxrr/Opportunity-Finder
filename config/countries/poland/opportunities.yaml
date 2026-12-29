@@ -260,6 +260,7 @@ opportunities:
     # months_to_first_sale is left out: the start date in the advance notice slipped in both earlier years, and no tender is out.
     main_risk: {value: "yes", evidence: [jsw-magnetite-supplier-2026, jsw-loss-2026]}
   details:
+    hold_reason: "We know of no advantage the group has in magnetite, and the last JSW order is small. Ask first whether the group can supply washing-grade magnetite."
     type: offtake
     commodity: [magnetite]
     region: "śląskie"
@@ -573,6 +574,7 @@ opportunities:
     tonnage_t: {value: 120000, evidence: [virtus-heap-tonnage-2026], note: "The first heap, by its own report. In March 2026 the chief executive spoke of 150 tonnes a heap."}
     main_risk: {value: "yes", evidence: [virtus-no-revenue-2026, virtus-heap-tonnage-conflict-2026, virtus-no-rights-2026]}
   details:
+    hold_reason: "No metal grades or grain sizes have been published, and the company has no sales. Look again when independent test results exist."
     type: feedstock
     commodity: [nickel, cobalt, manganese]
     region: "śląskie"
