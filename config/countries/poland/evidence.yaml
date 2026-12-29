@@ -36,7 +36,7 @@ evidence:
 - id: malapanew-chromite-use-2024
   entity: huta-malapanew
   field: buys_target_commodity
-  statement: "Huta Małapanew took sixteen batches of chromite sand from two suppliers in six months, according to a paper published in December 2024."
+  statement: "Huta Małapanew took sixteen batches of chromite sand from two suppliers in six months (December 2024 paper)."
   label: stated
   evidence_level: full_document
   quote_original: "The scope of studies comprised the quality assessment of sixteen chromite sand batches delivered for six months by two suppliers."
