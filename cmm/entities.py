@@ -157,6 +157,7 @@ class EntityIndex:
         self._ids: dict[tuple[str, str], set[str]] = {}
         self._keys: dict[str, dict[str, bool]] = {}      # key -> {entity id: may match automatically}
         self._types: dict[tuple[str, str], str] = {}
+        self._forms: dict[tuple[str, str], set[str]] = {}   # legal forms written in the entity's own names
         for e in entities or []:
             self.add(e)
 
@@ -174,6 +175,9 @@ class EntityIndex:
             slot = self._keys.setdefault(key, {})
             slot[eid] = slot.get(eid, False) or bool(n.get("auto_match"))
             self._types.setdefault((key, eid), n.get("type", "legal"))
+            form = split_legal_form(n["name"])[1]
+            if form:
+                self._forms.setdefault((key, eid), set()).add(form)
 
     # -- matching ---------------------------------------------------------
     def match(self, name: str, *, krs: str = "", nip: str = "", regon: str = "", country: str = "") -> Match:
@@ -208,10 +212,15 @@ class EntityIndex:
         key = name_key(name)
         form = split_legal_form(name)[1]
         found = self._keys.get(key, {})
+        if form and len(found) > 1:
+            # "Cognor S.A." names the one company whose own name carries that form; bare "Cognor" stays unclear.
+            exact = [eid for eid in found if form in self._forms.get((key, eid), ())]
+            if len(exact) == 1:
+                found = {exact[0]: found[exact[0]]}
         auto = [eid for eid, ok in found.items() if ok]
         if len(auto) == 1 and len(found) == 1:
             e = self.entities[auto[0]]
-            if form and e.get("legal_form") and form != e["legal_form"]:
+            if form and e.get("legal_form") and form != e["legal_form"] and form not in self._forms.get((key, auto[0]), ()):
                 return Match("review", candidates=auto, reason=f"same name, different legal form ({form})")
             if country and e.get("country") and country != e["country"]:
                 return Match("review", candidates=auto, reason=f"same name, different country ({country})")

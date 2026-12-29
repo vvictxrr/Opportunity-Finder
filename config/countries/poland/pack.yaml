@@ -97,7 +97,8 @@ stage_terms:
 country_name_forms: [Polska, Polski, Polsce, Polskę, Polską]
 
 # Name matching (see config/entities.yaml for what each list does).
-safe_short_names: [KGHM, Polvolt, Cognor, Alventa, Eneris, Kinterra, Mkango, SungEel, IONWAY, Raen]
+safe_short_names: [KGHM, Polvolt, Cognor, Alventa, Eneris, Kinterra, Mkango, SungEel, IONWAY, Raen,
+                   JSW, PGG, Baterpol, Węglokoks, Specodlew, Metraco]
 unsafe_names: [hałdy, fosfogips]
 generic_words: [grupa, polska, polski, polskie, poland, polish, projekt, huta, zakład, zakłady, odlewnia, kopalnia, azoty, spółka]
 # Other forms of ordinary Polish words used in company names. Only whole names
@@ -113,6 +114,14 @@ word_forms:
   orzeł: [orła, orłowi, orłem, orle]
   biały: [białego, białemu, białym]
   magnezytowe: [magnezytowych, magnezytowym, magnezytowymi]
+  ropczyce: [ropczyc, ropczycom, ropczycach, ropczycami]
+  spółka: [spółki, spółce, spółkę, spółką]
+  jastrzębska: [jastrzębskiej, jastrzębską]
+  węglowa: [węglowej, węglową]
+  górnicza: [górniczej, górniczą]
+  hutnicza: [hutniczej, hutniczą]
+  baterpol: [baterpolu, baterpolem, baterpolowi]
+  węglokoks: [węglokoksu, węglokoksem, węglokoksowi]
 
 # On-topic stems for funding/grant pages, in this language.
 topic_terms: [recykl, surowc, gornic, kopalni, hutni, bateri, miedz, odpad, krytyczn, ziem rzadkich]
