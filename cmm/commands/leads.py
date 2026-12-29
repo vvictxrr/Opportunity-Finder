@@ -54,14 +54,14 @@ def print_table(scores, opps: dict, cfg: dict) -> None:
     print(f"{'#':>3} {'Range':>7} {'Low':>5} {'High':>5}  {'Best for':<12} {'Trd':>5} {'Xcel':>5} {'Fine':>5} {'AST':>5}  {'Main list':<9} Opportunity")
     for s in scores:
         by = {b.business: b.low for b in s.businesses}
-        print(f"{s.rank:>3} {s.rank_low:>3}-{s.rank_high:<3} {s.low:>5} {s.high:>5}  {s.best_business:<12} {by['trading']:>5} {by['xcelsior']:>5} "
-              f"{by['finetech']:>5} {by['ast']:>5}  {'yes' if s.main_list else 'held':<9} {opps[s.opportunity_id]['title']}")
+        print(f"{s.rank or '-':>3} {f'{s.rank_low}-{s.rank_high}' if s.rank else '-':>7} {s.low:>5} {s.high:>5}  {s.best_business:<12} {by['trading']:>5} {by['xcelsior']:>5} "
+              f"{by['finetech']:>5} {by['ast']:>5}  {'yes' if s.main_list else 'held' if s.rank else 'advise no':<9} {opps[s.opportunity_id]['title']}")
     print("Range: best and worst rank when the weights move by 25%. For every rule: leads --id OPPORTUNITY_ID")
 
 
 def print_detail(s, opp: dict, cfg: dict) -> None:
     rub = cfg["rubric"]
-    print(f"{opp['title']}  [{s.opportunity_id}]\nRank {s.rank} (range {s.rank_low} to {s.rank_high}). Score {s.low} to {s.high}, best for "
+    print(f"{opp['title']}  [{s.opportunity_id}]\n{f'Rank {s.rank} (range {s.rank_low} to {s.rank_high})' if s.rank else 'Not ranked: we advise against it'}. Score {s.low} to {s.high}, best for "
           f"{rub['businesses'][s.best_business]['label']}. Rubric {s.rubric_version}.")
     print("Main list: yes" if s.main_list else "Held off the main list:\n  - " + "\n  - ".join(s.held_because))
     print(f"\n{s.why_it_fits}\n")
@@ -71,6 +71,6 @@ def print_detail(s, opp: dict, cfg: dict) -> None:
             print(f"  {c.label:<22} {c.low:>5.1f} to {c.high:>4.1f} of {c.weight:>4.1f}  {c.reason}")
         for g in b.gates:
             print(f"  [{g.outcome}{f' {g.cap:g}' if g.cap is not None else ''}] {g.label}: {g.reason}")
-    for title, rows in (("Flags", s.flags), ("Ask next", s.unknowns), ("History (not scored)", s.history)):
+    for title, rows in (("Flags", s.flags), ("Ask next", s.unknowns), ("About linked companies (not this company's own facts)", s.linked_facts), ("History (not scored)", s.history)):
         if rows:
             print(f"\n{title}:\n  - " + "\n  - ".join(rows))

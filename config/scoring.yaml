@@ -11,7 +11,7 @@
 # The old `scoring:` block in config.yaml belongs to the old lead list and is not used here.
 
 rubric:
-  version: "2026-12-29.1"
+  version: "2026-12-29.4"
 
   criteria:                                # the seven weights; the dashboard sliders change a copy, never this file
     commodity_fit: {label: "Commodity fit", weight: 20}
@@ -55,14 +55,19 @@ rubric:
     stage: {months: 24, undated: accessed}
     current_supplier: {months: 24, undated: accessed}
     purchase_volume: {months: 24, undated: accessed}
-    buys_target_commodity: {months: 24, undated: accessed}
-    commodity_purchased: {months: 24, undated: accessed}
+    # Buying or using a material, and the grade asked for, are standing practices, not events.
+    buys_target_commodity: {months: 36, undated: accessed}
+    commodity_purchased: {months: 36, undated: accessed}
+    specification: {months: 36, undated: accessed}
     feasibility_study_completed: {months: 36, undated: hold}
     offtake_signed: {months: 36, undated: accessed}
   # What a thing is does not go out of date. Claims cited for these inputs do not expire.
   lasting_inputs: [commodity, target_mineral, sorting_material, mineral_class, particle_p80_um, top_size_mm, density_gap,
                    feed_grade_pct, tonnage_t, country, role]
   lasting_fields: [commodity, recovered_product, country, location, feedstock, ticker, exchange]
+
+  # Evidence for these inputs must not be about another material than the opportunity's.
+  material_inputs: [trading_product, offtake_status, position_usd_m, stated_need, structure, months_to_first_sale]
 
   # Other names accepted for an input in opportunities.yaml.
   input_aliases:
@@ -103,7 +108,9 @@ rubric:
     gallium: [gallium]
     germanium: [germanium]
     scandium: [scandium]
-    iron ore: [iron ore, magnetite, hematite]
+    iron ore: [iron ore, hematite]
+    magnetite: [magnetite]                 # washing-grade magnetite is a small niche, not bulk iron ore
+    chromium chemicals: [chromium chemicals, dichromate, sodium dichromate, chrome chemicals]      # on none of the group's lists
     copper: [copper, copper scrap, copper cathode]
     zinc: [zinc]
     lead: [lead, refined lead, lead alloys]
@@ -116,34 +123,37 @@ rubric:
   broader: {ferroalloys: [ferrochrome, ferrosilicon, vanadium, molybdenum, niobium, tungsten], ferrosilicon: [silicon],
             black mass: [lithium, nickel, cobalt]}
 
-  # `basis` is the sentence used in "why it fits". It must be supported by the source beside it.
+  # `basis` is the sentence used in "why it fits". It must be supported by the source beside it, so it uses the words of the
+  # group's own list (listed_as), never the name of the opportunity's product.
+  listed_as: {chrome: chrome ore, manganese: manganese ore, vanadium: vanadium products, ferrochrome: ferroalloys, ferrosilicon: ferroalloys}
+  listed_as_xcelsior: {ferrochrome: chrome, ferrosilicon: silicon, magnesite: industrial minerals, black mass: "lithium, nickel and cobalt"}
   commodity_tables:
     trading:                               # T1
       - points: 25
         families: [chrome, manganese, vanadium, antimony, magnesium]
-        basis: "Acrux Trading names {name} on its own list of commodities"
+        basis: "Acrux Trading's own list of commodities includes {listed}"
         source: "Acrux Trading website, https://acruxresources.co.za/acrux-trading/, read 28 December 2026"
       - points: 18
         families: [ferrochrome, ferrosilicon, ferroalloys, tungsten, titanium, molybdenum, niobium, tantalum, graphite, bismuth]
-        basis: "{Name} is among the products that Wogen, the group's trading partner, lists"
+        basis: "The products listed by Wogen, the group's trading partner, include {listed}"
         source: "Wogen website, https://www.wogen.com/metals-minerals/ferro-alloys/ and /critical-metals/, read 28 December 2026"
       - points: 12
         families: [coal]
-        basis: "Acrux Trading names {name} on its own list of commodities, but Wogen does not list it"
+        basis: "Acrux Trading's own list of commodities includes {listed}, but Wogen's lists do not"
         source: "Acrux Trading website, https://acruxresources.co.za/acrux-trading/, read 28 December 2026"
     xcelsior:                              # X1
       - points: 20
         families: [antimony, tungsten, vanadium, chrome, ferrochrome, magnesium, tin, mineral sands, graphite]
-        basis: "{Name} is a material that Xcelsior has said it looks at, or has already financed"
+        basis: "Xcelsior has said it looks at {listed}, or has already financed it"
         source: "Acrux interview with Xcelsior, https://acruxresources.co.za/qa-xcelsior-aims-to-derisk-minor-metals-investment/, read 28 December 2026"
       - points: 14
         families: [lithium, manganese, nickel, titanium, molybdenum, niobium, silicon, ferrosilicon, bismuth, indium, rare earths, tantalum,
                    industrial minerals, magnesite, black mass]
-        basis: "{Name} is, or contains, a material on Xcelsior's published list"
+        basis: "Xcelsior's published list includes {listed}"
         source: "Xcelsior website, https://xcelsiorcapital.com/, read 28 December 2026"
       - points: 8
         families: [gallium, germanium, scandium, cobalt]     # cobalt from recycling: name it as black mass (14)
-        basis: "{Name} is a material that Xcelsior has mentioned"
+        basis: "Xcelsior has mentioned {listed}"
         source: "Xcelsior website, https://xcelsiorcapital.com/, read 28 December 2026"
 
   # ---------------------------------------------------------------- the market around each material
@@ -174,6 +184,7 @@ rubric:
     trading:
       label: "Acrux Trading"
       purpose: "buys and places physical tonnes"
+      seeks: "looking for a new supplier or buyer"
       criteria:
         commodity_fit:
           - {id: T1, label: "Commodity", points: 25, trait: true, ask: "Which material is it?",
@@ -214,7 +225,8 @@ rubric:
             ask: "When could the first tonnes move?"
             from:
               - {input: months_to_first_sale, bands: &t3 [{max: 6, points: 15}, {max: 12, points: 10}, {max: 24, points: 5}, {points: 0}]}
-              - {claims: [stage], choice: {operating: 15}}
+              - {input: stage, unless: {role: [buyer]}, choice: {operating: 15}}       # "selling now" is about a seller
+              - {claims: [stage], unless: {role: [buyer]}, choice: {operating: 15}}
               - {months_to: [production_within_24m], bands: *t3}
         competitive_intensity: &crowding
           - {id: C1, label: "Crowding", points: 5, trait: true, ask: "Who supplies or finances this today?", from: [{market: crowding}]}
@@ -227,10 +239,13 @@ rubric:
     xcelsior:
       label: "Xcelsior Capital"
       purpose: "lends against security in return for sales rights"
+      seeks: "looking for money or a sales partner"
       criteria:
         commodity_fit:
           - {id: X1, label: "Commodity", points: 20, trait: true, ask: "Which material is it?",
-             from: [{input: commodity, commodity_table: xcelsior}, {claims: [commodity, recovered_product], commodity_table: xcelsior}]}
+             from: [{input: output_commodity, commodity_table: xcelsior},     # finance is repaid in what the company sells, not in what it buys
+                    {input: commodity, unless: {role: [buyer]}, commodity_table: xcelsior},
+                    {claims: [commodity, recovered_product], any_material: true, commodity_table: xcelsior}]}
         actionability:
           - {id: X2, label: "Sales rights available", points: 20, ask: "Is the output free to sell?",
              from: [{input: offtake_status, choice: {free: 20, part_free: 12, committed: 0}}]}
@@ -261,8 +276,9 @@ rubric:
             trait: true
             ask: "What stage is it at?"
             from:
-              - {input: stage, choice: {restart: 15, construction: 15, expansion: 15, operating: 15, dfs: 12, pfs: 4, pfs_past_producer: 10, planned: 0, idea: 0, exploration: 0}}
-              - {claims: [stage], choice: {construction: 15, operating: 15, dfs: 12, pfs: 4, planned: 0, idea: 0, exploration: 0}}
+              # "Operating" earns points only with a need for money (group_criteria.md X4).
+              - {input: stage, needs_need: [operating], choice: {restart: 15, construction: 15, expansion: 15, operating: 15, dfs: 12, pfs: 4, pfs_past_producer: 10, planned: 0, idea: 0, exploration: 0}}
+              - {claims: [stage], needs_need: [operating], choice: {construction: 15, operating: 15, dfs: 12, pfs: 4, planned: 0, idea: 0, exploration: 0}}
           - id: X5
             label: "Time to first sale"
             points: 10
@@ -295,6 +311,8 @@ rubric:
     finetech:
       label: "FineTech Minerals"
       purpose: "funds and runs plants that recover fine minerals, for a share of revenue"
+      purpose_source: "FineTech website, https://finetechminerals.co.za/, read 28 December 2026"
+      seeks: "looking for a partner for this material"
       criteria:
         commodity_fit:
           - {id: F1, label: "Target mineral", points: 25, trait: true, ask: "Which mineral is in the fines?",
@@ -333,6 +351,8 @@ rubric:
     ast:
       label: "Acrux Sorting Technology"
       purpose: "funds, builds and runs dry sorting plants"
+      purpose_source: "AST website, https://www.acruxsorting.co.za/offering/, read 28 December 2026"
+      seeks: "looking for a partner to sort this material"
       criteria:
         commodity_fit:
           - {id: A1, label: "Material", points: 20, trait: true, ask: "Which rock or coal would be sorted?",
@@ -360,16 +380,49 @@ rubric:
           - {id: A4, label: "Value gain", points: 15, trait: true, ask: "How much does sorting raise the grade?",
              from: [{input: value_gain, choice: {full: 15, half: 7, none: 0}}]}
 
+  # How "why it fits" words a rule that counts against the lead. {value} is what the rule found. Others use `default`.
+  against:
+    default: "{label} is weak: {value}"
+    T1: "{value} is not on the lists of materials that Acrux Trading or Wogen publish"
+    X1: "{value} is not on the lists of materials that Xcelsior publishes"
+    C1: "others already serve this market ({value})"
+    E1: "we see little that the group could offer here and others could not ({value})"
+    X4: "the project is still at an early stage ({value})"
+    X5: "the first sale is far off, about {value} months from now"
+    T3: "the first sale is far off, about {value} months from now"
+    T2: "it is not a regular flow ({value})"
+    X2: "the output is not free to sell ({value})"
+    N1: "a source indicates that there is no such need ({value})"
+    X3: "the money needed, USD {value} million, does not fit the group's deals"
+    T4: "the position, USD {value} million, does not fit the group's deals"
+    X6: "no senior security is on offer ({value})"
+    X7: "no public or larger money stands beside it ({value})"
+
   # ---------------------------------------------------------------- gates
   read_levels: [register_filing, full_document, news_article]      # a search summary is not a document that was read
   not_about_the_deal: [country, location, ticker, exchange]        # reading these does not count as reading about the deal
   insolvency_fields: [insolvency_or_restructuring]
+  # What kind of trouble a claim describes, by its words (or its value_normalised). own: the company behind the lead or the one
+  # that runs its project. linked: a parent, subsidiary, partner or host. If the kind is unclear, a person must look.
+  trouble_kinds:
+    bankruptcy: {label: "bankruptcy or liquidation", own: stop, linked: hold, words: [bankrupt, insolven, liquidation, in administration]}
+    court_restructuring: {label: "court restructuring", own: stop, linked: hold,
+                          words: [court restructuring, restructuring proceeding, sanation, arrangement proceeding, creditor protection, protection from creditors]}
+    debt_extension: {label: "an agreed debt extension, not insolvency", own: hold, linked: pass,
+                     words: [put off, extension of, extended the repayment, longer repayment, repayment date, standstill, rescheduled]}
+  # Claims about a parent or subsidiary that may earn points, at half strength: that they hold for the lead is our inference.
+  # All other linked claims are shown, not scored. Claims about a partner, or a company that is only mentioned, never earn points.
+  linked_fields: [buys_target_commodity, commodity_purchased, purchase_volume, tender_issued, seeking_offtake, seeking_feedstock,
+                  seeking_investor, financing_need, funding_gap]
   partner_gate:
     cap: 50                                # an existing trading partner; the lead stays visible
     committed_cap: 25                      # G2: all output already sold to someone else
     businesses: [trading, xcelsior]
     fields: [existing_trading_partner, offtake_signed, recovered_product_offtake]
     fields_for_buyers: [existing_trading_partner]      # selling its own output does not stop a company from buying
+  # Optional input `main_risk`: {value: "yes", evidence: [id]}. "Why it fits" then gives that claim as the strongest reason
+  # against, unless a gate is more serious. It earns and costs no points.
+
   # Deal-breakers from group_criteria.md. They act only when the input has a value with evidence.
   # A cap resting on inferred or unverified evidence limits the low score only.
   input_gates:

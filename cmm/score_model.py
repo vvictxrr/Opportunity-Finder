@@ -54,11 +54,12 @@ class OpportunityScore:
     why_it_fits: str             # built from accepted claims only
     unknowns: list[str]          # what to find out next
     claim_ids: list[int]         # every claim used: the source list of a briefing
-    rank: int = 0
+    rank: int = 0                # 0: not ranked, because we advise against it
     rank_low: int = 0            # best and worst rank when weights move by 25%
     rank_high: int = 0
     rubric_version: str = ""
     flags: list[str] = field(default_factory=list)       # neutral notes for a person; they never change the score
+    linked_facts: list[str] = field(default_factory=list)   # about a parent, subsidiary or partner: each names its company
     history: list[str] = field(default_factory=list)     # expired signals: shown, not scored
 
     def to_dict(self) -> dict:

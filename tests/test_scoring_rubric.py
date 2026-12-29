@@ -253,17 +253,17 @@ def test_identity_and_a_read_document_are_needed_for_the_main_list(con):
     claim(con, "n", entity="new")
     opp(con, "o2", {"commodity": ("chrome", "n")}, entity="new")
     s = score(con, "o2")
-    assert not s.main_list and s.low > 0 and "identity is not confirmed" in s.held_because[0]
+    assert not s.main_list and s.low > 0 and "Newco Fikcja has no confirmed register number" in s.held_because[0]
 
 
 def test_insolvency_and_sanctions_stop(con):
     claim(con, "a", level="register_filing")
     opp(con, inputs={"commodity": ("chrome", "a")})
-    claim(con, "i", "insolvency_or_restructuring", level="register_filing")
+    claim(con, "i", "insolvency_or_restructuring", level="register_filing", statement="A court declared Zorblax bankrupt.")
     s = score(con)
     assert s.low == s.high == 0 and gate(s, "insolvency").outcome == "stop" and not s.main_list
     for change in ({"assertion": "conditional"}, {"level": "search_summary"}, {"published_date": "2020-01-01"}):
-        claim(con, "i", "insolvency_or_restructuring", **{"level": "news_article", **change})
+        claim(con, "i", "insolvency_or_restructuring", **{"level": "news_article", "statement": "A court declared Zorblax bankrupt.", **change})
         s = score(con)
         assert gate(s, "insolvency").outcome == "hold" and s.low > 0 and not s.main_list
     claim(con, "i", "insolvency_or_restructuring", assertion="ended")
@@ -430,12 +430,12 @@ def test_the_paragraph_names_its_evidence_and_the_reason_against(con):
     text = score(con).why_it_fits
     assert text.startswith("Zorblax buys chromite sand (Source uses, published 2026-12-01; news article read).")
     assert "https://acruxresources.co.za/acrux-trading/" in text
-    assert "No accepted source says that the company needs this." in text
+    assert "The need is not stated: no source we read says that the company is looking for a new supplier or buyer. Still" in text
     assert "The strongest reason against: " in text and "—" not in text
     claim(con, "uses", "buys_target_commodity", label="inferred", commodity="chrome", statement="Zorblax may use chromite.")
     assert "our inference, not stated by the source" in score(con).why_it_fits
     claim(con, "want", "seeking_feedstock", statement="Zorblax seeks a chromite supplier.")
-    assert "Zorblax seeks a chromite supplier (" in score(con).why_it_fits and "needs this" not in score(con).why_it_fits
+    assert "Zorblax seeks a chromite supplier (" in score(con).why_it_fits and "not stated" not in score(con).why_it_fits.replace("not stated by the source", "") and score(con).why_it_fits.startswith("Zorblax seeks")
     claim(con, "p", "existing_trading_partner", counterparty_name="Glencore")
     assert "strongest reason against: A trading partner is already in place: Glencore" in score(con).why_it_fits
 
@@ -448,6 +448,165 @@ def test_the_paragraph_uses_accepted_claims_only(con):
     assert "Secret" not in why_it_fits(o, store.list_claims(con, status=None), CFG)
     claim(con, "a", statement="Open claim.")
     assert why_it_fits(o, store.list_claims(con), CFG).startswith("Open claim (")
+
+
+def test_the_paragraph_never_puts_our_words_on_the_groups_list(con):
+    """Acrux lists chrome ore, not chromite sand."""
+    claim(con, "a")
+    opp(con, inputs={"commodity": ("chromite sand", "a")})
+    assert "own list of commodities includes chrome ore (" in score(con).why_it_fits
+
+
+def test_the_curator_can_name_the_main_risk(con):
+    claim(con, "a")
+    claim(con, "r", statement="The state is holding back a grant.")
+    opp(con, inputs={"commodity": ("chrome", "a"), "main_risk": ("yes", "r")})
+    s = score(con)
+    assert "strongest reason against: The state is holding back a grant (Source r" in s.why_it_fits
+    claim(con, "r", status="review", statement="The state is holding back a grant.")
+    assert "holding back" not in score(con).why_it_fits and score(con).low == s.low
+
+
+# ---------------------------------------------------------------- lessons from the first run on real data
+def test_evidence_about_another_material_does_not_count(con):
+    claim(con, "bricks", "commodity_purchased", commodity="refractories")
+    claim(con, "coal", commodity="coal")
+    claim(con, "cr")
+    opp(con, inputs={"commodity": ("ferrochrome", "cr"), "trading_product": ("regular", "coal")})
+    c = crit(score(con), "trading", "actionability")
+    assert c.low == 0 and "another material (coal)" in c.reason
+
+
+def test_an_operating_plant_earns_stage_points_only_with_a_need(con):
+    claim(con, "op")
+    opp(con, inputs={"stage": ("operating", "op")}, businesses=["xcelsior"])
+    c = crit(score(con), "xcelsior", "time_to_revenue")
+    assert (c.known, c.low, c.high) == (False, 0, 10) and "needs money" in c.reason
+    claim(con, "need", "financing_need")
+    assert crit(score(con), "xcelsior", "time_to_revenue").low == 5.4
+
+
+def test_a_buyers_sales_agent_matters_to_a_lender_only(con):
+    strong(con, businesses=["trading", "xcelsior"], inputs={"role": ("buyer", "a"), "commodity": ("ferrochrome", "a")})
+    claim(con, "p", "existing_trading_partner", commodity="ferrosilicon", counterparty_name="Sister")
+    s = score(con)
+    assert gate(s, "trading_partner").outcome == "pass" and gate(s, "trading_partner", "xcelsior").outcome == "cap"
+
+
+def test_not_recommended_is_not_ranked_and_inference_is_flagged(con):
+    claim(con, "a", level="register_filing")
+    claim(con, "i", label="inferred")
+    opp(con, "good", {"commodity": ("chrome", "i")})
+    opp(con, "advised-against", {"commodity": ("chrome", "a")}, not_recommended="There is no market.")
+    rows = scoring.score_opportunities(con, CFG, today=TODAY)
+    assert [(s.opportunity_id, s.rank, s.rank_high) for s in rows] == [("good", 1, 1), ("advised-against", 0, 0)]
+    assert rows[0].low < rows[1].low
+    assert "We advise against this. There is no market." in rows[1].why_it_fits
+    assert any("own inference" in f for f in rows[0].flags) and "rests on our own inference" in rows[0].why_it_fits
+
+
+# ---------------------------------------------------------------- linked companies
+def company(con, id, name, **kw):
+    store.upsert_entity(con, id=id, legal_name=name, **{"country": "PL", "identity_status": "confirmed", **kw})
+
+
+def test_another_companys_insolvency_is_not_a_risk_of_this_lead(con):
+    company(con, "rival", "Rivalex S.A.")
+    claim(con, "r", "insolvency_or_restructuring", entity="rival", level="register_filing", statement="A court declared Rivalex bankrupt.")
+    strong(con, evidence_refs=["r"])                         # cited, but there is no recorded link
+    s = score(con)
+    assert s.main_list and gate(s, "linked_insolvency") is None and "Not known" in gate(s, "insolvency").reason
+    assert "Rivalex" not in " ".join([s.why_it_fits, *s.flags, *s.linked_facts, *(g.reason for g in biz(s, "trading").gates)])
+    store.link_entities(con, "holding", "zorb", "parent_of")
+    store.link_entities(con, "holding", "rival", "parent_of")
+    assert gate(score(con), "linked_insolvency") is None     # a sister company is not a link either
+    store.link_entities(con, "rival", "zorb", "partner_of")
+    s = score(con)
+    g = gate(s, "linked_insolvency")
+    assert g.outcome == "hold" and g.reason.startswith("Rivalex S.A., its partner or host: bankruptcy or liquidation.")
+    assert s.low > 0 and not s.main_list and gate(s, "insolvency").outcome == "pass"
+
+
+@pytest.mark.parametrize("statement,own,linked", [
+    ("A court declared the company bankrupt.", "stop", "hold"),
+    ("A court opened restructuring proceedings.", "stop", "hold"),
+    ("The company signed debt papers with its lenders. They put off final repayment to 2030.", "hold", "pass"),
+    ("The company is in difficulty.", "hold", "hold"),
+    ("Lenders put off repayment to avoid insolvency.", "hold", "hold")])
+def test_kinds_of_financial_trouble(con, statement, own, linked):
+    company(con, "host", "Hostex S.A.")
+    store.link_entities(con, "host", "zorb", "partner_of")
+    strong(con)
+    claim(con, "t", "insolvency_or_restructuring", entity="host", level="register_filing", statement=statement)
+    s = score(con)
+    assert gate(s, "linked_insolvency").outcome == linked and s.low > 0 and "Hostex S.A." in gate(s, "linked_insolvency").reason
+    if "put off final" in statement:
+        assert "not insolvency" in gate(s, "linked_insolvency").reason and s.main_list
+    claim(con, "t", "insolvency_or_restructuring", level="register_filing", statement=statement)
+    s = score(con)
+    assert gate(s, "insolvency").outcome == own and gate(s, "insolvency").reason.startswith("Zorblax Testowa S.A.")
+
+
+def test_a_project_is_identified_through_the_company_that_runs_it(con):
+    company(con, "plant", "Zorb smelter project", kind="project", identity_status="unverified")
+    claim(con, "a", entity="plant", level="register_filing")
+    opp(con, inputs={"commodity": ("chrome", "a")}, entity="plant")
+    g = gate(score(con), "identity_confirmed")
+    assert g.outcome == "hold" and "no company is recorded as running this project" in g.reason
+    company(con, "op", "Opco sp. z o.o.", identity_status="unverified")
+    store.link_entities(con, "op", "plant", "operates")
+    company(con, "abroad", "Abroad Ltd.", identity_status="unverified", country="CA")
+    store.link_entities(con, "abroad", "op", "parent_of")
+    claim(con, "sec", entity="abroad", level="register_filing", source_name="Abroad, SEC filing")
+    g = gate(score(con), "identity_confirmed")
+    assert g.outcome == "hold" and "Opco sp. z o.o., which runs Zorb smelter project, has no confirmed register number" in g.reason
+    assert "Abroad Ltd., is identified (Abroad, SEC filing)" in g.reason
+    company(con, "op", "Opco sp. z o.o.", krs="0000999999")
+    g = gate(score(con), "identity_confirmed")
+    assert g.outcome == "pass" and "is a project of Opco sp. z o.o., which is confirmed in the register (KRS 0000999999)" in g.reason
+
+
+def test_linked_claims_reach_the_lead_with_their_companys_name(con):
+    company(con, "mill", "Millex S.A.")
+    company(con, "up", "Topco S.A.")
+    store.link_entities(con, "zorb", "mill", "parent_of")
+    store.link_entities(con, "up", "zorb", "parent_of")
+    opp(con)
+    claim(con, "buys", "buys_target_commodity", entity="mill", statement="Millex buys chromite.", commodity="chrome")
+    claim(con, "grant", "grant_received", entity="up", statement="Topco received a grant.")
+    s = score(con)
+    c = crit(s, "trading", "commodity_fit")
+    assert c.low == 9 and "about Millex S.A., its subsidiary" in c.reason          # half strength: 20 x 0.9 x 0.5
+    assert "about Millex S.A., its subsidiary)" in s.why_it_fits
+    assert len(s.linked_facts) == 1 and "about Topco S.A., its parent" in s.linked_facts[0]
+    assert crit(s, "xcelsior", "risk").low == 0                                     # a parent's grant is shown, not scored
+    claim(con, "need", "seeking_offtake", entity="up", statement="Topco seeks a buyer.")
+    assert "The need is not stated" in score(con).why_it_fits
+    company(con, "far", "Farco S.A.")
+    claim(con, "far", "buys_target_commodity", entity="far", commodity="chrome", level="register_filing", statement="Farco buys chromite.")
+    opp(con, evidence_refs=["far"])
+    assert crit(score(con), "trading", "commodity_fit").low == 9 and "Farco" not in score(con).why_it_fits
+
+
+def test_finance_looks_at_what_a_buyer_sells(con):
+    """Supplying ferrochrome to a ferrosilicon maker is a trading idea. A lender would be repaid in ferrosilicon."""
+    claim(con, "buys", "buys_target_commodity", commodity="chrome", level="register_filing")
+    claim(con, "makes", "commodity", commodity="tin", level="register_filing")
+    opp(con, inputs={"commodity": ("chrome", "buys"), "role": ("buyer", "buys")}, businesses=["trading", "xcelsior"])
+    s = score(con)
+    assert "Commodity: tin" in crit(s, "xcelsior", "commodity_fit").reason and "Commodity: chrome" in crit(s, "trading", "commodity_fit").reason
+    con.execute("DELETE FROM claims WHERE evidence_ref='makes'")
+    assert not crit(score(con), "xcelsior", "commodity_fit").known
+
+
+def test_buying_a_material_is_a_practice_that_lasts_and_its_age_is_said(con):
+    opp(con)
+    claim(con, "b", "buys_target_commodity", commodity="chrome", published_date="2024-12-24")
+    c = crit(score(con), "trading", "actionability")
+    assert c.low == 9 and "24 months old" in c.reason
+    claim(con, "b", "buys_target_commodity", commodity="chrome", published_date="2023-11-24")
+    assert crit(score(con), "trading", "actionability").low == 0
+    assert RUB["expiry"]["seeking_offtake"]["months"] == RUB["expiry"]["seeking_feedstock"]["months"] == 12
 
 
 # ---------------------------------------------------------------- the command

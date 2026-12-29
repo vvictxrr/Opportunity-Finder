@@ -27,6 +27,7 @@ from . import store
 from .claim_fields import SPECS
 from .config import load_config
 from .score_model import BusinessScore, CriterionScore, GateResult, OpportunityScore
+from .scoring_links import OTHER, OWN, PARENT, PARTNER, PROJECT, SUBSIDIARY, identity, related, trouble_kind, words_for
 
 LEVEL_LABELS = {"register_filing": "register or filing", "full_document": "full document", "news_article": "news article",
                 "search_summary": "search summary only"}
@@ -136,6 +137,7 @@ class Evidence:
     overruled: set[int] = field(default_factory=set)
     disputed: dict[int, str] = field(default_factory=dict)
     conflicts: list[tuple[str, list[int]]] = field(default_factory=list)
+    main_risk: dict | None = None                       # named by the curator, input `main_risk`
 
     def __post_init__(self):
         for c in self.claims:
@@ -158,7 +160,7 @@ class Evidence:
     def about_this(self, c: dict) -> bool:
         """False if the claim names another material than the opportunity's."""
         fams = families_of(c["commodity"], self.rub)[0]
-        return not (fams and self.families) or _related(fams, self.families, self.rub)
+        return not (c["commodity"] and self.families) or _related(fams, self.families, self.rub)
 
     def _contradict(self, a: dict, b: dict) -> bool:
         sign = {"asserted": 1, "negated": -1, "ended": -1}
@@ -216,7 +218,8 @@ def _label(name: str) -> str:
 
 
 def _source(c: dict) -> str:
-    return f"{c['source_name'] or c['source_url'] or 'unnamed source'} ({c['published_date'] or c['accessed_date'] or 'no date'})"
+    about = f", about {c['about']}" if c.get("about") else ""
+    return f"{c['source_name'] or c['source_url'] or 'unnamed source'} ({c['published_date'] or c['accessed_date'] or 'no date'}){about}"
 
 
 def _same_name(a: str, b: str) -> bool:
@@ -262,15 +265,26 @@ class Scorer:
         self.entity = store.get_entity(con, opp["entity_id"]) or {}
         every = store.list_claims(con)
         refs = set(opp["evidence_refs"] or []) | {r for v in (opp["inputs"] or {}).values() for r in (v or {}).get("evidence") or []}
-        claims = [c for c in every if c["entity_id"] == opp["entity_id"] or c["evidence_ref"] and c["evidence_ref"] in refs]
+        self.links = related(con, opp["entity_id"])
+        claims = [c for c in every if c["entity_id"] in self.links or c["evidence_ref"] and c["evidence_ref"] in refs]
+        names = {}
+        for c in claims:
+            role, words = self.links.get(c["entity_id"], (OTHER, ""))
+            c["role"], c["about"] = role, ""
+            if role != OWN:
+                e = names.setdefault(c["entity_id"], store.get_entity(con, c["entity_id"]) or {})
+                name = e.get("legal_name") or c["name_as_written"] or "a company that is not named"
+                c["about"] = name if e.get("kind") == "other" else f"{name}, {words_for(words)}"
         self.by_ref = {c["evidence_ref"]: c for c in claims if c["evidence_ref"]}
         self.flags: list[str] = []
         self.ev = Evidence(claims, today, self.rub)
+        self.ev.conflicts = [(t, ids) for t, ids in self.ev.conflicts if next(c for c in claims if c["id"] == ids[0])["role"] != OTHER]
         names = [o.text for o in self._input_options("commodity", lambda v: (1.0, str(v), ""))[0]]
         self.ev.families, missing = families_of(names, self.rub)
         if missing:
             self.flags.append(f"Material not in the scoring table: {', '.join(missing)}")
-        self.material = ", ".join(names)
+        risks = [self.by_ref.get(r) for r in self._input("main_risk").get("evidence") or []]
+        self.ev.main_risk = next((c for c in risks if c and self.ev.usable(c)), None)
 
     # -------- finding values
     def _input(self, name: str) -> dict:
@@ -290,17 +304,23 @@ class Scorer:
         if any(isinstance(v, bool) for v in values):
             values = [("yes" if v else "no") if isinstance(v, bool) else v for v in values]
         out, notes = [], []
+        refs = inp.get("evidence") or []
         for v in values:
             got = read(v)
             if got is None:
                 notes.append(f"'{v}' is not a value this rule knows")
-                if f"Input {name}: '{v}' is not in the scoring table" not in self.flags:
+                known = str(v).lower() in self._all_choices(name)       # another rule may know it
+                if not known and f"Input {name}: '{v}' is not in the scoring table" not in self.flags:
                     self.flags.append(f"Input {name}: '{v}' is not in the scoring table")
                 continue
             share, words, tag = got
-            for ref in inp.get("evidence") or []:
+            own = families_of([v], self.rub)[0] if name == "commodity" else set()     # evidence that names this very material comes first
+            exact = [r for r in refs if own and r in self.by_ref and own & families_of(self.by_ref[r]["commodity"], self.rub)[0]]
+            for ref in exact or refs:
                 c = self.by_ref.get(ref)
-                if c is None:
+                if c is not None and name in self.rub["material_inputs"] and not self.ev.about_this(c):
+                    notes.append(f"the evidence is about another material ({c['commodity']})")
+                elif c is None:
                     notes.append("its evidence is not accepted")
                 elif not self.ev.usable(c, lasting) or c["assertion"] != "asserted" and share > 0:
                     notes.append(self.ev.why_not(c))
@@ -309,8 +329,24 @@ class Scorer:
         return out, "; ".join(dict.fromkeys(n for n in notes if n))
 
     def _claims(self, fields) -> list[dict]:
-        return [c for c in self.ev.claims if c["field"] in fields and c["entity_id"] == self.opp["entity_id"]
-                and self.ev.usable(c) and self.ev.about_this(c)]
+        return [c for c in self.ev.claims if c["field"] in fields and self.own(c) and self.ev.usable(c) and self.ev.about_this(c)]
+
+    @staticmethod
+    def own(c: dict) -> bool:
+        """About the company behind the lead, or its project, or the company that runs the project."""
+        return c["role"] in (OWN, PROJECT)
+
+    def counts(self, c: dict) -> bool:
+        return self.own(c) or c["role"] in (PARENT, SUBSIDIARY) and c["field"] in self.rub["linked_fields"]
+
+    def strength(self, c: dict) -> float:
+        """A parent's or subsidiary's claim says something about the lead only by our inference."""
+        f = evidence_factor(c, self.cfg)
+        return f if self.own(c) or c["label"] == "inferred" else f * float(self.rub["inferred_factor"])
+
+    def _all_choices(self, name: str) -> set[str]:
+        return {str(k).lower() for b in self.rub["businesses"].values() for rules in b["criteria"].values() for rule in rules
+                for src in rule["from"] if src.get("input") == name for k in src.get("choice", ())}
 
     def _reader(self, src: dict, points: float):
         """Turns a source line of the config into read(value) -> (share, words, tag) or None."""
@@ -343,11 +379,21 @@ class Scorer:
 
     def _source_options(self, src: dict, rule: dict, business: str) -> tuple[list[Option], str]:
         points = float(rule["points"])
+        if any(str(self._input(n).get("value")).lower() in v for n, v in (src.get("unless") or {}).items()):
+            return [], ""
         if "market" in src:
             return self._market(src["market"], business), ""
         if "signals" in src:
             return self._signals(src["signals"], points)
         read = self._reader(src, points)
+        if src.get("needs_need") and not self._has_need(business):
+            plain = read
+            waits = "the stage counts only if the company needs money, and that is not known"
+
+            def read(v):
+                return None if str(v).lower() in src["needs_need"] else plain(v)
+            if "input" in src and str(self._input(src["input"]).get("value")).lower() in src["needs_need"]:
+                return [], waits
         if "input" in src:
             for name, allowed in (src.get("only_if") or {}).items():
                 if str(self._input(name).get("value")) not in allowed:
@@ -356,7 +402,7 @@ class Scorer:
         out, notes = [], []
         fields = src.get("claims") or src["months_to"]
         for c in self.ev.claims:
-            if c["field"] not in fields or c["entity_id"] != self.opp["entity_id"] or not self.ev.about_this(c):
+            if c["field"] not in fields or not self.counts(c) or not (src.get("any_material") or self.ev.about_this(c)):
                 continue
             if c["assertion"] != "asserted" or not self.ev.usable(c):
                 notes.append(self.ev.why_not(c))
@@ -369,20 +415,24 @@ class Scorer:
             else:
                 values = [c["value_normalised"] or c["value_text"] or c["statement"]]
             for got in filter(None, map(read, values)):
-                out.append(Option(got[0], evidence_factor(c, self.cfg), c, got[1], event_id(c), got[2]))
+                out.append(Option(got[0], self.strength(c), c, got[1], event_id(c), got[2]))
         return out, "; ".join(dict.fromkeys(n for n in notes if n))
+
+    def _has_need(self, business: str) -> bool:
+        rule = next(r for r in self.rub["businesses"][business]["criteria"]["actionability"] if r.get("need"))
+        return any(o.share > 0 for o in self.evaluate(rule, business).options)
 
     def _signals(self, table: dict, points: float) -> tuple[list[Option], str]:
         out, notes = [], []
         for c in self.ev.claims:
-            if c["field"] not in table or c["entity_id"] != self.opp["entity_id"] or not self.ev.about_this(c):
+            if c["field"] not in table or not self.counts(c) or not self.ev.about_this(c):
                 continue
             if not self.ev.usable(c):
                 notes.append(f"{_label(c['field'])}: {self.ev.why_not(c)}")
             elif c["assertion"] == "asserted":
-                out.append(Option(table[c["field"]] / points, evidence_factor(c, self.cfg), c, _label(c["field"]), event_id(c)))
+                out.append(Option(table[c["field"]] / points, self.strength(c), c, _label(c["field"]), event_id(c)))
             elif c["assertion"] == "negated":
-                out.append(Option(0.0, evidence_factor(c, self.cfg), c, f"the source says there is none ({_label(c['field'])})", event_id(c)))
+                out.append(Option(0.0, self.strength(c), c, f"the source says there is none ({_label(c['field'])})", event_id(c)))
             else:
                 notes.append(f"{_label(c['field'])}: {self.ev.why_not(c)}")
         return out, "; ".join(dict.fromkeys(notes))
@@ -476,29 +526,9 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
     def add(key, label, outcome, reason, claims=(), cap=None, firm=True):
         out.append((GateResult(key, label, outcome, cap, reason, [c["id"] for c in claims if c]), firm))
 
-    status = s.entity.get("identity_status", "unverified")
-    if status == "confirmed":
-        add("identity_confirmed", "Identity confirmed", "pass", "The company's identity is confirmed.")
-    else:
-        add("identity_confirmed", "Identity confirmed", "hold", "The recorded identity was rejected." if status == "rejected"
-            else "The company's identity is not confirmed in a register.")
-
-    # Insolvency is never ignored: weak, old or unclear evidence holds the lead for a person.
-    trouble = [c for c in s.ev.claims if c["field"] in rub["insolvency_fields"] and c["entity_id"] == s.opp["entity_id"]
-               and c["assertion"] not in ("negated", "ended") and c["id"] not in s.ev.overruled]
-    firm = [c for c in trouble if c["assertion"] == "asserted" and _firm(c) and s.ev.usable(c)]
-    if firm:
-        add("insolvency", "Insolvency", "stop", f"Insolvency or restructuring: {_source(firm[0])}.", firm)
-    elif trouble:
-        why = s.ev.why_not(trouble[0]) or "the evidence is not firm"
-        add("insolvency", "Insolvency", "hold", f"Possible insolvency or restructuring, but {why}. A person must check: {_source(trouble[0])}.", trouble)
-    else:
-        linked = [c for c in s.ev.claims if c["field"] in rub["insolvency_fields"] and c["entity_id"] != s.opp["entity_id"]
-                  and c["assertion"] == "asserted" and s.ev.usable(c)]
-        clear = [c for c in s.ev.claims if c["field"] in rub["insolvency_fields"] and c["assertion"] in ("negated", "ended") and s.ev.usable(c)]
-        add("insolvency", "Insolvency", "pass", f"A linked party is in insolvency or restructuring: {_source(linked[0])}." if linked
-            else f"A source says there is none, or that it has ended: {_source(clear[0])}." if clear
-            else "Not known: no accepted claim about insolvency either way.", linked or clear)
+    ok, why = identity(s.con, s.entity, s.ev.claims)
+    add("identity_confirmed", "Identity confirmed", "pass" if ok else "hold", why)
+    _trouble_gates(s, add)
 
     finding = s._input("sanctions_finding")
     if finding:
@@ -536,13 +566,46 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
     return out
 
 
+def _trouble_gates(s: Scorer, add) -> None:
+    """Insolvency is never ignored, but only for this company and those linked to it.
+    Weak, old or unclear evidence holds the lead for a person."""
+    kinds = s.rub["trouble_kinds"]
+    claims = [c for c in s.ev.claims if c["field"] in s.rub["insolvency_fields"] and c["role"] != OTHER and c["id"] not in s.ev.overruled]
+    current = [c for c in claims if c["assertion"] not in ("negated", "ended")]
+    rank = {"stop": 0, "hold": 1, "pass": 2}
+    for own in (True, False):
+        key, label = ("insolvency", "Insolvency") if own else ("linked_insolvency", "Insolvency of a linked company")
+        rows = []
+        for c in current:
+            if s.own(c) != own:
+                continue
+            who = s.entity.get("legal_name", "This company") if c["role"] == OWN else c["about"]
+            kind = trouble_kind(c, kinds)
+            what = kinds[kind]["label"] if kind in kinds else "insolvency or restructuring of a kind the evidence does not make clear"
+            sure = c["assertion"] == "asserted" and _firm(c) and s.ev.usable(c)
+            outcome = kinds[kind]["own" if own else "linked"] if sure and kind in kinds else "hold"
+            doubt = "" if sure else f" This is not firm: {s.ev.why_not(c) or c['label'] + ', ' + LEVEL_LABELS[c['evidence_level']]}."
+            said = (c["statement"] or c["quote_english"]).strip().rstrip(".")
+            rows.append((rank[outcome], outcome, f"{who}: {what}. {said} ({_source({**c, 'about': ''})}).{doubt}"
+                         + (" A person must check." if outcome == "hold" else ""), c))
+        if rows:
+            rows.sort(key=lambda x: (x[0], x[3]["id"]))
+            add(key, label, rows[0][1], rows[0][2], [x[3] for x in rows])
+        elif own:
+            clear = [c for c in claims if s.own(c) and c["assertion"] in ("negated", "ended") and s.ev.usable(c)]
+            add(key, label, "pass", f"A source says there is none, or that it has ended: {_source(clear[0])}." if clear
+                else "Not known: no accepted claim about insolvency either way.", clear)
+
+
 def _partner_gate(s: Scorer, business: str, add) -> None:
     p = s.rub["partner_gate"]
     if business not in p["businesses"]:
         return
-    buyer = str(s._input("role").get("value", "")).lower() == "buyer"
-    found = [c for c in s.ev.claims if c["field"] in p["fields_for_buyers" if buyer else "fields"] and c["entity_id"] == s.opp["entity_id"]
-             and c["assertion"] == "asserted" and c["id"] not in s.ev.overruled and s.ev.about_this(c)]
+    # Finance is repaid from the borrower's own sales, so there every sales partner counts, whatever the role or the material.
+    lender = business == "xcelsior"
+    buyer = not lender and str(s._input("role").get("value", "")).lower() == "buyer"
+    found = [c for c in s.ev.claims if c["field"] in p["fields_for_buyers" if buyer else "fields"] and s.own(c)
+             and c["assertion"] == "asserted" and c["id"] not in s.ev.overruled and (lender or s.ev.about_this(c))]
     all_sold, _ = s._input_options("offtake_status", lambda v: (0.0, str(v), ""))
     all_sold = [o.claim for o in all_sold if o.text == "committed" and o.claim["assertion"] == "asserted"]
     if all_sold:
@@ -605,19 +668,26 @@ def _limit(low: float, high: float, gates: list[tuple[GateResult, bool]], final:
     return low, max(low, high)
 
 
-def _rule_words(r: RuleResult) -> str:
+def _age(c: dict, rub: dict, today: date) -> str:
+    """Said for anything a year old or more, so that nobody takes it for news."""
+    when = as_of(c, rub, today)
+    months = int(_months_between(when, today)) if when else 0
+    return f", {months} months old" if months >= 12 else ""
+
+
+def _rule_words(r: RuleResult, rub: dict, today: date) -> str:
     label = r.rule["label"]
     if r.used:
         o = r.used
         rated = any("market" in src for src in r.rule["from"])
-        how = "" if o.claim is None or rated else f" ({LEVEL_LABELS[o.claim['evidence_level']]}{', ' + o.claim['label'] if o.claim['label'] != 'stated' else ''})"
+        how = "" if o.claim is None or rated else f" ({LEVEL_LABELS[o.claim['evidence_level']]}{', ' + o.claim['label'] if o.claim['label'] != 'stated' else ''}{_age(o.claim, rub, today)}{'; about ' + o.claim['about'] if o.claim['about'] else ''})"
         return f"{label}: {o.text}{how}, {o.share:.0%} of its points before evidence strength" if o.share else f"{label}: {o.text}{how}, so no points"
     if r.spent_on:
         return f"{label}: not known separately, because the same event already counts under {r.spent_on.lower()}"
     return f"{label}: not known" + (f" ({r.note})" if r.note else "")
 
 
-def _criterion(key: str, label: str, weight: float, results: list[RuleResult]) -> CriterionScore:
+def _criterion(key: str, label: str, weight: float, results: list[RuleResult], rub: dict, today: date) -> CriterionScore:
     total = sum(r.rule["points"] for r in results)
     low = sum(r.low * r.rule["points"] for r in results) / total
     high = sum(r.high * r.rule["points"] for r in results) / total
@@ -626,7 +696,7 @@ def _criterion(key: str, label: str, weight: float, results: list[RuleResult]) -
     factor = low / plain if plain else max((o.factor for o in used), default=0.0)
     ids = list(dict.fromkeys(o.claim["id"] for o in used if o.claim))
     return CriterionScore(key, label, round(weight, 2), round(weight * low, 2), round(weight * high, 2), bool(used), round(factor, 3),
-                          ". ".join(_rule_words(r) for r in results) + ".", ids)
+                          ". ".join(_rule_words(r, rub, today) for r in results) + ".", ids)
 
 
 def _band(low: float, rub: dict) -> str:
@@ -640,6 +710,7 @@ class _Scored:
     shares: dict[str, tuple[dict[str, float], list, dict | None]]     # business -> criterion shares, gates, final check
     listed: list[str]
     traits: dict
+    against: bool = False                                             # marked as not recommended
 
 
 def _final_check(con, opp_id: str, cfg: dict) -> dict | None:
@@ -658,7 +729,7 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
     for b in store.BUSINESSES:
         res = results[b] = s.results(b, weights)
         gates = _gates(s, b, final)
-        crit = [_criterion(k, rub["criteria"][k]["label"], weights[k], res[k]) for k in rub["criteria"]]
+        crit = [_criterion(k, rub["criteria"][k]["label"], weights[k], res[k], rub, today) for k in rub["criteria"]]
         frac = {k: sum(r.low * r.rule["points"] for r in res[k]) / sum(r.rule["points"] for r in res[k]) for k in res}
         full = {k: sum(r.high * r.rule["points"] for r in res[k]) / sum(r.rule["points"] for r in res[k]) for k in res}
         low, high = _limit(sum(weights[k] * v for k, v in frac.items()), sum(weights[k] * v for k, v in full.items()), gates, final)
@@ -690,18 +761,25 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
         flags.append("Larvotto pattern: finance and trade both score "
                      f"{rub['larvotto_pattern_min']} or more. A loan tied to sales rights may fit.")
     flags += tags[best.business] + _partner_notes(s)
+    if used and all(c["label"] != "stated" for c in used.values()):
+        flags.append("Every point rests on our own inference or on unverified claims. No source states the case.")
     waiting = [c for c in store.list_claims(con, entity_id=opp["entity_id"], status="review")]
     if waiting:
         flags.append(f"{len(waiting)} claim(s) about this company wait for a person's decision and are not used.")
     paragraph = why_it_fits(opp, s.ev.claims, cfg, score=best, results=best_results, evidence=s.ev)
-    lost = [(weights[k] * r.rule["points"] / sum(x.rule["points"] for x in rs), r) for k, rs in best_results.items() for r in rs if not r.used]
+    known_country = bool(opp["country"])                     # the file names it; only a sourced claim is missing
+    lost = [(weights[k] * r.rule["points"] / sum(x.rule["points"] for x in rs), r) for k, rs in best_results.items() for r in rs
+            if not r.used and not (known_country and r.rule["from"][0].get("input") == "country")]
     unknowns = list(dict.fromkeys(r.rule["ask"] for _, r in sorted(lost, key=lambda t: -t[0])))
     unknowns += ["Has a sanctions check been done?"] * any(g.key == "sanctions" and g.reason.startswith("Not known") for g in best.gates)
     ids = sorted(set(used) | {i for g in best.gates for i in g.claim_ids})
+    linked = [f"{c['statement'] or c['quote_original']} ({_source(c)})" for c in s.ev.claims
+              if c["role"] in (PARENT, SUBSIDIARY, PARTNER) and c["id"] not in used and s.ev.usable(c) and c["assertion"] == "asserted"]
     history = [f"{c['statement'] or c['quote_original'] or _label(c['field'])} ({_source(c)}). Out of date, not scored."
                for c in s.ev.claims if c["id"] in s.ev.expired and c["id"] not in used]
     score = OpportunityScore(opp["id"], opp["entity_id"], best.low, best.high, best.business, businesses, not held, held, paragraph, unknowns,
-                             ids, rubric_version=rub["version"], flags=flags, history=history)
+                             ids, rubric_version=rub["version"], flags=flags,
+                             linked_facts=linked, history=history)
     need = next((r for r in best_results["actionability"] if r.rule.get("need")), None)
     points = {c.key: c for c in best.criteria}
     traits = {"business": best.business, "families": set(s.ev.families), "gates": {g.key for g in best.gates if g.outcome != "pass"},
@@ -710,7 +788,7 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
               "no_need": not (need and need.used and need.used.share == 1 and need.used.claim["label"] == "stated"),
               "crowded": points["competitive_intensity"].known and points["competitive_intensity"].low < 0.15 * points["competitive_intensity"].weight,
               "too_slow": points["time_to_revenue"].known and points["time_to_revenue"].high < 0.35 * points["time_to_revenue"].weight}
-    return _Scored(score, shares, listed, traits)
+    return _Scored(score, shares, listed, traits, bool(opp["not_recommended"]))
 
 
 def _partner_notes(s: Scorer) -> list[str]:
@@ -718,7 +796,7 @@ def _partner_notes(s: Scorer) -> list[str]:
     out = []
     fields = [*s.rub["partner_gate"]["fields"], "current_supplier", "existing_debt_or_prepayment"]
     for c in s.ev.claims:
-        if c["field"] not in fields or c["assertion"] != "asserted" or c["entity_id"] != s.opp["entity_id"] or c["id"] in s.ev.overruled:
+        if c["field"] not in fields or c["assertion"] != "asserted" or not s.own(c) or c["id"] in s.ev.overruled:
             continue
         name, what = c["counterparty_name"], _label(c["field"])
         if not name:
@@ -750,7 +828,7 @@ def _flag_like_rejected(con, scored: list[_Scored], opps: dict[str, dict], cfg: 
             words = set(re.findall(r"\w+", reason.lower()))
             rejected.append((x, reason, {k for k, r in rub["rejection_reasons"].items() if words & set(r["words"])}))
     for x in scored:
-        if x.score.low >= ready or opps[x.score.opportunity_id]["pipeline_status"] == "Rejected":
+        if x.against or x.score.low >= ready or opps[x.score.opportunity_id]["pipeline_status"] == "Rejected":
             continue
         for r, reason, causes in rejected:
             same = [rub["rejection_reasons"][k]["label"] for k in rub["rejection_reasons"] if k in causes & _weaknesses(x.traits)]
@@ -773,6 +851,7 @@ def _order(rows: list[tuple[float, float, str]]) -> list[str]:
 
 
 def _rank(scored: list[_Scored], weights: dict, rub: dict) -> None:
+    """Ranks by the low score, and the range of ranks when the weights move."""
     order = _order([(x.score.low, x.score.high, x.score.opportunity_id) for x in scored])
     by_id = {x.score.opportunity_id: x for x in scored}
     for n, i in enumerate(order, 1):
@@ -794,14 +873,17 @@ def _rank(scored: list[_Scored], weights: dict, rub: dict) -> None:
 
 
 def score_opportunities(con, cfg: dict | None = None, *, weights: dict | None = None, today: date | None = None) -> list[OpportunityScore]:
-    """Every opportunity, best first. `weights` maps criterion keys to slider values."""
+    """Every opportunity, best first. Those we advise against follow at the end with
+    rank 0. `weights` maps criterion keys to slider values."""
     cfg = cfg or load_config()
     w, today = rubric_weights(cfg, weights), today or date.today()
     opps = {o["id"]: o for o in store.list_opportunities(con)}
     scored = [_score_one(con, o, cfg, w, today) for o in opps.values()]
     _flag_like_rejected(con, scored, opps, cfg)
-    _rank(scored, w, cfg["rubric"])
-    return [x.score for x in scored]
+    ranked = [x for x in scored if not x.against]
+    _rank(ranked, w, cfg["rubric"])
+    against = sorted((x.score for x in scored if x.against), key=lambda x: x.opportunity_id)
+    return [x.score for x in ranked] + against
 
 
 def score_opportunity(con, opportunity_id: str, cfg: dict | None = None, *, weights: dict | None = None,
