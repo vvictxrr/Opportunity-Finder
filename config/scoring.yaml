@@ -11,7 +11,7 @@
 # The old `scoring:` block in config.yaml belongs to the old lead list and is not used here.
 
 rubric:
-  version: "2026-12-29.5"
+  version: "2026-12-29.6"
 
   criteria:                                # the seven weights; the dashboard sliders change a copy, never this file
     commodity_fit: {label: "Commodity fit", weight: 20}
@@ -402,6 +402,9 @@ rubric:
   read_levels: [register_filing, full_document, news_article]      # a search summary is not a document that was read
   not_about_the_deal: [country, location, ticker, exchange]        # reading these does not count as reading about the deal
   insolvency_fields: [insolvency_or_restructuring]
+  # A court register extract without an insolvency entry clears the company for this many days. After that, or without one, the
+  # insolvency gate says "not checked".
+  register_check_days: 90
   # What kind of trouble a claim describes, by its words (or its value_normalised). own: the company behind the lead or the one
   # that runs its project. linked: a parent, subsidiary, partner or host. If the kind is unclear, a person must look.
   trouble_kinds:

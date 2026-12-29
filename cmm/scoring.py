@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import calendar
 import itertools
+import json
 import random
 import re
 from dataclasses import dataclass, field, replace
@@ -617,6 +618,30 @@ def _reason_gate(s: Scorer, business: str, add) -> None:
         f"No opened source says {'now ' if old else ''}that the company {r['asks'][business]}. Ask first.{why}")
 
 
+def _register_check(s: Scorer) -> tuple[str, str]:
+    """(outcome, reason) from the court register extracts we read of the company, or of the company that runs the project."""
+    seen, missing = [], []
+    for i, (role, _) in s.links.items():
+        e = store.get_entity(s.con, i) if role in (OWN, PROJECT) else None
+        if not e or e["kind"] in ("project", "site"):
+            continue
+        x = s.con.execute("SELECT accessed_date, source_url, proceedings FROM krs_extracts WHERE entity_id=? OR krs=? ORDER BY accessed_date DESC",
+                          (i, e["krs"] or None)).fetchone()
+        read = _day(x["accessed_date"]) if x else None
+        if read is None or read > s.today:
+            missing.append(f"no court register extract of {e['legal_name']} is stored")
+        elif (s.today - read).days > int(s.rub["register_check_days"]):
+            missing.append(f"the KRS extract of {e['legal_name']} is old ({x['accessed_date']})")
+        elif json.loads(x["proceedings"] or "[]"):
+            return "hold", (f"The KRS extract of {x['accessed_date']} for {e['legal_name']} shows a proceedings entry that is not settled in our "
+                            f"claims. A person must check: {x['source_url']}.")
+        else:
+            seen.append(f"{e['legal_name']}: no entry in the KRS extract of {x['accessed_date']} ({x['source_url']})")
+    if missing or not seen:
+        return "not_checked", f"Not checked: {'; '.join(missing) or 'no company is recorded behind this lead'}."
+    return "pass", "; ".join(seen) + "."
+
+
 def _trouble_gates(s: Scorer, add) -> None:
     """Insolvency is never ignored, but only for this company and those linked to it.
     Weak, old or unclear evidence holds the lead for a person."""
@@ -644,8 +669,10 @@ def _trouble_gates(s: Scorer, add) -> None:
             add(key, label, rows[0][1], rows[0][2], [x[3] for x in rows])
         elif own:
             clear = [c for c in claims if s.own(c) and c["assertion"] in ("negated", "ended") and s.ev.usable(c)]
-            add(key, label, "pass", f"A source says there is none, or that it has ended: {_source(clear[0])}." if clear
-                else "Not known: no accepted claim about insolvency either way.", clear)
+            if clear:
+                add(key, label, "pass", f"A source says there is none, or that it has ended: {_source(clear[0])}.", clear)
+            else:
+                add(key, label, *_register_check(s))
 
 
 def _partner_gate(s: Scorer, business: str, add) -> None:
@@ -673,8 +700,9 @@ def _partner_gate(s: Scorer, business: str, add) -> None:
             found, p["cap"], firm)
     elif not all_sold:
         none = [c for c in s._claims(p["fields"]) if c["assertion"] in ("negated", "ended")]
-        add("trading_partner", "Existing trading partner", "pass", f"A source says there is none, or that it has ended: {_source(none[0])}." if none
-            else "Not known: no accepted claim names a trading partner.", none)
+        add("trading_partner", "Existing trading partner", "pass" if none else "not_checked",
+            f"A source says there is none, or that it has ended: {_source(none[0])}." if none
+            else "Not checked: no partner for this material was found in what we read. That is not proof that there is none.", none)
 
 
 def _input_gate(s: Scorer, g: dict, add) -> None:
@@ -770,6 +798,11 @@ def _final_check(con, opp_id: str, cfg: dict) -> dict | None:
     return final_check.latest(con, opp_id, cfg)
 
 
+_NOT_CHECKED = {"sanctions": "Sanctions: not checked. Check the company and its owners before contact.",
+                "insolvency": "Insolvency: not checked. Read the court register extract.",
+                "trading_partner": "Trading partner: none found, which is not proof that there is none. Who buys, sells or supplies for the company now?"}
+
+
 def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored:
     from .fit import why_it_fits
 
@@ -823,7 +856,7 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
     lost = [(weights[k] * r.rule["points"] / sum(x.rule["points"] for x in rs), r) for k, rs in best_results.items() for r in rs
             if not r.used and not (known_country and r.rule["from"][0].get("input") == "country")]
     unknowns = list(dict.fromkeys(r.rule["ask"] for _, r in sorted(lost, key=lambda t: -t[0])))
-    unknowns += ["Sanctions: not checked. Check the company and its owners before contact."] * any(g.outcome == "not_checked" for g in best.gates)
+    unknowns += [_NOT_CHECKED[g.key] for g in best.gates if g.outcome == "not_checked"]
     ids = sorted(set(used) | {i for g in best.gates for i in g.claim_ids})
     linked = [f"{c['statement'] or c['quote_original']} ({_source(c)})" for c in s.ev.claims
               if c["role"] in (PARENT, SUBSIDIARY, PARTNER) and c["id"] not in used and s.ev.usable(c) and c["assertion"] == "asserted"]

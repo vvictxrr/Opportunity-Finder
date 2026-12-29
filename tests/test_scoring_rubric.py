@@ -492,7 +492,7 @@ def test_a_buyers_sales_agent_matters_to_a_lender_only(con):
     strong(con, businesses=["trading", "xcelsior"], inputs={"role": ("buyer", "a"), "commodity": ("ferrochrome", "a")})
     claim(con, "p", "existing_trading_partner", commodity="ferrosilicon", counterparty_name="Sister")
     s = score(con)
-    assert gate(s, "trading_partner").outcome == "pass" and gate(s, "trading_partner", "xcelsior").outcome == "cap"
+    assert gate(s, "trading_partner").outcome == "not_checked" and gate(s, "trading_partner", "xcelsior").outcome == "cap"
 
 
 def test_not_recommended_is_not_ranked_and_inference_is_flagged(con):
@@ -517,7 +517,7 @@ def test_another_companys_insolvency_is_not_a_risk_of_this_lead(con):
     claim(con, "r", "insolvency_or_restructuring", entity="rival", level="register_filing", statement="A court declared Rivalex bankrupt.")
     strong(con, evidence_refs=["r"])                         # cited, but there is no recorded link
     s = score(con)
-    assert s.main_list and gate(s, "linked_insolvency") is None and "Not known" in gate(s, "insolvency").reason
+    assert s.main_list and gate(s, "linked_insolvency") is None and gate(s, "insolvency").outcome == "not_checked"
     assert "Rivalex" not in " ".join([s.why_it_fits, *s.flags, *s.linked_facts, *(g.reason for g in biz(s, "trading").gates)])
     store.link_entities(con, "holding", "zorb", "parent_of")
     store.link_entities(con, "holding", "rival", "parent_of")
@@ -526,7 +526,7 @@ def test_another_companys_insolvency_is_not_a_risk_of_this_lead(con):
     s = score(con)
     g = gate(s, "linked_insolvency")
     assert g.outcome == "hold" and g.reason.startswith("Rivalex S.A., its partner or host: bankruptcy or liquidation.")
-    assert s.low > 0 and not s.main_list and gate(s, "insolvency").outcome == "pass"
+    assert s.low > 0 and not s.main_list and gate(s, "insolvency").outcome == "not_checked"
 
 
 @pytest.mark.parametrize("statement,own,linked", [
@@ -634,6 +634,57 @@ def test_a_register_entry_alone_is_no_reason_but_a_linked_company_can_state_it(c
     store.link_entities(con, "zorb", "mill", "parent_of")
     s = score(con)
     assert s.main_list and "about Millex S.A., its subsidiary" in gate(s, "commercial_reason").reason
+
+
+def extract(con, entity, krs, day="2026-12-20", proceedings="[]"):
+    con.execute("INSERT OR REPLACE INTO krs_extracts (krs, entity_id, name, proceedings, source_url, accessed_date) VALUES (?,?,?,?,?,?)",
+                (krs, entity, entity, proceedings, f"https://example.invalid/{krs}", day))
+
+
+def test_insolvency_passes_only_if_the_register_was_read(con):
+    strong(con)
+    s = score(con)
+    assert gate(s, "insolvency").outcome == "not_checked" and any(u.startswith("Insolvency: not checked") for u in s.unknowns)
+    assert s.main_list and s.low > 50                                   # it blocks nothing
+    extract(con, "zorb", "0000000001")
+    s = score(con)
+    g = gate(s, "insolvency")
+    assert g.outcome == "pass" and "no entry in the KRS extract of 2026-12-20 (https://example.invalid/0000000001)" in g.reason
+    assert not any("nsolvency" in u for u in s.unknowns)
+    extract(con, "zorb", "0000000001", day="2026-06-01")
+    assert gate(score(con), "insolvency").outcome == "not_checked"      # too old
+    extract(con, "zorb", "0000000001", proceedings='[{"kind": "bankruptcy", "opened": "2007-01-19", "closed": ""}]')
+    assert gate(score(con), "insolvency").outcome == "hold"             # an entry that no accepted claim explains
+    extract(con, "zorb", "0000000001")
+    claim(con, "i", "insolvency_or_restructuring", level="register_filing", statement="A court declared Zorblax bankrupt.")
+    assert gate(score(con), "insolvency").outcome == "stop"             # a clean extract never hides a claim
+
+
+def test_a_projects_register_check_is_about_the_company_that_runs_it(con):
+    company(con, "plant", "Zorb smelter project", kind="project", identity_status="unverified")
+    company(con, "op", "Opco sp. z o.o.")
+    company(con, "top", "Topco S.A.")
+    store.link_entities(con, "op", "plant", "operates")
+    store.link_entities(con, "top", "op", "parent_of")
+    claim(con, "a", entity="plant")
+    opp(con, inputs={"commodity": ("chrome", "a")}, entity="plant")
+    extract(con, "top", "0000000002")
+    g = gate(score(con), "insolvency")
+    assert g.outcome == "not_checked" and "no court register extract of Opco sp. z o.o." in g.reason      # the parent's does not do
+    extract(con, "op", "0000000003")
+    g = gate(score(con), "insolvency")
+    assert g.outcome == "pass" and g.reason.startswith("Opco sp. z o.o.: no entry in the KRS extract of 2026-12-20")
+
+
+def test_no_partner_found_is_not_proof_of_none(con):
+    strong(con)
+    s = score(con)
+    g = gate(s, "trading_partner")
+    assert g.outcome == "not_checked" and "not proof that there is none" in g.reason
+    assert any(u.startswith("Trading partner: none found") for u in s.unknowns)
+    claim(con, "n", "existing_trading_partner", assertion="negated")
+    s = score(con)
+    assert gate(s, "trading_partner").outcome == "pass" and not any(u.startswith("Trading partner") for u in s.unknowns)
 
 
 def test_what_a_source_does_say_is_not_hidden(con):
