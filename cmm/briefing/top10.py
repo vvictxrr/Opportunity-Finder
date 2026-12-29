@@ -10,7 +10,7 @@ from .. import db
 from ..config import load_config, resolve
 from ..extract_schema import SIGNALS, STAGE_LABELS
 from ..leads import build_leads
-from .build import PART_LABEL, SIGNAL_LABEL, Sources
+from .country_note import PART_LABEL, SIGNAL_LABEL, Sources
 
 MAX_SIGNALS = 3
 MAX_EVIDENCE = 2

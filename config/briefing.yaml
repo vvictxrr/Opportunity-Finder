@@ -1,0 +1,30 @@
+# Settings for the reports (cmm/briefing). Merged over the `briefing:` part of config.yaml.
+
+briefing:
+  draft_watermark: true                    # set to false to take "Draft, verify before sending" off every page
+  draft_text: "Draft, verify before sending"
+  footer: "Independent research prepared by Wiktor Wiśniewicz, MSc Responsible Mining and Metals Finance, Imperial College London"
+  author: "Wiktor Wiśniewicz"
+  # The reports are addressed to one person and the repository is public, so this folder is in .gitignore. Never commit from it.
+  reports_dir: private_reports
+
+  max_main_pages: 6                        # before the appendix
+  max_leads: 5                             # leads on page 1. Fewer are shown if fewer qualify
+  min_leads_expected: 3                    # below this, page 1 says plainly that few qualified
+  max_ideas: 5                             # "Ideas to check first": held leads
+  ideas_max_rank: 10                       # a held lead ranked below this is only in the appendix
+  email_leads: 3
+
+  # Trade table and chart. Customs codes, in quotes.
+  chart_code: "2610"
+  highlight_origin: ZA                     # coloured in the chart
+  trade_table:
+    - {code: "2610", label: "Chrome ore and chromite"}
+    - {code: "720241", label: "Ferrochrome, high carbon"}
+    - {code: "720292", label: "Ferrovanadium"}
+    - {code: "811010", label: "Antimony metal"}
+    - {code: "282580", label: "Antimony oxide"}
+    - {code: "8104", label: "Magnesium, all forms"}
+
+  # A text holding one of these is left out of every report and listed in the private check list.
+  blocked_phrases: ["InverSep", "BerthaSep", "patent"]
