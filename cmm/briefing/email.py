@@ -29,7 +29,7 @@ def email_blocks(rep) -> list:
     else:
         out.append(("p", "I found no opening with enough evidence to put forward today, and I would rather say so than fill a list. None of this is advice to deal."))
     if ideas:
-        out.append(("p", "Ideas that need a check first: " + "; ".join(l.opp["title"] for l in ideas) + ". A basic fact is missing for each."))
+        out.append(("p", "Ideas that need a check first: " + "; ".join(l.opp["title"].rstrip("?.") for l in ideas) + ". A basic fact is missing for each."))
     out += [("p", "A short note with all sources is attached. I would value your view on what is wrong or missing."),
             ("p", "Kind regards,"), ("p", rep.set["author"])]
     if tail := notes.end_page():
