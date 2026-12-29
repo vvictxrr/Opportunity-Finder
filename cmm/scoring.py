@@ -632,11 +632,13 @@ def _register_check(s: Scorer) -> tuple[str, str]:
             missing.append(f"no court register extract of {e['legal_name']} is stored")
         elif (s.today - read).days > int(s.rub["register_check_days"]):
             missing.append(f"the KRS extract of {e['legal_name']} is old ({x['accessed_date']})")
-        elif json.loads(x["proceedings"] or "[]"):
-            return "hold", (f"The KRS extract of {x['accessed_date']} for {e['legal_name']} shows a proceedings entry that is not settled in our "
-                            f"claims. A person must check: {x['source_url']}.")
+        elif any(not p.get("closed") or p["closed"] > s.today.isoformat() for p in (entries := json.loads(x["proceedings"] or "[]"))):
+            return "hold", (f"The KRS extract of {x['accessed_date']} for {e['legal_name']} shows a proceedings entry with no end that is not "
+                            f"settled in our claims. A person must check: {x['source_url']}.")
         else:
-            seen.append(f"{e['legal_name']}: no entry in the KRS extract of {x['accessed_date']} ({x['source_url']})")
+            old = "; ".join(f"{p['kind']}, closed {p['closed']}" for p in entries)
+            seen.append(f"{e['legal_name']}: no {'open ' if old else ''}entry in the KRS extract of {x['accessed_date']} ({x['source_url']})"
+                        + (f". Ended: {old}" if old else ""))
     if missing or not seen:
         return "not_checked", f"Not checked: {'; '.join(missing) or 'no company is recorded behind this lead'}."
     return "pass", "; ".join(seen) + "."

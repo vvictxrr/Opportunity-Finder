@@ -655,6 +655,9 @@ def test_insolvency_passes_only_if_the_register_was_read(con):
     assert gate(score(con), "insolvency").outcome == "not_checked"      # too old
     extract(con, "zorb", "0000000001", proceedings='[{"kind": "bankruptcy", "opened": "2007-01-19", "closed": ""}]')
     assert gate(score(con), "insolvency").outcome == "hold"             # an entry that no accepted claim explains
+    extract(con, "zorb", "0000000001", proceedings='[{"kind": "arrangement", "opened": "2002-05-29", "closed": "2009-02-05"}]')
+    g = gate(score(con), "insolvency")
+    assert g.outcome == "pass" and "no open entry" in g.reason and "arrangement, closed 2009-02-05" in g.reason
     extract(con, "zorb", "0000000001")
     claim(con, "i", "insolvency_or_restructuring", level="register_filing", statement="A court declared Zorblax bankrupt.")
     assert gate(score(con), "insolvency").outcome == "stop"             # a clean extract never hides a claim
