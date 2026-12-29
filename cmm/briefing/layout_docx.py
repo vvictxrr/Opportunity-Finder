@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 from .facts import bound, ref_text
-from .layout import BOTTOM_MM, GREY, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
+from .layout import BOTTOM_MM, GREY, H1_LATER, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
 
 FONT = "Arial"
 WIDTH = Mm(210 - 2 * MARGIN_MM)
@@ -141,7 +141,9 @@ def _setup(doc, footer: str, draft: str) -> None:
         p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         _add(p, draft, 8.5, bold=True, colour="#B00020")
     p = sec.footer.paragraphs[0]
-    p.paragraph_format.tab_stops.clear_all()
+    tabs = doc.styles["Footer"].element.find(qn("w:pPr") + "/" + qn("w:tabs"))
+    if tabs is not None:                                      # the template's own stops come before ours
+        tabs.getparent().remove(tabs)
     p.paragraph_format.tab_stops.add_tab_stop(WIDTH, WD_TAB_ALIGNMENT.RIGHT)
     _add(p, footer + "\tPage ", 7.5, colour=GREY)
     _page_number(p)
@@ -153,7 +155,7 @@ def write_docx(pages: list[list], path: Path, *, footer: str, draft: str, title:
     doc.core_properties.title, doc.core_properties.author, doc.core_properties.comments = title, author, ""
     for i, blocks in enumerate(pages):
         first = i > 0
-        for b in blocks:
+        for at, b in enumerate(blocks):
             kind = b[0]
             before = len(doc.paragraphs)
             if kind == "table":
@@ -180,7 +182,9 @@ def write_docx(pages: list[list], path: Path, *, footer: str, draft: str, title:
                     _add(p, words, SIZE["notes"], bold=bold)
             else:
                 p = doc.add_paragraph(style=STYLES.get(kind))
-                _spacing(p, *SPACE[kind], SIZE[kind])
+                _spacing(p, H1_LATER if kind == "h1" and at else SPACE[kind][0], SPACE[kind][1], SIZE[kind])
+                if kind == "source":
+                    p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Pt(17), Pt(-17)
                 p.paragraph_format.keep_with_next = kind in ("h1", "h2") or None
                 _add(p, b[1], SIZE[kind], bold=kind in ("title", "h1", "h2"), colour=GREY if kind in ("sub", "small") else "")
             if first and len(doc.paragraphs) > before:

@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, HRFlowable, Image, PageB
                                 TableStyle)
 
 from .facts import bound, ref_text
-from .layout import BOTTOM_MM, FULL, GREY, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
+from .layout import BOTTOM_MM, FULL, GREY, H1_LATER, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
 from .render_pdf import _fonts
 
 WIDTH = A4[0] - 2 * MARGIN_MM * mm
@@ -55,7 +55,7 @@ def flowables(blocks) -> list:
           "small": _style("small", textColor=grey), "bullets": _style("bullets", leftIndent=11, bulletIndent=1),
           "cell": _style("cell"), "source": _style("source", leftIndent=17, firstLineIndent=-17, rightIndent=16), "head": _style("head", fontName="Body-Bold"), "notes": _style("notes", leftIndent=17, firstLineIndent=-17)}
     out = []
-    for b in blocks:
+    for i, b in enumerate(blocks):
         kind = b[0]
         if kind == "bullets":
             out += [Paragraph(_xml(t), st[kind], bulletText="•") for t in b[1]]
@@ -76,7 +76,8 @@ def flowables(blocks) -> list:
                         Paragraph(NOTES_HEAD, _style("notes", fontName="Body-Bold"))]
                 out += [Paragraph(f"[{n}] " + _xml(runs), st["notes"]) for n, runs in b[1]]
         else:
-            out.append(Paragraph(_xml(b[1]), st[kind]))
+            later = kind == "h1" and i > 0
+            out.append(Paragraph(_xml(b[1]), _style("h1", fontName="Body-Bold", keepWithNext=1, spaceBefore=H1_LATER) if later else st[kind]))
     return out
 
 

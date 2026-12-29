@@ -17,7 +17,7 @@ def email_blocks(rep) -> list:
            ("p", f"I have looked at public sources on metals and minerals in {rep.country}"
                  + (f", with {' and '.join(names)} in mind" if names else "") + ". This is my own independent research.")]
     if main:
-        out.append(("p", ("One opening has" if len(main) == 1 else f"These {len(main)} openings have") + " enough evidence to discuss. None of this is advice to deal: the "
+        out.append(("p", ("One opening has" if len(main) == 1 else "These openings have") + " enough evidence to discuss. None of this is advice to deal: the "
                     "scores are low where facts are missing, and each has a serious point against it." if all(l.score.low < 50 for l in main) else
                     "These openings have enough evidence to discuss. None of this is advice to deal, and each has a point against it."))
         for i, l in enumerate(main, 1):

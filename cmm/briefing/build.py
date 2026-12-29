@@ -125,6 +125,11 @@ def first_sentence(text: str) -> str:
     return sentence(re.split(r"(?<=[^\W\d_]{4}[.?!])\s+(?=[^\W\da-z_])", " ".join(text.split()))[0])
 
 
+def stop(title: str) -> str:
+    """The full stop after a title, unless it ends in a mark of its own."""
+    return "" if title[-1:] in ".?!" else "."
+
+
 def curated(rep: Report, text: str, claims: list[dict]) -> str:
     """A question or next step, if it holds no number that the claims do not hold."""
     if not rep.ok(text):
@@ -166,7 +171,7 @@ def strongest(lead: Lead, fit: Fit, notes: Notes) -> list:
     return view(text, notes)
 
 
-def risks(rep: Report, lead: Lead, fit: Fit, used: set[int], notes: Notes) -> list[list]:
+def risks(rep: Report, lead: Lead, fit: Fit, used: set[int], notes: Notes, most: int = 99) -> list[list]:
     """Claims that speak against the lead, printed in the claims' own words. The curated
     list of risks chooses them; a risk that no claim covers is printed only if it is worded as an opinion."""
     out, chosen, views = [], [c for c in lead.claims if c["field"] in RISK_FIELDS or c["field"] == "expansion_plan" and c["assertion"] == "planned"], []
@@ -180,21 +185,21 @@ def risks(rep: Report, lead: Lead, fit: Fit, used: set[int], notes: Notes) -> li
             else:
                 rep.omit("a risk that no cited claim clearly covers", text)
     for c in chosen:
-        if c["id"] not in used:
+        if c["id"] not in used and len(out) < most:
             used.add(c["id"])
             runs = said(c, notes)
             out.append(["Planned, a point to consider: ", *runs] if c["assertion"] == "planned" else runs)
-    return out + [view(v, notes) for v in views]
+    return out + [view(v, notes) for v in views[:max(0, most - len(out))]]
 
 
-def size(lead: Lead, used: set[int], notes: Notes) -> list[list]:
+def size(lead: Lead, used: set[int], notes: Notes, most: int = 99) -> list[list]:
     inputs = lead.opp["inputs"] or {}
     known = any((inputs.get(k) or {}).get("value") for k in ("position_usd_m", "funding_need_usd_m", "ticket_usd_m", "working_capital_usd_m"))
-    out = [["For scale:"]] if known else [["The size of a possible deal is not known. For scale:"]]
+    out = [["What the sources give, for scale:"]] if known else [["The size of a possible deal is not known. For scale:"]]
     funding = lead.score.best_business == "xcelsior"          # sums raised or lent say something about a lender's deal, not about a trade
     for c in lead.claims:
         sized = c["field"] in SIZE_FIELDS or c["value_num"] and (c["value_currency"] or c["value_unit"]) or c in lead.market
-        if sized and c["field"] not in RISK_FIELDS and (funding or c["field"] not in FUNDING_FIELDS):
+        if len(out) <= most and sized and c["field"] not in RISK_FIELDS and (funding or c["field"] not in FUNDING_FIELDS):
             used.add(c["id"])
             out.append(said(c, notes))
     return out if len(out) > 1 else [["Not known. No source we read gives tonnes, a price or a sum."]]
@@ -232,14 +237,14 @@ def lead_page(rep: Report, lead: Lead, number: str, level: int, notes: Notes) ->
     if level < 3 and (q := next(filter(None, (quote(c, notes) for c in key if (c["quote_lang"] or "en") != "en")), None)):
         out.append(("p", q))
     against = strongest(lead, fit, notes)
-    sizes = size(lead, used, notes)
-    risk = risks(rep, lead, fit, used, notes)
+    sizes = size(lead, used, notes, 3 if level > 3 else 99)
+    risk = risks(rep, lead, fit, used, notes, 4 if level > 5 else 99)
     rest = [c for c in lead.claims if c["id"] not in used]
     keep = [99, 6, 5, 4, 3, 2, 2, 1][level]
     if rest:
         out += [("h2", "The evidence"), ("bullets", [said(c, notes) for c in rest[:keep]])]
     out += [("h2", f"Why it may fit {rep.business(s.best_business)}"), ("p", why(rep, lead, fit, notes))]
-    out += [("h2", "Rough size"), ("p", sizes[0]) if len(sizes) == 1 else ("bullets", sizes[1:4] if level > 3 else sizes[1:])]
+    out += [("h2", "Rough size"), ("p", sizes[0]) if len(sizes) == 1 else ("bullets", sizes[1:])]
     if len(sizes) > 1:
         out.insert(-1, ("p", sizes[0]))
     unchecked = [g.label.lower() for g in lead.best.gates if g.outcome == "not_checked"]
@@ -247,7 +252,7 @@ def lead_page(rep: Report, lead: Lead, number: str, level: int, notes: Notes) ->
         risk.append([f"Not checked yet: {', '.join(unchecked)}. Check before any contact."])
     out += [("h2", "Risks"), ("p", [("b", "Strongest reason against: "), *against])]
     if risk:
-        out.append(("bullets", risk[:4] if level > 5 else risk))
+        out.append(("bullets", risk))
     gaps = [u for u in lead.details.get("unknowns") or [] if curated(rep, u, lead.claims)] or s.unknowns
     out += [("h2", "Questions to ask"), ("bullets", [[q] for q in asks(rep, lead)[:5 if level < 5 else 3]] or [[u] for u in s.unknowns[:3]])]
     if level < 6 and gaps:
@@ -280,7 +285,7 @@ def summary_page(rep: Report, level: int, notes: Notes) -> list:
         for i, l in enumerate(main, 1):
             fit = read_fit(l.score.why_it_fits, l.claims, notes.copy())
             key = [c for c in fit.key if c not in fit.against] or l.claims
-            rows.append([[("b", f"{i}. {l.opp['title']}"), f". {rep.business(l.score.best_business)}. Page\u00a0{l.page}."], [l.range],
+            rows.append([[("b", f"{i}. {l.opp['title']}"), f"{stop(l.opp['title'])} {rep.business(l.score.best_business)}. Page\u00a0{l.page}."], [l.range],
                          said(key[0], notes) if key else ["No accepted fact yet."], strongest(l, fit, notes), [(asks(rep, l) or l.score.unknowns or [""])[0]]])
         out += [("h2", f"The {count.lower()} best supported openings" if n > 1 else "The best supported opening"),
                 ("table", ["Opportunity and business", "Score", "What we know", "Strongest reason against", "First question"], rows, [.23, .10, .24, .23, .20])]
@@ -289,7 +294,7 @@ def summary_page(rep: Report, level: int, notes: Notes) -> list:
         rows = []
         for l in shown:
             why = " ".join(first_sentence(h) for h in l.score.held_because[:1])
-            rows.append([[("b", l.opp["title"]), f". {rep.business(l.score.best_business)}."], [l.range], [why], [(asks(rep, l) or l.score.unknowns or [""])[0]]])
+            rows.append([[("b", l.opp["title"]), f"{stop(l.opp['title'])} {rep.business(l.score.best_business)}."], [l.range], [why], [(asks(rep, l) or l.score.unknowns or [""])[0]]])
         out += [("h2", "Ideas to check first"),
                 ("p", "These score well enough to notice, but a basic fact is missing. They are not on the list above, and nobody should act on them yet."),
                 ("table", ["Idea and business", "Score", "Why it is held back", "Ask first"], rows, [.29, .10, .35, .26])]
@@ -420,7 +425,7 @@ def against_page(rep: Report, level: int, notes: Notes) -> list:
     out = [("h1", "What we would not pursue, and why")]
     if not rep.against:
         return [*out, ("p", "Nothing in our records is marked as advised against. That means only that we have not ruled anything out.")]
-    out.append(("p", "We looked at these and advise against them today. The reason can change, so each says what the evidence is."))
+    out.append(("p", "We looked at these and advise against them today. The reasons can change."))
     for l in rep.against:
         out += [("h2", l.opp["title"]), ("p", reasons_against(rep, l, notes))]
         after = curated(rep, l.details.get("next_step") or "", l.claims)
@@ -439,6 +444,11 @@ def reasons_against(rep: Report, lead: Lead, notes: Notes) -> list:
         whole = [c for c in backing if numbers_known(t, [c])]
         best = supporting(t, whole or backing)
         chosen = [best] if best and numbers_known(t, [best]) else backing
+        covered = {w for c in chosen for w in _stems(f"{c['statement']} {c['quote_english']}")}
+        for c in lead.claims:                                 # one sentence can rest on two facts: cite both
+            new = (_stems(t) & _stems(f"{c['statement']} {c['quote_english']}")) - covered
+            if chosen and c not in chosen and len(new) >= 2:
+                chosen, covered = [*chosen, c], covered | new
         if out:
             out.append(" ")
         if chosen and numbers_known(t, chosen):
@@ -462,12 +472,12 @@ def appendix(rep: Report, notes: Notes, letter: str) -> list:
         rows.append([[spread], [l.opp["title"]], [rep.business(s.best_business)], [f"{s.low:.0f}"], [f"{s.high:.0f}"], [state]])
     out = [("h1", f"Appendix {letter}. Full ranked list"),
            ("p", f"Ranked by the low score. The brackets show the best and worst rank when the weights move by {float(rub['stability']['swing']):.0%}."),
-           ("table", ["Rank", "Opportunity", "Best fit", "Low", "High", "Status"], rows, [.13, .31, .13, .05, .05, .33])]
+           ("table", ["Rank", "Opportunity", "Best fit", "Low", "High", "Status"], rows, [.13, .29, .13, .065, .065, .32])]
     crit = sorted(rub["criteria"].values(), key=lambda c: -c["weight"])
     f = {k: float(v) for k, v in rub["evidence_factor"].items()}
     out += [("h1", f"Appendix {chr(ord(letter) + 1)}. Method, in plain words"), ("bullets", [
-        ["Each opportunity is scored from 0 to 100 for each of the four businesses it could fit. The best business sets its rank."],
-        ["Seven things count, with these weights: " + ", ".join(f"{c['label'].lower()} {c['weight']:g}" for c in crit) + ". The weights are our proposal. No public source gives them."],
+        [f"Each opportunity is scored from 0 to 100 for each of the {len(rub['businesses'])} businesses it could fit. The best business sets its rank."],
+        [f"{len(crit)} things count, with these weights: " + ", ".join(f"{c['label'].lower()} {c['weight']:g}" for c in crit) + ". The weights are our proposal. No public source gives them."],
         [f"Points are cut by the strength of the evidence. A register entry or filing counts in full, a full document {f['full_document']:.0%}, a news article "
          f"{f['news_article']:.0%}, a search summary {f['search_summary']:.0%}. If we only inferred the fact, it counts {float(rub['inferred_factor']):.0%} of that."],
         ["What we do not know counts as nothing in the low score and as full marks in the high score."],
@@ -570,6 +580,16 @@ def write_checks(rep: Report, notes: Notes, path: Path) -> Path:
     lines += ["", "## Every source to open once", ""] + [f"- [{n}] {s.name} {s.url}" for n, s in enumerate(notes.items, 1) if s.url]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
+
+
+def generate_email(country: str = "poland", draft: bool | None = None, out_dir: str | None = None) -> list[Path]:
+    """Only the email version, for a country with scored opportunities."""
+    from .email import write_email
+
+    cfg = load_config()
+    code, con, today = country_code(cfg, country), db.connect(), date.today()
+    sync_curated(con, cfg)
+    return write_email(collect(con, cfg, code, today), reports_dir(cfg, out_dir) / f"{file_stem(cfg, code)}_v2_{today:%Y-%m-%d}_email", **options(cfg, draft))
 
 
 def generate(country: str = "poland", draft: bool | None = None, out_dir: str | None = None) -> list[Path]:

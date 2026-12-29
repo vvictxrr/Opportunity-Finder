@@ -17,4 +17,5 @@ LEADING = 1.22
 SPACE = {"title": (0, 3), "sub": (0, 7), "h1": (0, 5), "h2": (7, 2), "p": (0, 4), "small": (0, 4), "bullets": (0, 2), "source": (0, 2)}
 INK, GREY, RULE, WARN, LINK = "#191919", "#555555", "#C8CDD3", "#9A4B00", "#1F4E79"
 NOTES_HEAD = "Notes"
+H1_LATER = 12                     # space before a main heading that is not at the top of a page
 FULL = 0.94                       # how much of a page the PDF may fill, so that Word, which sets text slightly wider, fits too

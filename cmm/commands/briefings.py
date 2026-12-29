@@ -1,12 +1,20 @@
-"""brief and top10."""
+"""brief, email, digest and top10."""
 from __future__ import annotations
 
 
 def register(subparsers):
-    b = subparsers.add_parser("brief", help="country briefing (PDF and Word)")
+    b = subparsers.add_parser("brief", help="country briefing (PDF and Word) and its email version")
     b.add_argument("--country", default="poland", help="pack name or country code/name, e.g. poland, AU, Canada")
     b.add_argument("--no-draft", action="store_true", help="omit the draft marking for this run")
     b.set_defaults(func=brief)
+    e = subparsers.add_parser("email", help="only the email version of the country briefing (text and Word)")
+    e.add_argument("--country", default="poland")
+    e.add_argument("--no-draft", action="store_true")
+    e.set_defaults(func=email)
+    d = subparsers.add_parser("digest", help="weekly digest: new leads, changed signals, new tenders")
+    d.add_argument("--since", default=None, help="first day to include, e.g. 2026-12-22. Default: seven days ago")
+    d.add_argument("--no-draft", action="store_true")
+    d.set_defaults(func=digest)
     t = subparsers.add_parser("top10", help="global Top 10 one-pager")
     t.add_argument("--no-draft", action="store_true")
     t.set_defaults(func=top10)
@@ -16,6 +24,26 @@ def brief(args):
     from ..briefing.build import generate
 
     print("\n".join(str(p) for p in generate(country=args.country, draft=False if args.no_draft else None)))
+
+
+def email(args):
+    from ..briefing.build import generate_email
+
+    print("\n".join(str(p) for p in generate_email(country=args.country, draft=False if args.no_draft else None)))
+
+
+def digest(args):
+    from datetime import date
+
+    from .. import db
+    from ..briefing.digest import weekly_digest
+    from ..config import load_config
+
+    try:
+        since = date.fromisoformat(args.since) if args.since else None
+    except ValueError:
+        raise SystemExit(f"--since must be a date such as 2026-12-22, not {args.since!r}") from None
+    print("\n".join(str(p) for p in weekly_digest(db.connect(), load_config(), since=since, draft=False if args.no_draft else None)))
 
 
 def top10(args):

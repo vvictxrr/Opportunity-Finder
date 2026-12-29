@@ -14,6 +14,7 @@ briefing:
   max_ideas: 5                             # "Ideas to check first": held leads
   ideas_max_rank: 10                       # a held lead ranked below this is only in the appendix
   email_leads: 3
+  digest_max_items: 12                     # per section of the weekly digest
 
   # Trade table and chart. Customs codes, in quotes.
   chart_code: "2610"
