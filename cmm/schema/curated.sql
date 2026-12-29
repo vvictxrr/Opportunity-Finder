@@ -10,3 +10,13 @@ CREATE TABLE IF NOT EXISTS entity_listings (
     exchange TEXT DEFAULT '',
     ticker TEXT DEFAULT ''
 );
+
+-- Which stored company was joined to which curated one, because both had the same KRS number.
+CREATE TABLE IF NOT EXISTS entity_merges (
+    id INTEGER PRIMARY KEY,
+    at TEXT NOT NULL,
+    old_id TEXT NOT NULL,
+    new_id TEXT NOT NULL,
+    krs TEXT NOT NULL,
+    old_name TEXT DEFAULT ''
+);

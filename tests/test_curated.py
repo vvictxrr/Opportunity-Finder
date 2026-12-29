@@ -72,3 +72,74 @@ def test_mistakes_are_named(tmp_path, file, change, message):
     (folder / f"{file}.yaml").write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
     with pytest.raises(CuratedError, match=message):
         load_curated(folder)
+
+
+# ---------------------------------------------------------------- one register number, one company
+KRS = "0000999999"                                    # the number of `zorblax` in the fixture
+
+
+def _scanned(con, id="zorblax-from-a-document", name="Zorblax Testowa Spółka Akcyjna (Oddział)", krs=KRS):
+    store.upsert_entity(con, id=id, legal_name=name, names=[{"name": "ZBX", "type": "short"}], origin="scan", krs=krs)
+    store.upsert_entity(con, id="other-co", legal_name="Other Fikcja S.A.", origin="scan")
+    store.link_entities(con, id, "other-co", "partner_of")
+    base = {"origin": "rules", "evidence_level": "news_article", "label": "stated", "status": "accepted", "name_as_written": name}
+    store.save_claim(con, {**base, "field": "grant_received", "entity_id": id, "event_key": f"{id}|grant_received|2026-01-01"})
+    store.save_claim(con, {**base, "field": "current_supplier", "entity_id": "other-co", "counterparty_entity_id": id})
+    store.queue_match(con, name_as_written="Zorblaks", candidate_ids=[id, "other-co"], reason="looks alike")
+    store.upsert_opportunity(con, id="scan-lead", entity_id=id, title="From a scan", origin="scan")
+    return id
+
+
+def test_a_company_stored_under_another_id_is_joined_by_its_register_number(tmp_path):
+    con, cfg = m.database(tmp_path), load_config()
+    old = _scanned(con)
+    out = sync_curated(con, cfg, {"poland": load_curated(FIXTURES)})
+    assert out["merged"] == [f"{old} -> zorblax (KRS {KRS})"]
+    e = store.get_entity(con, "zorblax")
+    assert store.get_entity(con, old) is None and e["krs"] == KRS and e["legal_name"] == "Zorblax Testowa S.A."
+    names = {n["name"]: n["type"] for n in e["names"]}
+    assert names["Zorblax Testowa Spółka Akcyjna (Oddział)"] == "brand" and "ZBX" in names        # kept as other names
+    assert [n for n, t in names.items() if t == "legal"] == ["Zorblax Testowa S.A."]
+    moved = store.list_claims(con, entity_id="zorblax", origin="rules")
+    assert [c["event_key"] for c in moved] == ["zorblax|grant_received|2026-01-01"]
+    assert store.list_claims(con, field="current_supplier")[0]["counterparty_entity_id"] == "zorblax"
+    assert ("zorblax", "other-co", "partner_of") in {(l["from_id"], l["to_id"], l["relation"]) for l in store.list_links(con, "zorblax")}
+    assert store.pending_matches(con)[0]["candidate_ids"] == ["zorblax", "other-co"]
+    assert store.get_opportunity(con, "scan-lead")["entity_id"] == "zorblax"
+    log = con.execute("SELECT old_id, new_id, krs, old_name FROM entity_merges").fetchall()
+    assert [tuple(r) for r in log] == [(old, "zorblax", KRS, "Zorblax Testowa Spółka Akcyjna (Oddział)")]
+    assert "merged" not in sync_curated(con, cfg, {"poland": load_curated(FIXTURES)})             # nothing left to do
+
+
+def test_the_curated_record_may_already_exist_without_its_number(tmp_path):
+    con, cfg = m.database(tmp_path), load_config()
+    store.upsert_entity(con, id="zorblax", legal_name="Zorblax Testowa S.A.")
+    store.link_entities(con, "zorblax", _scanned(con), "parent_of")            # would become a link to itself
+    sync_curated(con, cfg, {"poland": load_curated(FIXTURES)})
+    assert not [l for l in store.list_links(con, "zorblax") if l["from_id"] == l["to_id"]]
+    assert store.get_entity(con, "zorblax")["krs"] == KRS
+
+
+@pytest.mark.parametrize("krs", [None, "0000888888"])
+def test_the_same_name_alone_never_joins_two_records(tmp_path, krs):
+    con, cfg = m.database(tmp_path), load_config()
+    old = _scanned(con, name="Zorblax Testowa S.A.", krs=krs)
+    assert "merged" not in sync_curated(con, cfg, {"poland": load_curated(FIXTURES)})
+    assert store.get_entity(con, old)["krs"] == krs and store.list_claims(con, entity_id=old)
+
+
+def test_a_join_that_breaks_off_changes_nothing(tmp_path):
+    con, cfg = m.database(tmp_path), load_config()
+    old = _scanned(con)
+    con.execute("CREATE TRIGGER broken BEFORE DELETE ON entities BEGIN SELECT RAISE(ABORT, 'stop'); END")
+    with pytest.raises(Exception, match="stop"):
+        sync_curated(con, cfg, {"poland": load_curated(FIXTURES)})
+    assert store.get_entity(con, old)["krs"] == KRS and store.get_entity(con, "zorblax") is None
+    assert len(store.list_claims(con, entity_id=old)) == 1
+
+
+def test_two_curated_records_cannot_carry_one_register_number(tmp_path):
+    con, cfg, data = m.database(tmp_path), load_config(), load_curated(FIXTURES)
+    data.entities[1]["krs"] = KRS
+    with pytest.raises(CuratedError, match="KRS 0000999999 is used by"):
+        sync_curated(con, cfg, {"poland": data})

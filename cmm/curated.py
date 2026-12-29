@@ -17,6 +17,7 @@ import yaml
 
 from . import store
 from .claim_fields import SPECS
+from .db import now
 from .entities import regon9, valid_krs, valid_nip
 from .quantities import phrase_in
 from .safe import safe_url
@@ -230,14 +231,19 @@ def load_all(cfg: dict) -> dict[str, Curated]:
 def sync_curated(con, cfg: dict, data: dict[str, Curated] | None = None) -> dict:
     """Load the files into the database. All files are checked before anything
     is written. Evidence removed from the files becomes 'superseded'; an
-    opportunity removed from them is kept and reported, because it may hold notes."""
+    opportunity removed from them is kept and reported, because it may hold notes.
+    A company already stored under another id with the same KRS number is joined first."""
     from .extractor import sync_watchlist_entities
     from .leads import load_watchlist
 
     data = load_all(cfg) if data is None else data
+    _one_record_per_krs(data)
     sync_watchlist_entities(con, load_watchlist(cfg))
     n = {"entities": 0, "evidence": 0, "opportunities": 0}
     packs = list(data.values())
+    merged = _join_same_krs(con, [e for c in packs for e in c.entities])
+    if merged:
+        n["merged"] = merged
     for c in packs:
         for e in c.entities:
             fields = {k: v for k, v in e.items() if k not in ("names", "links", *_LISTING) and v is not None}
@@ -274,6 +280,70 @@ def sync_curated(con, cfg: dict, data: dict[str, Curated] | None = None) -> dict
         n["no_longer_in_files"] = gone
     con.commit()
     return n
+
+
+# ---------------------------------------------------------------- one register number, one company
+# Every column that holds an entity id. Rows whose key is the entity are handled in _move_entity.
+_ENTITY_COLUMNS = (("claims", "entity_id"), ("claims", "counterparty_entity_id"), ("match_queue", "decided_entity_id"),
+                   ("tenders", "buyer_entity_id"), ("tenders", "winner_entity_id"), ("opportunities", "entity_id"),
+                   ("krs_extracts", "entity_id"), ("vat_status", "entity_id"), ("concessions", "entity_id"))
+
+
+def _one_record_per_krs(data: dict[str, Curated]) -> None:
+    seen: dict[str, str] = {}
+    for e in (e for c in data.values() for e in c.entities if e.get("krs")):
+        if seen.setdefault(e["krs"], e["id"]) != e["id"]:
+            raise CuratedError(f"entities.yaml: KRS {e['krs']} is used by {seen[e['krs']]} and {e['id']}")
+
+
+def _join_same_krs(con, entities: list[dict]) -> list[str]:
+    """A stored company with the register number of a curated one is the same
+    company, whatever its id. Never decided by name. Returns what was joined."""
+    curated, out = {e["id"] for e in entities}, []
+    for e in entities:
+        old = con.execute("SELECT id, legal_name FROM entities WHERE krs=? AND id<>?", (e["krs"], e["id"])).fetchone() if e.get("krs") else None
+        if old is None:
+            continue
+        try:
+            if old["id"] in curated:           # a record of its own in the files: the number was corrected there
+                con.execute("UPDATE entities SET krs=NULL WHERE id=?", (old["id"],))
+            else:
+                _move_entity(con, old["id"], e["id"])
+                con.execute("INSERT INTO entity_merges(at, old_id, new_id, krs, old_name) VALUES (?,?,?,?,?)",
+                            (now(), old["id"], e["id"], e["krs"], old["legal_name"]))
+                out.append(f"{old['id']} -> {e['id']} (KRS {e['krs']})")
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+    return out
+
+
+def _move_entity(con, old: str, new: str) -> None:
+    """Everything known about `old` now belongs to `new`. The caller commits."""
+    con.execute("UPDATE entities SET krs=NULL WHERE id=?", (old,))
+    if con.execute("SELECT 1 FROM entities WHERE id=?", (new,)).fetchone() is None:
+        cols = [r[1] for r in con.execute("PRAGMA table_info(entities)") if r[1] != "id"]
+        con.execute(f"INSERT INTO entities(id, {', '.join(cols)}) SELECT ?, {', '.join(cols)} FROM entities WHERE id=?", (new, old))
+    # The curated file says what the legal name is, so the old one is kept only as another name.
+    con.execute("UPDATE entity_names SET type='brand' WHERE entity_id=? AND type='legal'", (old,))
+    con.execute("UPDATE OR IGNORE entity_names SET entity_id=? WHERE entity_id=?", (new, old))
+    con.execute("DELETE FROM entity_names WHERE entity_id=?", (old,))
+    for col in ("from_id", "to_id"):
+        con.execute(f"UPDATE OR IGNORE entity_links SET {col}=? WHERE {col}=?", (new, old))
+        con.execute(f"DELETE FROM entity_links WHERE {col}=?", (old,))
+    con.execute("DELETE FROM entity_links WHERE from_id=to_id")
+    con.execute("UPDATE claims SET event_key=? || substr(event_key, ?) WHERE substr(event_key, 1, ?)=?",
+                (new, len(old) + 1, len(old) + 1, old + "|"))
+    for table, col in _ENTITY_COLUMNS:
+        con.execute(f"UPDATE {table} SET {col}=? WHERE {col}=?", (new, old))
+    for r in con.execute("SELECT id, candidate_ids FROM match_queue").fetchall():
+        ids = json.loads(r["candidate_ids"] or "[]")
+        if old in ids:
+            ids = list(dict.fromkeys(new if i == old else i for i in ids))
+            con.execute("UPDATE match_queue SET candidate_ids=? WHERE id=?", (json.dumps(ids, ensure_ascii=False), r["id"]))
+    con.execute("DELETE FROM entity_listings WHERE entity_id=?", (old,))
+    con.execute("DELETE FROM entities WHERE id=?", (old,))
 
 
 def _save_listing(con, e: dict) -> None:
