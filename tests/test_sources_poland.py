@@ -126,9 +126,17 @@ def test_ted_open_and_planned_notices():
     assert json.loads(r["raw_json"])["contract_end_basis"] == "stated"
 
 
-def test_ted_chromite_only_in_the_description_counts():
+def test_ted_chromite_bricks_are_not_called_chrome_ore():
     r = ted_rows()["892263-2026"]
-    assert r["commodity"] == "chrome" and json.loads(r["raw_json"])["other_commodities"] == ["refractories"]
+    assert r["commodity"] == "magnesia-chromite bricks" and json.loads(r["raw_json"])["other_commodities"] == ["refractories"]
+
+
+def test_buyer_name_or_address_does_not_make_a_tender_relevant():
+    from cmm.sources.tender_common import commodities_for
+    words = source("pl_ted")["commodities"]
+    assert commodities_for("Usługa utrzymania czystości w budynkach Centrum Materiałów Ogniotrwałych w Gliwicach", "", words) == []
+    assert commodities_for("Dostawa piasku chromitowego", "", words) == ["chrome"]
+    assert commodities_for("Dostawy materiałów ogniotrwałych", "", words) == ["refractories"]
 
 
 def test_ted_scrap_and_steel_notices_are_left_out():

@@ -177,14 +177,16 @@ sources:
   #   match       must be in the title or a lot title; match_text: or in the description (use only for rare words)
   #   exclude     removed before comparing, for look-alikes
   commodities: &tender_commodities
-  - {commodity: chrome, ted_words: ["chromit*", "ruda chromu", "rudy chromu"], match: "rud\\w* chrom", match_text: "chromit"}
+  # Bricks that contain chromite are a different market from chrome ore, so they get their own name.
+  - {commodity: "magnesia-chromite bricks", ted_words: ["chromit*"], match_text: "magne[zs]\\w*[ –-]+chromit\\w*|chromit\\w*[ –-]+magne[zs]\\w*"}
+  - {commodity: chrome, ted_words: ["chromit*", "ruda chromu", "rudy chromu"], match: "rud\\w* chrom", match_text: "chromit", exclude: "magne[zs]\\w*[ –-]+chromit\\w*|chromit\\w*[ –-]+magne[zs]\\w*"}
   - {commodity: vanadium, ted_words: ["żelazowanad*", "pięciotlenek wanadu", "wanad*"], match: "\\bwanad", match_text: "żelazowanad|pięciotlen\\w* wanadu", exclude: "chrom\\w*[ -]+wanad\\w*"}
   - {commodity: antimony, ted_words: ["antymon*"], match: "\\bantymon", exclude: "antymonopol\\w*"}
   - {commodity: magnesium, ted_words: ["magnez metaliczny", "stop magnezu", "stopy magnezu"], match: "magnez\\w* (?:metaliczn|hutnicz)|stop\\w* magnez|magnez\\w* w (?:gąskach|blokach)"}
   - {commodity: manganese, ted_words: ["ruda manganu", "rudy manganu", "mangan metaliczny"], match: "rud\\w* mangan|\\bmangan\\w* (?:metaliczn|elektrolit)"}
   - {commodity: ferroalloys, ted_words: ["żelazostop*", "żelazochrom*", "żelazokrzem*", "żelazomangan*", "krzemomangan*"], cpv: ["14620000"], match: "żelazo(?:stop|chrom|krzem|mangan|tytan|molibden|niob|fosfor)|krzemomangan|ferro-?(?:chrom|silic|mangan|vanad)"}
   - {commodity: magnetite, ted_words: ["magnetyt*"], match: "magnetyt", match_text: "magnetytow\\w* obciążnik|obciążnik\\w* magnetyt"}
-  - {commodity: refractories, ted_words: ["ogniotrwał*"], match: "ogniotrwał", exclude: "instytu\\w* ceramiki i materiał\\w* ogniotrwał\\w*|(?:szaf|mebl|sejf|drzw|kas)\\w*[^.\\n]{0,40}ogniotrwał\\w*|ogniotrwał\\w* (?:szaf|mebl|sejf|drzw|kas)\\w*"}
+  - {commodity: refractories, ted_words: ["ogniotrwał*"], match: "ogniotrwał", exclude: "instytu\\w* ceramiki i materiał\\w* ogniotrwał\\w*|(?:centrum|oddzia\\w*) materiał\\w* ogniotrwał\\w*|(?:szaf|mebl|sejf|drzw|kas)\\w*[^.\\n]{0,40}ogniotrwał\\w*|ogniotrwał\\w* (?:szaf|mebl|sejf|drzw|kas)\\w*"}
   - {commodity: coal, ted_words: ["węgiel koksowy", "węgla koksowego", "węgli koksowych"], match: "węg(?:iel|l\\w*) koksow"}
   # Coke itself is not searched for: those tenders are heating coke for barracks and schools.
   # The search treats "hałda" and "hałd" as "hala" too (thousands of notices), so only exact forms that work are used.
