@@ -1,4 +1,4 @@
--- The first release's tables, copied from cmm/db.py at commit dc3d64d. Used to test migration.
+-- The first release's tables, copied from cmm/db.py at commit 6e614bd. Used to test migration.
 CREATE TABLE IF NOT EXISTS documents (
     id INTEGER PRIMARY KEY,
     url TEXT UNIQUE,

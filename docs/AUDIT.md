@@ -1,6 +1,6 @@
 # Audit of the existing tool (Phase 0)
 
-Date: 28 December 2026. Code audited: commit `6acd57c`.
+Date: 28 December 2026. Code audited: commit `b35b87a`.
 
 **How this was done.** I read all code, config, tests, the README and the eval set. I opened `data/cmm.sqlite` read-only. The CLI writes to the database, so I ran every command on a scratch copy. The original database checksum was the same before and after. Bugs marked **[reproduced]** were triggered by a small test script on that copy.
 

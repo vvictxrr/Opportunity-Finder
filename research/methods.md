@@ -1,6 +1,6 @@
 # Methods: extraction, identity, scoring, evaluation and cost
 
-Agent: methods research. Date: 28 December 2026. Code read: commit `6acd57c`. No product code was changed.
+Agent: methods research. Date: 28 December 2026. Code read: commit `b35b87a`. No product code was changed.
 
 **How to read this.** Labels follow `research/README.md`. All links were accessed on 28 December 2026. Evidence levels: **doc** = I opened the full page; **register** = a live official register response; **test** = I ran it here; **search only** = search summary only, page not opened. "Recommendation" marks my judgement, not a sourced fact.
 

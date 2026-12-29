@@ -32,7 +32,7 @@ The new tests are in `tests/test_spending.py`, `tests/test_hostile_input.py` and
 | 15 | `cmm/textextract.py:15` | A control character from a PDF stopped the Word report with an error. A broken character could stop the whole inbox. Invisible characters could hide "ignore previous instructions" from the check. **Reproduced** for Word | Fixed |
 | 16 | `cmm/commands/briefings.py:7` | On Windows, a report that is open in Word cannot be replaced. The user saw a technical error | Fixed. It says which file to close. Tried with a simulated error only |
 | 17 | `cmm/config.py:193` | A `.env` file made with PowerShell's `>` is stored as UTF-16. Every page that looks for the key crashed. **Reproduced** | Fixed |
-| 18 | `data/eval/docs/17`, `19`, `20` | Email addresses and phone numbers of named press contacts were in the public repository | Fixed in the files. They are **still in the git history**. Removing them there means rewriting it, which the owner must decide |
+| 18 | `data/eval/docs/17`, `19`, `20` | Email addresses and phone numbers of named press contacts were in the public repository | Fixed in the files. The owner then asked for the git history to be cleaned too, done on 29 December 2026 |
 
 ## Low
 
