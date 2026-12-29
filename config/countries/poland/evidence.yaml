@@ -444,7 +444,7 @@ evidence:
 - id: realloys-plasma-grant-2026
   entity: re-alloys
   field: grant_received
-  statement: "Re Alloys has an EU grant of PLN 13.2 million for a plasma-arc furnace project that began in November 2026."
+  statement: "Re Alloys leads a plasma-arc furnace project that has an EU grant of PLN 13.2 million. A research institute is its partner. The project began in November 2026."
   label: stated
   evidence_level: register_filing
   quote_original: "Zwiększenie efektywności energetycznej procesu wytwarzania stopów krzemu w piecu rezystancyjno-łukowym poprzez zastosowanie łuku plazmowego [...] 13187338.72"
@@ -559,12 +559,12 @@ evidence:
 - id: czestochowa-plate-2026
   entity: huta-czestochowa
   field: context
-  statement: "Huta Częstochowa is the only Polish plant able to make hardened heavy plate."
+  statement: "Huta Częstochowa is the only Polish plant able to make hardened heavy plate for the defence industry."
   label: stated
   evidence_level: news_article
-  quote_original: "jedynym w kraju zakładem mającym zdolności produkcyjne hartowanych blach grubych"
+  quote_original: "jedynym w kraju zakładem mającym zdolności produkcyjne hartowanych blach grubych na potrzeby przemysłu zbrojeniowego"
   quote_lang: pl
-  quote_english: "the only plant in the country with the capacity to make hardened heavy plate"
+  quote_english: "the only plant in the country with the capacity to make hardened heavy plate for the arms industry"
   translation_status: machine
   source_name: "xyz.pl"
   source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
@@ -1898,7 +1898,7 @@ evidence:
   entity: lukasiewicz-imn
   field: tender_issued
   assertion: ended
-  statement: "Łukasiewicz-IMN ran a public tender for lead-bearing material with at least 50% lead. It closed on 29 May 2026."
+  statement: "Łukasiewicz-IMN ran a public tender for about 600 tonnes of lead-bearing material with at least 50% lead. Bids closed on 29 May 2026."
   label: stated
   evidence_level: register_filing
   quote_original: "Przedmiotem zamówienia są dostawy materiałów ołowionośnych o zawartości Pb min. 50%."
@@ -1912,10 +1912,38 @@ evidence:
   commodity: lead
   date_start: 2026-05-13
   date_end: 2026-05-29
+- id: imn-lead-no-winner-2026
+  entity: lukasiewicz-imn
+  field: context
+  statement: "That tender ended without a winner, according to the notice of 24 June 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"winner-selection-status\": \"clos-nw\" [...] 430862-2026"
+  quote_lang: pl
+  quote_english: "\"winner selection status\": closed, no winner [...] 430862-2026"
+  translation_status: machine
+  source_name: "TED tender notice 430862-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/430862-2026
+  published_date: 2026-06-24
+  accessed_date: 2026-12-29
+- id: imn-scrap-no-winner-2026
+  entity: lukasiewicz-imn
+  field: context
+  statement: "A second tender, for about 600 tonnes of lead scrap, also ended without a winner, according to the notice of 1 September 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"winner-selection-status\": \"clos-nw\" [...] 601977-2026"
+  quote_lang: pl
+  quote_english: "\"winner selection status\": closed, no winner [...] 601977-2026"
+  translation_status: machine
+  source_name: "TED tender notice 601977-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/601977-2026
+  published_date: 2026-09-01
+  accessed_date: 2026-12-29
 - id: imn-crm-recycling-grant-2026
   entity: lukasiewicz-imn
   field: grant_received
-  statement: "Łukasiewicz-IMN has an EU grant of PLN 47.5 million for equipment to recover critical raw materials from waste."
+  statement: "Łukasiewicz-IMN and a second state institute share an EU grant of PLN 47.5 million. It pays for laboratory equipment for research into recovering critical raw materials from waste."
   label: stated
   evidence_level: register_filing
   quote_original: "Wzmocnienie kompetencji w obszarze recyklingu odpadów surowcowych pod kątem odzysku materiałów krytycznych i strategicznych przez rozbudowę infrastruktury badawczej [...] 47517120.32"
@@ -2040,7 +2068,7 @@ evidence:
 - id: pl-mn-ore-2025
   entity: poland-market
   field: context
-  statement: "Poland imported only 1,221 tonnes of manganese ore in 2025."
+  statement: "Poland imported only 1,221 tonnes of manganese ore in 2025. The weight is an estimate by the data service."
   label: stated
   evidence_level: full_document
   quote_original: "\"netWgt\": 1220590.803"
@@ -2068,7 +2096,7 @@ evidence:
 - id: pl-v-oxide-2025
   entity: poland-market
   field: context
-  statement: "Poland imported about 0.13 tonnes of vanadium oxides in 2025."
+  statement: "Poland imported about 0.13 tonnes of vanadium oxides in 2025. The weight is an estimate by the data service."
   label: stated
   evidence_level: full_document
   quote_original: "\"netWgt\": 133.977"

@@ -76,7 +76,7 @@ opportunities:
     - "The need may be too small for a trader. No source gives tonnes or batch size."
     - "Grupa Virtus, another company in this briefing, was to hold about 1.66% of PGH, the owner of Małapanew, and may appoint one member of its management board."
     - "Małapanew has bond debt that it is trying to put off, so ask for payment in advance or credit insurance."
-    - "The foundry is moving to ammunition castings. Check export and sanctions rules first."
+    - "The new group plans to make bomb bodies and castings for 155 mm ammunition. Check the group's policy on defence customers before any contact."
     - "The foundry Metalodlew went bankrupt in August 2026, a sign of stress in the trade."
     - "Poland imports only a few thousand tonnes of chrome ore a year for all uses."
     unknowns:
@@ -130,6 +130,7 @@ opportunities:
     unknowns:
     - "The chromium input and its supplier: the patent page could not be opened"
     - "Tonnes of silicon-chromium alloys made"
+    - "Whether it makes its own ferrochrome from ore: its product page lists high-carbon ferrochrome among the alloys its furnaces could make"
     - "Any stated need for money or a partner: none found"
 - id: steel-ferrovanadium-ferrochrome
   entity: cognor
@@ -271,7 +272,7 @@ opportunities:
     - "Węglokoks wins every time. There may be little room for a newcomer."
     - "JSW lost PLN 1.33 billion in nine months and lives on a state loan, so it is a payment risk."
     - "Magnetite is not on the list of materials the group names."
-    - "The orders are small: PLN 2,503,320 for a full year at JSW."
+    - "The JSW order is small: 1,814 tonnes of magnetite for PLN 2,503,320 over 12 months."
     - "The present contract was signed on 1 July 2026 for 12 months, so a new one in January 2027 would overlap it."
     - "The advance notice of November 2025 gave a start of 30 December 2025, but that contract was signed only on 1 July 2026."
     - "Polish law lets a buyer reject an offer if no more than half its value comes from the EU or from countries with equal-treatment agreements."
@@ -440,7 +441,7 @@ opportunities:
     - "What chromite grade do you buy, and how many tonnes?"
     - "Who supplies it?"
     risks:
-    - "It plans to leave the stock exchange, so less will be published."
+    - "It plans to leave the stock exchange, so less will be published. The court ruling in its favour is not final."
     - "Many brick makers are moving away from chromite for environmental reasons (our general knowledge, not a source)."
     unknowns:
     - "Whether it uses chromite: its site could not be opened"
@@ -450,7 +451,7 @@ opportunities:
   title: "Sorting at the Grochów magnesite mine"
   country: PL
   businesses: [ast]
-  summary: "The Grochów mine in Lower Silesia already sorts magnesite by camera. On 18 July 2026 a conveyor fire hit the sorting building, and the mining office stopped work in it. The mine may need repairs or a better line. It has not said so."
+  summary: "The Grochów mine in Lower Silesia has an optical sorting building for its magnesite. On 18 July 2026 a conveyor fire hit the sorting building, and the mining office stopped work in it until it is repaired and inspected. The mine may need repairs or a better line. It has not said so."
   first_question: "Is the sorting building running again, and what would you change if you rebuilt it?"
   evidence:
   - grochow-optical-sorting-2026
@@ -625,10 +626,12 @@ opportunities:
   title: "Public tenders of the Łukasiewicz metals institute (IMN)"
   country: PL
   businesses: [trading]
-  summary: "This state research institute runs lead furnaces. It buys feed and refractories by public tender. It ran a tender for lead-bearing material in May 2026, and has a PLN 47.5 million EU grant for equipment to recover critical raw materials. Tungsten, molybdenum and vanadium products are only reported."
+  summary: "This state research institute runs lead furnaces. It buys feed and refractories by public tender. Two tenders for lead material, about 600 tonnes each, ended without a winner in 2026. It also shares a PLN 47.5 million EU grant for laboratory equipment with a second institute. Tungsten, molybdenum and vanadium products are only reported."
   first_question: "Which tungsten, molybdenum and vanadium feeds do you buy, and how often?"
   evidence:
   - imn-lead-tender-2026
+  - imn-lead-no-winner-2026
+  - imn-scrap-no-winner-2026
   - imn-crm-recycling-grant-2026
   - imn-products-summary
   - imn-chrome-bricks-2026
@@ -647,6 +650,7 @@ opportunities:
     - "Which feeds do you buy outside lead?"
     - "What are the yearly tonnes?"
     - "Could the new recycling equipment test material for us?"
+    - "Why did the lead tenders of 2026 find no winner, and will they be repeated?"
     risks:
     - "Volumes are probably small."
     - "Public buyer: price decides."
@@ -754,7 +758,7 @@ opportunities:
   title: "Bulk manganese alloys for Poland"
   country: PL
   businesses: [trading]
-  summary: "The market is large, but it is served by neighbours and limited by EU import quotas."
+  summary: "The market is large, but it is served mainly by Ukraine and Norway and limited by EU import quotas."
   evidence:
   - pl-simn-senders-2025
   - eu-ferroalloy-safeguard-2025
