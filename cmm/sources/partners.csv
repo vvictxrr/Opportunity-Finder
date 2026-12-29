@@ -1,0 +1,305 @@
+code,name,comext_code,comext_label,comtrade_code,comtrade_label
+AD,Andorra,AD,Andorra,20,Andorra
+AE,United Arab Emirates,AE,United Arab Emirates,784,United Arab Emirates
+AF,Afghanistan,AF,Afghanistan,4,Afghanistan
+AG,Antigua and Barbuda,AG,Antigua and Barbuda,28,Antigua and Barbuda
+AI,Anguilla,AI,Anguilla,660,Anguilla
+AL,Albania,AL,Albania,8,Albania
+AM,Armenia,AM,Armenia,51,Armenia
+AN,Netherlands Antilles,AN,Netherlands Antilles,,
+AO,Angola,AO,Angola,24,Angola
+AQ,Antarctica,AQ,Antarctica,10,Antarctica
+AR,Argentina,AR,Argentina,32,Argentina
+AS,American Samoa,AS,American Samoa,16,American Samoa
+AT,Austria,AT,Austria,40,Austria
+AU,Australia,AU,Australia,36,Australia
+AW,Aruba,AW,Aruba,533,Aruba
+AX,Åland Islands,,,248,Åland Islands
+AZ,Azerbaijan,AZ,Azerbaijan,31,Azerbaijan
+BA,Bosnia and Herzegovina,BA,Bosnia and Herzegovina,70,Bosnia Herzegovina
+BB,Barbados,BB,Barbados,52,Barbados
+BD,Bangladesh,BD,Bangladesh,50,Bangladesh
+BE,Belgium,BE,Belgium,56,Belgium
+BF,Burkina Faso,BF,Burkina Faso,854,Burkina Faso
+BG,Bulgaria,BG,Bulgaria,100,Bulgaria
+BH,Bahrain,BH,Bahrain,48,Bahrain
+BI,Burundi,BI,Burundi,108,Burundi
+BJ,Benin,BJ,Benin,204,Benin
+BL,Saint Barthélemy,BL,Saint Barthélemy,652,Saint Barthélemy
+BM,Bermuda,BM,Bermuda,60,Bermuda
+BN,Brunei Darussalam,BN,Brunei Darussalam,96,Brunei Darussalam
+BO,Bolivia,BO,"Bolivia, Plurinational State of",68,Bolivia (Plurinational State of)
+BQ,"Bonaire, Sint Eustatius and Saba",BQ,"Bonaire, Sint Eustatius and Saba",,
+BR,Brazil,BR,Brazil,76,Brazil
+BS,Bahamas,BS,Bahamas,44,Bahamas
+BT,Bhutan,BT,Bhutan,64,Bhutan
+BV,Bouvet Island,BV,Bouvet Island,74,Bouvet Island
+BW,Botswana,BW,Botswana,72,Botswana
+BY,Belarus,BY,Belarus (Belorussia),112,Belarus
+BZ,Belize,BZ,Belize,84,Belize
+CA,Canada,CA,Canada,124,Canada
+CC,Cocos Islands,CC,Cocos Islands (or Keeling Islands),166,Cocos Isds
+CD,DR Congo,CD,"Congo, Democratic Republic of",180,Dem. Rep. of the Congo
+CF,Central African Republic,CF,Central African Republic,140,Central African Rep.
+CG,Congo,CG,Congo,178,Congo
+CH,Switzerland,CH,Switzerland,756,Switzerland
+CI,Côte d'Ivoire,CI,Côte d’Ivoire (Ivory Coast),384,Côte d'Ivoire
+CK,Cook Islands,CK,Cook Islands,184,Cook Isds
+CL,Chile,CL,Chile,152,Chile
+CM,Cameroon,CM,Cameroon,120,Cameroon
+CN,China,CN,China,156,China
+CO,Colombia,CO,Colombia,170,Colombia
+CR,Costa Rica,CR,Costa Rica,188,Costa Rica
+CS,Serbia and Montenegro(2004-2005);Czechoslovakia(1976-1992),CS,Serbia and Montenegro(2004-2005);Czechoslovakia(1976-1992),891,Serbia and Montenegro (...2005)
+CU,Cuba,CU,Cuba,192,Cuba
+CV,Cabo Verde,CV,Cabo Verde,132,Cabo Verde
+CW,Curaçao,CW,Curaçao,531,Curaçao
+CX,Christmas Island,CX,Christmas Island,162,Christmas Isds
+CY,Cyprus,CY,Cyprus,196,Cyprus
+CZ,Czechia,CZ,Czechia,203,Czechia
+DD,German Democratic Republic,DD,German Democratic Republic,278,Dem. Rep. of Germany (...1990)
+DE,Germany,DE,Germany,276,Germany
+DJ,Djibouti,DJ,Djibouti,262,Djibouti
+DK,Denmark,DK,Denmark,208,Denmark
+DM,Dominica,DM,Dominica,212,Dominica
+DO,Dominican Republic,DO,Dominican Republic,214,Dominican Rep.
+DZ,Algeria,DZ,Algeria,12,Algeria
+EC,Ecuador,EC,Ecuador,218,Ecuador
+EE,Estonia,EE,Estonia,233,Estonia
+EG,Egypt,EG,Egypt,818,Egypt
+EH,"Western Sahara(2013-2500);Ceuta and Melilla, Spanish Sahara(1976-1976)",EH,"Western Sahara(2013-2500);Ceuta and Melilla, Spanish Sahara(1976-1976)",732,Western Sahara
+ER,Eritrea,ER,Eritrea,232,Eritrea
+ES,Spain,ES,Spain,724,Spain
+ET,Ethiopia,ET,Ethiopia,231,Ethiopia
+EXT_EU27_2020,Outside the EU (total),EXT_EU27_2020,Extra-EU27 (total),,
+FI,Finland,FI,Finland,246,Finland
+FJ,Fiji,FJ,Fiji,242,Fiji
+FK,Falkland Islands,FK,Falkland Islands (Malvinas),238,Falkland Isds (Malvinas)
+FM,"Micronesia, Federated States of",FM,"Micronesia, Federated States of",583,FS Micronesia
+FO,Faroe Islands,FO,Faroe Islands,234,Faroe Isds
+FR,France,FR,France,251,France
+GA,Gabon,GA,Gabon,266,Gabon
+GB,United Kingdom,GB,United Kingdom,826,United Kingdom
+GD,Grenada,GD,Grenada,308,Grenada
+GE,Georgia,GE,Georgia,268,Georgia
+GF,French Guiana,GF,French Guiana,254,French Guiana (Overseas France)
+GG,Guernsey,,,831,Guernsey
+GH,Ghana,GH,Ghana,288,Ghana
+GI,Gibraltar,GI,Gibraltar,292,Gibraltar
+GL,Greenland,GL,Greenland,304,Greenland
+GM,Gambia,GM,Gambia,270,Gambia
+GN,Guinea,GN,Guinea,324,Guinea
+GP,Guadeloupe,GP,Guadeloupe,312,Guadeloupe (Overseas France)
+GQ,Equatorial Guinea,GQ,Equatorial Guinea,226,Equatorial Guinea
+GR,Greece,GR,Greece,300,Greece
+GS,South Georgia and South Sandwich Islands,GS,South Georgia and South Sandwich Islands,239,South Georgia and the South Sandwich Islands
+GT,Guatemala,GT,Guatemala,320,Guatemala
+GU,Guam,GU,Guam,316,Guam
+GW,Guinea-Bissau,GW,Guinea-Bissau,624,Guinea-Bissau
+GY,Guyana,GY,Guyana,328,Guyana
+HK,Hong Kong,HK,Hong Kong,344,"China, Hong Kong SAR"
+HM,Heard Island and McDonald Islands,HM,Heard Island and McDonald Islands,334,Heard Island and McDonald Islands
+HN,Honduras,HN,Honduras,340,Honduras
+HR,Croatia,HR,Croatia,191,Croatia
+HT,Haiti,HT,Haiti,332,Haiti
+HU,Hungary,HU,Hungary,348,Hungary
+ID,Indonesia,ID,Indonesia,360,Indonesia
+IE,Ireland,IE,Ireland (Eire),372,Ireland
+IL,Israel,IL,Israel,376,Israel
+IM,Isle of Man,,,833,Isle of Man
+IN,India,IN,India,699,India
+INT_EU27_2020,Inside the EU (total),INT_EU27_2020,Intra-EU27 (total),,
+IO,British Indian Ocean Territory,IO,British Indian Ocean Territory,86,Br. Indian Ocean Terr.
+IQ,Iraq,IQ,Iraq,368,Iraq
+IR,Iran,IR,"Iran, Islamic Republic of",364,Iran
+IS,Iceland,IS,Iceland,352,Iceland
+IT,Italy,IT,Italy,380,Italy
+JE,Jersey,,,832,Jersey
+JM,Jamaica,JM,Jamaica,388,Jamaica
+JO,Jordan,JO,Jordan,400,Jordan
+JP,Japan,JP,Japan,392,Japan
+KE,Kenya,KE,Kenya,404,Kenya
+KG,Kyrgyzstan,KG,Kyrgyzstan,417,Kyrgyzstan
+KH,Cambodia,KH,Cambodia,116,Cambodia
+KI,Kiribati,KI,Kiribati,296,Kiribati
+KM,Comoros,KM,Comoros,174,Comoros
+KN,St Kitts and Nevis,KN,St Kitts and Nevis,659,Saint Kitts and Nevis
+KP,North Korea,KP,"Korea, Democratic People’s Republic of (North Korea)",408,Dem. People's Rep. of Korea
+KR,South Korea,KR,"Korea, Republic of (South Korea)",410,Rep. of Korea
+KW,Kuwait,KW,Kuwait,414,Kuwait
+KY,Cayman Islands,KY,Cayman Islands,136,Cayman Isds
+KZ,Kazakhstan,KZ,Kazakhstan,398,Kazakhstan
+LA,Laos,LA,Lao People’s Democratic Republic (Laos),418,Lao People's Dem. Rep.
+LB,Lebanon,LB,Lebanon,422,Lebanon
+LC,St Lucia,LC,St Lucia,662,Saint Lucia
+LI,Liechtenstein,LI,Liechtenstein,438,Liechtenstein
+LK,Sri Lanka,LK,Sri Lanka,144,Sri Lanka
+LR,Liberia,LR,Liberia,430,Liberia
+LS,Lesotho,LS,Lesotho,426,Lesotho
+LT,Lithuania,LT,Lithuania,440,Lithuania
+LU,Luxembourg,LU,Luxembourg,442,Luxembourg
+LV,Latvia,LV,Latvia,428,Latvia
+LY,Libya,LY,Libya,434,Libya
+MA,Morocco,MA,Morocco,504,Morocco
+MD,Moldova,MD,"Moldova, Republic of",498,Rep. of Moldova
+ME,Montenegro,XM,Montenegro,499,Montenegro
+MF,Saint Martin,,,663,Saint Martin (French part)
+MG,Madagascar,MG,Madagascar,450,Madagascar
+MH,Marshall Islands,MH,Marshall Islands,584,Marshall Isds
+MK,North Macedonia,MK,North Macedonia,807,North Macedonia
+ML,Mali,ML,Mali,466,Mali
+MM,Myanmar,MM,Myanmar (Burma),104,Myanmar
+MN,Mongolia,MN,Mongolia,496,Mongolia
+MO,Macao,MO,Macao,446,"China, Macao SAR"
+MP,Northern Mariana Islands,MP,Northern Mariana Islands,580,N. Mariana Isds
+MQ,Martinique,MQ,Martinique,474,Martinique (Overseas France)
+MR,Mauritania,MR,Mauritania,478,Mauritania
+MS,Montserrat,MS,Montserrat,500,Montserrat
+MT,Malta,MT,Malta,470,Malta
+MU,Mauritius,MU,Mauritius,480,Mauritius
+MV,Maldives,MV,Maldives,462,Maldives
+MW,Malawi,MW,Malawi,454,Malawi
+MX,Mexico,MX,Mexico,484,Mexico
+MY,Malaysia,MY,Malaysia,458,Malaysia
+MZ,Mozambique,MZ,Mozambique,508,Mozambique
+NA,Namibia,NA,Namibia,516,Namibia
+NC,New Caledonia,NC,New Caledonia,540,New Caledonia
+NE,Niger,NE,Niger,562,Niger
+NF,Norfolk Island,NF,Norfolk Island,574,Norfolk Isds
+NG,Nigeria,NG,Nigeria,566,Nigeria
+NI,Nicaragua,NI,Nicaragua,558,Nicaragua
+NL,Netherlands,NL,Netherlands,528,Netherlands
+NO,Norway,NO,Norway,579,Norway
+NP,Nepal,NP,Nepal,524,Nepal
+NR,Nauru,NR,Nauru,520,Naoero
+NT,Neutral Zone,,,536,Neutral Zone
+NU,Niue,NU,Niue,570,Niue
+NZ,New Zealand,NZ,New Zealand,554,New Zealand
+OM,Oman,OM,Oman,512,Oman
+PA,Panama,PA,Panama,591,Panama
+PC,Pacific Isds,,,582,Pacific Isds (...1991)
+PE,Peru,PE,Peru,604,Peru
+PF,French Polynesia,PF,French Polynesia,258,French Polynesia
+PG,Papua New Guinea,PG,Papua New Guinea,598,Papua New Guinea
+PH,Philippines,PH,Philippines,608,Philippines
+PK,Pakistan,PK,Pakistan,586,Pakistan
+PL,Poland,PL,Poland,616,Poland
+PM,St Pierre and Miquelon,PM,St Pierre and Miquelon,666,Saint Pierre and Miquelon
+PN,Pitcairn,PN,Pitcairn,612,Pitcairn
+PR,Puerto Rico,,,630,Puerto Rico
+PS,Occupied Palestinian Territory,PS,Occupied Palestinian Territory (West Bank,275,State of Palestine
+PT,Portugal,PT,Portugal,620,Portugal
+PU,US Misc. Pacific Isds,,,849,US Misc. Pacific Isds
+PW,Palau,PW,Palau,585,Palau
+PY,Paraguay,PY,Paraguay,600,Paraguay
+PZ,Panama-Canal-Zone,,,592,Panama-Canal-Zone (...1977)
+QA,Qatar,QA,Qatar,634,Qatar
+QP,High seas,QP,High seas,,
+QQ,Stores and provisions,QQ,Stores and provisions,,
+QR,Stores and provisions within the framework of intra-Union trade,QR,Stores and provisions within the framework of intra-Union trade,,
+QS,Stores and provisions within the framework of extra-Union trade,QS,Stores and provisions within the framework of extra-Union trade,,
+QU,Countries and territories not specified,QU,Countries and territories not specified,,
+QV,Countries and territories not specified within the framework of intra-Union trade,QV,Countries and territories not specified within the framework of intra-Union trade,,
+QW,Countries and territories not specified within the framework of extra-Union trade,QW,Countries and territories not specified within the framework of extra-Union trade,,
+QX,Countries and territories not specified for commercial or military reasons,QX,Countries and territories not specified for commercial or military reasons,,
+QY,Countries and territories not specified for commercial or military reasons in the framework of intra-Union trade,QY,Countries and territories not specified for commercial or military reasons in the framework of intra-Union trade,,
+QZ,Countries and territories not specified for commercial or military reasons in the framework of extra-Union trade,QZ,Countries and territories not specified for commercial or military reasons in the framework of extra-Union trade,,
+RE,Réunion,RE,Réunion,638,Réunion (Overseas France)
+RO,Romania,RO,Romania,642,Romania
+RS,Serbia,XS,Serbia,688,Serbia
+RU,Russia,RU,Russian Federation (Russia),643,Russian Federation
+RW,Rwanda,RW,Rwanda,646,Rwanda
+SA,Saudi Arabia,SA,Saudi Arabia,682,Saudi Arabia
+SB,Solomon Islands,SB,Solomon Islands,90,Solomon Isds
+SC,Seychelles,SC,Seychelles,690,Seychelles
+SD,Sudan,SD,Sudan,729,Sudan
+SE,Sweden,SE,Sweden,752,Sweden
+SG,Singapore,SG,Singapore,702,Singapore
+SH,"Saint Helena, Ascension and Tristan da Cunha",SH,"Saint Helena, Ascension and Tristan da Cunha",654,Saint Helena
+SI,Slovenia,SI,Slovenia,705,Slovenia
+SJ,Svalbard and Jan Mayen,SJ,Svalbard and Jan Mayen,744,Svalbard and Jan Mayen Islands
+SK,Slovakia,SK,Slovakia,703,Slovakia
+SL,Sierra Leone,SL,Sierra Leone,694,Sierra Leone
+SM,San Marino,SM,San Marino,674,San Marino
+SN,Senegal,SN,Senegal,686,Senegal
+SO,Somalia,SO,Somalia,706,Somalia
+SR,Suriname,SR,Suriname,740,Suriname
+SS,South Sudan,SS,South Sudan,728,South Sudan
+ST,Sao Tome and Principe,ST,Sao Tome and Principe,678,Sao Tome and Principe
+SU,Soviet Union,SU,Soviet Union,810,USSR (...1990)
+SV,El Salvador,SV,El Salvador,222,El Salvador
+SX,Sint Maarten,SX,Sint Maarten (Dutch part),534,Saint Maarten
+SY,Syrian Arab Republic,SY,Syrian Arab Republic (Syria),760,Syria
+SZ,Eswatini,SZ,Eswatini (Ngwane),748,Eswatini
+TC,Turks and Caicos Islands,TC,Turks and Caicos Islands,796,Turks and Caicos Isds
+TD,Chad,TD,Chad,148,Chad
+TF,French Southern Territories,TF,French Southern Territories,260,Fr. South Antarctic Terr.
+TG,Togo,TG,Togo,768,Togo
+TH,Thailand,TH,Thailand,764,Thailand
+TJ,Tajikistan,TJ,Tajikistan,762,Tajikistan
+TK,Tokelau,TK,Tokelau,772,Tokelau
+TL,Timor-Leste,TL,Timor-Leste,626,Timor-Leste
+TM,Turkmenistan,TM,Turkmenistan,795,Turkmenistan
+TN,Tunisia,TN,Tunisia,788,Tunisia
+TO,Tonga,TO,Tonga,776,Tonga
+TP,East Timor(2001-2002);Portuguese Timor(1976-1976),TP,East Timor(2001-2002);Portuguese Timor(1976-1976),,
+TR,Türkiye,TR,Türkiye,792,Türkiye
+TT,Trinidad and Tobago,TT,Trinidad and Tobago,780,Trinidad and Tobago
+TV,Tuvalu,TV,Tuvalu,798,Tuvalu
+TW,Taiwan,TW,Taiwan,490,"Other Asia, nes"
+TZ,Tanzania,TZ,"Tanzania, United Republic of",834,United Rep. of Tanzania
+UA,Ukraine,UA,Ukraine,804,Ukraine
+UG,Uganda,UG,Uganda,800,Uganda
+UM,United States Minor Outlying Islands,UM,United States Minor Outlying Islands,581,United States Minor Outlying Islands
+UN129,"Caribbean, nes",,,129,"Caribbean, nes"
+UN221,"Eastern Europe, nes",,,221,"Eastern Europe, nes"
+UN290,"Northern Africa, nes",,,290,"Northern Africa, nes"
+UN457,Sarawak,,,457,Sarawak
+UN471,"CACM, nes",,,471,"CACM, nes"
+UN472,"Africa CAMEU region, nes",,,472,"Africa CAMEU region, nes"
+UN473,"LAIA, nes",,,473,"LAIA, nes"
+UN488,Midway Islands,,,488,Midway Islands
+UN527,"Oceania, nes",,,527,"Oceania, nes"
+UN568,"Other Europe, nes",,,568,"Other Europe, nes"
+UN577,"Other Africa, nes",,,577,"Other Africa, nes"
+UN636,"Rest of America, nes",,,636,"Rest of America, nes"
+UN637,"North America and Central America, nes",,,637,"North America and Central America, nes"
+UN647,Ryukyu Isd,,,647,Ryukyu Isd
+UN697,"Europe EFTA, nes",,,697,"Europe EFTA, nes"
+UN830,Channel Islands,,,830,Channel Islands
+UN837,Bunkers,,,837,Bunkers
+UN838,Free Zones,,,838,Free Zones
+UN839,Special Categories,,,839,Special Categories
+UN872,Wake Island,,,872,Wake Island
+UN879,"Western Asia, nes",,,879,"Western Asia, nes"
+UN899,"Areas, nes",,,899,"Areas, nes"
+US,United States,US,United States,842,USA
+UY,Uruguay,UY,Uruguay,858,Uruguay
+UZ,Uzbekistan,UZ,Uzbekistan,860,Uzbekistan
+VA,Holy See,VA,Holy See (Vatican City State),336,Holy See (Vatican City State)
+VC,St Vincent and the Grenadines,VC,St Vincent and the Grenadines,670,Saint Vincent and the Grenadines
+VD,Dem. Rep. of Vietnam,,,866,Dem. Rep. of Vietnam (...1974)
+VE,Venezuela,VE,"Venezuela, Bolivarian Republic of",862,Venezuela
+VG,"Virgin Islands, British",VG,"Virgin Islands, British",92,Br. Virgin Isds
+VI,"Virgin Islands, United States",VI,"Virgin Islands, United States",850,US Virgin Isds (...1980)
+VN,Vietnam,VN,Viet Nam,704,Viet Nam
+VU,Vanuatu,VU,Vanuatu,548,Vanuatu
+WF,Wallis and Futuna,WF,Wallis and Futuna,876,Wallis and Futuna Isds
+WORLD,World,WORLD,World,0,World
+WS,Samoa,WS,Samoa,882,Samoa
+XA,American Oceania,XA,American Oceania,,
+XB,Canary Islands,XB,Canary Islands,,
+XC,Ceuta,XC,Ceuta,,
+XK,Kosovo,XK,Kosovo,412,Kosovo
+XL,Melilla,XL,Melilla,,
+XO,Australian Oceania,XO,Australian Oceania,,
+XP,West Bank,XP,West Bank,,
+XR,Polar regions,XR,Polar regions,,
+XZ,New Zealand Oceania,XZ,New Zealand Oceania,,
+YD,South Yemen,YD,South Yemen,720,Dem. Yemen (...1990)
+YE,Yemen,YE,Yemen,887,Yemen
+YT,Mayotte,YT,Mayotte,175,Mayotte (Overseas France)
+YU,Yugoslavia,YU,Yugoslavia,890,Yugoslavia (...1991)
+ZA,South Africa,ZA,South Africa,710,South Africa
+ZM,Zambia,ZM,Zambia,894,Zambia
+ZW,Zimbabwe,ZW,Zimbabwe,716,Zimbabwe

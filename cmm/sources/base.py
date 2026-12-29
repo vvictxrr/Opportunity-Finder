@@ -10,8 +10,8 @@ from urllib.parse import urljoin
 import feedparser
 from bs4 import BeautifulSoup
 
-from .. import db
-from ..prefilter import mentions_country, on_topic, passes
+from .. import db, store
+from ..prefilter import fold, mentions_country, on_topic, passes
 from ..textextract import html_to_text, pdf_to_text
 
 EXCHANGE_RE = re.compile(
@@ -162,9 +162,11 @@ def collect_listing(con, fetcher, run_id, cfg, pages, *, link_pattern, limit, so
     return new_ids
 
 
-def collect_topic_pages(con, fetcher, run_id, cfg, pages, *, limit_per_page, source_type, country=""):
+def collect_topic_pages(con, fetcher, run_id, cfg, pages, *, limit_per_page, source_type, country="", extra_words=()):
     """News/press pages: follow links whose text is on-topic (metals, mining,
-    recycling, critical minerals; English plus every pack's language)."""
+    recycling, critical minerals; English plus every pack's language).
+    `extra_words` are the source's own words, matched at the start of a word."""
+    extra = re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(fold(w)) for w in extra_words) + ")") if extra_words else None
     new_ids = []
     for page in pages:
         res = fetcher.get(page["url"])
@@ -175,7 +177,7 @@ def collect_topic_pages(con, fetcher, run_id, cfg, pages, *, limit_per_page, sou
         for href, text in links_on_page(res.text, page["url"]):
             if taken >= int(limit_per_page):
                 break
-            if len(text) < 25 or not on_topic(text, cfg):
+            if len(text) < 25 or not (on_topic(text, cfg) or (extra and extra.search(fold(text)))):
                 continue
             taken += 1
             doc_id, is_new = store_fetched(con, fetcher, run_id, url=href, source=page["name"],
@@ -186,3 +188,51 @@ def collect_topic_pages(con, fetcher, run_id, cfg, pages, *, limit_per_page, sou
         if taken == 0:
             db.log_source(con, run_id, page["name"], page["url"], "no_items", "no on-topic links on the page")
     return new_ids
+
+
+# ---------------------------------------------------------------- registers, tenders, reports
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_PHONE = re.compile(r"(?:\b(?:tel|telefon|phone|fax|faks|kom)\b\.?(?:\s*(?:nr|no)\b\.?)?\s*:?\s*|(?<![\w,.])(?=\+))\+?\(?\d[\d ()/-]{6,18}\d", re.I)
+
+
+def strip_contacts(text: str) -> str:
+    """Remove email addresses and phone numbers. We do not keep personal contacts."""
+    return _PHONE.sub("[phone removed]", _EMAIL.sub("[email removed]", text))
+
+
+def entity_index(con, cfg):
+    """Index over the watchlist, the curated files and the database. The curated
+    files are loaded first, so that sources can match companies on a new database."""
+    from ..curated import CuratedError, sync_curated
+    from ..entities import index_for
+    from ..leads import load_watchlist
+
+    try:
+        sync_curated(con, cfg)
+    except CuratedError:
+        con.rollback()                       # the pipeline reports the mistake; the last good version is used
+    return index_for(load_watchlist(cfg), con)
+
+
+def match_id(index, name: str, *, nip: str = "", krs: str = "", regon: str = "", country: str = "") -> str:
+    """Entity id when the match is certain, otherwise an empty string."""
+    if not name and not (nip or krs or regon):
+        return ""
+    m = index.match(name or "", nip=nip, krs=krs, regon=regon, country=country)
+    return m.entity_id if m.status == "matched" else ""
+
+
+def register_claim(con, *, entity_id, field, statement, quote, source_name, source_url, accessed, event_date="",
+                   date_text="", assertion="asserted", status="accepted", reasons=(), **more) -> int:
+    """A fact read by code from an official register. No AI is involved."""
+    from ..textextract import normalise
+
+    quote = normalise(quote)[:300]
+    more.setdefault("event_key", f"{entity_id}|{field}|{event_date}")
+    # One claim per registered event: a later reading updates it instead of adding a second one.
+    more.setdefault("claim_uid", f"register:{more['event_key']}")
+    return store.save_claim(con, {
+        "entity_id": entity_id, "origin": "register", "field": field, "assertion": assertion, "statement": statement,
+        "quote_original": quote, "date_text": date_text, "date_start": event_date, "date_end": event_date,
+        "source_name": source_name, "source_url": source_url, "accessed_date": accessed,
+        "evidence_level": "register_filing", "label": "stated", "status": status, "reasons": list(reasons), **more})

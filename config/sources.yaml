@@ -1,0 +1,20 @@
+# Settings for the data sources that are the same for every country. The sources
+# themselves are switched on and off in config.yaml (global ones) and in each
+# country's pack.yaml.
+
+http:
+  max_response_mb: 25               # a bigger reply is not downloaded, unless the source allows it by name
+  retry_after_ceiling_seconds: 120  # wait this long at most when a site says "too many requests, wait N seconds"
+  # Slower than the general 5 seconds, because these sites need it.
+  host_min_seconds:
+    single-market-economy.ec.europa.eu: 30   # refused a second PDF after 5 seconds (28 Dec 2026)
+
+# Products followed in the trade statistics (HS and CN codes). In quotes.
+trade_products:
+  comext: ["2610", "2602", "261510", "261590", "261710", "2701", "270111", "270112", "27011210", "27011290", "270119", "2704",
+           "7202", "720211", "720219", "720221", "720229", "720230", "720241", "720249", "720250", "720260", "720270", "720280",
+           "720291", "720292", "720293", "720299", "8110", "811010", "811020", "811090", "8104", "810411", "810419", "810420",
+           "810430", "810490", "8111", "282010", "282090", "282530", "282580", "28419030", "284130", "281910", "281990", "8112",
+           "811221", "811222", "811229", "811292", "81129291", "811299"]
+  comtrade: ["2610", "2602", "2701", "270112", "7202", "8110", "8104", "282530", "8112", "720211", "720219", "720221", "720230",
+             "720241", "720249", "720292", "811010", "810411", "810419", "282010", "282580", "284130", "281910"]

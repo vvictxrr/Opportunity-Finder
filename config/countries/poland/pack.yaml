@@ -125,48 +125,172 @@ currency_words: ["zł", "pln", "mln", "mld", "tys."]
 # generic source module; `verified: false` = URL not yet fetched successfully.
 # ---------------------------------------------------------------------------
 sources:
+# Order matters a little: saved trade data first, and the VAT list after the
+# tenders, because it checks the tax numbers they contain.
+# Dropped on 28-29 December 2026, because the site refuses automated visits or the
+# feed is gone: PAP ESPI/EBI (robots.txt), PAP Biznes, Bankier.pl, Puls Biznesu,
+# wnp.pl (robots.txt bars AI agents), Rzeczpospolita (feed gives 404), MIDAS and
+# PGI (block page). See docs/SOURCES_STATUS.md.
+- id: pl_trade_saved
+  module: trade_file
+  enabled: true
+  label: "Saved trade data for Poland, 2021-2025 (works offline)"
+  file: research/trade_data_poland.csv
+  reporter: PL
+
 - id: pl_news
   module: rss
   enabled: true
   label: "Polish business news (RSS)"
   feeds:
-  - {name: "PAP Biznes", url: "https://biznes.pap.pl/rss", lang: pl, verified: false}
-  - {name: "Bankier.pl", url: "https://www.bankier.pl/rss/wiadomosci.xml", lang: pl, verified: false}
-  - {name: "Puls Biznesu", url: "https://www.pb.pl/rss/najnowsze.xml", lang: pl, verified: false}
-  - {name: "Rzeczpospolita Ekonomia", url: "https://www.rp.pl/rss/ekonomia", lang: pl, verified: false}
-  - {name: "Notes from Poland", url: "https://notesfrompoland.com/feed/", lang: en, verified: false}
-  - {name: "xyz.pl", url: "https://xyz.pl/feed/", lang: pl, verified: false}
-  - {name: "wnp.pl", url: "https://www.wnp.pl/rss/serwis_rss.xml", lang: pl, verified: false}
+  - {name: "Notes from Poland", url: "https://notesfrompoland.com/feed/", lang: en, verified: "2026-12-28"}
+  - {name: "xyz.pl", url: "https://xyz.pl/feed/", lang: pl, verified: "2026-12-28, only 10 items: scan often"}
 
-- id: pl_espi_ebi
-  module: listing
+- id: pl_krs
+  module: krs
   enabled: true
-  label: "ESPI/EBI current reports (GPW, NewConnect)"
+  label: "KRS court register"
+  refresh_days: 7
+  # Numbers normally come from entities.yaml. These are extra ones, from research/poland-supply.md.
+  krs_numbers: ["0000808182", "0000375737", "0000027895", "0000067503", "0000206889", "0000343625", "0000950676", "0000421128",
+                "0000099792", "0000373339", "0000317740", "0000158739", "0000508672", "0000197025", "0000193278", "0000055209",
+                "0000479012", "0000290409", "0000880152", "0000454603", "0000114240", "0000023302", "0000011737", "0000036048"]
+
+- id: pl_ted
+  module: ted
+  enabled: true
+  label: "TED tenders (EU level)"
+  country_code: POL
+  since: "2024-01-01"
+  max_pages: 5
+  # Must always find something. If it does not, the search service has changed.
+  control_query: "place-of-performance = POL AND FT ~ (magnetyt*) AND publication-date >= 20250101"
+  # What to look for. The first entry that fits names the notice's commodity.
+  #   ted_words   full-text search words (a trailing * allows any ending); cpv: codes that count by themselves
+  #   match       must be in the title or a lot title; match_text: or in the description (use only for rare words)
+  #   exclude     removed before comparing, for look-alikes
+  commodities: &tender_commodities
+  - {commodity: chrome, ted_words: ["chromit*", "ruda chromu", "rudy chromu"], match: "rud\\w* chrom", match_text: "chromit"}
+  - {commodity: vanadium, ted_words: ["żelazowanad*", "pięciotlenek wanadu", "wanad*"], match: "\\bwanad", match_text: "żelazowanad|pięciotlen\\w* wanadu", exclude: "chrom\\w*[ -]+wanad\\w*"}
+  - {commodity: antimony, ted_words: ["antymon*"], match: "\\bantymon", exclude: "antymonopol\\w*"}
+  - {commodity: magnesium, ted_words: ["magnez metaliczny", "stop magnezu", "stopy magnezu"], match: "magnez\\w* (?:metaliczn|hutnicz)|stop\\w* magnez|magnez\\w* w (?:gąskach|blokach)"}
+  - {commodity: manganese, ted_words: ["ruda manganu", "rudy manganu", "mangan metaliczny"], match: "rud\\w* mangan|\\bmangan\\w* (?:metaliczn|elektrolit)"}
+  - {commodity: ferroalloys, ted_words: ["żelazostop*", "żelazochrom*", "żelazokrzem*", "żelazomangan*", "krzemomangan*"], cpv: ["14620000"], match: "żelazo(?:stop|chrom|krzem|mangan|tytan|molibden|niob|fosfor)|krzemomangan|ferro-?(?:chrom|silic|mangan|vanad)"}
+  - {commodity: magnetite, ted_words: ["magnetyt*"], match: "magnetyt", match_text: "magnetytow\\w* obciążnik|obciążnik\\w* magnetyt"}
+  - {commodity: refractories, ted_words: ["ogniotrwał*"], match: "ogniotrwał", exclude: "instytu\\w* ceramiki i materiał\\w* ogniotrwał\\w*|(?:szaf|mebl|sejf|drzw|kas)\\w*[^.\\n]{0,40}ogniotrwał\\w*|ogniotrwał\\w* (?:szaf|mebl|sejf|drzw|kas)\\w*"}
+  - {commodity: coal, ted_words: ["węgiel koksowy", "węgla koksowego", "węgli koksowych"], match: "węg(?:iel|l\\w*) koksow"}
+  # Coke itself is not searched for: those tenders are heating coke for barracks and schools.
+  # The search treats "hałda" and "hałd" as "hala" too (thousands of notices), so only exact forms that work are used.
+  - {commodity: mining waste, ted_words: ["odpadów wydobywczych", "odpady wydobywcze", "odpadów pogórniczych", "odpadów poflotacyjnych", "hałdy", "zwałowiska"], match: "odpad\\w* (?:wydobywcz|pogórnicz|poflotacyj|górnicz|powęglow)|hałd|zwałowisk|poflotacyj", exclude: "hałd\\w* węgl\\w*"}
+
+- id: pl_bzp
+  module: bzp
+  enabled: true
+  label: "BZP tenders (below the EU level)"
+  lookback_days: 365
+  page_size: 25
+  max_pages: 8
+  # 90533000 (waste tips) has thousands of notices a year, so each run reads only the newest pages of it.
+  # Full 8-digit codes only: the service matches digits anywhere in a code.
+  cpv: ["14600000", "14610000", "14611000", "14620000", "14630000", "14720000", "44111000", "90533000"]
+  commodities: *tender_commodities
+
+- id: pl_vat
+  module: vat
+  enabled: true
+  label: "VAT list (tax number to KRS number, VAT status)"
+  refresh_days: 30
+  max_per_run: 40               # the ministry allows 100 searches a day
+
+- id: pl_gpw
+  module: gpw
+  enabled: true
+  label: "Company reports ESPI/EBI (GPW, NewConnect). Internal use: short quotes and links only"
   lang: pl
-  listing_pages:
-  - {name: "PAP ESPI/EBI", url: "https://espiebi.pap.pl/", verified: false}
-  link_pattern: "(espi|ebi|raport|komunikat)"
-  max_items_per_run: 60
+  lookback_days: 180
+  max_per_company: 12
+  # ISINs as printed in the GPW and NewConnect report lists, read on 29 December 2026.
+  companies:
+  - {name: "JSW", isin: PLJSW0000015}
+  - {name: "KGHM Polska Miedź", isin: PLKGHM000017}
+  - {name: "Cognor Holding", isin: PLCNTSL00014}
+  - {name: "Zakłady Magnezytowe Ropczyce", isin: PLROPCE00017}
+  - {name: "Odlewnie Polskie", isin: PLODLPL00013}
+  - {name: "Orzeł Biały", isin: PLORZBL00013}
+  - {name: "Stalprodukt", isin: PLSTLPD00017}
+  - {name: "Boryszew", isin: PLBRSZW00011}
+  - {name: "Grupa Azoty", isin: PLZATRM00012}
+  - {name: "Lubelski Węgiel Bogdanka", isin: PLLWBGD00016}
+  - {name: "Grupa Virtus (formerly Raen)", isin: PLIQPRT00017}
+  - {name: "Grupa Recykl", isin: PLRCKL000010, market: newconnect}
+  # Reports of these companies are kept unless a word in the title starts like one of these (formalities).
+  skip_title_words: [powołan, odwołan, rezygnacj, "walne", "walnego", "walnym", akcjonariusz, notyfikacj, "stanu posiadania", "art. 19", statutu, "statucie", "termin", "terminu", "daty przekaz", "dobrych praktyk", ukonstytuowan, "komitet", "metadan", "rady nadzorczej", "członka zarządu", "prezesa zarządu", "członków rady"]
+  # The whole market, newest days: fewer words, and the report must name one of our commodities.
+  market_days: 2
+  max_market_reports: 15
+  market_title_words: ["umow", "list intencyjn", "inwestor", "przegląd opcji", dofinansowan, dotacj, koncesj, finansowan, recykl, surowc, dostaw, "studium wykonaln"]
+
+- id: pl_comext
+  module: comext
+  enabled: true
+  label: "Eurostat Comext (Polish trade by country of dispatch)"
+  reporter: PL
+  years: 5
+
+- id: pl_comtrade
+  module: comtrade
+  enabled: true
+  label: "UN Comtrade (Polish imports by country of origin)"
+  reporter: PL
+  reporter_code: 616
+  years: 2                      # older years are in the saved file
+
+- id: pl_eu_grants
+  module: eu_grants
+  enabled: true
+  label: "EU-funded projects in Poland 2021-2027 (dane.gov.pl)"
+  dataset: 13939
+  max_mb: 80                    # the file was 41 MB in November 2026
+  # Patterns for project titles and summaries, written without Polish accents.
+  project_words: ["zelazo(?:stop|krzem|chrom|mangan)", "chromit", "\\bhald(?:a|y|e|ach|om|ami)?\\b", "odpad\\w* (?:wydobywcz|gornicz|pogornicz|poflotac|hutnicz)", "poflotac", "surowc\\w* krytyczn", "metal\\w* krytyczn", "ziem rzadkich", "czarn\\w* mas", "(?:recykling\\w*|odzysk\\w*) (?:\\w+ ){0,2}(?:bateri|akumulator|metal|magnes|ogniw li)", "\\bantymon(?!k)", "\\bwanad", "ogniotrwal", "magnezyt", "separacj\\w* (?:surowc|mineral|rud)", "wegl\\w* koksow"]
+  # Stock phrases of energy and circular-economy grants that say nothing about metals.
+  exclude_words: "antymonopol\\w*|(?:zuzyci\\w*|masy uzytych) surowcow krytycznych|wanadow\\w* bateri\\w*|bateri\\w* wanadow\\w*|parametr\\w* ogniotrwal\\w*"
+
+- id: pl_concessions
+  module: concessions
+  enabled: true
+  label: "Exploration licences (climate ministry). Mining licences are not included"
+  index_url: "https://www.gov.pl/web/klimat/mapy-koncesji-na-poszukiwanie-rozpoznawanie-i-wydobywanie-kopalin-ze-zloz-pliki-pdf-i-shapefile"
 
 - id: pl_crma
-  module: single_page
+  module: crma
   enabled: true
   label: "EC CRMA strategic projects"
-  lang: en
-  pages:
-  - {name: "EC CRMA strategic projects", url: "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma_en", verified: false}
+  page: "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma/selected-projects_en"
+  link_text: "list of projects"
+
+- id: pl_dev_banks
+  module: sitemap_news
+  enabled: true
+  label: "EIB and EBRD news about Poland"
+  years_back: 1
+  max_items: 20
+  slug_words: [poland, polish, polska, silesia, warsaw, katowice, kghm]
+  sitemaps:
+  - {name: "EIB press releases", url: "https://www.eib.org/en/sitemaps/dynamic/page/media/press/release.xml", link_pattern: "/en/press/all/(?P<year>20\\d\\d)-"}
+  - {name: "EBRD news", url: "https://www.ebrd.com/content/ebrd_dxp/uk.sitemap.news-sitemap.xml", link_pattern: "/news/(?P<year>20\\d\\d)/", body_selector: "div.text-block__details"}
 
 - id: pl_grants
   module: topic_pages
   enabled: true
-  label: "Polish and EU grants and funding"
-  max_items_per_page: 30
+  label: "Polish ministries and environment fund: news"
+  max_items_per_page: 15
+  # Extra word beginnings for these pages, without Polish accents.
+  topic_words: [elektromobiln, fabryk, huta, huty, hutnic, metal, stalow, "stal ", stali, koncesj, geolog, zloz, koks, wegl, gospodarki obiegu, critical, "raw material", mining, recycl, steel]
   pages:
-  - {name: "NFOŚiGW aktualności", url: "https://www.gov.pl/web/nfosigw/aktualnosci", lang: pl, verified: false}
-  - {name: "Ministry of Climate news (EN)", url: "https://www.gov.pl/web/climate/news", lang: en, verified: false}
-  - {name: "Ministry of State Assets", url: "https://www.gov.pl/web/aktywa-panstwowe/wiadomosci", lang: pl, verified: false}
-  - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: false}
-  - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: false}
+  - {name: "NFOŚiGW aktualności", url: "https://www.gov.pl/web/nfosigw/aktualnosci", lang: pl, verified: "2026-12-28"}
+  - {name: "Ministry of Climate news (EN)", url: "https://www.gov.pl/web/climate/news", lang: en, verified: "2026-12-28"}
+  - {name: "Ministry of State Assets", url: "https://www.gov.pl/web/aktywa-panstwowe/wiadomosci", lang: pl, verified: "2026-12-28"}
 
 # ---------------------------------------------------------------------------
 # Briefing wording. Anything left out falls back to the generic text in

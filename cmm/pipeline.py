@@ -31,7 +31,8 @@ from .leads import build_leads, load_watchlist
 from .prefilter import countries_mentioned, passes
 
 MODULES = ("inbox", "rss", "listing", "single_page", "topic_pages", "asx", "lse", "canada", "jse", "sec_edgar",
-           "newswires", "intl_news", "dev_finance")
+           "newswires", "intl_news", "dev_finance", "trade_file", "comext", "comtrade", "krs", "vat", "ted", "bzp", "gpw",
+           "eu_grants", "concessions", "crma", "sitemap_news")
 
 
 def module_for(name: str):

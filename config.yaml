@@ -65,7 +65,7 @@ global_sources:
 
 - id: lse
   module: lse
-  enabled: true
+  enabled: false                # announcements load by script; needs a licensed feed
   label: "LSE / AIM regulatory news (UK)"
   pages:
   - {name: "LSE news", url: "https://www.londonstockexchange.com/en/news", verified: "reachable 2026-12-12, but announcements load client-side"}
@@ -74,7 +74,7 @@ global_sources:
 
 - id: canada
   module: canada
-  enabled: true
+  enabled: false                # no company in the watchlist has a news_url yet
   label: "TSX, TSX-V and CSE companies (company news pages and newswire tags)"
   # Company news pages come from the `news_url` column of the global watchlist.
   exchanges: [TSX, TSX-V, CSE]
@@ -82,7 +82,7 @@ global_sources:
 
 - id: jse
   module: jse
-  enabled: true
+  enabled: false                # robots.txt bars AI agents, and the site refuses automated visits
   label: "JSE SENS announcements (South Africa)"
   pages:
   - {name: "JSE SENS", url: "https://www.jse.co.za/sens", verified: "HTTP 403 challenge 2026-12-12; robots.txt also bars AI agents"}
@@ -104,7 +104,7 @@ global_sources:
 
 - id: newswires
   module: newswires
-  enabled: true
+  enabled: false                # one feed loads but held nothing relevant; the others refuse automated visits
   label: "Newswires (mining and metals)"
   feeds:
   - {name: "PR Newswire: mining and metals", url: "https://www.prnewswire.com/rss/energy-latest-news/mining-and-metals-list.rss", lang: en, verified: "RSS reachable 2026-12-12"}
@@ -114,7 +114,7 @@ global_sources:
 
 - id: intl_news
   module: intl_news
-  enabled: true
+  enabled: false                # every feed refuses automated visits or bars AI agents
   label: "International mining and recycling news"
   feeds:
   - {name: "Mining.com", url: "https://www.mining.com/feed/", lang: en, verified: "HTTP 403 2026-12-12"}
@@ -122,19 +122,28 @@ global_sources:
   - {name: "MiningNews.net", url: "https://www.miningnews.net/feeds/rss", lang: en, verified: "HTTP 403 2026-12-12; robots.txt asks for a 120 s crawl delay"}
   - {name: "Recycling Today", url: "https://www.recyclingtoday.com/rss/", lang: en, verified: "RSS reachable, but robots.txt bars AI agents"}
 
+# EIB and EBRD moved to dev_banks below (their news pages load by script). US DFC
+# (robots.txt bars ClaudeBot) and Export Development Canada (block page) were dropped.
 - id: dev_finance
   module: dev_finance
   enabled: true
   label: "Development bank and export credit funding news"
   max_items_per_page: 25
   pages:
-  - {name: "EBRD news", url: "https://www.ebrd.com/home/news-and-events/news.html", lang: en, verified: "reachable 2026-12-12"}
-  - {name: "EIB press releases", url: "https://www.eib.org/en/press/index.htm", lang: en, verified: "reachable 2026-12-12"}
-  - {name: "US DFC newsroom", url: "https://www.dfc.gov/media/newsroom", lang: en, verified: "reachable, but robots.txt bars ClaudeBot"}
   - {name: "US EXIM news", url: "https://www.exim.gov/news", lang: en, verified: "reachable 2026-12-12"}
-  - {name: "Export Development Canada news", url: "https://www.edc.ca/en/about-us/news.html", lang: en, verified: "reachable 2026-12-12"}
   feeds:
   - {name: "UK Export Finance (GOV.UK)", url: "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=uk-export-finance", lang: en, verified: "Atom feed reachable 2026-12-12"}
+
+- id: dev_banks
+  module: sitemap_news
+  enabled: true
+  label: "EIB and EBRD news on metals, mining and recycling"
+  years_back: 1
+  max_items: 20
+  slug_words: ["critical raw", "critical mineral", "raw material", mining, mine, metals, recycling, lithium, graphite, manganese, vanadium, antimony, magnesium, chrome, ferroalloy, steel, foundry, "black mass", tailings]
+  sitemaps:
+  - {name: "EIB press releases", url: "https://www.eib.org/en/sitemaps/dynamic/page/media/press/release.xml", link_pattern: "/en/press/all/(?P<year>20\\d\\d)-"}
+  - {name: "EBRD news", url: "https://www.ebrd.com/content/ebrd_dxp/uk.sitemap.news-sitemap.xml", link_pattern: "/news/(?P<year>20\\d\\d)/", body_selector: "div.text-block__details"}
 
 - id: inbox
   module: inbox

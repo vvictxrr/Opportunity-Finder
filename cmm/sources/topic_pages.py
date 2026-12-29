@@ -9,4 +9,5 @@ from .base import collect_topic_pages
 def collect(con, fetcher, run_id, cfg, src):
     return collect_topic_pages(con, fetcher, run_id, cfg, src["pages"],
                                limit_per_page=src.get("max_items_per_page", 30),
-                               source_type=src.get("source_type", "grant"), country=src.get("country", ""))
+                               source_type=src.get("source_type", "grant"), country=src.get("country", ""),
+                               extra_words=src.get("topic_words") or ())
