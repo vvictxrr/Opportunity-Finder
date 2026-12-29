@@ -2,13 +2,15 @@
 
 Finds and ranks commercial opportunities in critical minerals and metals, worldwide, for a metals group with three businesses: a financing arm (private credit, prepayments, streams and royalties against long-term offtake), a trading JV (chrome ore, manganese ore, coal, vanadium, antimony, magnesium) and a processing business (ultra-fine oxide recovery from tailings and fines, plus sensor-based ore sorting). It produces country briefings ("[Country]: Critical Minerals and Metals Opportunities"), a one-page global Top 10, and a Streamlit dashboard. It grew out of the Poland Opportunity Finder; Poland is now one country pack among many possible ones.
 
-The rule the code is built around: **every claim must trace to a source, and nothing is invented.** A signal without a supporting quote is rejected. A quote that doesn't appear verbatim in the source is rejected. A company, counterparty, ticker or exchange the document doesn't name is dropped.
+The rule the code is built around: **every claim must trace to a source, and nothing is invented.** The AI only points at sentences and exact words. Code copies the quote and reads the numbers. A fact that isn't in the cited sentences is rejected, and an unclear one waits for a person. How the parts fit together is in `docs/ARCHITECTURE.md`.
 
 ## Contents
 
 ```
 config.yaml                         core settings: global sources, English keywords and rules, scoring, briefing
-config/countries/poland/            the Poland pack: pack.yaml (sources, keywords, rules, regions, briefing text),
+config/ai.yaml, config/entities.yaml AI models, prices and cost caps; name matching
+config/countries/poland/            the Poland pack: pack.yaml (sources, keywords, word lists, regions, briefing text),
+                                    entities/evidence/opportunities.yaml (checked facts, git-tracked, still empty),
                                     watchlist.yaml (27 curated leads), policy.yaml (sourced policy points)
 config/countries/_template/         copy this to add a country
 config/global/watchlist_global.csv  43 small and mid-cap companies outside Poland, one row each
@@ -20,8 +22,13 @@ data/eval/                          evaluation set (labels.yaml + docs/)
 cmm/sources/                        one module per source (see Sources below)
 cmm/http.py                         polite fetcher: robots.txt (incl. AI-agent rules), crawl-delay, rate limit, cache, block detection
 cmm/prefilter.py                    keyword filter, English plus each pack's language
-cmm/extractor.py                    AI extractor (Anthropic API) with cost cap, and the rule-based fallback
-cmm/extract_schema.py               JSON schema + the validator that enforces quotes
+cmm/extractor.py, cmm/ai.py         AI extractor (Anthropic API) with cost cap, and the English rule-based fallback
+cmm/claim_fields.py                 every kind of fact the tool knows; add a new one here
+cmm/extract_schema.py               JSON schema + the checker that ties each fact to its sentences
+cmm/entities.py                     company identity: register numbers, exact names, review queue
+cmm/db.py, cmm/store.py             tables, and the functions that read and write them
+cmm/curated.py                      loads the checked country files
+cmm/commands/                       one file per group of commands
 cmm/scoring.py                      points system per business + overall
 cmm/calculator.py                   deal calculator (pure functions)
 cmm/briefing/                       country briefing, global Top 10, PDF and Word renderers
@@ -41,13 +48,13 @@ pip install -r requirements.txt
 
 The key is read from the `ANTHROPIC_API_KEY` environment variable or a `.env` file in the project folder (`ANTHROPIC_API_KEY=sk-ant-...`), never from code. Create one at console.anthropic.com under API Keys, and set a monthly spend limit there as a backstop.
 
-Without a key everything else still runs. Scans fetch, cache and pre-filter documents, the rule-based extractor runs, and the tool prints how to add the key. Once you've added it:
+Without a key everything else still runs. Scans fetch, cache and pre-filter documents, simple English rules run on companies in the watchlist (rules, not AI; documents in other languages are only marked "keyword hit, not read"), and the tool prints how to add the key. Once you've added it:
 
 ```bash
 python -m cmm.pipeline extract
 ```
 
-sends the documents already cached to the model, without fetching anything again. Each run stops calling the API when it reaches `ai.max_cost_per_run_usd` (default USD 5). Each call is estimated before it is made and the run stops before the cap is crossed; the remaining documents stay cached for the next run.
+sends the documents already cached to the model, without fetching anything again. Each run has a cap, `ai.caps_usd.scan` in `config/ai.yaml` (default USD 5). Before each call the tool reserves the most it could cost and stops if that might cross the cap, so a run can stop a little below it. Every reply is saved as it arrives, and the next run pays only for what is missing. A reply that was cut off or declined never counts as "no leads found".
 
 ## Running
 
@@ -76,6 +83,12 @@ python -m cmm.pipeline leads --top 10
 prints the ranked table.
 
 ```bash
+python -m cmm.pipeline curated --check
+```
+
+checks the git-tracked country files. Without `--check` it loads them; every scan does this too.
+
+```bash
 streamlit run app.py
 ```
 
@@ -83,11 +96,12 @@ opens the dashboard. The sidebar's Country box scopes every tab; choosing a coun
 
 What a scan does:
 
-1. Each source fetches through `PoliteFetcher`. It reads robots.txt and obeys it, including rules aimed at AI agents (ClaudeBot, anthropic-ai and others): documents may be sent to an AI model, so a site that bars those agents is skipped and logged as `robots_disallowed_ai`. It honours Crawl-delay, waits at least 5 s between hits to a host (1 s for SEC, as the SEC allows), and caches every response for 24 hours. A 401/403/429/451 answer or a bot-challenge page blocks the host for the rest of the run. Nothing is retried under another identity. Every outcome goes to the `source_log` table (dashboard: Run log).
+1. Each source fetches through `PoliteFetcher`. It reads robots.txt and obeys it, including rules aimed at AI agents (ClaudeBot, anthropic-ai and others): documents may be sent to an AI model, so a site that bars those agents is skipped and logged as `robots_disallowed_ai`. It honours Crawl-delay, waits at least 5 s between hits to a host (1 s for SEC, as the SEC allows), and caches every response for 24 hours. If robots.txt can't be read because of a server error or timeout, the site is not fetched. When a redirect leads to another site, that site's robots.txt is checked too. A 401/403/429/451 answer or a block page (even one sent as "200 OK") is not stored and blocks the host for the rest of the run. Nothing is retried under another identity. Every outcome goes to the `source_log` table (dashboard: Run log).
 2. Text is extracted and stored in SQLite (`data/cmm.sqlite`), tagged with country, exchange and ticker where known.
 3. The keyword pre-filter needs at least two distinct terms (English plus each pack's language). Newswire and international-news headlines must also name a target commodity before an article is fetched.
-4. Extraction results are cached per document and content hash. Tokens and cost are logged per document and per run.
-5. The validator drops unsupported signals, commodities, companies and counterparties, and records why.
+4. Extraction results are cached per document text, prompt and schema. Every AI call is logged with its tokens and cost.
+5. The checker rejects facts that aren't in the cited sentences, sends negative or unclear ones to review, and records why.
+6. Company names match only on a register number, the exact name or a listed short name. Similar names go to a review list and are never merged automatically.
 
 ## Sources
 
@@ -108,7 +122,7 @@ Each global source is one module and can be switched off in `config.yaml → glo
 
 ## Countries
 
-A country pack is a folder under `config/countries/`. To add one, copy `_template/` to `config/countries/<country>/`, fill in `pack.yaml` (code, name, language, keywords, rule patterns, sources, briefing text), and optionally add `watchlist.yaml` and `policy.yaml` in the Poland pack's format. Nothing in the code changes. The pack's sources join `scan --global`, its leads appear in the dashboard, and `python -m cmm.pipeline brief --country <country>` builds its briefing. `config.yaml → packs` can restrict which packs load; empty means all.
+A country pack is a folder under `config/countries/`. To add one, copy `_template/` to `config/countries/<country>/`, fill in `pack.yaml` (code, name, language, keywords, selection patterns, word lists, sources, briefing text), and optionally add `watchlist.yaml` and `policy.yaml` in the Poland pack's format. Nothing in the code changes. The pack's sources join `scan --global`, its leads appear in the dashboard, and `python -m cmm.pipeline brief --country <country>` builds its briefing. `config.yaml → packs` can restrict which packs load; empty means all.
 
 Companies outside any pack live in the global watchlist (two CSV files, so they're easy to edit in a spreadsheet):
 
@@ -204,7 +218,7 @@ python -m cmm.pipeline eval --method rules
 python -m cmm.pipeline eval --method ai
 ```
 
-Rule-based result on the five documents: 1 true positive, 0 false positives, 6 false negatives (precision 1.00, recall 0.14). The rules are deliberately strict: a signal sentence must name the company, boilerplate is ignored, and a company's own filing is attributed only to that company. The AI method hasn't been run (no key in this build).
+Rule-based result on the five documents: 1 true positive, 0 false positives, 6 false negatives (precision 1.00, recall 0.14). On so few documents this says little. The rules are deliberately strict: a signal sentence must name the company, boilerplate is ignored, and a company's own filing is attributed only to that company. The AI method hasn't been run (no key in this build).
 
 ## Tests
 
@@ -212,21 +226,21 @@ Rule-based result on the five documents: 1 true positive, 0 false positives, 6 f
 python -m pytest -q
 ```
 
-51 tests: the calculator (including the worked example), scoring, pre-filter, quote validator, rule extractor, an end-to-end inbox-to-lead run, the AI request shape and cost accounting with a mocked client, the curated data (every pack and the global CSVs), new signals and stages, the no-key path, the cost cap, robots.txt AI-agent and case rules, and that a new pack in a temp folder is picked up.
+The tests cover the calculator, scoring, claim checking, name matching, storage and database upgrades, the fetcher, the curated files, the commands and the dashboard. **AI replies in the tests are written by hand (mocked)**: they check how the tool handles a reply, not how good the model is. No test goes online.
 
 ## Estimated cost per run
 
-With claude-sonnet-5-5 at USD 2 / 10 per million input/output tokens, a typical article or filing exhibit costs about 3–5k input tokens and 1–2k output tokens, roughly **USD 0.02–0.03 per document**. Long 10-Q filings are chunked and cost more. The 29 documents that passed the pre-filter in the test run would cost roughly **USD 1–2**. `scan --dry-run` prints an estimate for your document set; the cap stops any run at USD 5.
+With claude-sonnet-5-5 at USD 2 / 10 per million input/output tokens, a typical article or filing exhibit costs about 3–5k input tokens and 1–2k output tokens, roughly **USD 0.02–0.03 per document**. Long filings are split between sentences and cost more. `scan --dry-run` put the 29 documents from the test run at about **USD 2.40**. It prints an estimate for your document set; the cap stops any run at USD 5.
 
 ## Privacy
 
-Only text from the public documents is sent to the API, with the instructions and schema. Nothing of yours is included, and `http.contact_email` is empty by default so no address goes in the User-Agent. The group and its companies are not named in code, data or outputs; set `BANNED_NAMES="name1,name2"` and run the tests to check.
+Only text from the public documents is sent to the API, with the instructions and schema. Nothing of yours is included, and `http.contact_email` is empty by default. If you fill it in, it is sent to sec.gov only, which asks for one. The group's business lines are named in the opportunity tables. Set `BANNED_NAMES="name1,name2"` and run the tests to check outputs for names you want kept out.
 
 ## Known limitations
 
 - **Most curated facts come from web-search summaries** captured on 12 December 2026, each with its URL, not from full articles read by the extractor. Evidence marked † (`url_uncertain`) was matched to a URL by the researcher. Five global facts were taken from SEC filings read in full. Verify before sending.
 - **This build's network allowed only some hosts.** Polish news, ESPI/EBI, gov.pl and the EC were refused, so the Poland pack's sources didn't run; the global sources ran against the hosts listed above.
-- **No API key, so the AI extractor hasn't run on real documents.** Rule-based extraction ran on 29 documents and attached three signals, each checked by hand.
+- **No API key, so the AI extractor hasn't run on real documents.** Request shapes were checked against the installed SDK, not the live API. Try five documents first.
 - **Several global sources are blocked by their own rules** (JSE, DFC, GlobeNewswire, Mining.com, MiningNews.net, Recycling Today) and LSE needs a licensed feed. They are logged and skipped. ASX needs written authority for commercial use.
 - **Map positions for global leads are approximate** (state or country centre) unless a site is given. The basemap needs internet access to the tile server; country outlines work offline.
-- **The rule-based extractor is conservative**: known companies only, no translations, never sets "production within 24 months".
+- **The rule-based extractor is conservative**: English only, known companies only, no translations, never sets "production within 24 months".

@@ -1,5 +1,5 @@
 Drop folder. Save PDFs, .html pages or .txt/.md files here and run
-`python -m pof.pipeline scan --sources inbox`.
+`python -m cmm.pipeline scan --sources inbox`.
 
 For .txt/.md files, put optional metadata on the first lines so the briefing
 can cite the original URL:
