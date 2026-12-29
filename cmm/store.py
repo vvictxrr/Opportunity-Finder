@@ -410,8 +410,9 @@ def record_source_health(con, source_id: str, *, run_id: int, label: str = "", n
                       (run_id, source_id)).fetchall()
     good = [r for r in log if r["status"] in _GOOD]
     bad = [r for r in log if r["status"] not in _GOOD and r["status"] != "no_items"]
+    nothing = sum(r["status"] == "no_items" for r in log)       # a page that opened but held nothing logs a good line too
     status = ("off" if not enabled else "failing" if bad and not good else "partly" if bad
-              else "empty" if any(r["status"] == "no_items" for r in log) or not log else "working")
+              else "empty" if not new_documents and nothing >= len(good) else "working")
     old = con.execute("SELECT * FROM source_health WHERE source_id=?", (source_id,)).fetchone()
     at = now()
     ok = status in ("working", "partly")

@@ -148,3 +148,16 @@ def test_ai_calls_add_their_cost_to_the_run_at_once(tmp_path):
     assert other.execute("SELECT ai_calls, cost_usd FROM runs WHERE id=1").fetchone() == (2, 0.5)
     assert [h["status"] for h in store.ai_call_history(con, **key)] == ["truncated", "ok"]
     assert store.ai_spend(con, run_id=1) == 0.5
+
+
+@pytest.mark.parametrize("log, new, expected", [
+    ([], 0, "empty"),
+    (["cached", "no_items"], 0, "empty"),                              # the page opened, nothing in it
+    (["cached"] * 12 + ["no_items"] * 3, 70, "working"),               # three reports were only attachments
+    (["cached"] * 12 + ["no_items"] * 3, 0, "working"),                # the same on the next run, nothing new
+])
+def test_one_page_with_nothing_does_not_make_a_source_empty(tmp_path, log, new, expected):
+    con = m.database(tmp_path)
+    for i, status in enumerate(log):
+        db.log_source(con, 1, "x", f"https://example.org/{i}", status, "", source_id="s")
+    assert store.record_source_health(con, "s", run_id=1, new_documents=new) == expected
