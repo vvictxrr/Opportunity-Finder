@@ -276,32 +276,30 @@ def rules_extract_document(doc: dict, watchlist: list[dict], cfg: dict | None = 
     for w in watchlist:
         if (filer and w["id"] != filer) or not index.mentions(whole, w["id"]):
             continue
-        written, own = "", set()
+        written: dict[int, str] = {}                  # sentence -> the company's name as that sentence writes it
         for i, f in enumerate(folded, 1):
             found = index.mentions(f, w["id"])
-            if found:
-                own.add(i)
-                s = source.sentence(i)
+            s = source.sentence(i)
+            if found and len(f) == len(s):
                 m = max(found, key=lambda x: len(x.group(0)))
-                if len(f) == len(s) and len(m.group(0)) > len(written):
-                    written = s[m.start():m.end()]
-        ref, claims = f"e{len(out['entities']) + 1}", []
-        near = sorted(own | {i + 1 for i in own if i < len(folded)})     # the next sentence usually still concerns it
+                written[i] = s[m.start():m.end()]
+        near = sorted(set(written) | {i + 1 for i in written if i < len(folded)})   # the next sentence usually still concerns it
         for key, regexes in patterns.items():
             for i in near:
                 s = source.sentence(i)
                 m = None if BOILERPLATE_RE.search(s) else next((x for x in (p.search(s) for p in regexes) if x), None)
                 if m:
-                    phrase = _exact_words(m, s)
-                    claims.append({"entity_ref": ref, "field": key, "status": "asserted", "sentence_ids": [i],
-                                   "key_phrase": phrase, "value_text": _amount_in(s) if key in MONEY_FIELDS else "",
-                                   "commodity_text": phrase if commodities_in(phrase, cfg) else "",
-                                   "counterparty_ref": "", "date_text": "", "english": ""})
+                    phrase, name = _exact_words(m, s), written.get(i) or written[i - 1]
+                    ref = next((e["ref"] for e in out["entities"] if e["name_as_written"] == name), "")
+                    if not ref:
+                        ref = f"e{len(out['entities']) + 1}"
+                        out["entities"].append({"ref": ref, "name_as_written": name, "name_nominative": name,
+                                                "kind": "company", "krs": "", "nip": ""})
+                    out["claims"].append({"entity_ref": ref, "field": key, "status": "asserted", "sentence_ids": [i],
+                                          "key_phrase": phrase, "value_text": _amount_in(s) if key in MONEY_FIELDS else "",
+                                          "commodity_text": phrase if commodities_in(phrase, cfg) else "",
+                                          "counterparty_ref": "", "date_text": "", "english": ""})
                     break
-        if claims and written:
-            out["entities"].append({"ref": ref, "name_as_written": written, "name_nominative": written,
-                                    "kind": "company", "krs": "", "nip": ""})
-            out["claims"] += claims
     return out
 
 

@@ -37,7 +37,7 @@ ai:
 
 # Words the claim checker looks for in the cited sentences. A trailing * allows
 # any ending. Packs add their own language (same names without _en).
-negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended]
+negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended, redeemed, repaid]
 purchase_words_en: [buy, buys, bought, buying, buyer, purchas*, procur*, import, imports, imported, importing, consum*, sourc*, uses, using]
 planned_words_en: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
 stage_terms_en:

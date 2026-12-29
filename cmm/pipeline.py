@@ -102,7 +102,8 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
                     log(f"[{name}] error: {e!r}")
                 new_docs += len(ids)
                 log(f"[{name}] {len(ids)} new/changed documents")
-            store.record_source_health(con, name, run_id=run_id, label=label, new_documents=len(ids), enabled=enabled)
+            if not offline:                  # an offline run says nothing about the source
+                store.record_source_health(con, name, run_id=run_id, label=label, new_documents=len(ids), enabled=enabled)
         db.CURRENT_SOURCE.clear()
         load_curated_files(con, cfg, log)
         n_pass = prefilter_all(con, cfg)
