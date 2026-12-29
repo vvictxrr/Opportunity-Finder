@@ -62,10 +62,36 @@ evidence:
 - id: malapanew-chromite-spec-2024
   entity: huta-malapanew
   field: specification
-  statement: "The chromite sand that was tested held 47.8 to 48.5% Cr2O3."
+  statement: "The certificates from the suppliers put the chromite sand at 47.8 to 48.5% Cr2O3. All sixteen batches, the bad ones included, met the chemical requirements on paper."
   label: stated
   evidence_level: full_document
-  quote_original: "they contained Cr2O3 = 47.8÷48.5 wt.%"
+  quote_original: "Based on the provided delivery certificates (Tab. 3), all the tested chromite sand batches met the requirements concerning the chemical composition and had other required properties, i.e. they contained Cr2O3 = 47.8÷48.5 wt.%"
+  quote_lang: en
+  source_name: "Archives of Foundry Engineering 4/2024"
+  source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
+  published_date: 2024-12-24
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: malapanew-chromite-improved-2024
+  entity: huta-malapanew
+  field: context
+  statement: "The 2024 paper says that sharing its results with the suppliers helped to improve the quality of deliveries, so the problem may already be solved."
+  label: stated
+  evidence_level: full_document
+  quote_original: "the data obtained on this basis, once shared with chromite sand suppliers, contributed to improved quality of deliveries to Huta Małapanew Sp. z o.o."
+  quote_lang: en
+  source_name: "Archives of Foundry Engineering 4/2024"
+  source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
+  published_date: 2024-12-24
+  accessed_date: 2026-12-29
+  commodity: "chromite sand"
+- id: malapanew-chromite-silica-2024
+  entity: huta-malapanew
+  field: context
+  statement: "Nine of the sixteen batches held more silica sand than their certificates declared. The usual sieve test did not show the lumps of binder either."
+  label: stated
+  evidence_level: full_document
+  quote_original: "as much as nine out of sixteen chromite sand batches are polluted with silica sand exceeding 0,5% as declared in the certificates"
   quote_lang: en
   source_name: "Archives of Foundry Engineering 4/2024"
   source_url: https://czasopisma.pan.pl/Content/133698/AFE%204_2024_04.pdf
@@ -76,7 +102,7 @@ evidence:
   entity: huta-malapanew
   field: context
   assertion: reported_by_others
-  statement: "Małapanew became a wholly owned subsidiary of Polska Grupa Hutnicza (PGH), according to a filing by its co-investor Grupa Virtus."
+  statement: "Małapanew became a wholly owned subsidiary of Polska Grupa Hutnicza (PGH), according to a filing by its co-investor Grupa Virtus. The foundry had to be handed back if PGH did not file its share increase by 30 November 2026. The register shows that increase as entered on 30 November."
   label: stated
   evidence_level: register_filing
   quote_original: "Andoria oraz Huta Małapanew stały się spółkami w 100% zależnymi od PGH."
@@ -89,6 +115,35 @@ evidence:
   accessed_date: 2026-12-29
   counterparty: polska-grupa-hutnicza
   date_start: 2026-10-30
+- id: pgh-main-owner-2026
+  entity: polska-grupa-hutnicza
+  field: context
+  statement: "The seller, RSJ Fundacja Rodzinna, was to hold about 69.06% of PGH after the share issue. So the previous owner still controls Małapanew through PGH."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Fundacja rodzinna będzie posiadała 33.333.333 akcje PGH, stanowiące ok. 69,06% kapitału zakładowego PGH"
+  quote_lang: pl
+  quote_english: "The family foundation will hold 33,333,333 PGH shares, about 69.06% of the share capital of PGH"
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=499747
+  published_date: 2026-10-30
+  accessed_date: 2026-12-29
+- id: virtus-pgh-stake-2026
+  entity: grupa-virtus
+  field: context
+  statement: "Grupa Virtus, another company in this briefing, was to hold about 1.66% of PGH, the owner of Małapanew. It may appoint one member of the PGH management board."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "będą stanowić ok. 1,66% kapitału zakładowego PGH [...] Emitent będzie uprawniony do powoływania i odwoływania samodzielnie jednego członka Zarządu"
+  quote_lang: pl
+  quote_english: "will make up about 1.66% of the share capital of PGH [...] The issuer will be entitled to appoint and dismiss one member of the management board on its own"
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report"
+  source_url: https://www.gpw.pl/komunikat?geru_id=499747
+  published_date: 2026-10-30
+  accessed_date: 2026-12-29
+  counterparty: polska-grupa-hutnicza
 - id: pgh-share-issue-registered-2026
   entity: polska-grupa-hutnicza
   field: context
@@ -102,6 +157,20 @@ evidence:
   source_name: "Polish court register (KRS), entry 0000396780"
   source_url: https://api-krs.ms.gov.pl/api/krs/OdpisPelny/0000396780?rejestr=P&format=json
   published_date: 2026-11-30
+  accessed_date: 2026-12-29
+- id: malapanew-register-owner-2026
+  entity: huta-malapanew
+  field: context
+  statement: "Małapanew's own entry in the court register still showed RSJ Fundacja Rodzinna as the shareholder in the extract of 3 December 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"nazwa\": \"RSJ FUNDACJA RODZINNA\" [...] \"czyPosiadaCaloscUdzialow\": true"
+  quote_lang: pl
+  quote_english: "\"name\": \"RSJ FUNDACJA RODZINNA\" [...] \"holds all shares\": true"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000000733"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000000733?rejestr=P&format=json
+  published_date: 2026-12-03
   accessed_date: 2026-12-29
 - id: pgh-next-share-issue-2026
   entity: polska-grupa-hutnicza
@@ -708,12 +777,12 @@ evidence:
 - id: terra-prosecutor-2026
   entity: terra-recycling
   field: context
-  statement: "The press report was about Terra Recycling. The National Prosecutor’s Office does not give out details of its waste investigation or the names of the companies in it."
+  statement: "The press report was about Terra Recycling. The press office of the National Prosecutor said that 'the company' is 'probably' covered by an investigation into waste crime. It gave no details and named no companies. Nothing is proven."
   label: stated
   evidence_level: news_article
-  quote_original: "Referent postępowania nie wyraża zgody na podawanie szczegółowych informacji o śledztwie oraz na podawanie nazw spółek nim objętych"
+  quote_original: "Spółka prawdopodobnie objęta jest śledztwem Łódzkiego Wydziału Zamiejscowego Prokuratury Krajowej [...] Referent postępowania nie wyraża zgody na podawanie szczegółowych informacji o śledztwie oraz na podawanie nazw spółek nim objętych"
   quote_lang: pl
-  quote_english: "The prosecutor in charge does not agree to give details of the investigation or the names of the companies it covers"
+  quote_english: "The company is probably covered by an investigation of the Łódź branch of the National Prosecutor's Office [...] The prosecutor in charge does not agree to give details of the investigation or the names of the companies it covers"
   translation_status: machine
   source_name: "xyz.pl"
   source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
@@ -773,10 +842,10 @@ evidence:
 - id: polvolt-second-stage-partner-2025
   entity: polvolt
   field: seeking_investor
-  statement: "The group chief executive said in December 2025 that it wants a strategic partner for the battery metals stage."
+  statement: "The group chief executive said in December 2025 that it wants a strategic partner for the battery metals stage, but that the decision would come only in two to three years."
   label: stated
   evidence_level: news_article
-  quote_original: "That is why we want to find a strategic partner for the second stage."
+  quote_original: "That is why we want to find a strategic partner for the second stage. [...] We will not make a decision now, but only in 2-3 years, because today the market is still immature."
   quote_lang: en
   source_name: "xyz.pl, interview"
   source_url: https://xyz.pl/poland-unpacked/elemental-group-faces-important-decisions-a-new-partner-the-stock-exchange-and-succession-interview-7884/
@@ -784,6 +853,32 @@ evidence:
   accessed_date: 2026-12-29
   commodity: "black mass"
   event_key: "polvolt|partner-search|2025"
+- id: polvolt-technology-partner-2025
+  entity: polvolt
+  field: context
+  statement: "In December 2025 the chief executive said the partner was needed for technology, not financing. He also expected about EUR 400 million still to come from partners and project finance, and meant to keep control of the project."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Technology. We have secured financing. This is over EUR 400 million in grants from two programs, and we expect to obtain the remaining EUR 400 million in cooperation with partners and in the form of project finance. [...] We intend to maintain control over the entire project."
+  quote_lang: en
+  source_name: "xyz.pl, interview"
+  source_url: https://xyz.pl/poland-unpacked/elemental-group-faces-important-decisions-a-new-partner-the-stock-exchange-and-succession-interview-7884/
+  published_date: 2025-12-07
+  accessed_date: 2026-12-29
+- id: polvolt-kinterra-stop-2026
+  entity: polvolt
+  field: context
+  statement: "The fund Kinterra, which took over the Polish assets of the earlier battery partner, announced that it would stop working with the Elemental group."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Polskie aktywa spółki przejął kanadyjski fundusz Kinterra, który zapowiedział kontynuację projektu w Opolu, ale wstrzymanie współpracy z Grupą Elemental."
+  quote_lang: pl
+  quote_english: "The Canadian fund Kinterra took over the Polish assets of the company. It announced that the Opole project would continue, but that cooperation with the Elemental Group would stop."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+  published_date: 2026-11-18
+  accessed_date: 2026-12-29
 # ---- Magnetite for coal washing
 - id: jsw-magnetite-award-2026
   entity: jsw
@@ -848,7 +943,7 @@ evidence:
   entity: jsw
   field: tender_issued
   assertion: planned
-  statement: "JSW gave advance notice of its next magnetite contract, from 11 January 2027 to 11 January 2028. We have not seen the tender itself."
+  statement: "JSW gave advance notice of its next magnetite contract, from 11 January 2027 to 11 January 2028. We found no tender for it by 29 December 2026."
   label: stated
   evidence_level: register_filing
   quote_original: "Magnetyt. [...] 2027-01-11 [...] 2028-01-11"
@@ -862,6 +957,68 @@ evidence:
   commodity: magnetite
   date_start: 2027-01-11
   date_end: 2028-01-11
+- id: jsw-magnetite-term-2026
+  entity: jsw
+  field: context
+  statement: "The present JSW magnetite contract was signed on 1 July 2026 and runs for 12 months, so a new one in January 2027 would overlap it."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Termin realizacji 12 miesięcy od daty zawarcia umowy [...] 2026-07-01"
+  quote_lang: pl
+  quote_english: "Delivery period 12 months from the date the contract is signed [...] contract date 2026-07-01"
+  translation_status: machine
+  source_name: "TED tender notice 494958-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/494958-2026
+  published_date: 2026-07-17
+  accessed_date: 2026-12-29
+  commodity: magnetite
+  date_start: 2026-07-01
+- id: jsw-magnetite-slip-2025
+  entity: jsw
+  field: context
+  assertion: ended
+  statement: "The advance notice of November 2025 gave a start date of 30 December 2025. That contract was signed only on 1 July 2026."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Magnetyt. [...] 2025-12-30 [...] 2026-12-30"
+  quote_lang: pl
+  quote_english: "Magnetite [...] start 2025-12-30 [...] end 2026-12-30"
+  translation_status: machine
+  source_name: "TED tender notice 785132-2025 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/785132-2025
+  published_date: 2025-11-26
+  accessed_date: 2026-12-29
+  commodity: magnetite
+- id: jsw-magnetite-slip-2024
+  entity: jsw
+  field: context
+  assertion: ended
+  statement: "The advance notice of October 2024 gave a start date of 26 November 2024. That contract was signed only on 24 February 2025."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Magnetyt. [...] 2024-11-26 [...] 2025-11-26"
+  quote_lang: pl
+  quote_english: "Magnetite [...] start 2024-11-26 [...] end 2025-11-26"
+  translation_status: machine
+  source_name: "TED tender notice 640676-2024 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/640676-2024
+  published_date: 2024-10-22
+  accessed_date: 2026-12-29
+  commodity: magnetite
+- id: pl-tender-origin-rule-2026
+  entity: poland-market
+  field: context
+  statement: "Polish law lets a buyer such as JSW reject an offer if no more than half its value comes from the EU or from countries with equal-treatment agreements, provided the contract notice says so."
+  label: stated
+  evidence_level: full_document
+  quote_original: "nie przekracza 50 % całkowitej wartości produktów objętych ofertą, jeżeli przewidział to w ogłoszeniu o zamówieniu"
+  quote_lang: pl
+  quote_english: "does not exceed 50% of the total value of the products in the offer, if the buyer provided for this in the contract notice"
+  translation_status: machine
+  source_name: "Polish public procurement act, article 393(1)(4), Journal of Laws 2026 item 793"
+  source_url: https://api.sejm.gov.pl/eli/acts/DU/2026/793/text.pdf
+  published_date: 2026-06-16
+  accessed_date: 2026-12-29
 - id: pgg-magnetite-award-2025
   entity: pgg
   field: current_supplier
@@ -885,6 +1042,22 @@ evidence:
   counterparty_name: "WĘGLOKOKS S.A."
   date_start: 2025-08-21
   date_end: 2026-08-21
+- id: pgg-magnetite-notice-2026
+  entity: pgg
+  field: tender_issued
+  assertion: planned
+  statement: "PGG listed magnetite in an advance notice of purchases in April 2026, for 12 months. We found no contract award after it."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "Dostawa magnetytowego obciążnika cieczy ciężkiej"
+  quote_lang: pl
+  quote_english: "Supply of magnetite heavy-medium material"
+  translation_status: machine
+  source_name: "TED tender notice 282103-2026 (read through api.ted.europa.eu)"
+  source_url: https://ted.europa.eu/en/notice/-/detail/282103-2026
+  published_date: 2026-04-24
+  accessed_date: 2026-12-29
+  commodity: magnetite
 - id: pgg-magnetite-award-2024
   entity: pgg
   field: current_supplier
@@ -1098,10 +1271,10 @@ evidence:
 - id: mkango-pfs
   entity: pulawy-ree
   field: feasibility_study_completed
-  statement: "A pre-feasibility study for Puławy was finished in 2022 and has been updated since."
+  statement: "A pre-feasibility study for Puławy was finished in 2022 and has been updated since. A definitive feasibility study has still to be completed."
   label: stated
   evidence_level: register_filing
-  quote_original: "The PFS for the Proposed Pulawy Separation Plant was completed by Carester in 2022"
+  quote_original: "The PFS for the Proposed Pulawy Separation Plant was completed by Carester in 2022 [...] complete a definitive feasibility study for the Proposed Pulawy Separation Plant"
   quote_lang: en
   source_name: "Mkango, SEC prospectus 424B3"
   source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
@@ -1111,7 +1284,7 @@ evidence:
 - id: mkango-spac-open-2026
   entity: mkango-rare-earths
   field: context
-  statement: "The merger that is to bring Mkango money still depended on a listing and a minimum cash sum on 11 December 2026."
+  statement: "The merger that is to bring Mkango money still depended on a Nasdaq listing and a minimum cash sum on 11 December 2026."
   label: stated
   evidence_level: register_filing
   quote_original: "including conditional approval of MKAR’s initial listing application by the Nasdaq Stock Market (“Nasdaq”) and a minimum cash condition."
@@ -1121,13 +1294,51 @@ evidence:
   published_date: 2026-12-11
   accessed_date: 2026-12-29
   counterparty: crown-proptech
+- id: mkango-trust-cash-2026
+  entity: mkango-rare-earths
+  field: context
+  statement: "After shareholders took money out, about USD 5.09 million was to stay in the trust account of the merger partner."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "approximately US$5.09 million will remain in it"
+  quote_lang: en
+  source_name: "Mkango, SEC form 425"
+  source_url: https://www.sec.gov/Archives/edgar/data/0001827899/000121390026124580/ea0313690-425_mkango.htm
+  published_date: 2026-11-27
+  accessed_date: 2026-12-29
+  counterparty: crown-proptech
+- id: mkango-no-investors-2026
+  entity: mkango-rare-earths
+  field: context
+  statement: "No investor had committed to the private share sale that is planned alongside the merger when the prospectus came out."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "there are no commitments for a PIPE Investment"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+- id: mkango-outside-feed-2026
+  entity: pulawy-ree
+  field: context
+  statement: "The larger plant would also need 13,422 tonnes a year of feed from other mines and the market."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "together with 13,422 tons per annum (average first five years) of MREC (dry basis) from other rare earth mining projects and market sources"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
 - id: mkango-feed-2026
   entity: songwe-hill
   field: context
-  statement: "The Songwe Hill mine in Malawi, which is to feed Puławy, has not been built."
+  statement: "The Songwe Hill mine in Malawi, which is to feed Puławy, has not been built. The company does not hold a mining licence for it."
   label: stated
   evidence_level: register_filing
-  quote_original: "the Company has not commenced construction or commissioning of the mine nor related facilities"
+  quote_original: "the Company has not commenced construction or commissioning of the mine nor related facilities [...] We do not hold a mining license for Songwe Hill"
   quote_lang: en
   source_name: "Mkango, SEC prospectus 424B3"
   source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
@@ -1137,41 +1348,39 @@ evidence:
 - id: mkango-lease-end-2026
   entity: pulawy-ree
   field: context
-  statement: "The land lease ends if, among other things, no financing is secured before the end of 2030."
+  statement: "The land lease ends if, among other things, no financing is secured before the end of 2030. A change of control of the Polish company can also end it."
   label: stated
   evidence_level: register_filing
-  quote_original: "if any of the following events occurs prior to December 31, 2030, the Lease shall terminate: [...] Financing for construction of the Plant is not secured"
+  quote_original: "if any of the following events occurs prior to December 31, 2030, the Lease shall terminate: [...] Financing for construction of the Plant is not secured [...] a change of control of Mkango Polska is a termination event"
   quote_lang: en
   source_name: "Mkango, SEC prospectus 424B3"
   source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
   published_date: 2026-11-04
   accessed_date: 2026-12-29
   date_end: 2030-12-31
-- id: mkango-build-2027
+- id: mkango-spending-2028
   entity: pulawy-ree
   field: expansion_plan
   assertion: planned
-  statement: "In March 2025 building was expected to take 18 months in 2027 and 2028."
+  statement: "The company's own projections put spending on the Puławy plant in 2028 and 2029."
   label: stated
-  evidence_level: news_article
-  quote_original: "budowa rafinerii potrwa 18 miesięcy w latach 2027-2028"
-  quote_lang: pl
-  quote_english: "building the refinery will take 18 months, in 2027-2028"
-  translation_status: machine
-  source_name: "Biznesradar, on the Grupa Azoty statement"
-  source_url: https://www.biznesradar.pl/a/134301,mkango-zbuduje-rafinerie-metali-ziem-rzadkich-na-terenie-grupy-azoty
-  published_date: 2025-03-26
+  evidence_level: register_filing
+  quote_original: "Development CAPEX is forecast to be incurred in 2028 and 2029."
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
   accessed_date: 2026-12-29
-  date_start: 2027-01-01
+  date_start: 2028-01-01
 - id: azoty-debt-restructured-2026
   entity: grupa-azoty
   field: insolvency_or_restructuring
-  statement: "Grupa Azoty, the parent of the site owner, signed long-term debt papers with its lenders on 24 December 2026. They put off final repayment to the end of 2030."
+  statement: "Grupa Azoty, the parent of the site owner, signed long-term debt papers with its lenders on 24 December 2026. They are to put off final repayment to the end of 2030, but take effect only when several conditions are met."
   label: stated
   evidence_level: register_filing
-  quote_original: "wydłużenie terminów ostatecznej spłaty Finansowania do dnia 31 grudnia 2030 roku"
+  quote_original: "wydłużenie terminów ostatecznej spłaty Finansowania do dnia 31 grudnia 2030 roku [...] uzależnione jest od spełnienia warunków zawieszających"
   quote_lang: pl
-  quote_english: "extension of the final repayment dates of the financing to 31 December 2030"
+  quote_english: "extension of the final repayment dates of the financing to 31 December 2030 [...] depends on conditions precedent being met"
   translation_status: machine
   source_name: "Grupa Azoty, stock-exchange report 99/2026"
   source_url: https://www.gpw.pl/komunikat?geru_id=503260
@@ -1564,22 +1773,22 @@ evidence:
 - id: virtus-heap-tonnage-2026
   entity: grupa-virtus
   field: feedstock
-  statement: "Press puts the first site at about 120,000 tonnes."
+  statement: "Grupa Virtus signed a joint venture agreement for a waste heap of about 120,000 tonnes in Silesia. A private owner holds the land and must get the permits. Virtus pays for the plant, and the two share the profit equally."
   label: stated
-  evidence_level: news_article
-  quote_original: "Szacowany wolumen materiału objętego projektem wynosi obecnie około 120 tys. ton."
+  evidence_level: register_filing
+  quote_original: "Szacowana ilość materiału objętego projektem wynosi obecnie około 120.000 ton [...] będzie dzielony pomiędzy strony w równych częściach"
   quote_lang: pl
-  quote_english: "The estimated volume of material covered by the project is now about 120,000 tonnes."
+  quote_english: "The estimated quantity of material covered by the project is now about 120,000 tonnes [...] will be divided between the parties in equal parts"
   translation_status: machine
-  source_name: "xyz.pl"
-  source_url: https://xyz.pl/?p=198954
-  published_date: 2026-04-30
+  source_name: "Grupa Virtus, stock-exchange report 21/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=485611
+  published_date: 2026-04-14
   accessed_date: 2026-12-29
-  value_text: "120 tys. ton"
+  value_text: "120.000 ton"
 - id: virtus-heap-tonnage-conflict-2026
   entity: grupa-virtus
   field: context
-  statement: "A month earlier the chief executive spoke of about 150 tonnes from each heap. The two figures do not match."
+  statement: "In March 2026, before that agreement, the chief executive spoke of about 150 tonnes from each of the first heaps. It is not clear that he meant the same heap."
   label: stated
   evidence_level: news_article
   quote_original: "dostarczą ok. 150 ton materiału bazowego każda"
@@ -1590,6 +1799,52 @@ evidence:
   source_url: https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/
   published_date: 2026-03-26
   accessed_date: 2026-12-29
+- id: virtus-target-metals-2026
+  entity: grupa-virtus
+  field: recovered_product
+  assertion: planned
+  statement: "Grupa Virtus aims to recover metals such as nickel, cobalt and manganese. The final mix depends on further tests."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Spółka koncentruje się na odzysku metali krytycznych, takich jak m.in. nikiel, kobalt czy mangan. Ostateczny skład odzyskiwanych surowców będzie uzależniony od wyników dalszych badań i analiz."
+  quote_lang: pl
+  quote_english: "The company focuses on recovering critical metals such as nickel, cobalt and manganese. The final mix of recovered materials will depend on the results of further tests and analyses."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/?p=198954
+  published_date: 2026-04-30
+  accessed_date: 2026-12-29
+  commodity: nickel
+- id: virtus-lab-metals-2026
+  entity: grupa-virtus
+  field: context
+  statement: "The chief executive says a laboratory confirmed bismuth, copper, zinc, magnesium, gold and silver in the first heaps and electronic scrap. No grades are given."
+  label: stated
+  evidence_level: news_article
+  quote_original: "bizmut, miedź, cynk, magnez, złoto czy srebro. Ich obecność została potwierdzona laboratoryjnie."
+  quote_lang: pl
+  quote_english: "bismuth, copper, zinc, magnesium, gold and silver. Their presence was confirmed in a laboratory."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/
+  published_date: 2026-03-26
+  accessed_date: 2026-12-29
+- id: virtus-malapanew-dump-2026
+  entity: grupa-virtus
+  field: context
+  assertion: conditional
+  statement: "Grupa Virtus has an outline agreement with Huta Małapanew for the dump at Ozimek, which held 27,296 tonnes in April 2026. Work depends on tests, a budget and a final contract."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "na dzień zawarcia Term Sheet zgromadzono 27.296 ton odpadów"
+  quote_lang: pl
+  quote_english: "27,296 tonnes of waste had been collected on the day the term sheet was signed"
+  translation_status: machine
+  source_name: "Grupa Virtus, stock-exchange report 22/2026"
+  source_url: https://www.gpw.pl/komunikat?geru_id=486856
+  published_date: 2026-04-22
+  accessed_date: 2026-12-29
+  counterparty: huta-malapanew
 - id: virtus-plant-order-2026
   entity: grupa-virtus
   field: expansion_plan

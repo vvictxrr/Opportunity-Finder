@@ -36,13 +36,18 @@ opportunities:
   title: "Foundry chromite sand for Huta Małapanew"
   country: PL
   businesses: [trading]
-  summary: "Huta Małapanew, a steel foundry at Ozimek, uses chromite sand in its moulds. A 2024 paper by its own staff and a university judged six of sixteen batches unacceptable. A supplier who can guarantee quality has something to offer."
-  first_question: "Would you try a lot of chromite sand with a guaranteed specification?"
+  summary: "Huta Małapanew, a steel foundry at Ozimek, uses chromite sand in its moulds. A 2024 paper by its own staff and a university judged six of sixteen batches unacceptable, although their certificates met the chemical requirements. The same paper says deliveries improved once the suppliers saw the results. So the use is proven, but the quality problem may be solved, and no tonnage is published."
+  first_question: "How many tonnes of chromite sand do you use a year, and is the quality you get today good enough?"
   evidence:
   - malapanew-chromite-use-2024
   - malapanew-chromite-quality-2024
   - malapanew-chromite-spec-2024
+  - malapanew-chromite-improved-2024
+  - malapanew-chromite-silica-2024
   - malapanew-owner-2026
+  - pgh-main-owner-2026
+  - virtus-pgh-stake-2026
+  - malapanew-register-owner-2026
   - pgh-share-issue-registered-2026
   - pgh-next-share-issue-2026
   - malapanew-bond-debt-2026
@@ -54,18 +59,22 @@ opportunities:
     commodity: {value: ["chromite sand"], evidence: [malapanew-chromite-use-2024]}
     role: {value: buyer, evidence: [malapanew-chromite-use-2024]}
     trading_product: {value: regular, evidence: [malapanew-chromite-use-2024], note: "Sixteen batches in six months. The period studied was before October 2024."}
-    main_risk: {value: "yes", evidence: [malapanew-bond-debt-2026, malapanew-owner-2026, malapanew-defence-plan-2026]}
+    main_risk: {value: "yes", evidence: [malapanew-chromite-improved-2024, malapanew-bond-debt-2026, malapanew-defence-plan-2026]}
   details:
     type: offtake
     commodity: ["chromite sand"]
     region: opolskie
-    next_step: "Ask Małapanew for yearly tonnes, present supplier and price, and send a specification with a silica limit."
+    next_step: "Ask Małapanew for yearly tonnes, batch size, reject rate and present suppliers. Offer a trial lot tested by the foundry's own method, not a certificate."
     questions:
-    - "How many tonnes of chromite sand do you use a year?"
+    - "How large is one batch?"
     - "Who supplies it, and on what terms?"
     - "What share of batches do you reject today?"
-    - "Who now decides on purchases, after the change of owner?"
+    - "Who now decides on purchases, now that Małapanew belongs to PGH?"
     risks:
+    - "The 2024 paper says that sharing its results with the suppliers helped to improve deliveries, so the problem may already be solved."
+    - "All sixteen batches met the chemical requirements on their certificates, the bad ones included, so a certificate alone would not win this customer."
+    - "The need may be too small for a trader. No source gives tonnes or batch size."
+    - "Grupa Virtus, another company in this briefing, was to hold about 1.66% of PGH, the owner of Małapanew, and may appoint one member of its management board."
     - "Małapanew has bond debt that it is trying to put off, so ask for payment in advance or credit insurance."
     - "The foundry is moving to ammunition castings. Check export and sanctions rules first."
     - "The foundry Metalodlew went bankrupt in August 2026, a sign of stress in the trade."
@@ -74,7 +83,7 @@ opportunities:
     - "Tonnes a year, so the size of a position is not known"
     - "Names of the two suppliers"
     - "To check by phone: whether the foundry Specodlew at Skawina buys chromite sand too. No page that we opened says so"
-    - "Who the register names as owner now: Małapanew's own entry of 3 December 2026 still showed the previous shareholder"
+    - "Who the register names as owner now: Małapanew's own entry of 3 December 2026 still showed RSJ Fundacja Rodzinna, which is also to be the main owner of PGH"
     - "Whether the bond debt was put off, and whether the further share issue went ahead"
 - id: re-alloys-ferrochrome
   entity: re-alloys
@@ -171,12 +180,14 @@ opportunities:
   title: "Partner for the Polvolt copper smelter and black mass refinery"
   country: PL
   businesses: [xcelsior]
-  summary: "Elemental says in public that it wants a partner for Polvolt in Zawiercie: for capital, technology and sales markets. It hoped to sign for the copper smelter by the end of 2026. Hold this at a first talk. A PLN 1 billion state grant is on hold while suspicions about another group company are cleared up. The company says the grant agreement is still in force, and that the press report did not concern the Polvolt company."
-  first_question: "Is the copper partner signed, and are sales rights for the battery metals still open?"
+  summary: "Elemental says in public that it wants a partner for Polvolt in Zawiercie: for capital, technology and sales markets. A year earlier its chief executive said the partner was needed for technology, not financing. It hoped to sign for the copper smelter by the end of 2026. One to watch. A PLN 1 billion state grant is on hold while suspicions about another group company are cleared up. The company says the grant agreement is still in force, and that the press report did not concern the Polvolt company."
+  first_question: "Who buys the black mass and metals you make in Zawiercie today, and are any sales rights free?"
   evidence:
   - polvolt-partner-2026
   - polvolt-copper-talks-2026
   - polvolt-second-stage-partner-2025
+  - polvolt-technology-partner-2025
+  - polvolt-kinterra-stop-2026
   - polvolt-start-2030
   - polvolt-black-mass-2031
   - polvolt-grant-on-hold-2026
@@ -192,40 +203,48 @@ opportunities:
     role: {value: recycler, evidence: [polvolt-second-stage-partner-2025]}
     stage: {value: planned, evidence: [polvolt-start-2030]}
     stated_need: {value: "yes", evidence: [polvolt-partner-2026]}
-    months_to_first_sale: {value: 36, evidence: [polvolt-start-2030], note: "At least 36 months: the company says only \"2030\"."}
+    months_to_first_sale: {value: 37, evidence: [polvolt-start-2030], note: "The company says only \"2030\". January 2030, the earliest reading, is over 36 months away."}
     cofunding: {value: awarded, evidence: [polvolt-innovation-fund-2026], note: "EU grant awarded. The separate Polish grant is on hold."}
     main_risk: {value: "yes", evidence: [polvolt-grant-on-hold-2026, polvolt-start-2030]}
   details:
     type: financing
     commodity: [copper, "black mass"]
     region: "śląskie"
-    next_step: "Wait for news on the partner and the grant. Then ask for a first talk about sales rights only."
+    next_step: "Watch for news on the partner and the grant. Ask only about material sold today, not about project finance."
     questions:
-    - "Is the copper partner agreement signed?"
+    - "Has a partner for the copper smelter signed?"
     - "What would release the Polish grant?"
-    - "Which sales rights are still free?"
+    - "How many tonnes of black mass does the Zawiercie plant sell a year?"
     - "What security could a lender take?"
     risks:
+    - "In December 2025 the chief executive said the partner was needed for technology, not financing."
+    - "The decision on a battery metals partner would come only in two to three years, he said."
+    - "Kinterra, which took over the assets of the earlier battery partner, announced a stop to work with the Elemental group."
     - "A state grant of about PLN 1 billion is on hold."
     - "First output is planned for 2030, black mass a year later."
     - "Development banks are close to the group: the EIB is looking at about USD 100 million."
     - "A partner may already be chosen."
     unknowns:
     - "Outcome of the partner talks after 18 November 2026"
-    - "Whether prosecutors look at any Elemental company: the office gives no names"
+    - "Which companies the waste investigation covers: the prosecutors say 'the company' is 'probably' covered, but give no names. A Polish reader should check this passage"
     - "The amount sought from a partner"
 - id: coal-washing-magnetite
   entity: jsw
   title: "Magnetite for coal washing at JSW and PGG"
   country: PL
   businesses: [trading]
-  summary: "The mining groups JSW and PGG buy magnetite by public tender. JSW gave advance notice of its next contract, to run from 11 January 2027. Its last order was 1,814 tonnes for PLN 2.5 million. The state trader Węglokoks won all four awards that we read, and was the only bidder in the last three."
+  summary: "The mining groups JSW and PGG buy magnetite by public tender. The last JSW order was 1,814 tonnes for PLN 2.5 million, for 12 months from 1 July 2026. JSW gave advance notice of a new contract from 11 January 2027, but such dates have slipped twice before. The state trader Węglokoks won all four awards that we read, and was the only bidder in the last three."
   first_question: "Can the group deliver washing-grade magnetite to Poland at this price?"
   evidence:
   - jsw-magnetite-award-2026
   - jsw-magnetite-supplier-2026
   - jsw-magnetite-supplier-2025
   - jsw-magnetite-next-2027
+  - jsw-magnetite-term-2026
+  - jsw-magnetite-slip-2025
+  - jsw-magnetite-slip-2024
+  - pl-tender-origin-rule-2026
+  - pgg-magnetite-notice-2026
   - pgg-magnetite-award-2025
   - pgg-magnetite-award-2024
   - jsw-loss-2026
@@ -237,7 +256,7 @@ opportunities:
     role: {value: buyer, evidence: [jsw-magnetite-award-2026]}
     trading_product: {value: regular, evidence: [jsw-magnetite-award-2026, jsw-magnetite-supplier-2025]}
     # position_usd_m is left out: USD 0.66m is a full year of orders. The money tied up at any one time would be less, and is not known.
-    months_to_first_sale: {value: 1, evidence: [jsw-magnetite-next-2027], note: "The advance notice plans the contract to start on 11 January 2027. We have not seen the tender itself, and a new supplier may well miss this date. The next contract would then follow about a year later."}
+    # months_to_first_sale is left out: the start date in the advance notice slipped in both earlier years, and no tender is out.
     main_risk: {value: "yes", evidence: [jsw-magnetite-supplier-2026, jsw-loss-2026]}
   details:
     type: offtake
@@ -252,11 +271,15 @@ opportunities:
     - "Węglokoks wins every time. There may be little room for a newcomer."
     - "JSW lost PLN 1.33 billion in nine months and lives on a state loan, so it is a payment risk."
     - "Magnetite is not on the list of materials the group names."
-    - "The orders are small."
+    - "The orders are small: PLN 2,503,320 for a full year at JSW."
+    - "The present contract was signed on 1 July 2026 for 12 months, so a new one in January 2027 would overlap it."
+    - "The advance notice of November 2025 gave a start of 30 December 2025, but that contract was signed only on 1 July 2026."
+    - "Polish law lets a buyer reject an offer if no more than half its value comes from the EU or from countries with equal-treatment agreements."
     unknowns:
     - "The next tender itself: only the advance notice was seen"
     - "The specification"
-    - "Whether PGG has signed a new contract"
+    - "Whether PGG has signed a new contract since its advance notice of April 2026"
+    - "Whether the origin rule would be used, and how it treats South African goods: a question for a lawyer"
     - "Where the group would get this grade, so the delivery route is not known"
 - id: wsg-black-mass
   entity: wastes-service-group
@@ -303,8 +326,8 @@ opportunities:
   title: "Rare earth separation plant at Puławy (Mkango)"
   country: PL
   businesses: [xcelsior]
-  summary: "Mkango plans a rare earth separation plant on leased land at the Puławy chemical works. It puts the cost at about USD 212 million, has no revenue, and speaks of sales contracts only as a future step. It is early and far too large for the group alone."
-  first_question: "Are the sales rights for separated oxides still open, and how will the plant be paid for?"
+  summary: "Mkango plans a rare earth separation plant on leased land at the Puławy chemical works. It puts the cost at about USD 212 million, has no revenue, and speaks of sales contracts only as a future step. A definitive feasibility study is still to come, and spending is forecast for 2028 and 2029. One to watch, for sales rights and not for a loan."
+  first_question: "Are the sales rights for separated oxides still open, and where will the feed from outside Songwe Hill come from?"
   evidence:
   - mkango-capex-2026
   - mkango-financing-need-2026
@@ -312,9 +335,12 @@ opportunities:
   - mkango-offtake-open-2026
   - mkango-pfs
   - mkango-spac-open-2026
+  - mkango-trust-cash-2026
+  - mkango-no-investors-2026
   - mkango-lease-end-2026
   - mkango-feed-2026
-  - mkango-build-2027
+  - mkango-outside-feed-2026
+  - mkango-spending-2028
   - mkango-land-azoty
   - mkango-parent-offtake-right-2026
   - mkango-rare-earths-identity
@@ -332,7 +358,7 @@ opportunities:
     type: financing
     commodity: ["rare earths"]
     region: lubelskie
-    next_step: "Wait for the merger to close, then ask for the study and the financing plan."
+    next_step: "Watch. Once the merger has closed, ask for a talk about sales rights only, not a loan."
     questions:
     - "Has the merger closed, and with how much cash?"
     - "Is any offtake promised to a government or carmaker?"
@@ -340,10 +366,15 @@ opportunities:
     risks:
     - "No revenue and doubt about its future without new money (its own words)."
     - "The merger that is to bring in money was still conditional on 11 December 2026."
+    - "After shareholders took money out, about USD 5.09 million was to stay in the trust account of the merger partner."
+    - "No investor had committed to the private share sale planned alongside the merger."
+    - "A definitive feasibility study for Puławy has still to be completed."
+    - "The company's own projections put spending on the plant in 2028 and 2029."
     - "Its parent is to get a right to up to 25% of output and a right of first refusal."
-    - "The feed is to come from a mine in Malawi that is not built."
-    - "The parent of the site owner signed a debt restructuring on 24 December 2026."
-    - "The land lease can end if financing is not secured by the end of 2030."
+    - "The feed is to come from the Songwe Hill mine in Malawi, which is not built and has no mining licence."
+    - "The larger plant would also need 13,422 tonnes a year of feed from other mines and the market."
+    - "The parent of the site owner signed long-term debt papers on 24 December 2026 that are not in force yet."
+    - "The land lease ends if financing is not secured by the end of 2030, and a change of control can end it too."
     unknowns:
     - "Cash in hand: not confirmed"
     - "Whether the merger has closed since 11 December 2026"
@@ -518,8 +549,8 @@ opportunities:
   title: "Metals from waste heaps with Grupa Virtus"
   country: PL
   businesses: [finetech, ast, xcelsior]
-  summary: "Grupa Virtus, a small listed company, says it seeks technology, industry and finance partners to recover metals from waste heaps, joint ventures included. It raised PLN 15 million in spring 2026 and has ordered a first plant. It has no sales, and has published no grades that we could find."
-  first_question: "May we see the laboratory results and the heap agreement?"
+  summary: "Grupa Virtus, a small listed company, says it seeks technology, industry and finance partners to recover metals from waste heaps, joint ventures included. It has an agreement on one heap in Silesia and an outline agreement on the dump of Huta Małapanew. It raised PLN 15 million in spring 2026 and has ordered a first plant. It has no sales, and has published no grades that we could find."
+  first_question: "May we see the laboratory results, with grades and grain sizes?"
   evidence:
   - virtus-partners-2026
   - virtus-no-rights-2026
@@ -528,30 +559,36 @@ opportunities:
   - virtus-raise-2026
   - virtus-heap-tonnage-2026
   - virtus-heap-tonnage-conflict-2026
+  - virtus-target-metals-2026
+  - virtus-lab-metals-2026
+  - virtus-malapanew-dump-2026
+  - virtus-pgh-stake-2026
   - virtus-plant-order-2026
   - virtus-country
   inputs:
+    commodity: {value: [nickel, cobalt, manganese], evidence: [virtus-target-metals-2026], note: "Metals it aims to recover. The mix is not settled by tests."}
     role: {value: processor, evidence: [virtus-plant-order-2026], note: "Works under agreements with heap owners."}
     stated_need: {value: "yes", evidence: [virtus-partners-2026]}
-    tonnage_t: {value: 120000, evidence: [virtus-heap-tonnage-2026], note: "The chief executive also spoke of 150 tonnes a heap."}
+    tonnage_t: {value: 120000, evidence: [virtus-heap-tonnage-2026], note: "The first heap, by its own report. In March 2026 the chief executive spoke of 150 tonnes a heap."}
     main_risk: {value: "yes", evidence: [virtus-no-revenue-2026, virtus-heap-tonnage-conflict-2026, virtus-no-rights-2026]}
   details:
     type: feedstock
-    commodity: ["mixed metals from waste"]
+    commodity: [nickel, cobalt, manganese]
     region: "śląskie"
     next_step: "Ask for assays and grain sizes before any meeting."
     questions:
-    - "What are the grades, by metal and grain size?"
+    - "Which metals did the tests confirm, and in what form?"
     - "Is the first site 120,000 tonnes or 150 tonnes?"
-    - "Who owns the material, and what rights do you hold?"
+    - "Does the land owner already hold the permits for the first heap?"
     - "Is the plant on schedule?"
     risks:
     - "No sales in nine months of 2026."
-    - "Its own report says the strategy gives it no rights to deposits, permits or finance."
-    - "Published tonnages do not match."
+    - "Its own report says the strategy by itself gives it no rights to deposits, permits or finance."
+    - "In March 2026 the chief executive spoke of about 150 tonnes from each heap, far below the 120,000 tonnes in the later report."
+    - "Grupa Virtus was to hold about 1.66% of PGH, the owner of Małapanew, so this lead and the chromite sand lead are linked."
     unknowns:
     - "Grades and grain size"
-    - "Which heaps, and who owns them"
+    - "The place and the owner of the first heap: the report says only a private person in Silesia"
     - "Whether the plant was delivered by the end of December 2026"
 - id: fenix-tin
   entity: fenix-metals
