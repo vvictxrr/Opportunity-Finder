@@ -13,6 +13,7 @@ from cmm.calculator import DealInputs, breakeven_shortfall, run_deal, sensitivit
 from cmm.config import api_key, country_name, load_config, pack_for, resolve
 from cmm.extract_schema import OPPORTUNITY_LABELS, SIGNALS, STAGE_LABELS, STAGES
 from cmm.leads import build_leads, load_policy
+from cmm.safe import esc, link
 
 st.set_page_config(page_title=load_config().get("app_name", "CMM Deal Finder"), layout="wide")
 cfg = load_config()
@@ -40,7 +41,7 @@ countries = sorted({l["country"] for l in leads if l.get("country")}, key=lambda
 st.title(cfg.get("app_name", "CMM Deal Finder"))
 st.caption(f"Critical minerals and metals opportunities: {len(leads)} leads in {len(countries)} countries. "
            "Every signal links to its source. "
-           + ("AI extraction enabled." if api_key() else "No API key: rule-based extraction only "
+           + ("AI extraction enabled." if api_key() else "No API key: English documents are matched by rules, not AI. Others are not read "
               "(add ANTHROPIC_API_KEY to .env, then run `python -m cmm.pipeline extract`)."))
 
 with st.sidebar:
@@ -114,54 +115,55 @@ with tabs[TAB["lead"]]:
     choice = st.selectbox("Lead", names)
     l = next(x for x in leads if x["name"] == choice)
     if l.get("named_partner"):
-        st.warning(f"Named trading/offtake partner: {l['named_partner']}")
+        st.warning(f"Named trading/offtake partner: {esc(l['named_partner'])}")
     if l.get("context_only"):
         st.info("Context/peer: shown for context, not ranked as a lead.")
     a, b = st.columns([3, 2])
     with a:
-        st.subheader(l["name"])
-        st.write(l.get("what_it_does", ""))
+        st.subheader(esc(l["name"]))
+        st.markdown(esc(l.get("what_it_does")))
         if l.get("summary"):
-            st.write(l["summary"])
+            st.markdown(esc(l["summary"]))
         where = ", ".join(x for x in (l.get("location"), l.get("region"), l.get("country_name")) if x)
-        st.markdown(f"**Location:** {where}  \n"
-                    f"**Project:** {l.get('project') or '—'}  \n"
-                    f"**Listing:** {l.get('listing', '')}{'' if l.get('listing_confirmed') else ' (unconfirmed)'}"
-                    f"{' — ' + l['listing_note'] if l.get('listing_note') else ''}  \n"
-                    f"**Stage:** {STAGE_LABELS.get(l.get('stage'), l.get('stage', ''))}  \n"
-                    f"**Commodities:** {', '.join(l.get('commodities', []))}  \n"
-                    f"**Feedstock:** {l.get('feedstock', '') or '—'}  \n**Capacity:** {l.get('capacity', '') or '—'}  \n"
-                    f"**Confidence:** {l.get('confidence', '')}  \n"
-                    f"**Map position:** {l.get('coords_note') or 'as given in the watchlist'}")
+        st.markdown(f"**Location:** {esc(where)}  \n"
+                    f"**Project:** {esc(l.get('project') or '—')}  \n"
+                    f"**Listing:** {esc(l.get('listing'))}{'' if l.get('listing_confirmed') else ' (unconfirmed)'}"
+                    f"{' — ' + esc(l['listing_note']) if l.get('listing_note') else ''}  \n"
+                    f"**Stage:** {esc(STAGE_LABELS.get(l.get('stage'), l.get('stage')))}  \n"
+                    f"**Commodities:** {esc(', '.join(l.get('commodities', [])))}  \n"
+                    f"**Feedstock:** {esc(l.get('feedstock') or '—')}  \n**Capacity:** {esc(l.get('capacity') or '—')}  \n"
+                    f"**Confidence:** {esc(l.get('confidence'))}  \n"
+                    f"**Map position:** {esc(l.get('coords_note') or 'as given in the watchlist')}")
         if l.get("mineralogy_note"):
-            st.markdown(f"**Mineralogy (to assess):** {l['mineralogy_note']}")
-        st.markdown(f"**Suggested next step:** {l.get('next_step', '')}")
+            st.markdown(f"**Mineralogy (to assess):** {esc(l['mineralogy_note'])}")
+        st.markdown(f"**Suggested next step:** {esc(l.get('next_step'))}")
         st.markdown("#### Signals")
         for key, desc in SIGNALS.items():
             s = l["signals"].get(key, {})
             mark = "✅" if s.get("value") else "▫️"
-            extra = f" — {s['amount']}" if s.get("amount") else ""
-            extra += f" — counterparty: {s['counterparty']}" if s.get("counterparty") else ""
+            extra = f" — {esc(s['amount'])}" if s.get("amount") else ""
+            extra += f" — counterparty: {esc(s['counterparty'])}" if s.get("counterparty") else ""
             extra += " *(inferred)*" if s.get("inferred") else ""
             st.markdown(f"{mark} **{key}**{extra}  \n<small>{desc}</small>", unsafe_allow_html=True)
             for ev in s.get("evidence", []):
                 if ev.get("kind") == "document":
-                    st.markdown(f"> {ev['quote_original']}  \n> *English:* {ev.get('quote_english') or '(no translation: rule-based)'}  \n"
-                                f"> [{ev.get('source')}]({ev['url']})")
+                    english = f"> *English (machine translation):* {esc(ev['quote_english'])}  \n" if ev.get("quote_english") else ""
+                    st.markdown(f"> {esc(ev['quote_original'])}  \n{english}"
+                                f"> {link(ev.get('source'), ev['url'])} · {esc(ev.get('method_label'))}")
                 else:
-                    st.markdown(f"> {ev['claim']}  \n> [{ev.get('source')}]({ev['url']})"
-                                f"{' — URL matched by researcher' if ev.get('url_uncertain') else ''} · {ev.get('basis')}")
+                    st.markdown(f"> {esc(ev['claim'])}  \n> {link(ev.get('source'), ev['url'])}"
+                                f"{' — URL matched by researcher' if ev.get('url_uncertain') else ''} · {esc(ev.get('basis'))}")
         st.markdown("#### All evidence")
         for e in l.get("evidence", []):
-            st.markdown(f"- {e['claim']} — [{e.get('source')}]({e['url']}) "
-                        f"<small>({e.get('basis')}, {e.get('captured')}{', URL unpinned' if e.get('url_uncertain') else ''})</small>",
+            st.markdown(f"- {esc(e['claim'])} — {link(e.get('source'), e['url'])} "
+                        f"<small>({esc(e.get('basis'))}, {esc(e.get('captured'))}{', URL unpinned' if e.get('url_uncertain') else ''})</small>",
                         unsafe_allow_html=True)
         for d in l.get("documents", []):
-            st.markdown(f"- Document ({d['method']}): [{d['title']}]({d['url']})")
+            st.markdown(f"- Document ({esc(d['method_label'])}): {link(d['title'] or d['url'], d['url'])}")
         if l.get("risks"):
             st.markdown("#### Risks")
             for r in l["risks"]:
-                st.markdown(f"- {r}")
+                st.markdown(f"- {esc(r)}")
     with b:
         st.markdown("#### Score breakdown")
         for part in ("financing", "trading", "processing", "overall"):
@@ -227,7 +229,7 @@ with tabs[TAB["map"]]:
         st.dataframe(by_c, width="stretch")
     missing = [l["name"] for l in in_view if l.get("lat") is None]
     if missing:
-        st.caption("Not mapped (location unknown): " + ", ".join(missing))
+        st.caption("Not mapped (location unknown): " + esc(", ".join(missing)))
 
 # ---------------------------------------------------------------- Policy
 with tabs[TAB["policy"]]:
@@ -242,9 +244,9 @@ with tabs[TAB["policy"]]:
         if sec.get("country") not in pick:
             continue
         shown += 1
-        st.subheader(f"{sec['title']} ({sec.get('country_name', '')})")
+        st.subheader(f"{esc(sec['title'])} ({esc(sec.get('country_name'))})")
         for p in sec["points"]:
-            st.markdown(f"- {p['text']} — [{p['source']}]({p['url']}) <small>({p['basis']}, {p['captured']}"
+            st.markdown(f"- {esc(p['text'])} — {link(p['source'], p['url'])} <small>({esc(p['basis'])}, {esc(p['captured'])}"
                         f"{', URL unpinned' if p.get('url_uncertain') else ''})</small>", unsafe_allow_html=True)
     if not shown:
         st.info("No sourced policy and funding points for this selection. Policy points live in each country pack "
@@ -356,7 +358,7 @@ with tabs[TAB["runs"]]:
         m3.metric("Documents extracted", int(last["documents_extracted"] or 0))
         m4.metric("API cost (USD)", f"{float(last['cost_usd'] or 0):.4f}")
         if last.get("stopped_reason"):
-            st.warning(f"Run stopped early: {last['stopped_reason']}")
+            st.warning(f"Run note: {esc(last['stopped_reason'])}")
         st.markdown("#### Runs")
         st.dataframe(runs, hide_index=True, width="stretch")
         logged = {r[0] for r in con.execute("SELECT DISTINCT run_id FROM source_log")}
@@ -364,6 +366,12 @@ with tabs[TAB["runs"]]:
         default = next((i for i, r in enumerate(ids) if r in logged), 0)
         run_id = st.selectbox("Run (source log)", ids, index=default,
                               help="Defaults to the latest run that fetched sources; extract-only runs fetch nothing.")
+        reads = pd.read_sql_query("SELECT read_status AS reading, COUNT(*) AS documents FROM documents WHERE prefilter_pass=1"
+                                  " AND COALESCE(read_status,'')<>'' GROUP BY read_status", con)
+        if len(reads):
+            st.markdown("#### How the selected documents were read")
+            st.dataframe(reads, hide_index=True, width="stretch")
+            st.caption("'Keyword hit, not read' means a keyword selected the document and nothing has been taken from it.")
         log = pd.read_sql_query("SELECT COALESCE(NULLIF(source_id,''), source) AS source, status, url, detail"
                                 " FROM source_log WHERE run_id=?", con, params=(int(run_id),))
         st.markdown("#### Sources: worked or skipped")
