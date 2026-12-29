@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -131,6 +132,9 @@ class Reply:
 
 def redact(text: str) -> str:
     """An API key must never reach a log or the database, not even inside an error message."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if len(key) >= 8:                        # a wrongly pasted key need not look like one
+        text = text.replace(key, "[API key removed]")
     return re.sub(r"sk-ant-[\w-]*", "[API key removed]", text)
 
 

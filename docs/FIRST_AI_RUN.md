@@ -5,7 +5,13 @@ For a Windows PC. About five documents first, then a check of the cost, then the
 **The AI has never read a real document in this project.** All tests used replies written by hand. So treat this as a trial, and read
 what comes out. Every price below is an estimate, not a measurement.
 
-Open PowerShell in the project folder. Run the commands one at a time.
+Open PowerShell in the project folder. Run the commands one at a time. Before the first one, run this once, even if you use `start.bat`:
+
+```
+py -m pip install -r requirements.txt
+```
+
+If it fails because your Python is too new, install Python 3.13 and type `py -3.13` instead of `py` everywhere.
 
 ## 1. Add your key
 

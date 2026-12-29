@@ -79,7 +79,10 @@ Open PowerShell in the project folder. Type one line at a time.
 | `py -m cmm.pipeline digest` | Make the weekly digest |
 | `py -m cmm.pipeline extract --dry-run` | Show what reading with AI would cost |
 
-If you type commands without using `start.bat` first, run this once: `py -m pip install -r requirements.txt`.
+Before your first command, run this once: `py -m pip install -r requirements.txt`. You need it even if you use `start.bat`, which
+installs the parts in a folder of its own. If it fails because your Python is too new, install Python 3.13 and type `py -3.13` instead of `py`.
+
+A command that can cost money says how much and waits until you type `yes`. Only one such run can go at a time.
 
 ## Before you send a report
 

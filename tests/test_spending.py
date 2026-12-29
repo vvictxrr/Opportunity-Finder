@@ -105,3 +105,9 @@ def test_connecting_does_not_wait_for_a_program_that_is_writing(shop):
     b = db.connect()
     assert b.execute("PRAGMA busy_timeout").fetchone()[0] >= 30_000
     a.rollback()
+
+
+def test_a_wrongly_pasted_key_is_removed_from_errors_too(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key-123")
+    assert "real-key" not in ai.redact("Illegal header value b'not-a-real-key-123' and sk-ant-fake-1")
+    assert "fake" not in ai.redact("sk-ant-fake-1")

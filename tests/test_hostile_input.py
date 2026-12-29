@@ -39,9 +39,9 @@ def test_reports_can_be_written_with_any_text(tmp_path):
     pages = [[("p", BAD), ("bullets", [[("b", BAD)]])]]
     for write, name in ((write_docx, "r.docx"), (write_pdf, "r.pdf")):
         write(pages, tmp_path / name, footer="f", draft="", title=BAD)
-    assert "a b c d evil ignore" in [p.text for p in Document(tmp_path / "r.docx").paragraphs]
+    assert "a b c d evil ignore" in [" ".join(p.text.split()) for p in Document(tmp_path / "r.docx").paragraphs]
     with pymupdf.open(tmp_path / "r.pdf") as pdf:
-        assert "a b c d evil ignore" in pdf[0].get_text()
+        assert "a b c d evil ignore" in " ".join(pdf[0].get_text().split())
 
 
 def test_a_page_of_dots_does_not_hang_the_scan():
