@@ -11,7 +11,7 @@
 # The old `scoring:` block in config.yaml belongs to the old lead list and is not used here.
 
 rubric:
-  version: "2026-12-29.4"
+  version: "2026-12-29.5"
 
   criteria:                                # the seven weights; the dashboard sliders change a copy, never this file
     commodity_fit: {label: "Commodity fit", weight: 20}
@@ -414,6 +414,29 @@ rubric:
   # All other linked claims are shown, not scored. Claims about a partner, or a company that is only mentioned, never earn points.
   linked_fields: [buys_target_commodity, commodity_purchased, purchase_volume, tender_issued, seeking_offtake, seeking_feedstock,
                   seeking_investor, financing_need, funding_gap]
+  # The main list needs a commercial reason that somebody states. At least one accepted, stated, unexpired claim from a page
+  # that was read, about this company, its project, its parent or a subsidiary, must have a field listed here for the business.
+  # It must not be about another material. An entry in a company register (type of activity) does not count.
+  # Without one the lead stays ranked and visible, but is held. No points change.
+  commercial_reason:
+    register_entry: {urls: [api-krs.ms.gov.pl, wyszukiwarka-krs.ms.gov.pl], names: ["court register"]}
+    sells: [commodity, recovered_product]              # counts only if the company is not the buyer in this lead
+    asks: {trading: "buys, sells or needs this", xcelsior: "seeks money, a partner or buyers for this",
+           finetech: "seeks money or a partner for this", ast: "seeks money or a partner for this"}
+    trading: [buys_target_commodity, commodity_purchased, purchase_volume, current_supplier, tender_issued, seeking_feedstock, seeking_offtake]
+    xcelsior: [seeking_investor, financing_need, funding_gap, raising_capital, seeking_offtake]
+    finetech: [seeking_investor, financing_need, funding_gap, raising_capital, tender_issued]
+    ast: [seeking_investor, financing_need, funding_gap, raising_capital, tender_issued]
+  # Sourced facts that speak against a lead, most serious first. Regular expressions, looked for in the statement and the
+  # English quote of stated, current claims. "Why it fits" prefers these to our own ratings. They change no score.
+  # always: said as a reason against even if another reason is stronger, because the same claim also earns points as a need.
+  sourced_risks:
+    - {key: going_concern, label: "Going-concern warning", always: true, words: ["substantial doubt", "going concern"]}
+    - {key: grant_on_hold, label: "Grant on hold", words: ["holding back .{0,40}(grant|funding)", "(grant|funding) .{0,40}(on hold|withheld|held back|suspended)"]}
+    - {key: one_supplier, label: "One supplier wins the orders", fields: [current_supplier], words: ["only (one )?bid"]}
+    - {key: heavy_losses, label: "Heavy losses", words: ["\\b(net|heavy) loss(es)? of\\b", "\\blost (PLN|EUR|USD)"]}
+    - {key: debt_talks, label: "Talks about late debt repayment", words: ["talks .{0,40}(put off|extend|postpone).{0,20} repayment"]}
+    - {key: no_revenue, label: "No sales yet", words: ["\\bno (sales|revenue)\\b"]}
   partner_gate:
     cap: 50                                # an existing trading partner; the lead stays visible
     committed_cap: 25                      # G2: all output already sold to someone else

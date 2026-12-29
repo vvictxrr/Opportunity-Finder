@@ -99,24 +99,30 @@ def why_it_fits(opportunity: dict, claims: list[dict], cfg: dict | None = None, 
         out.append(f"The need is not stated: no source we read says {'separately ' if spent else ''}that the company is {seeks}.")
     if asks:
         out.append("Still to find out: " + " ".join(asks))
-    out.append("The strongest reason against: " + _against(score, results, evidence, claims, rub, own_need))
+    against, about = _against(score, results, evidence, claims, rub, own_need)
+    out.append("The strongest reason against: " + against)
+    # A warning that also earned points as a need is always named as a risk too.
+    also = next((c for k, c in evidence.risks if k.get("always") and c["id"] in allowed and c["id"] not in about), None) if evidence else None
+    if also:
+        out.append(f"Also against it: {_sentence(also)}")
     return " ".join(filter(None, out))
 
 
-def _against(score, results: dict, evidence, claims: list[dict], rub: dict, own_need: bool) -> str:
-    """One reason, the most serious first. A gap in our knowledge is not presented as a fault of the lead."""
+def _against(score, results: dict, evidence, claims: list[dict], rub: dict, own_need: bool) -> tuple[str, list[int]]:
+    """One reason, the most serious first, and the claims it rests on. Facts from sources come before our own ratings. A gap in our knowledge is not presented as a fault of the lead."""
     by_id = {c["id"]: c for c in claims}
     order = {"stop": 0, "cap": 1, "hold": 2}
-    gates = sorted((g for g in score.gates if g.outcome in order and g.key not in ("identity_confirmed", "document_read", "F-0")),
+    gates = sorted((g for g in score.gates if g.outcome in order and g.key not in ("identity_confirmed", "document_read", "commercial_reason", "F-0")),
                    key=lambda g: (order[g.outcome], g.cap or 0))
     if gates:
-        return gates[0].reason
+        return gates[0].reason, gates[0].claim_ids
     risk = evidence.main_risk if evidence else None
-    if risk and risk["id"] in by_id:
-        return _sentence(risk)
+    for c in [risk] * bool(risk) + ([c for _, c in evidence.risks] if evidence else []):
+        if c["id"] in by_id:
+            return _sentence(c), [c["id"]]
     used = [r for rs in results.values() for r in rs if r.used and r.used.claim]
     if used and all(r.used.claim["label"] != "stated" for r in used):
-        return "the case rests on our own inference or on unverified claims. No source we read states it."
+        return "the case rests on our own inference or on unverified claims. No source we read states it.", []
     known = []
     for c in score.criteria:
         total = sum(r.rule["points"] for r in results[c.key])
@@ -127,7 +133,7 @@ def _against(score, results: dict, evidence, claims: list[dict], rub: dict, own_
         words = rub["against"].get(r.rule["id"], rub["against"]["default"]).format(label=r.rule["label"].lower(), value=o.text)
         ours = any("market" in s for s in r.rule["from"])
         ours = ours or r.rule["id"] in ("T1", "X1")                     # the lists are the group's, not the source's
-        return f"{words}{'' if ours or not o.claim else ' ' + cite(o.claim)}."
+        return f"{words}{'' if ours or not o.claim else ' ' + cite(o.claim)}.", []
     if not own_need:
-        return "nothing we read shows that the company wants this."
-    return "none of our scoring rules counts against it. Read the evidence list before relying on that."
+        return "nothing we read shows that the company wants this.", []
+    return "none of our scoring rules counts against it. Read the evidence list before relying on that.", []

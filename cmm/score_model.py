@@ -25,7 +25,7 @@ class CriterionScore:
 class GateResult:
     key: str                     # e.g. "identity_confirmed"
     label: str
-    outcome: str                 # pass | cap | stop | hold (kept off the briefing's main list)
+    outcome: str                 # pass | cap | stop | hold (kept off the briefing's main list) | not_checked (blocks nothing)
     cap: float | None = None     # highest score allowed, when outcome is cap
     reason: str = ""
     claim_ids: list[int] = field(default_factory=list)

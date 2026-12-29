@@ -248,6 +248,8 @@ def test_identity_and_a_read_document_are_needed_for_the_main_list(con):
     claim(con, "land", "country", value_normalised="PL", level="register_filing")
     assert not score(con).main_list                           # a register entry about the address is not enough
     claim(con, "a")
+    assert "No full document" not in " ".join(score(con).held_because)
+    claim(con, "a", "buys_target_commodity")                  # the main list also needs a stated reason
     assert score(con).main_list
     store.upsert_entity(con, id="new", legal_name="Newco Fikcja", identity_status="unverified")
     claim(con, "n", entity="new")
@@ -268,7 +270,7 @@ def test_insolvency_and_sanctions_stop(con):
         assert gate(s, "insolvency").outcome == "hold" and s.low > 0 and not s.main_list
     claim(con, "i", "insolvency_or_restructuring", assertion="ended")
     assert gate(score(con), "insolvency").outcome == "pass"
-    assert "Not known" in gate(score(con), "sanctions").reason
+    assert "Not checked" in gate(score(con), "sanctions").reason
     opp(con, inputs={"commodity": ("chrome", "a"), "sanctions_finding": ("open", "a")})
     assert score(con).low == 0 and gate(score(con), "sanctions").outcome == "stop"
 
@@ -276,7 +278,7 @@ def test_insolvency_and_sanctions_stop(con):
 def strong(con, id="o1", **kw):
     """Scores above every cap for trading."""
     for r in ("a", "b", "c", "d", "e", "f"):
-        claim(con, r, level="register_filing")
+        claim(con, r, "seeking_offtake" if r == "c" else "context", level="register_filing")       # the need is stated
     opp(con, id, {"commodity": ("chrome", "a"), "trading_product": ("regular", "b"), "stated_need": ("yes", "c"), "position_usd_m": (3, "d"),
                   "months_to_first_sale": (3, "e"), "structure": ("exclusive_marketing", "f"), "route": ("workable", "a"),
                   "assay_seen": ("yes", "a"), **kw.pop("inputs", {})}, **kw)
@@ -597,6 +599,87 @@ def test_finance_looks_at_what_a_buyer_sells(con):
     assert "Commodity: tin" in crit(s, "xcelsior", "commodity_fit").reason and "Commodity: chrome" in crit(s, "trading", "commodity_fit").reason
     con.execute("DELETE FROM claims WHERE evidence_ref='makes'")
     assert not crit(score(con), "xcelsior", "commodity_fit").known
+
+
+# ---------------------------------------------------------------- a stated reason, and sourced risks
+@pytest.mark.parametrize("field,change,ok", [
+    ("buys_target_commodity", {}, True), ("tender_issued", {"date_start": "2026-11-01"}, True), ("seeking_offtake", {}, True),
+    ("context", {}, False), ("expansion_plan", {}, False), ("seeking_investor", {}, False),       # says nothing about a trade
+    ("commodity", {}, False),                                                                     # the buyer sells it: not this deal
+    ("buys_target_commodity", {"label": "inferred"}, False), ("buys_target_commodity", {"level": "search_summary"}, False),
+    ("buys_target_commodity", {"commodity": "coal"}, False), ("buys_target_commodity", {"assertion": "planned"}, False),
+    ("buys_target_commodity", {"published_date": "2022-01-01"}, False),
+    ("buys_target_commodity", {"source_name": "Polish court register (KRS), entry 1"}, False)])
+def test_the_main_list_needs_a_reason_that_a_source_states(con, field, change, ok):
+    claim(con, "idea", "buys_target_commodity", label="inferred", level="register_filing", commodity="chrome")
+    opp(con, inputs={"commodity": ("chrome", "idea"), "role": ("buyer", "idea")})
+    before = score(con)
+    assert not before.main_list and before.rank == 1 and before.low > 0
+    assert before.held_because == ["No opened source says that the company buys, sells or needs this. Ask first."]
+    claim(con, "x", field, **change)
+    s = score(con)
+    assert s.main_list is ok and (gate(s, "commercial_reason").outcome == "pass") is ok
+    if change.get("published_date"):
+        assert "out of date: Source x (2022-01-01)" in s.held_because[0]
+
+
+def test_a_register_entry_alone_is_no_reason_but_a_linked_company_can_state_it(con):
+    claim(con, "krs", "commodity", level="register_filing", commodity="antimony", source_name="Polish court register (KRS), entry 1")
+    opp(con, inputs={"commodity": ("antimony", "krs")})
+    s = score(con)
+    assert not s.main_list and s.low > 0 and "Only a register entry" in s.held_because[0]
+    company(con, "mill", "Millex S.A.")
+    claim(con, "buys", "buys_target_commodity", entity="mill", commodity="antimony")
+    assert not score(con).main_list                           # no recorded link
+    store.link_entities(con, "zorb", "mill", "parent_of")
+    s = score(con)
+    assert s.main_list and "about Millex S.A., its subsidiary" in gate(s, "commercial_reason").reason
+
+
+def test_what_a_source_does_say_is_not_hidden(con):
+    """Looking for scrap is not looking for a lender, but the held reason must not sound as if nothing was said."""
+    claim(con, "feed", "seeking_feedstock", statement="Zorblax seeks scrap.")
+    opp(con, inputs={"commodity": ("copper", "feed")}, businesses=["xcelsior"])
+    why = score(con).held_because
+    assert len(why) == 1 and "seeks money, a partner or buyers for this" in why[0] and "A source does say: Zorblax seeks scrap (Source feed" in why[0]
+
+
+def test_a_going_concern_warning_is_a_need_and_a_reason_against(con):
+    claim(con, "a", commodity="copper")
+    claim(con, "gc", "financing_need", statement="Zorblax warns of substantial doubt about its future without more money.")
+    opp(con, inputs={"commodity": ("copper", "a")}, businesses=["xcelsior"])
+    s = score(con)
+    assert crit(s, "xcelsior", "actionability").low > 0
+    assert "strongest reason against: Zorblax warns of substantial doubt" in s.why_it_fits
+    claim(con, "p", "existing_trading_partner", counterparty_name="Glencore")
+    text = score(con).why_it_fits
+    assert "strongest reason against: A trading partner" in text and "Also against it: Zorblax warns of substantial doubt" in text
+
+
+@pytest.mark.parametrize("field,statement", [
+    ("context", "The government is holding back a PLN 1 billion grant."), ("current_supplier", "Handlex won the order. Only one bid came in."),
+    ("context", "Zorblax lost PLN 1.33 billion in nine months."), ("context", "Zorblax had no sales in the first nine months.")])
+def test_sourced_facts_come_before_our_own_ratings(con, field, statement):
+    claim(con, "buys", "buys_target_commodity", commodity="chrome")
+    opp(con, inputs={"commodity": ("chrome", "buys")})
+    assert "our rating" in score(con).why_it_fits.split("strongest reason against:")[1]
+    low = score(con).low
+    claim(con, "r", field, statement=statement)
+    s = score(con)
+    assert f"strongest reason against: {statement[:-1]} (" in s.why_it_fits and s.low == low
+    claim(con, "r", field, statement=statement, label="inferred")
+    assert statement[:-1] not in score(con).why_it_fits.split("strongest reason against:")[1]
+
+
+def test_no_sanctions_check_is_not_a_pass(con):
+    strong(con)
+    s = score(con)
+    g = gate(s, "sanctions")
+    assert g.outcome == "not_checked" and g.reason.startswith("Not checked") and s.main_list and s.low > 50
+    assert any(u.startswith("Sanctions: not checked") for u in s.unknowns)
+    strong(con, inputs={"sanctions_finding": ("none", "a")})
+    s = score(con)
+    assert gate(s, "sanctions").outcome == "pass" and not any("anctions" in u for u in s.unknowns)
 
 
 def test_buying_a_material_is_a_practice_that_lasts_and_its_age_is_said(con):

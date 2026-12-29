@@ -138,6 +138,7 @@ class Evidence:
     disputed: dict[int, str] = field(default_factory=dict)
     conflicts: list[tuple[str, list[int]]] = field(default_factory=list)
     main_risk: dict | None = None                       # named by the curator, input `main_risk`
+    risks: list[tuple[dict, dict]] = field(default_factory=list)      # sourced facts against the lead: (kind, claim)
 
     def __post_init__(self):
         for c in self.claims:
@@ -285,6 +286,7 @@ class Scorer:
             self.flags.append(f"Material not in the scoring table: {', '.join(missing)}")
         risks = [self.by_ref.get(r) for r in self._input("main_risk").get("evidence") or []]
         self.ev.main_risk = next((c for c in risks if c and self.ev.usable(c)), None)
+        self.ev.risks = self.sourced_risks()
 
     # -------- finding values
     def _input(self, name: str) -> dict:
@@ -338,6 +340,22 @@ class Scorer:
 
     def counts(self, c: dict) -> bool:
         return self.own(c) or c["role"] in (PARENT, SUBSIDIARY) and c["field"] in self.rub["linked_fields"]
+
+    def speaks_for(self, c: dict) -> bool:
+        """May state the reason for the deal: this company, its project, or its parent or a subsidiary."""
+        return self.own(c) or c["role"] in (PARENT, SUBSIDIARY)
+
+    def sourced_risks(self) -> list[tuple[dict, dict]]:
+        """(kind, claim) for each fact a source states against the lead, most serious first."""
+        out = []
+        for kind in self.rub["sourced_risks"]:
+            for c in self.ev.claims:
+                text = f"{c['statement']} {c['quote_english']}"
+                if (self.speaks_for(c) and c["label"] == "stated" and c["assertion"] == "asserted" and self.ev.usable(c)
+                        and c["evidence_level"] in self.rub["read_levels"] and c["field"] in kind.get("fields", [c["field"]])
+                        and ("fields" not in kind or self.ev.about_this(c)) and any(re.search(w, text, re.I) for w in kind["words"])):
+                    out.append((kind, c))
+        return sorted(out, key=lambda x: (self.rub["sourced_risks"].index(x[0]), not self.own(x[1]), x[1]["id"]))
 
     def strength(self, c: dict) -> float:
         """A parent's or subsidiary's claim says something about the lead only by our inference."""
@@ -540,10 +558,12 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
             add("sanctions", "Sanctions", "stop" if sure else "hold", "An open sanctions, forced labour or conflict mineral finding."
                 + ("" if sure else " The evidence is not firm, so a person must check."), cl)
         else:
-            add("sanctions", "Sanctions", "pass", "Checked, nothing found." if cl else f"Not known: {note or 'no evidence of a check'}.", cl)
+            add("sanctions", "Sanctions", "pass" if cl else "not_checked",
+                "Checked, nothing found." if cl else f"Not checked: {note or 'no evidence of a check'}.", cl)
     else:
-        add("sanctions", "Sanctions", "pass", "Not known: no sanctions check is recorded.")
+        add("sanctions", "Sanctions", "not_checked", "Not checked: no sanctions check is recorded.")
 
+    _reason_gate(s, business, add)
     _partner_gate(s, business, add)
     for g in rub["input_gates"]:
         if business in g["businesses"]:
@@ -564,6 +584,37 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
         add("final_check", "Final check", "hold" if final["hold"] else "cap" if final["score_factor"] < 1 else "pass",
             f"Final check by AI: {final['verdict']} ({why}). Score multiplied by {min(1.0, final['score_factor']):g}.", ids)
     return out
+
+
+def _reason_gate(s: Scorer, business: str, add) -> None:
+    """Does anybody state the reason for the deal? Our inference is an idea to check, not a lead for the main list."""
+    r = s.rub["commercial_reason"]
+    buyer = str(s._input("role").get("value", "")).lower() == "buyer"
+    fields = r[business] + ([] if buyer else r["sells"])
+    found = [c for c in s.ev.claims if c["field"] in fields and s.speaks_for(c) and c["label"] == "stated"
+             and c["evidence_level"] in s.rub["read_levels"] and s.ev.about_this(c)]
+
+    def register(c) -> bool:
+        return (any(u in (c["source_url"] or "") for u in r["register_entry"]["urls"])
+                or any(n in (c["source_name"] or "").lower() for n in r["register_entry"]["names"]))
+
+    good = [c for c in found if not register(c) and c["assertion"] == "asserted" and s.ev.usable(c)]
+    if good:
+        add("commercial_reason", "Reason stated by a source", "pass", f"{_label(good[0]['field']).capitalize()}: {_source(good[0])}.", good)
+        return
+    why = ""
+    old = next((c for c in found if c["id"] in s.ev.expired and c["assertion"] == "asserted" and not register(c)), None)
+    if old:
+        why = f" A source said so once, but it is out of date: {_source(old)}."
+    elif any(register(c) for c in found):
+        why = " Only a register entry about its type of activity points to it."
+    else:                                    # a source states something, but for another kind of deal
+        near = next((c for c in s.ev.claims if any(c["field"] in r[b] for b in store.BUSINESSES) and s.speaks_for(c) and c["label"] == "stated"
+                     and c["assertion"] == "asserted" and s.ev.about_this(c) and c["evidence_level"] in s.rub["read_levels"]), None)
+        if near:
+            why = f" A source does say: {near['statement'].rstrip('.')} ({_source(near)}). That does not show this need."
+    add("commercial_reason", "Reason stated by a source", "hold",
+        f"No opened source says {'now ' if old else ''}that the company {r['asks'][business]}. Ask first.{why}")
 
 
 def _trouble_gates(s: Scorer, add) -> None:
@@ -766,12 +817,13 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
     waiting = [c for c in store.list_claims(con, entity_id=opp["entity_id"], status="review")]
     if waiting:
         flags.append(f"{len(waiting)} claim(s) about this company wait for a person's decision and are not used.")
+    flags += [f"{k['label']}: {_source(c)}." for k, c in s.ev.risks]
     paragraph = why_it_fits(opp, s.ev.claims, cfg, score=best, results=best_results, evidence=s.ev)
     known_country = bool(opp["country"])                     # the file names it; only a sourced claim is missing
     lost = [(weights[k] * r.rule["points"] / sum(x.rule["points"] for x in rs), r) for k, rs in best_results.items() for r in rs
             if not r.used and not (known_country and r.rule["from"][0].get("input") == "country")]
     unknowns = list(dict.fromkeys(r.rule["ask"] for _, r in sorted(lost, key=lambda t: -t[0])))
-    unknowns += ["Has a sanctions check been done?"] * any(g.key == "sanctions" and g.reason.startswith("Not known") for g in best.gates)
+    unknowns += ["Sanctions: not checked. Check the company and its owners before contact."] * any(g.outcome == "not_checked" for g in best.gates)
     ids = sorted(set(used) | {i for g in best.gates for i in g.claim_ids})
     linked = [f"{c['statement'] or c['quote_original']} ({_source(c)})" for c in s.ev.claims
               if c["role"] in (PARENT, SUBSIDIARY, PARTNER) and c["id"] not in used and s.ev.usable(c) and c["assertion"] == "asserted"]
@@ -782,7 +834,7 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
                              linked_facts=linked, history=history)
     need = next((r for r in best_results["actionability"] if r.rule.get("need")), None)
     points = {c.key: c for c in best.criteria}
-    traits = {"business": best.business, "families": set(s.ev.families), "gates": {g.key for g in best.gates if g.outcome != "pass"},
+    traits = {"business": best.business, "families": set(s.ev.families), "gates": {g.key for g in best.gates if g.outcome not in ("pass", "not_checked")},
               "weak": bool(used) and not read,
               "too_small": any(r.used and r.used.share < 0.5 for r in best_results["deal_size"]),
               "no_need": not (need and need.used and need.used.share == 1 and need.used.claim["label"] == "stated"),

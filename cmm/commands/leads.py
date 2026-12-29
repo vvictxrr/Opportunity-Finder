@@ -70,7 +70,7 @@ def print_detail(s, opp: dict, cfg: dict) -> None:
         for c in b.criteria:
             print(f"  {c.label:<22} {c.low:>5.1f} to {c.high:>4.1f} of {c.weight:>4.1f}  {c.reason}")
         for g in b.gates:
-            print(f"  [{g.outcome}{f' {g.cap:g}' if g.cap is not None else ''}] {g.label}: {g.reason}")
+            print(f"  [{g.outcome.replace('_', ' ')}{f' {g.cap:g}' if g.cap is not None else ''}] {g.label}: {g.reason}")
     for title, rows in (("Flags", s.flags), ("Ask next", s.unknowns), ("About linked companies (not this company's own facts)", s.linked_facts), ("History (not scored)", s.history)):
         if rows:
             print(f"\n{title}:\n  - " + "\n  - ".join(rows))
