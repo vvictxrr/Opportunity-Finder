@@ -7,6 +7,9 @@ from .facts import Notes, plain, read_fit, said
 from .layout_docx import write_docx
 
 
+MAX_WORDS = 325               # with the notes, about one printed page
+
+
 def email_blocks(rep) -> list:
     from .build import asks, strongest
 
@@ -28,7 +31,8 @@ def email_blocks(rep) -> list:
                               " Against it: ", *strongest(l, fit, notes), f" First question: {q}"]))
     else:
         out.append(("p", "I found no opening with enough evidence to put forward today, and I would rather say so than fill a list. None of this is advice to deal."))
-    if ideas:
+    room = MAX_WORDS - sum(len(plain(b[1]).split()) for b in out) - 30         # 30: the closing lines and the draft mark
+    if ideas and room >= 14 + sum(len(l.opp["title"].split()) for l in ideas):   # the attached note lists them anyway
         out.append(("p", "Ideas that need a check first: " + "; ".join(l.opp["title"].rstrip("?.") for l in ideas) + ". A basic fact is missing for each."))
     out += [("p", "A short note with all sources is attached. I would value your view on what is wrong or missing."),
             ("p", "Kind regards,"), ("p", rep.set["author"])]
