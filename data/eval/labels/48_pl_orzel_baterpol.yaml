@@ -1,0 +1,50 @@
+file: 48_pl_orzel_baterpol.txt
+url: https://www.gpw.pl/komunikat?geru_id=503273
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Two companies in the same trade. The facts are about Baterpol, not about Orzeł Biały. No signal.
+relevant: false
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Baterpol S.A.
+  field: feedstock
+  status: asserted
+  quote: recykling zużytych akumulatorów kwasowo-ołowiowych oraz przetwórstwo ołowiu
+  value_text: zużytych akumulatorów kwasowo-ołowiowych
+- entity: Baterpol S.A.
+  field: recovered_product
+  status: asserted
+  quote: recykling zużytych akumulatorów kwasowo-ołowiowych oraz przetwórstwo ołowiu
+  value_text: ołowiu
+  or_fields:
+  - commodity

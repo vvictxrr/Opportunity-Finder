@@ -1,0 +1,60 @@
+file: 50_pl_azoty_standstill.txt
+url: https://www.gpw.pl/komunikat?geru_id=503136
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Grupa Azoty S.A.
+  field: insolvency_or_restructuring
+  status: asserted
+  quote: wejścia w życie długoterminowej dokumentacji restrukturyzacji zadłużenia Emitenta
+  aliases: &id001
+  - Grupa Azoty
+  - Grupę Azoty
+  - Emitent
+- entity: Grupa Azoty S.A.
+  field: existing_debt_or_prepayment
+  status: asserted
+  quote: aneks z 11 instytucjami finansującymi Grupę Azoty
+  aliases: *id001
+- entity: Grupa Azoty S.A.
+  field: development_bank_funding
+  status: asserted
+  quote: aneks do zawartego w dniu 1 lipca 2025 roku porozumienia z Europejskim Bankiem Inwestycyjnym
+  counterparty: Europejskim Bankiem Inwestycyjnym
+  aliases: *id001
+  or_fields:
+  - existing_debt_or_prepayment
+  optional: true
+  note: Shows a loan exists; the text is about a standstill.

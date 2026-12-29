@@ -1,0 +1,71 @@
+file: 66_en_ebrd_bioelektra.txt
+url: https://www.ebrd.com/home/news-and-events/news/2025/EBRD-backs-advanced-municipal-waste-management-technology-in-Poland.html
+lang: en
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Bioelektra
+  field: development_bank_funding
+  status: asserted
+  quote: by extending a PLN 71.6 million loan to Bioelektra
+  value_text: PLN 71.6 million
+  counterparty: European Bank for Reconstruction and Development
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: Bioelektra
+  field: expansion_plan
+  status: asserted
+  quote: will support the construction of Bioelektra’s new municipal solid waste-processing plant in Wierzbica
+- entity: Bioelektra
+  field: capacity
+  status: planned
+  quote: will have the capacity to process up to 150,000 tonnes of municipal solid waste annually
+  value_text: 150,000 tonnes
+- entity: Bioelektra
+  field: recovered_product
+  status: planned
+  quote: recyclables (such as glass, aluminium, cellulose or metals)
+  value_text: aluminium
+- entity: Bioelektra
+  field: feedstock
+  status: planned
+  quote: process up to 150,000 tonnes of municipal solid waste annually
+  value_text: municipal solid waste
+  optional: true
+- entity: Bioelektra
+  field: stage
+  status: asserted
+  quote: will support the construction of Bioelektra’s new municipal solid waste-processing plant
+  value_text: construction
+  optional: true

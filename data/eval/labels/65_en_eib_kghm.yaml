@@ -1,0 +1,99 @@
+file: 65_en_eib_kghm.txt
+url: https://www.eib.org/en/press/all/2026-437-eib-invests-eur400-million-in-poland-s-kghm-to-boost-european-copper-supply
+lang: en
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Three other loans stand under "More press releases".
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: KGHM
+  krs: '0000023302'
+  field: development_bank_funding
+  status: asserted
+  quote: The European Investment Bank and Poland’s KGHM signed a PLN 1.7 billion (ca. €400 million) agreement on Wednesday
+  value_text: PLN 1.7 billion
+  counterparty: European Investment Bank
+  aliases:
+  - KGHM Polska Miedź S.A.
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: KGHM
+  krs: '0000023302'
+  field: expansion_plan
+  status: asserted
+  quote: the ongoing construction of a new KGHM GG-1 shaft
+  aliases:
+  - KGHM Polska Miedź S.A.
+- entity: KGHM
+  krs: '0000023302'
+  field: commodity
+  status: asserted
+  quote: KGHM Polska Miedź S.A. is one of the world’s leading producers of copper and silver
+  value_text: copper and silver
+  aliases:
+  - KGHM Polska Miedź S.A.
+- entity: Aurubis
+  field: development_bank_funding
+  status: asserted
+  quote: A recent €200 million loan to Germany’s Aurubis
+  value_text: €200 million
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: PGE Polska Grupa Energetyczna
+  field: development_bank_funding
+  status: asserted
+  quote: have signed a PLN 650 million financing agreement for the development of battery energy storage
+  value_text: PLN 650 million
+  counterparty: European Investment Bank
+  aliases:
+  - PGE
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: Fincantieri
+  field: development_bank_funding
+  status: asserted
+  quote: announce the signing of a €40 million financing agreement
+  value_text: €40 million
+  counterparty: European Investment Bank
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: Elettronica S.p.A.
+  field: development_bank_funding
+  status: asserted
+  quote: is providing €70 million to Elettronica S.p.A.
+  value_text: €70 million
+  counterparty: European Investment Bank
+  or_fields:
+  - existing_debt_or_prepayment
+  aliases:
+  - ELT Group

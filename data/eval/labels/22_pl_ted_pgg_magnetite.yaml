@@ -1,0 +1,67 @@
+file: 22_pl_ted_pgg_magnetite.txt
+url: https://ted.europa.eu/en/notice/-/detail/550421-2025
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Text put together from the fields of the TED notice; the short captions are ours.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Polska Grupa Górnicza S.A.
+  field: tender_issued
+  status: ended
+  quote: Przedmiotem zamówienia jest dostawa magnetytowego obciążnika cieczy ciężkiej dla Oddziałów Polskiej Grupy Górniczej S.A.
+  aliases:
+  - Polskiej Grupy Górniczej S.A.
+- entity: Polska Grupa Górnicza S.A.
+  field: commodity_purchased
+  status: asserted
+  quote: dostawy magnetytowego obciążnika cieczy ciężkiej
+  value_text: magnetytowego obciążnika
+  aliases:
+  - Polskiej Grupy Górniczej S.A.
+- entity: Polska Grupa Górnicza S.A.
+  field: purchase_volume
+  status: asserted
+  quote: 'Wartość: 7430820 PLN'
+  value_text: 7430820 PLN
+  aliases:
+  - Polskiej Grupy Górniczej S.A.
+- entity: Polska Grupa Górnicza S.A.
+  field: current_supplier
+  status: ended
+  quote: umowa z Wykonawcą WĘGLOKOKS S.A. w zakresie zadania nr 1
+  counterparty: WĘGLOKOKS S.A.
+  aliases:
+  - Polskiej Grupy Górniczej S.A.
+  optional: true
+  note: 12 months from August 2025. The notice itself does not say it has ended.

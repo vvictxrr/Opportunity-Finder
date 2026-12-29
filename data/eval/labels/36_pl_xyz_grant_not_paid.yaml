@@ -1,0 +1,58 @@
+file: 36_pl_xyz_grant_not_paid.txt
+url: https://xyz.pl/dzieje-sie/powazne-zarzuty-pod-adresem-elemental-holding-mrit-odpowiada-na-material-tvn-3430
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: The grant was agreed but nothing was paid.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Elemental Battery Metals
+  krs: '0001071136'
+  field: grant_received
+  status: negated
+  quote: przedsiębiorstwu Elemental Battery Metals Sp. z o.o. nie wypłacono żadnych środków publicznych
+  aliases: &id001
+  - Elemental Battery Metals Sp. z o.o.
+- entity: Elemental Battery Metals
+  krs: '0001071136'
+  field: grant_received
+  status: conditional
+  quote: to spółka mająca otrzymać 1,038 mld zł dotacji w ramach programu TCTF
+  value_text: 1,038 mld zł
+  aliases: *id001
+- entity: Elemental Battery Metals
+  krs: '0001071136'
+  field: expansion_plan
+  status: asserted
+  quote: Pieniądze miały wesprzeć firmę w zbudowaniu największego w Polsce centrum odzyskiwania metali
+  aliases: *id001

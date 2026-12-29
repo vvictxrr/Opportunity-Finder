@@ -1,0 +1,81 @@
+file: 38_pl_xyz_virtus_heaps.txt
+url: https://xyz.pl/grupa-virtus-rusza-z-projektem-odzysku-surowcow-krytycznych-haldy-na-slasku-moga-stac-sie-kopalnia-metali/
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: A project at an early stage. The numbers are plans.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: expansion_plan
+  status: asserted
+  quote: ma to umożliwić budowę instalacji przemysłowych do przetwarzania materiałów zawierających metale i pierwiastki o znaczeniu strategicznym
+  aliases: &id001
+  - Grupy Virtus
+  - Grupa Virtus S.A.
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: capacity
+  status: planned
+  quote: pozwoli w pierwszej fazie przetwarzać ok. 50 ton odpadów poprzemysłowych na dobę
+  value_text: 50 ton
+  aliases: *id001
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: recovered_product
+  status: planned
+  quote: takich metali i pierwiastków jak bizmut, miedź, cynk, magnez, złoto czy srebro
+  value_text: bizmut, miedź, cynk, magnez, złoto czy srebro
+  aliases: *id001
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: feedstock_secured
+  status: conditional
+  quote: dla których negocjujemy umowy z właścicielami, dostarczą ok. 150 ton materiału bazowego każda
+  aliases: *id001
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: production_within_24m
+  status: asserted
+  quote: Z pracami będziemy mogli ruszyć już we wrześniu lub październiku 2026 r.
+  date_text: październiku 2026 r.
+  aliases: *id001
+- entity: Grupa Virtus
+  krs: 0000290409
+  field: feedstock
+  status: planned
+  quote: firma będzie koncentrować się na odpadach pohutniczych oraz elektroodpadach
+  value_text: odpadach pohutniczych oraz elektroodpadach
+  aliases: *id001
+  optional: true

@@ -1,0 +1,70 @@
+file: 67_en_exim_mesabi.txt
+url: https://www.exim.gov/news/exim-chairman-jovanovic-oval-office-it-all-starts-mining-more-america
+lang: en
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Mesabi Metallics
+  field: development_bank_funding
+  status: asserted
+  quote: EXIM's Board of Directors approved a $770M direct loan for the company's iron ore mine in Minnesota
+  value_text: $770M
+  counterparty: EXIM
+  aliases: &id001
+  - Mesabi
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: Mesabi Metallics
+  field: expansion_plan
+  status: asserted
+  quote: to announce Mesabi Metallics' $15B steel plant in Iowa
+  value_text: $15B
+  aliases: *id001
+- entity: Mesabi Metallics
+  field: capacity
+  status: planned
+  quote: expected to produce up to 7 million tons per year of high-grade, direct reduction grade iron ore pellets
+  value_text: 7 million tons per year
+  aliases: *id001
+- entity: Mesabi Metallics
+  field: commodity
+  status: asserted
+  quote: Mesabi Metallics' Minnesota iron ore operation
+  value_text: iron ore
+  aliases: *id001
+- entity: Mesabi Metallics
+  field: feedstock_secured
+  status: planned
+  quote: The iron ore will directly supply Mesabi’s new Iowa steel plant
+  aliases: *id001

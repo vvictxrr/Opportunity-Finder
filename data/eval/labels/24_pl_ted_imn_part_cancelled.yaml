@@ -1,0 +1,49 @@
+file: 24_pl_ted_imn_part_cancelled.txt
+url: https://ted.europa.eu/en/notice/-/detail/785350-2024
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: One of three lots closed without a winner. "nie wybrano wykonawcy" is our wording of the TED code clos-nw.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych
+  field: tender_issued
+  status: ended
+  quote: Przedmiotem zamówienia jest dostawa materiałów ogniotrwałych do zabudowy w piecach obrotowych
+- entity: Sieć Badawcza Łukasiewicz-Instytut Metali Nieżelaznych
+  field: current_supplier
+  status: asserted
+  quote: Hutnicze Przedsiębiorstwo Remontowe Sp. z o.o.
+  counterparty: Hutnicze Przedsiębiorstwo Remontowe Sp. z o.o.
+  optional: true
+  note: Bricks may or may not count as a raw material.

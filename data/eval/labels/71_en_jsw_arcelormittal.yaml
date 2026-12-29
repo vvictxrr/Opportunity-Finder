@@ -1,0 +1,72 @@
+file: 71_en_jsw_arcelormittal.txt
+url: https://www.jsw.pl/en/press-office/news/article/jsw-and-arcelormittal-poland-sign-a-pln-21-billion-contract
+lang: en
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: One contract, seen from both sides.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: offtake_signed
+  status: asserted
+  quote: has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal in 2026
+  counterparty: ArcelorMittal Poland
+  aliases:
+  - JSW S.A.
+  - JSW
+- entity: ArcelorMittal Poland
+  krs: 0000115891
+  field: buys_target_commodity
+  status: asserted
+  quote: has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal in 2026
+- entity: ArcelorMittal Poland
+  krs: 0000115891
+  field: current_supplier
+  status: asserted
+  quote: has signed a one-year contract with ArcelorMittal Poland for the supply of coking coal
+  counterparty: Jastrzębska Spółka Węglowa S.A.
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: commodity
+  status: asserted
+  quote: ensures stable offtake of the Company’s coking coal
+  value_text: coking coal
+  aliases:
+  - JSW S.A.
+  - JSW
+- entity: ArcelorMittal Poland
+  krs: 0000115891
+  field: purchase_volume
+  status: asserted
+  quote: The contract is valued at PLN 2.1 billion
+  value_text: PLN 2.1 billion
+  optional: true

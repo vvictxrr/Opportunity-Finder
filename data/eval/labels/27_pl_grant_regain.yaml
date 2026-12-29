@@ -1,0 +1,58 @@
+file: 27_pl_grant_regain.txt
+url: https://dane.gov.pl/pl/dataset/13939#FENG.01.01-IP.02-3138/23
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+  field: grant_received
+  status: asserted
+  quote: 'Dofinansowanie z UE: 6 147 598,91 zł'
+  value_text: 6 147 598,91 zł
+- entity: REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+  field: expansion_plan
+  status: asserted
+  quote: rozpoczniemy samodzielnie proces przetwarzania baterii w planowanym do otwarcia zakładzie
+- entity: REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+  field: feedstock
+  status: planned
+  quote: bezodpadowego recyklingu baterii litowo-jonowych z odzyskiem materiału wysokich zastosowań
+  value_text: baterii litowo-jonowych
+  optional: true
+- entity: REGAIN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+  field: stage
+  status: asserted
+  quote: w planowanym do otwarcia zakładzie
+  value_text: planowanym
+  optional: true

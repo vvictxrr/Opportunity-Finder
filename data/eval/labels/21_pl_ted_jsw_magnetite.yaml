@@ -1,0 +1,70 @@
+file: 21_pl_ted_jsw_magnetite.txt
+url: https://ted.europa.eu/en/notice/-/detail/494958-2026
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Text put together from the fields of the TED notice; the short captions are ours. An award notice, so the tender is over.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: tender_issued
+  status: ended
+  quote: Dostawy do kopalń JSW S.A. magnetytu w ilości 1 814 t
+  value_text: 1 814 t
+  aliases:
+  - JSW S.A.
+  - JSW
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: purchase_volume
+  status: asserted
+  quote: Magnetyt w ilości 1 814 t
+  value_text: 1 814 t
+  aliases:
+  - JSW S.A.
+  - JSW
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: commodity_purchased
+  status: asserted
+  quote: Dostawy do kopalń JSW S.A. magnetytu
+  value_text: magnetytu
+  aliases:
+  - JSW S.A.
+  - JSW
+- entity: Jastrzębska Spółka Węglowa S.A.
+  field: current_supplier
+  status: asserted
+  quote: 'Wykonawca: WĘGLOKOKS S.A.'
+  counterparty: WĘGLOKOKS S.A.
+  aliases:
+  - JSW S.A.
+  - JSW

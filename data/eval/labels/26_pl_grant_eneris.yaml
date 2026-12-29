@@ -1,0 +1,72 @@
+file: 26_pl_grant_eneris.txt
+url: https://dane.gov.pl/pl/dataset/13939#FENG.01.01-IP.01-A0Q2/24
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Eneris Recupyl Sp. z o.o.
+  field: grant_received
+  status: asserted
+  quote: 'Dofinansowanie z UE: 2 607 088,69 zł'
+  value_text: 2 607 088,69 zł
+  aliases: &id001
+  - Eneris Recupyl
+  - ENERIS RECUPYL SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+- entity: Eneris Recupyl Sp. z o.o.
+  field: capacity
+  status: planned
+  quote: przetwarzanie nawet 15000t czarnej masy rocznie
+  value_text: 15000t
+  aliases: *id001
+- entity: Eneris Recupyl Sp. z o.o.
+  field: recovered_product
+  status: planned
+  quote: oferowanie na rynku pełnowartościowych produktów takich jak cynk, mangan i materiał węglowy
+  value_text: cynk, mangan i materiał węglowy
+  aliases: *id001
+- entity: Eneris Recupyl Sp. z o.o.
+  field: feedstock
+  status: planned
+  quote: technologii przetwarzania czarnej masy z baterii cynkowo-węglowych i alkalicznych
+  value_text: czarnej masy z baterii cynkowo-węglowych i alkalicznych
+  aliases: *id001
+  optional: true
+- entity: Eneris Recupyl Sp. z o.o.
+  field: expansion_plan
+  status: asserted
+  quote: pozwoli na rozszerzenie skali działalności przez przetwarzanie nawet 15000t czarnej masy rocznie
+  value_text: 15000t
+  aliases: *id001
+  optional: true
+  note: A hoped-for result of research more than an announced plant.

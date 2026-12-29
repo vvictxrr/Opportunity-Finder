@@ -1,0 +1,78 @@
+file: 37_pl_xyz_huta_czestochowa.txt
+url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: The loan is for the mill, not for its new owner Węglokoks.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: development_bank_funding
+  status: asserted
+  quote: podpisano również umowę finansowania obrotowego o wartości 100 mln zł między hutą a Agencją Rozwoju Przemysłu
+  value_text: 100 mln zł
+  counterparty: Agencją Rozwoju Przemysłu
+  or_fields:
+  - existing_debt_or_prepayment
+  aliases: &id001
+  - Huty Częstochowa
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: capacity
+  status: asserted
+  quote: Zdolności huty wynoszą w przypadku stalowni 700 tys. ton stali rocznie, a walcowni 1,5 mln ton rocznie
+  value_text: 700 tys. ton
+  aliases: *id001
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: stage
+  status: asserted
+  quote: Huta Częstochowa już wznowiła produkcję
+  value_text: wznowiła produkcję
+  aliases: *id001
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: insolvency_or_restructuring
+  status: ended
+  quote: wydzierżawienia majątku upadłej Huty Częstochowa
+  aliases:
+  - Huty Częstochowa
+  - Liberty Częstochowa
+- entity: Huta Częstochowa
+  krs: 0001138626
+  field: commodity_purchased
+  status: planned
+  quote: w tym zakup surowców oraz materiałów wspierających rozwój produkcji stali
+  aliases: *id001
+  optional: true

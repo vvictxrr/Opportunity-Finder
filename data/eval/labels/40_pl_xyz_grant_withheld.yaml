@@ -1,0 +1,144 @@
+file: 40_pl_xyz_grant_withheld.txt
+url: https://xyz.pl/sledztwo-trwa-grant-wstrzymany-grupa-elemental-inwestuje-3-mld-zl-co-z-kasa-z-ue-ebi-i-od-partnera/
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Two grants agreed, payment of one stopped. The scandal is about another company of the group.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Elemental Battery Metals
+  krs: '0001071136'
+  field: grant_received
+  status: asserted
+  quote: podpisała z Ministerstwem Rozwoju i Technologii (MRiT) umowę na ponad 1 mld zł dotacji
+  value_text: 1 mld zł
+  counterparty: Ministerstwem Rozwoju i Technologii
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Grupa Elemental
+  note: Awarded, but payment is on hold.
+- entity: Elemental Battery Metals
+  krs: '0001071136'
+  field: grant_received
+  status: asserted
+  quote: spółka zawarła umowę na ok. 151 mln euro z unijnego Funduszu Innowacyjności
+  value_text: 151 mln euro
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Grupa Elemental
+- entity: Grupa Elemental
+  field: development_bank_funding
+  status: conditional
+  quote: Bank rozważa finansowanie w wysokości do 100 mln USD
+  value_text: 100 mln USD
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Elemental Battery Metals
+- entity: Grupa Elemental
+  field: seeking_investor
+  status: asserted
+  quote: Prowadzimy również rozmowy z więcej niż jednym inwestorem branżowym
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Elemental Strategic Metals
+  - Elemental Battery Metals
+- entity: Grupa Elemental
+  field: expansion_plan
+  status: asserted
+  quote: Grupa Elemental planuje inwestycję wartą 3 mld zł
+  value_text: 3 mld zł
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Elemental Battery Metals
+- entity: Grupa Elemental
+  field: capacity
+  status: planned
+  quote: Będzie przetwarzać tam ok. 50 tys. ton surowca
+  value_text: 50 tys. ton
+  aliases: &id001
+  - Elemental
+  - Grupy Elemental
+- entity: Grupa Elemental
+  field: recovered_product
+  status: planned
+  quote: Poza miedzią będzie dzięki recyklingowi produkować także m.in. złoto, srebro i pallad
+  value_text: złoto, srebro i pallad
+  aliases: *id001
+- entity: Ascend Metals
+  field: insolvency_or_restructuring
+  status: conditional
+  quote: Wiosną tego roku Ascend Metals złożył jednak w USA wniosek o upadłość
+  aliases:
+  - Ascend Elements
+  note: The article writes the name two ways.
+- entity: Grupa Elemental
+  field: existing_debt_or_prepayment
+  status: negated
+  quote: Dotychczasowe koszty sfinansowaliśmy ze środków własnych grupy
+  aliases: *id001
+  optional: true
+- entity: Elemental Strategic Metals
+  field: recovered_product
+  status: asserted
+  quote: Jeśli zawierają platynę czy ruten, są warte dużo więcej niż złoto
+  value_text: platynę czy ruten
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Grupa Elemental
+  optional: true
+- entity: Elemental Strategic Metals
+  field: stage
+  status: asserted
+  quote: Fabryka pracuje od dwóch lat
+  value_text: pracuje
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Grupa Elemental
+  optional: true
+- entity: Elemental Strategic Metals
+  field: feedstock
+  status: asserted
+  quote: większość odpadów trafiających do zakładu stanowią odpady poprodukcyjne
+  value_text: odpady poprodukcyjne
+  aliases:
+  - Elemental
+  - Grupy Elemental
+  - Grupa Elemental
+  optional: true

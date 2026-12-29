@@ -1,0 +1,46 @@
+file: 34_pl_realloys_bgk.txt
+url: https://realloys.pl/2025/09/re-alloys-z-umowa-kredytu-odnawialnego-z-bgk-o-wartosci-70-mln-zl/
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Re Alloys
+  krs: 0001270289
+  field: development_bank_funding
+  status: asserted
+  quote: Re Alloys podpisała z Bankiem Gospodarstwa Krajowego umowę kredytu odnawialnego o wartości 70 mln zł
+  value_text: 70 mln zł
+  counterparty: Bankiem Gospodarstwa Krajowego
+  or_fields:
+  - existing_debt_or_prepayment

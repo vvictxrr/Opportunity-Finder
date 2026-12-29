@@ -1,0 +1,64 @@
+file: 35_pl_realloys_offer.txt
+url: https://realloys.pl/oferta/
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: Re Alloys
+  krs: 0001270289
+  field: existing_trading_partner
+  status: asserted
+  quote: Sprzedaż produktów Re Alloys odbywa się za pośrednictwem spółki Luma Trading
+  counterparty: Luma Trading
+- entity: Re Alloys
+  krs: 0001270289
+  field: commodity
+  status: asserted
+  quote: Żelazokrzem trafia do odbiorców pokruszony do granulacji
+  value_text: Żelazokrzem
+- entity: Re Alloys
+  krs: 0001270289
+  field: commodity
+  status: asserted
+  quote: Żelazokrzemochrom – FeSiCr
+  value_text: Żelazokrzemochrom
+  optional: true
+- entity: Re Alloys
+  krs: 0001270289
+  field: commodity
+  status: asserted
+  quote: Żelazochrom wysokowęglowy – FeCrHC
+  value_text: Żelazochrom
+  optional: true
+  note: '"can be produced on the existing plant"'

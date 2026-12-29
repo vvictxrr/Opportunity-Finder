@@ -1,0 +1,52 @@
+file: 32_pl_gov_emp_mirbud.txt
+url: https://www.gov.pl/web/aktywa-panstwowe/polski-hub-elektromobilnosci-wchodzi-w-etap-realizacji-emp-podpisala-umowe-z-generalnym-wykonawca-fabryki-w-jaworznie--mirbud-sa
+lang: pl
+split: test
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: MIRBUD is the builder, not the investor.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: ElectroMobility Poland S.A.
+  field: expansion_plan
+  status: asserted
+  quote: zaprojektowanie oraz budowa w Jaworznie zakładu produkcyjnego samochodów elektrycznych wraz z niezbędną infrastrukturą towarzyszącą
+  aliases:
+  - EMP
+- entity: ElectroMobility Poland S.A.
+  field: stage
+  status: asserted
+  quote: Rozpoczęcie zasadniczych prac budowlanych planowane jest na I kwartał 2027 r.
+  value_text: planowane
+  aliases:
+  - EMP
+  optional: true

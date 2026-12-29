@@ -1,0 +1,60 @@
+file: 44_pl_kghm_bgk.txt
+url: https://www.gpw.pl/komunikat?geru_id=502433
+lang: pl
+split: dev
+labelled_by: V3 checker (an AI agent that did not build the reader)
+labelled_on: '2026-12-29'
+note: Consent to sign. The contract was not signed on that day.
+relevant: true
+scope:
+  fields:
+  - raising_capital
+  - funding_gap
+  - grant_received
+  - seeking_offtake
+  - seeking_feedstock
+  - seeking_investor
+  - buys_target_commodity
+  - production_within_24m
+  - feasibility_study_completed
+  - offtake_signed
+  - existing_debt_or_prepayment
+  - feedstock_secured
+  - recovered_product_offtake
+  - development_bank_funding
+  - commodity_purchased
+  - purchase_volume
+  - current_supplier
+  - tender_issued
+  - expansion_plan
+  - financing_need
+  - existing_trading_partner
+  - insolvency_or_restructuring
+  - capacity
+  - stage
+  - commodity
+  - recovered_product
+  - feedstock
+claims:
+- entity: KGHM Polska Miedź S.A.
+  krs: '0000023302'
+  field: development_bank_funding
+  status: planned
+  quote: wyraził zgodę na zawarcie z Bankiem Gospodarstwa Krajowego umowy kredytu obrotowego do kwoty 450.000.000 USD
+  value_text: 450.000.000 USD
+  counterparty: Bankiem Gospodarstwa Krajowego
+  aliases: &id001
+  - KGHM
+  or_fields:
+  - existing_debt_or_prepayment
+- entity: KGHM Polska Miedź S.A.
+  krs: '0000023302'
+  field: development_bank_funding
+  status: ended
+  quote: nastąpi rozwiązanie umowy kredytu zawartej z Bankiem Gospodarstwa Krajowego w 2024 roku
+  counterparty: Bankiem Gospodarstwa Krajowego
+  aliases: *id001
+  or_fields:
+  - existing_debt_or_prepayment
+  optional: true
+  note: Still running until the new one is signed.
