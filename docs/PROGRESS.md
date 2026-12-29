@@ -9,8 +9,8 @@ the plan will be `docs/PLAN.md`.
 | 1 Research R1 to R8 (`research/*.md`) | done, two passes |
 | 1 Synthesis (`docs/PLAN.md`), then check in with the user | **done, waiting for the user's view** |
 | 2 Build, steps 1 and 2 (audit fixes, shared tables, `docs/ARCHITECTURE.md`) | done 29 Dec 2026 |
-| 2 Build, step 3 (B1 sources, B2 entities and data, B3 extraction, B5 market; then B4 scoring) | in progress |
-| 2 Build, step 4 (B6 dashboard, B7 reports) | not started |
+| 2 Build, step 3 (B1 sources, B2 entities and data, B3 extraction, B4 scoring, B5 market) | built and pushed; small fixes to B2 and B4 in progress |
+| 2 Build, step 4 (B6 dashboard, B7 reports; v2 reports go to the git-ignored `private_reports/`) | in progress |
 | 3 Verification V1 to V4 | not started |
 | 4 Run and deliver | not started |
 
