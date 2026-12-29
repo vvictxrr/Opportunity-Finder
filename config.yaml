@@ -1,6 +1,9 @@
 # CMM Deal Finder configuration (core, country-agnostic).
 # Country-specific settings (sources, language, keywords, watchlist, policy,
 # map view, briefing wording) live in country packs: config/countries/<pack>/.
+# Every other config/*.yaml file is merged on top of this one (config/ai.yaml:
+# models and cost caps; config/entities.yaml: name matching). Two of those files
+# may not set the same key.
 # Everything a non-programmer is likely to change lives here or in a pack.
 
 app_name: "CMM Deal Finder"
@@ -24,7 +27,7 @@ default_mode: global            # `scan` with no options: global = every enabled
 http:
   user_agent: "CMMDealFinder/1.0 (research tool; respects robots.txt)"
   # SEC EDGAR asks automated clients to name a contact in the User-Agent.
-  # Put your own email here if you want to (it is sent only to sec.gov).
+  # Put your own email here if you want to. It is sent only to sec.gov hosts.
   contact_email: ""
   min_seconds_between_requests_per_host: 5
   # Hosts whose published fair-access policy allows faster polling. SEC: up to
@@ -151,7 +154,9 @@ prefilter:
 topic_terms_en: [recycl, metal, "raw material", mining, smelter, battery, batteries, lithium, copper, waste, critical, "rare earth", mineral, graphite, nickel, cobalt, vanadium, antimony, tungsten, manganese]
 
 # Rule-based extractor patterns in English (regular expressions,
-# case-insensitive). Packs add patterns in their own language.
+# case-insensitive). These are rules, not AI, and results are labelled that way.
+# They are used on English documents only. Patterns in a country pack only
+# select documents; they never create a signal.
 rule_patterns_en:
   raising_capital: ["share issue", "capital raise", "raised? (?:us\\$|\\$|€|a\\$|c\\$|£)?\\s?\\d", "private placement", "\\bipo\\b", "bond issue", "placement of", "(?:entitlement|rights) offer", "bought deal", "flow-through"]
   funding_gap: ["funding gap", "remaining financing", "yet to secure (?:the )?financ", "seeking (?:project )?financ", "fully fund\\w* .{0,40}(?:require|need)"]
@@ -166,23 +171,7 @@ rule_patterns_en:
   offtake_signed: ["\\b(?:signed|signs|executed|executes|entered into|enters into|concluded)\\b[^.]{0,60}(?<!non-)\\bbinding\\b[^.]{0,40}off-?take", "\\b(?:signed|signs|executed|executes|entered into|enters into)\\b[^.]{0,40}\\boff-?take (?:agreement|contract)", "(?<!non-)\\bbinding off-?take agreement"]
   existing_debt_or_prepayment: ["\\b(?:entered into|secured|signed|closed|drew|drawn|has|have|existing|outstanding)\\b[^.]{0,60}\\b(?:loan|credit|debt|term|revolving credit) facilit\\w*", "\\b(?:loan|credit|debt) facilit\\w*[^.]{0,40}\\b(?:outstanding|drawn|was entered into)", "\\bprepayment (?:agreement|facility|financing)", "\\b(?:issued|placed|sold)\\b[^.]{0,60}\\b(?:convertible (?:notes?|debentures?)|senior secured (?:notes|bonds))", "\\b(?:convertible (?:notes?|debentures?)|senior secured (?:notes|bonds|loans?))\\b[^.]{0,40}\\b(?:outstanding|were issued|was issued)", "stream(?:ing)? agreement", "royalty (?:agreement|financing)"]
 
-# ---------------------------------------------------------------------------
-# AI extraction (Anthropic API). The key is read from the ANTHROPIC_API_KEY
-# environment variable or a local .env file. Without a key, AI extraction is
-# skipped (with instructions printed) and everything else still runs; run
-# `python -m cmm.pipeline extract` later to process the cached documents.
-# ---------------------------------------------------------------------------
-ai:
-  model: claude-sonnet-5-5
-  max_tokens: 8000
-  effort: medium
-  use_server_side_fallback: true   # retry on another model if a request is declined
-  max_document_chars: 60000        # longer documents are split, never silently cut
-  price_per_mtok_input: 2.00       # USD, claude-sonnet-5-5 list price
-  price_per_mtok_output: 10.00
-  max_cost_per_run_usd: 5.00       # extraction stops before a call that could take the run past this
-  est_output_tokens_per_call: 2000 # used to estimate the next call's cost against the cap
-  rules_when_no_key: true          # without a key, still run the free rule-based matcher on watchlist companies
+# AI models, prices and cost caps: config/ai.yaml. Name matching: config/entities.yaml.
 
 # ---------------------------------------------------------------------------
 # Scoring. Points are additive; every rule that fires is shown in the breakdown.
@@ -261,7 +250,7 @@ briefing:
   accent_colour: "#1F4E79"
   top_n_summary: 5
   top_n_profiles: 7
-  # Default illustrative deal shown in lead profiles (see pof/calculator.py).
+  # Default illustrative deal shown in lead profiles (see cmm/calculator.py).
   illustrative_deal:
     advance_usd: 20000000
     interest_rate: 0.10

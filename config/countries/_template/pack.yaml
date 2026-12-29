@@ -22,11 +22,23 @@ map: {lat: 0.0, lon: 0.0, zoom: 5}
 country_terms: []
 # Extra pre-filter keywords in the pack's language (English terms are in config.yaml).
 prefilter_terms: []
-# Commodity names in the pack's language, keyed by the English name.
+# Commodity names in the pack's language, keyed by the English name. Whole
+# words only: list every form.
 commodity_terms: {}
-# Rule-extractor regexes in the pack's language, keyed by signal name.
-rule_patterns: {}
-generic_company_words: []
+# Regexes in the pack's language that select documents for reading, keyed by
+# signal name. They never create a signal.
+select_patterns: {}
+# Word lists for the claim checker; a trailing * allows any ending.
+negative_words: []
+purchase_words: []
+planned_words: []
+stage_terms: {}
+country_name_forms: []
+# Name matching: see config/entities.yaml.
+safe_short_names: []
+unsafe_names: []
+generic_words: []
+word_forms: {}
 topic_terms: []
 currency_words: []
 

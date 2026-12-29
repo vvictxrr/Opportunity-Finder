@@ -21,44 +21,49 @@ map: {lat: 51.9, lon: 19.1, zoom: 5.4}
 country_terms: ["Poland", "Polish", "Polska", "Polsce", "Polski", "Silesia", "Śląsk", "Warsaw", "KGHM", "Zawiercie", "Wrocław", "Legnica", "Katowice", "Gdańsk", "Kraków"]
 
 # ---------------------------------------------------------------------------
-# Language: Polish keywords and patterns. English ones live in config.yaml and
+# Language: Polish keywords, word lists and name matching. English ones live in config.yaml and
 # always apply.
 # ---------------------------------------------------------------------------
 prefilter_terms: [finansowanie, "emisja akcji", emisji akcji, dotacja, dotacji, dofinansowanie, grant, recykling, odzysk, "metale krytyczne", "surowce krytyczne", "czarna masa", "czarnej masy", hałda, hałdy, "odpady poflotacyjne", odpadów poflotacyjnych, odbiorca, odbiorcy, "umowa offtake", inwestor strategiczny, inwestora strategicznego, "studium wykonalności", moce produkcyjne, "mocy produkcyjnych", żelazostopy, żelazostopów, ruda chromu, chromit, mangan, wanad, antymon, magnez, litu, "litowo-jonow", grafit, nikiel, "ziem rzadkich", koncentrat, huta, odlewnia, materiały ogniotrwałe]
 
-# Extra source-language terms that support an English commodity name.
+# Polish forms that support an English commodity name. Whole words only: list
+# every form you need. Stems are not used, because "złot" also finds "złotych"
+# (the currency). "german" is left out because it is also the English "German".
 commodity_terms:
-  lithium: ["lit ", "litu", "litow"]
-  graphite: [grafit]
-  manganese: [mangan]
-  nickel: [nikl, nikiel]
-  cobalt: [kobalt]
-  titanium: [tytan]
-  vanadium: [wanad]
-  tungsten: [wolfram]
-  molybdenum: [molibden]
-  niobium: [niob]
-  magnesium: [magnez]
-  silicon: [krzem]
-  bismuth: [bizmut]
-  rare earths: ["ziem rzadkich", neodym]
-  antimony: [antymon]
-  tin: [cyna, cyny]
-  copper: [miedz, miedź]
-  silver: [srebr]
-  gold: [złot, zlot]
-  zinc: [cynk]
-  lead: [ołów, olow, ołow]
-  coal: [węgl, wegl]
-  platinum group metals: [platyn, pallad]
-  ferroalloys: [żelazostop, zelazostop, ferrochrom, ferromangan]
-  chrome: [chrom]
-  germanium: [german]
-  indium: ["ind "]
-  industrial minerals: [fosfogips, dolomit]
+  lithium: [lit, litu, litem, licie, litowy, litowe, litowych, litowo-jonowe, litowo-jonowych]
+  graphite: [grafit, grafitu, grafitem, grafitowy, grafitowe, grafitowych]
+  manganese: [mangan, manganu, manganem, manganowa, manganowej, manganową]
+  nickel: [nikiel, niklu, niklem, niklowy, niklowe]
+  cobalt: [kobalt, kobaltu, kobaltem]
+  titanium: [tytan, tytanu, tytanem]
+  vanadium: [wanad, wanadu, wanadem, wanadowy, wanadowe]
+  tungsten: [wolfram, wolframu, wolframem]
+  molybdenum: [molibden, molibdenu, molibdenem]
+  niobium: [niob, niobu, niobem]
+  magnesium: [magnez, magnezu, magnezem, magnezowy, magnezowe, magnezowych, magnezyt, magnezytu, magnezytem]
+  silicon: [krzem, krzemu, krzemem]
+  bismuth: [bizmut, bizmutu, bizmutem]
+  rare earths: [ziem rzadkich, ziemie rzadkie, metali ziem rzadkich, neodym, neodymu]
+  antimony: [antymon, antymonu, antymonem, antymonowy, antymonowe]
+  tin: [cyna, cyny, cynę, cyną, cynie]
+  copper: [miedź, miedzi, miedzią, miedziowy, miedziowe, miedziowych]
+  silver: [srebro, srebra, srebrem, srebrze]
+  gold: [złoto, złota, złotem, złocie]
+  zinc: [cynk, cynku, cynkiem]
+  lead: [ołów, ołowiu, ołowiem, ołowiowy, ołowiowe]
+  coal: [węgiel, węgla, węglem, węglu, węgli]
+  platinum group metals: [platyna, platyny, platynę, platynowców, pallad, palladu, rodu]
+  ferroalloys: [żelazostop, żelazostopy, żelazostopów, żelazostopami, żelazochrom, żelazochromu, żelazokrzem, żelazokrzemu, żelazomangan, żelazomanganu, żelazowanad, żelazowanadu, krzemomangan, krzemomanganu]
+  chrome: [chrom, chromu, chromem, chromit, chromitu, chromitem, chromitowy, chromitowa, chromitowe, chromitowego, chromitową, chromitowej, chromitowych]
+  germanium: [germanu, germanem]
+  indium: [indu, indem]
+  industrial minerals: [fosfogips, fosfogipsu, fosfogipsy, dolomit, dolomitu]
 
-# Rule-based extractor patterns in Polish (regular expressions, case-insensitive).
-rule_patterns:
+# Polish keyword patterns. They only SELECT documents for reading. They never
+# create a signal: "nie otrzymała dotacji" (did not receive a grant) also
+# contains "dotacji". A document that only hits these is labelled
+# "keyword hit, not read".
+select_patterns:
   raising_capital: ["emisj\\w* akcji", "emisj\\w* obligacji", "podwyższeni\\w* kapitału", "pozyskał\\w*\\s+\\d", "pozyska\\w* finansowani"]
   funding_gap: ["luk\\w* finansow", "brakując\\w* finansow", "poszukuje finansowania"]
   grant_received: ["\\bdotacj\\w*", "dofinansowani\\w*", "bezzwrotn\\w*"]
@@ -67,8 +72,36 @@ rule_patterns:
   seeking_investor: ["inwestor\\w* strategiczn\\w*", "przegląd\\w* opcji strategicznych", "poszukuje partnera"]
   buys_target_commodity: ["rud\\w* chromu", "chromit\\w*", "rud\\w* manganu", "żelazostop\\w*", "węgl\\w* koksow", "antymon\\w*", "wanad\\w*", "magnez\\w*"]
 
-# Words that do not identify a company (legal forms, generic words) in this language.
-generic_company_words: [grupa, spółka, spolka, akcyjna, polska, poland, polish, "sp.", "z", "o.o.", projekt]
+# Words the claim checker looks for in the cited sentence (a trailing * allows any ending).
+negative_words: [nie, bez, brak, braku, ani, żaden, żadnej, żadnego, odmówił*, odmow*, odrzuc*, rozwiąza*, wycofa*, zrezygnowa*, wstrzyma*, zawiesi*, cofnię*, cofnę*, utraci*]
+purchase_words: [kupuje, kupił*, kupiła, kupno, kupować, zakup, zakupy, zakupu, zakupów, nabywa, nabył*, nabycie, importuje, import, importu, zamawia, zamówił*, zużywa, zużycie, zużycia, wykorzystuje, stosuje, odbiera]
+planned_words: [planuje, plan, plany, planowan*, zamierza, ma powstać, przewiduje, będzie]
+stage_terms:
+  exploration: [poszukiwania, poszukiwań, rozpoznanie, wiercenia]
+  pfs: [wstępne studium wykonalności]
+  planned: [planuje, planowany, planowana, planowane, planowanej]
+  construction: [w budowie, w trakcie budowy, budowa, budowy, budowę, buduje]
+  operating: [działa, działająca, działający, produkuje, eksploatuje, uruchomiono, uruchomił, uruchomiła]
+# Forms of the country's own name.
+country_name_forms: [Polska, Polski, Polsce, Polskę, Polską]
+
+# Name matching (see config/entities.yaml for what each list does).
+safe_short_names: [KGHM, Polvolt, Cognor, Alventa, Eneris, Kinterra, Mkango, SungEel, IONWAY, Raen]
+unsafe_names: [hałdy, fosfogips]
+generic_words: [grupa, polska, polski, polskie, poland, polish, projekt, huta, zakład, zakłady, odlewnia, kopalnia, azoty, spółka]
+# Other forms of ordinary Polish words used in company names. Only whole names
+# match, so "Huty Łaziska" finds "Huta Łaziska", and "Huta" alone finds nothing.
+word_forms:
+  huta: [huty, hucie, hutę, hutą]
+  grupa: [grupy, grupie, grupę, grupą]
+  zakłady: [zakładów, zakładom, zakładami, zakładach]
+  odlewnie: [odlewni, odlewniom, odlewniami, odlewniach]
+  polska: [polskiej, polską]
+  polskie: [polskich, polskim, polskimi]
+  miedź: [miedzi, miedzią]
+  orzeł: [orła, orłowi, orłem, orle]
+  biały: [białego, białemu, białym]
+  magnezytowe: [magnezytowych, magnezytowym, magnezytowymi]
 
 # On-topic stems for funding/grant pages, in this language.
 topic_terms: [recykl, surowc, gornic, kopalni, hutni, bateri, miedz, odpad, krytyczn, ziem rzadkich]

@@ -1,6 +1,8 @@
 """Configuration loading.
 
-config.yaml holds the core, country-agnostic settings. Country packs in
+config.yaml holds the core, country-agnostic settings. Each config/*.yaml file
+is a fragment merged on top of it (config/ai.yaml, config/entities.yaml...), so
+every module can own its own file. Country packs in
 config/countries/<pack>/pack.yaml add a country's language, keywords, sources,
 watchlist, policy points, map view and briefing wording. load_config() merges
 them into one dict; the rest of the code reads only that dict and never names a
@@ -63,6 +65,33 @@ def _load_packs(cfg: dict) -> dict:
     return packs
 
 
+def _merge(base: dict, extra: dict, origin: str, owner: dict, path: str = "") -> None:
+    """Deep-merge `extra` into `base`. A fragment may override config.yaml, but
+    two fragments may not set the same key: that is a mistake, so it stops."""
+    for k, v in extra.items():
+        here = f"{path}{k}"
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            _merge(base[k], v, origin, owner, here + ".")
+            continue
+        clash = next((o for key, o in owner.items() if o != origin and (key == here or key.startswith(here + "."))), None)
+        if clash:
+            raise ValueError(f"config key '{here}' is set in both {clash} and {origin}")
+        owner[here] = origin
+        base[k] = v
+
+
+def _load_fragments(cfg: dict) -> dict:
+    base = resolve((cfg.get("paths") or {}).get("fragments_dir", "config"))
+    owner: dict[str, str] = {}
+    for f in sorted(base.glob("*.yaml")) if base.exists() else []:
+        with open(f, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh) or {}
+        if not isinstance(data, dict):
+            raise ValueError(f"{f.name}: a config fragment must be a mapping")
+        _merge(cfg, data, f.name, owner)
+    return cfg
+
+
 def merge_packs(cfg: dict) -> dict:
     """Derive the merged language settings (English core + every pack)."""
     packs = cfg["packs"]
@@ -70,26 +99,43 @@ def merge_packs(cfg: dict) -> dict:
     pf["terms_by_lang"] = {"en": list(pf.get("terms_en", []))}
     rules = {k: list(v) for k, v in (cfg.get("rule_patterns_en") or {}).items()}
     topic = list(cfg.get("topic_terms_en") or [])
+    select: dict[str, list[str]] = {}
+    words = {k: list(cfg.get(f"{k}_en") or []) for k in ("negative_words", "purchase_words", "planned_words")}
+    stage_terms = {k: list(v) for k, v in (cfg.get("stage_terms_en") or {}).items()}
+    country_forms: dict[str, list[str]] = {}
+    matching = cfg.setdefault("entity_matching", {})
     comm_extra: dict[str, list[str]] = {}
-    generic: list[str] = []
     currency: list[str] = []
     for code, pack in packs.items():
         lang = pack.get("language", "en")
         pf["terms_by_lang"].setdefault(lang, [])
         pf["terms_by_lang"][lang] += [t for t in pack.get("prefilter_terms") or [] if t not in pf["terms_by_lang"][lang]]
-        for k, pats in (pack.get("rule_patterns") or {}).items():
-            rules.setdefault(k, [])
-            rules[k] += [p for p in pats if p not in rules[k]]
+        # Pack patterns only SELECT documents for reading. They are never evidence:
+        # a keyword hit does not say who did what, or whether the sentence is negative.
+        for pats in (pack.get("select_patterns") or {}).values():
+            select.setdefault(lang, [])
+            select[lang] += [p for p in pats if p not in select[lang]]
+        for k in words:
+            words[k] += pack.get(k) or []
+        for k, v in (pack.get("stage_terms") or {}).items():
+            stage_terms.setdefault(k, [])
+            stage_terms[k] += v
+        country_forms[code] = list(pack.get("country_name_forms") or [])
+        for k in ("safe_short_names", "unsafe_names", "generic_words"):
+            matching[k] = list(matching.get(k) or []) + list(pack.get(k) or [])
+        matching["word_forms"] = {**(matching.get("word_forms") or {}), **(pack.get("word_forms") or {})}
         topic += [t for t in pack.get("topic_terms") or [] if t not in topic]
         for name, terms in (pack.get("commodity_terms") or {}).items():
             comm_extra.setdefault(name, [])
             comm_extra[name] += terms
-        generic += pack.get("generic_company_words") or []
         currency += pack.get("currency_words") or []
     cfg["rule_patterns"] = rules
+    cfg["select_patterns"] = select
     cfg["topic_terms"] = topic
+    cfg.update(words)
+    cfg["stage_terms"] = stage_terms
+    cfg["country_name_forms"] = country_forms
     cfg["commodity_terms_extra"] = comm_extra
-    cfg["generic_company_words"] = generic
     cfg["currency_words"] = currency
     cfg["country_terms"] = {code: p.get("country_terms") or [p.get("name", code)] for code, p in packs.items()}
     return cfg
@@ -100,6 +146,7 @@ def load_config(path: str | None = None) -> dict:
     cfg_path = Path(path) if path else ROOT / "config.yaml"
     with open(cfg_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+    _load_fragments(cfg)
     cfg["packs"] = _load_packs(cfg)
     return merge_packs(cfg)
 

@@ -1,0 +1,11 @@
+# How company names in documents are matched (cmm/entities.py). Country packs add
+# to these lists with the same key names.
+entity_matching:
+  # One-word names that may match on their own. Anything one-word and not listed
+  # goes to the review queue. Leave out places, first names, ordinary words and
+  # the names of parent groups.
+  safe_short_names: [Larvotto, USAC, Almonty, Syrah, Renascor, Tshipi, Tharisa, Merafe, Eastplats, Arafura, Pensana, Lindian, Ucore, Andrada, Alphamin, NioCorp, Kodal]
+  # Listed names that must never match on their own.
+  unsafe_names: ["Black Rock", "coal waste heaps", "Urban mining", "Ascend Elements"]
+  generic_words: []
+  word_forms: {}

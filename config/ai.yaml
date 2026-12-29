@@ -1,0 +1,49 @@
+# AI extraction (Anthropic API). The key is read from the ANTHROPIC_API_KEY
+# environment variable or a local .env file. Without a key, AI extraction is
+# skipped and everything else still runs; add the key later and run
+# `python -m cmm.pipeline extract` to read the documents already stored.
+ai:
+  tiers:
+    # Cheap first pass: is this document worth reading?
+    triage:  {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false}
+    # Reads the document and returns claims.
+    extract: {model: claude-sonnet-5-5, effort: medium, max_tokens: 16000, server_fallback: true}
+    # Does this quote alone support this claim?
+    support: {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false}
+    # Argues against the top leads. Off by default, and has its own cap below.
+    final:   {model: claude-opus-5-5,   effort: high,   max_tokens: 16000, server_fallback: true, top_n: 20, enabled: false}
+
+  caps_usd:
+    scan: 5.00       # triage + extraction + support check, per run
+    final: 5.00      # the top-20 check, per run
+
+  # USD per million tokens, checked 2026-12-28. A model without a price stops the
+  # run before any call. The models a declined request can fall back to are listed too.
+  prices:
+    claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write_5m: 0.125, long_prompt_over: 100000, long_multiplier: 5}
+    claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.10, cache_write_5m: 2.50}
+    claude-sonnet-5:   {input: 2.00, output: 10.00, cache_read: 0.20, cache_write_5m: 2.50}
+    claude-opus-5-5:   {input: 4.00, output: 20.00, cache_read: 0.20, cache_write_5m: 5.00}
+    claude-opus-5:     {input: 5.00, output: 25.00, cache_read: 0.50, cache_write_5m: 6.25}
+    claude-opus-4-8:   {input: 5.00, output: 25.00, cache_read: 0.50, cache_write_5m: 6.25}
+
+  max_document_chars: 200000      # longer documents are split between sentences, never cut
+  chars_per_token: 2.0            # for estimates
+  chars_per_token_worst: 1.5      # for the amount reserved before each call
+  est_output_tokens_per_call: 3000
+  max_attempts_per_part: 4        # paid attempts at one part before it is left for a person
+  max_errors_in_a_row: 3          # API errors before the run stops
+  rules_when_no_key: true         # without a key, still run the free English rules on watchlist companies
+
+# Words the claim checker looks for in the cited sentences. A trailing * allows
+# any ending. Packs add their own language (same names without _en).
+negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended]
+purchase_words_en: [buy, buys, bought, buying, buyer, purchas*, procur*, import, imports, imported, importing, consum*, sourc*, uses, using]
+planned_words_en: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
+stage_terms_en:
+  exploration: [exploration, drilling, "scoping study", PEA, "preliminary economic assessment"]
+  pfs: [PFS, "pre-feasibility", "prefeasibility"]
+  dfs: [DFS, BFS, "definitive feasibility", "bankable feasibility"]
+  planned: [planned, plans, planning, proposed]
+  construction: ["under construction", construction, "being built", building]
+  operating: [operating, operates, operational, "in production", producing, produces, "in operation", commissioned]

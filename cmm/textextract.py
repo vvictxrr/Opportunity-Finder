@@ -48,6 +48,73 @@ def normalise(text: str) -> str:
     return text.strip()
 
 
+# ---------------------------------------------------------------------------
+# Sentences. Claims cite sentence numbers, so the split must be deterministic:
+# the same text always gives the same numbers.
+# ---------------------------------------------------------------------------
+# Abbreviations that are followed by more of the same sentence.
+_NEVER_END = {
+    "ul", "al", "pl", "os", "ok", "nr", "art", "pkt", "ust", "poz", "par", "tzw", "m.in", "np", "tj", "tzn", "sp",
+    "św", "prof", "dr", "inż", "mgr", "hab", "im", "gen", "woj", "pow", "gm", "str", "tel", "godz", "zob", "por",
+    "ww", "ks", "red", "wg", "ca", "min", "maks", "max", "śp",
+    "no", "nos", "mr", "mrs", "ms", "st", "vs", "approx", "e.g", "i.e", "fig", "sec", "cf", "est", "u.s", "u.k",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sept", "sep", "oct", "nov", "dec",
+}
+# Abbreviations that sometimes end a sentence ("w 2025 r.", "KGHM S.A.").
+_MAY_END = {"r", "s.a", "o.o", "z.o.o", "p.s.a", "s.k.a", "sp.k", "sp.j", "tys", "mln", "mld", "itd", "itp", "inc", "ltd",
+            "corp", "co", "plc"}
+_BOUNDARY = re.compile(r"(?P<stop>[.!?]+[\"”»)\]]*)(?P<gap>\s+)|\n{2,}")
+MAX_SENTENCE_CHARS = 2000    # tables and lists without full stops are cut at a space
+
+
+def _ends_sentence(text: str, start: int, m: re.Match) -> bool:
+    if not m.group("stop"):
+        return True                                  # blank line
+    nxt = text[m.end():m.end() + 1]
+    if "\n\n" in m.group("gap") or not nxt:
+        return True
+    if nxt.isdigit() or nxt.islower():
+        return False
+    if not m.group("stop").startswith(".") or len(m.group("stop").rstrip("\"”»)]")) > 1:
+        return True
+    before = text[start:m.start()]
+    word = re.split(r"[\s(\[„\"/]", before)[-1]
+    low = word.lower()
+    if low in _NEVER_END or (len(word) == 1 and word.isupper()):
+        return False
+    if low in _MAY_END:
+        # "W 2025 r. Huta X ..." is an opening, not a sentence of its own.
+        return len(before.split()) > 5
+    return True
+
+
+def sentence_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) character positions of every sentence, in order."""
+    raw, start = [], 0
+    for m in _BOUNDARY.finditer(text):
+        if m.start() < start or not _ends_sentence(text, start, m):
+            continue
+        raw.append((start, m.end("stop") if m.group("stop") else m.start()))
+        start = m.end()
+    raw.append((start, len(text)))
+    out = []
+    for a, b in raw:
+        while b - a > MAX_SENTENCE_CHARS:
+            cut = max(text.rfind("\n", a + 1, a + MAX_SENTENCE_CHARS), text.rfind(" ", a + 1, a + MAX_SENTENCE_CHARS))
+            cut = cut if cut > a else a + MAX_SENTENCE_CHARS
+            out.append((a, cut))
+            a = cut
+        out.append((a, b))
+    trimmed = []
+    for a, b in out:
+        while a < b and text[a].isspace():
+            a += 1
+        while b > a and text[b - 1].isspace():
+            b -= 1
+        if b > a:
+            trimmed.append((a, b))
+    return trimmed
+
+
 def split_sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9\"„(])|\n{2,}", text)
-    return [p.strip() for p in parts if p and p.strip()]
+    return [text[a:b] for a, b in sentence_spans(text)]
