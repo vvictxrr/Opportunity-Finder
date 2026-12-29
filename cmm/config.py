@@ -9,6 +9,7 @@ them into one dict; the rest of the code reads only that dict and never names a
 country itself."""
 from __future__ import annotations
 
+import io
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -189,12 +190,26 @@ def all_sources(cfg: dict) -> list[dict]:
     return out
 
 
+def env_text(path: Path | None = None) -> str:
+    """What .env says. PowerShell and old editors save it as UTF-16 or in the Polish Windows encoding."""
+    try:
+        raw = (path or ROOT / ".env").read_bytes()
+    except OSError:
+        return ""
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16", errors="replace")
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1250", errors="replace")
+
+
 def api_key() -> str | None:
     """Read the Anthropic key from the environment or a local .env file. Never hard-coded."""
     try:
         from dotenv import load_dotenv
 
-        load_dotenv(ROOT / ".env")
+        load_dotenv(stream=io.StringIO(env_text()))
     except ImportError:
         pass
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -206,6 +221,6 @@ NO_KEY_MESSAGE = (
     "  To add the key: create a file named .env in the project folder containing\n"
     "      ANTHROPIC_API_KEY=sk-ant-...\n"
     "  (or set the ANTHROPIC_API_KEY environment variable), then run\n"
-    "      python -m cmm.pipeline extract\n"
+    "      py -m cmm.pipeline extract\n"
     "  to extract from the documents already cached, without fetching anything again."
 )

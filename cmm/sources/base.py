@@ -4,6 +4,7 @@ outcome is written to the source log."""
 from __future__ import annotations
 
 import hashlib
+import io
 import re
 from urllib.parse import urljoin
 
@@ -99,7 +100,7 @@ def collect_feeds(con, fetcher, run_id, cfg, feeds, *, source_type, require_term
         db.log_source(con, run_id, feed["name"], feed["url"], res.status, res.detail)
         if not res.ok:
             continue
-        parsed = feedparser.parse(res.content)
+        parsed = feedparser.parse(io.BytesIO(res.content))     # given bytes, it first tries them as the name of a file on this computer
         if parsed.bozo and not parsed.entries:
             db.log_source(con, run_id, feed["name"], feed["url"], "parse_error", "not a valid feed")
             continue

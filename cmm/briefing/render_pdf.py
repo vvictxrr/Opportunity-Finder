@@ -15,6 +15,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (KeepTogether, ListFlowable, ListItem, PageBreak, Paragraph, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 
+from ..textextract import clean_tree
+
 FONT_DIR = Path(__file__).parent / "fonts"
 
 
@@ -32,7 +34,7 @@ def render_pdf(blocks, path: Path, cfg: dict, draft: bool, title: str = "", land
                compact: bool = False) -> Path:
     _fonts()
     page = _landscape(A4) if landscape else A4
-    bc = cfg["briefing"]
+    bc, blocks = cfg["briefing"], clean_tree(blocks)
     accent = colors.HexColor(bc["accent_colour"])
     grey = colors.HexColor("#555555")
     S = {

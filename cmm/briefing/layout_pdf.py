@@ -15,6 +15,7 @@ from reportlab.lib.units import mm
 from reportlab.platypus import (BaseDocTemplate, Frame, HRFlowable, Image, PageBreak, PageTemplate, Paragraph, Spacer, Table,
                                 TableStyle)
 
+from ..textextract import clean_tree
 from .facts import bound, ref_text
 from .layout import BOTTOM_MM, FULL, GREY, H1_LATER, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
 from .render_pdf import _fonts
@@ -95,7 +96,7 @@ def fits(blocks) -> bool:
 
 def write_pdf(pages: list[list], path: Path, *, footer: str, draft: str, title: str, author: str = "") -> Path:
     """`draft`: the words at the top of every page, or "" for none."""
-    story = []
+    story, pages, title = [], clean_tree(pages), clean_tree(title)
     for i, blocks in enumerate(pages):
         story += ([PageBreak()] if i else []) + flowables(blocks)
 

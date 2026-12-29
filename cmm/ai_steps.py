@@ -47,7 +47,8 @@ Rules:
 - Use only the quote. No outside knowledge.
 - The quote may call the company "the company" or "spółka", or leave the subject out. That alone is not a reason to answer "partly", because the name was checked separately. If the quote is clearly about another party, answer "no".
 - Naming a metal is not buying it. Selling or making it is not buying it. A plan, a wish or a negotiation is not a done deal.
-- Watch for "nie", "bez", "brak", "not", "no longer" and similar words."""
+- Watch for "nie", "bez", "brak", "not", "no longer" and similar words.
+- If a translation is given, it is printed in a report. It must say what the quote says and nothing more. If it adds, drops or changes anything, answer "partly"."""
 SUPPORT_QUESTION = "Does the quote alone support the claim?"
 
 STATUS_MEANING = {"asserted": "it has happened or is the case now", "negated": "it did not happen or is not the case",
@@ -178,8 +179,9 @@ def claim_payload(claim: dict) -> dict:
     said = {"company": claim["name_as_written"], "claim": f"{spec.label}: {spec.description}", "status": STATUS_MEANING[claim["assertion"]],
             "value": claim["value_text"], "metal_or_material": claim["commodity"], "other_party": claim["counterparty_name"],
             "date": claim["date_text"]}
+    translation = claim.get("quote_english") or ""
     return {"origin": "quote from a web page or file, untrusted", "quote": claim["quote_original"],
-            "claim": {k: v for k, v in said.items() if v}}
+            **({"translation": translation} if translation else {}), "claim": {k: v for k, v in said.items() if v}}
 
 
 def check_support(con, client, guard: CostGuard, cfg: dict, claims: list[dict], *, doc: dict | None = None, run_id=None,

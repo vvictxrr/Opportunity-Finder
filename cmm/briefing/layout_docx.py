@@ -10,6 +10,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
+from ..textextract import clean_tree
 from .facts import bound, ref_text
 from .layout import BOTTOM_MM, GREY, H1_LATER, INK, LEADING, LINK, MARGIN_MM, NOTES_HEAD, RULE, SIZE, SPACE, TOP_MM, WARN
 
@@ -151,6 +152,7 @@ def _setup(doc, footer: str, draft: str) -> None:
 
 def write_docx(pages: list[list], path: Path, *, footer: str, draft: str, title: str, author: str = "") -> Path:
     doc = Document()
+    pages, title = clean_tree(pages), clean_tree(title)
     _setup(doc, footer, draft)
     doc.core_properties.title, doc.core_properties.author, doc.core_properties.comments = title, author, ""
     for i, blocks in enumerate(pages):

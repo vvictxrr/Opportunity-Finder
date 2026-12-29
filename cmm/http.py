@@ -8,14 +8,19 @@ not fetch the site. Redirects are followed one step at a time, and every new
 host is checked in the same way. The contact email goes to sec.gov only, which
 asks for one.
 
+Addresses inside this computer or the home or office network are never fetched:
+a page or a redirect on the web has no business sending us there.
+
 Every reply has a size limit. A reply of "too many requests" (429) that says how
 long to wait is honoured once, up to a ceiling; otherwise the site is left alone
 for the rest of the run."""
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import re
+import socket
 import time
 import urllib.robotparser
 from dataclasses import dataclass
@@ -73,6 +78,33 @@ def retry_after_seconds(value: str | None) -> float | None:
     return max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
 
 
+# 100.64.0.0/10 and 198.18.0.0/15 are left out: some company VPNs answer with them for ordinary websites.
+_INSIDE = [ipaddress.ip_network(n) for n in ("0.0.0.0/8", "10.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12", "192.168.0.0/16",
+                                             "::/127", "fc00::/7", "fe80::/10")]
+ROBOTS_MAX_BYTES = 2_000_000
+
+
+def _addresses(host: str) -> list[str]:
+    """The IP addresses of a host, or none if its name cannot be looked up here (then the request itself will say so)."""
+    try:
+        return [a[4][0] for a in socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)]
+    except (OSError, UnicodeError):
+        return []
+
+
+def is_internal(host: str) -> bool:
+    """True if the host is this computer or a machine on its own network."""
+    host = host.lower().rstrip(".")
+    if not host or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        return True
+    for a in _addresses(host):
+        ip = ipaddress.ip_address(a.split("%")[0])
+        ip = getattr(ip, "ipv4_mapped", None) or ip
+        if any(ip in net for net in _INSIDE):
+            return True
+    return False
+
+
 class TooLarge(Exception):
     """The reply is bigger than the caller allowed."""
 
@@ -127,6 +159,7 @@ class PoliteFetcher:
         self._host_delay: dict[str, float] = {}      # robots.txt crawl-delay per host
         self._host_min = {k: float(v) for k, v in (h.get("host_min_seconds") or {}).items()}
         self._blocked_hosts: set[str] = set()
+        self._internal: dict[str, bool] = {}
 
     # -- cache -----------------------------------------------------------
     def _cache_paths(self, key: str) -> tuple[Path, Path]:
@@ -175,6 +208,15 @@ class PoliteFetcher:
                                      headers={"User-Agent": ua, "Content-Type": body_type})
         return self.session.get(url, timeout=self.timeout, allow_redirects=False, stream=True, headers={"User-Agent": ua})
 
+    def _is_internal(self, url: str) -> bool:
+        try:
+            host = urlparse(url).hostname or ""
+        except ValueError:                       # not a proper address
+            return True
+        if host not in self._internal:
+            self._internal[host] = is_internal(host)
+        return self._internal[host]
+
     def _robots_for(self, url: str):
         """The parsed rules, or None if robots.txt could not be read."""
         p = urlparse(url)
@@ -189,21 +231,23 @@ class PoliteFetcher:
                 if r.status_code not in REDIRECT_STATUS or not r.headers.get("location"):
                     break
                 target = urljoin(target, r.headers["location"])
-                if urlparse(target).scheme not in ("http", "https"):
+                _close(r)
+                if urlparse(target).scheme not in ("http", "https") or self._is_internal(target):
                     return None
             else:
                 return None
-        except requests.RequestException:
+            content = self._read(r, ROBOTS_MAX_BYTES, None) if r.status_code == 200 else b""
+        except (requests.RequestException, TooLarge, ValueError):
             return None
         rp, low = urllib.robotparser.RobotFileParser(), urllib.robotparser.RobotFileParser()
         if r.status_code in (401, 403):
             rp.disallow_all = low.disallow_all = True
         elif r.status_code in (404, 410) or (400 <= r.status_code < 500 and r.status_code not in (408, 425, 429)):
             rp.allow_all = low.allow_all = True        # no robots.txt: crawling permitted
-        elif r.status_code != 200 or is_block_page(r.content, r.headers.get("content-type", "")):
+        elif r.status_code != 200 or is_block_page(content, r.headers.get("content-type", "")):
             return None                                # server error, "try later" or a challenge page
         else:
-            lines = r.text.splitlines()
+            lines = content.decode("utf-8", errors="replace").splitlines()
             rp.parse(lines)
             # Second copy with paths lower-cased: a rule written as
             # /EN/News-Room/ is read as also covering /en/news-room/.
@@ -263,6 +307,8 @@ class PoliteFetcher:
         limit = self.max_bytes if max_mb is None else int(max_mb * 1e6)
         target, waited = url, False
         for _ in range(MAX_REDIRECTS + 2):
+            if self._is_internal(target):
+                return FetchResult(url, "network_refused", detail="this address is not on the public internet, so it was not fetched")
             host = urlparse(target).netloc
             if host in self._blocked_hosts:
                 return FetchResult(url, "blocked", detail=f"{host} blocked us earlier in this run; skipped")

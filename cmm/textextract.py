@@ -7,6 +7,35 @@ import re
 from bs4 import BeautifulSoup
 
 
+MAX_TEXT_CHARS = 3_000_000      # about 1,000 dense pages. Stops a small file that unpacks into gigabytes of text
+_CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\ufffe\uffff]")
+_HIDDEN = re.compile("[\u200b\u2060\ufeff\u202a-\u202e\u2066-\u2069]")
+
+
+def clean(text: str) -> str:
+    """Without the characters that no file format accepts, and without invisible ones, which can hide words from every check."""
+    return _HIDDEN.sub("", _CONTROL.sub(" ", text))
+
+
+def clean_tree(obj):
+    """clean() for every text inside lists, tuples and dicts."""
+    if isinstance(obj, str):
+        return clean(obj)
+    if isinstance(obj, dict):
+        return {k: clean_tree(v) for k, v in obj.items()}
+    return type(obj)(clean_tree(v) for v in obj) if type(obj) in (list, tuple) else obj
+
+
+def _join_pages(pages) -> str:
+    out, size = [], 0
+    for text in pages:
+        out.append(text)
+        size += len(text)
+        if size > MAX_TEXT_CHARS:
+            break
+    return "\n\n".join(out)
+
+
 def html_to_text(html: str) -> tuple[str, str]:
     """Return (title, main text). Drops scripts, navigation and footers."""
     soup = BeautifulSoup(html, "html.parser")
@@ -30,7 +59,7 @@ def pdf_to_text(data: bytes) -> str:
         import pymupdf as fitz  # PyMuPDF
 
         with fitz.open(stream=data, filetype="pdf") as doc:
-            text = "\n\n".join(page.get_text() for page in doc)
+            text = _join_pages(page.get_text() for page in doc)
         if text.strip():
             return normalise(text)
     except Exception:
@@ -38,11 +67,12 @@ def pdf_to_text(data: bytes) -> str:
     import pdfplumber
 
     with pdfplumber.open(io.BytesIO(data)) as pdf:
-        return normalise("\n\n".join((p.extract_text() or "") for p in pdf.pages))
+        return normalise(_join_pages((p.extract_text() or "") for p in pdf.pages))
 
 
 def normalise(text: str) -> str:
-    text = text.replace(" ", " ").replace("\r", "")
+    text = text.replace(" ", " ").replace("\r", "").replace("\f", "\n\n")
+    text = clean(text[:MAX_TEXT_CHARS])
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -63,7 +93,7 @@ _NEVER_END = {
 # Abbreviations that sometimes end a sentence ("w 2025 r.", "KGHM S.A.").
 _MAY_END = {"r", "s.a", "o.o", "z.o.o", "p.s.a", "s.k.a", "sp.k", "sp.j", "tys", "mln", "mld", "itd", "itp", "inc", "ltd",
             "corp", "co", "plc"}
-_BOUNDARY = re.compile(r"(?P<stop>[.!?]+[\"”»)\]]*)(?P<gap>\s+)|\n{2,}")
+_BOUNDARY = re.compile(r"(?P<stop>(?<![.!?])[.!?]+[\"”»)\]]*)(?P<gap>\s+)|\n{2,}")
 MAX_SENTENCE_CHARS = 2000    # tables and lists without full stops are cut at a space
 
 

@@ -10,6 +10,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
+from ..textextract import clean_tree
+
 
 def _rgb(hex_):
     h = hex_.lstrip("#")
@@ -40,7 +42,7 @@ def _page_field(paragraph):
 
 def render_docx(blocks, path: Path, cfg: dict, draft: bool, title: str = "", landscape: bool = False,
                 compact: bool = False) -> Path:
-    bc = cfg["briefing"]
+    bc, blocks = cfg["briefing"], clean_tree(blocks)
     accent = _rgb(bc["accent_colour"])
     doc = Document()
     sec = doc.sections[0]

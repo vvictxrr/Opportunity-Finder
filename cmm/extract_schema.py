@@ -237,6 +237,9 @@ class Source:
         return [(i, self.sentence(i)) for i in range(1, len(self.spans) + 1)]
 
 
+_ADDRESS = re.compile(r"\bhttps?://\S+|\bwww\.\S+|[\w.+-]+@[\w-]+\.\w+|\b[\w-]+\.(?:com|net|org|io|eu|pl|info|biz|example)\b")
+
+
 def check_translation(original: str, english: str, cfg: dict | None = None, lang: str = "") -> list[str]:
     """Problems with a translation: numbers, currency and negation must agree."""
     if not english.strip():
@@ -253,6 +256,11 @@ def check_translation(original: str, english: str, cfg: dict | None = None, lang
         out.append("translation leaves out or changes a number")
     if negation_flag(original, cfg) != negation_flag(english, cfg):
         out.append("negation differs between original and translation")
+    # Reports print the translation, so a page must not be able to talk the AI into adding a message to it.
+    if any(a not in original.lower() for a in _ADDRESS.findall(english.lower())):
+        out.append("translation has a web or email address that is not in the original")
+    if len(english) > 2 * len(original) + 60:
+        out.append("translation is much longer than the original")
     return out
 
 
@@ -470,7 +478,7 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
 
     # 5. Translation. The original stays the evidence either way.
     english = get("english")
-    if english and norm(english) != norm(out["quote_original"]):
+    if english and lang != "en" and norm(english) != norm(out["quote_original"]):      # an English quote needs no second version
         out["quote_english"], out["translation_status"] = english, "machine"
         review += check_translation(out["quote_original"], english, cfg, lang)
 

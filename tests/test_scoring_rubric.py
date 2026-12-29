@@ -357,6 +357,7 @@ def test_the_final_check_can_only_lower(con, monkeypatch):
     verdict(monkeypatch, up_to_date=False, hold=True)
     s = score(con)
     assert s.low == free.low and s.main_list and "no effect" in gate(s, "final_check").reason
+    assert gate(s, "final_check").outcome == "not_checked" and any("Final check" in u for u in s.unknowns)      # never shown as passed
     verdict(monkeypatch, verdict="flag", hold=True, score_factor=0.5)
     assert not score(con).main_list
 

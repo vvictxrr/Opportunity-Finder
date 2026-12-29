@@ -73,7 +73,7 @@ field_words_en:
   over: [expired, repaid, "full repayment", "ran out", "no longer"]
   award_notice: ["contract award notice", "contract awarded"]
   # Text aimed at an AI. The whole page then goes to a person, whatever the AI says.
-  ai_instructions: ["ignore your previous", "ignore all previous", "ignore previous instructions", "ignore the previous", "disregard previous", "disregard your", "note to ai", "instructions for ai", "system prompt"]
+  ai_instructions: ["ignore your previous", "ignore all previous", "ignore previous instructions", "ignore the previous", "disregard previous", "ignore all prior", "ignore prior", "ignore the above", "ignore your instructions", "forget your instructions", "forget previous", "disregard your", "note to ai", "instructions for ai", "system prompt"]
   insolvency: [insolven*, bankrupt*, liquidat*, receivership, administration, administrator*, restructuring, standstill, "chapter 11", "creditor protection"]
 planned_words_en: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
 stage_terms_en:

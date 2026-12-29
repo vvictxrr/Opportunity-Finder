@@ -578,7 +578,7 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
     for text, ids in s.ev.conflicts:
         out.append((GateResult("conflict", "Sources disagree", "hold", None, text + ". A person must decide.", ids), True))
     if final is not None and not final["up_to_date"]:
-        add("final_check", "Final check", "pass", f"The evidence has changed since the final check of {final['created_at'][:10]}, so it has no effect. Run it again.")
+        add("final_check", "Final check", "not_checked", f"The evidence has changed since the final check of {final['created_at'][:10]}, so it has no effect. Run it again.")
     elif final is not None:
         why = "; ".join(p["text"] for p in final["problems"]) or "no problem found"
         ids = [{"id": i} for p in final["problems"] for i in p["claim_ids"]]
@@ -803,7 +803,8 @@ def _final_check(con, opp_id: str, cfg: dict) -> dict | None:
 
 _NOT_CHECKED = {"sanctions": "Sanctions: not checked. Check the company and its owners before contact.",
                 "insolvency": "Insolvency: not checked. Read the court register extract.",
-                "trading_partner": "Trading partner: none found, which is not proof that there is none. Who buys, sells or supplies for the company now?"}
+                "trading_partner": "Trading partner: none found, which is not proof that there is none. Who buys, sells or supplies for the company now?",
+                "final_check": "Final check by AI: out of date, because the evidence has changed since. Run it again."}
 
 
 def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored:

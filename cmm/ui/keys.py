@@ -1,6 +1,7 @@
 """The Anthropic API key: saved to .env, never shown in full, never logged."""
 from __future__ import annotations
 
+import io
 import os
 import re
 
@@ -22,7 +23,7 @@ def _saved() -> str:
         return ""
     from dotenv import dotenv_values
 
-    return (dotenv_values(env_file(), encoding="utf-8").get(NAME) or "").strip()
+    return (dotenv_values(stream=io.StringIO(config.env_text(env_file()))).get(NAME) or "").strip()
 
 
 def problem(key: str) -> str:
@@ -41,7 +42,7 @@ def problem(key: str) -> str:
 def _other_lines() -> list[str]:
     if not env_file().exists():
         return []
-    return [line for line in env_file().read_text(encoding="utf-8-sig").splitlines() if not _LINE.match(line)]
+    return [line for line in config.env_text(env_file()).splitlines() if not _LINE.match(line)]
 
 
 def save(key: str) -> None:

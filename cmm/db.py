@@ -14,6 +14,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from .config import load_config, resolve
+from .textextract import clean
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -385,6 +386,7 @@ CURRENT_SOURCE: dict = {}
 def upsert_document(con, *, url, source, source_type, title, published, lang, text, sha256,
                     country="", exchange="", ticker="") -> tuple[int, bool]:
     """Store the current text and keep every earlier version in document_snapshots."""
+    title = clean(title or "")
     row = con.execute("SELECT id, sha256 FROM documents WHERE url=?", (url,)).fetchone()
     at = now()
     if row:
