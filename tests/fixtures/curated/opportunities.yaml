@@ -1,0 +1,12 @@
+# FICTIONAL test data.
+opportunities:
+  - id: zorblax-chromite-supply
+    entity: zorblax
+    title: "Chromite for Zorblax (fictional)"
+    country: PL
+    businesses: [trading]
+    evidence: [zorblax-chromite]
+    inputs:
+      annual_tonnes: {value: null}
+      grant_pln: {value: 5000000, evidence: [zorblax-grant]}
+    pipeline_status: Researching

@@ -1,0 +1,17 @@
+# The opportunities to score and brief. Loaded by: python -m cmm.pipeline curated
+#
+# opportunities:
+#   - id: example-chromite           # never change it: the user's notes hang on it
+#     entity: example-co
+#     title: "Chromite sand for Example"
+#     country: PL
+#     businesses: [trading]          # trading | xcelsior | finetech | ast
+#     summary: "..."                 # plain English, only what the evidence supports
+#     first_question: "..."
+#     evidence: [example-grant-2026] # ids from evidence.yaml
+#     inputs:                        # scoring inputs; the names are defined by the scoring rubric
+#       annual_tonnes: {value: null}                               # null = not known (scored as a range)
+#       deal_size_usd: {value: 2000000, evidence: [example-grant-2026]}   # a value needs evidence
+#     not_recommended: ""            # a reason puts it on the "not recommended" page
+#     pipeline_status: New           # used only the first time it is loaded; after that, the dashboard decides
+opportunities: []

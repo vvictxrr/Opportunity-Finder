@@ -1,0 +1,28 @@
+# FICTIONAL test data.
+evidence:
+  - id: zorblax-grant
+    entity: zorblax
+    field: grant_received
+    statement: "Zorblax received a grant of PLN 5 million."
+    label: stated
+    evidence_level: news_article
+    quote_original: "Zorblax otrzymał dotację w wysokości 5 mln zł."
+    quote_lang: pl
+    quote_english: "Zorblax received a grant of PLN 5 million."
+    translation_status: human
+    value_text: "5 mln zł"
+    value_num: 5000000
+    value_currency: PLN
+    source_name: Fictional News
+    source_url: https://example.invalid/news/1
+    published_date: 2026-06-01
+    accessed_date: 2026-12-28
+  - id: zorblax-chromite
+    entity: zorblax
+    field: context
+    statement: "Zorblax may use chromite."
+    label: inferred
+    basis: [zorblax-grant]
+    evidence_level: news_article
+    source_url: https://example.invalid/news/1
+    accessed_date: 2026-12-28

@@ -1,0 +1,26 @@
+# One entry per fact, with its source. Loaded by: python -m cmm.pipeline curated
+#
+# evidence:
+#   - id: example-grant-2026         # unique in all packs; opportunities.yaml refers to it
+#     entity: example-co             # an id from entities.yaml or the watchlist
+#     field: grant_received          # a name from cmm/claim_fields.py, or `context` for anything else
+#     assertion: asserted            # asserted (default) | negated | planned | conditional | ended | reported_by_others
+#     statement: "Example received a grant of PLN 5 million."     # one plain English sentence
+#     label: stated                  # stated:     the source says it, and quote_original shows where
+#                                    # inferred:   we worked it out; needs basis: [evidence ids]
+#                                    # unverified: seen only in a search summary, or not checked
+#     evidence_level: full_document  # register_filing | full_document | news_article | search_summary
+#                                    # search_summary is always `unverified`
+#     quote_original: "..."          # exact words, in the original language
+#     quote_lang: pl
+#     quote_english: "..."           # required if quote_lang is not en
+#     translation_status: machine    # none | machine | human
+#     source_name: "Example news"
+#     source_url: https://...        # required
+#     url_uncertain: false
+#     published_date: 2026-06-01
+#     accessed_date: 2026-12-28      # required
+#     # Optional: value_text (exact words from the quote), value_num, value_unit, value_currency,
+#     # value_per_year, value_normalised, commodity, counterparty (entity id), counterparty_name,
+#     # date_text, date_start, date_end, event_key (same key = same real event, scored once)
+evidence: []

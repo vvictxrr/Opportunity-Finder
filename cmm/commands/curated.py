@@ -15,9 +15,8 @@ def run(args):
     cfg = load_config()
     try:
         if args.check:
-            for pack in cfg["packs"].values():
-                c = curated.load_curated(pack["dir"])
-                print(f"{pack['slug']}: {len(c.entities)} entities, {len(c.evidence)} evidence, "
+            for slug, c in curated.load_all(cfg).items():
+                print(f"{slug}: {len(c.entities)} entities, {len(c.evidence)} evidence, "
                       f"{len(c.opportunities)} opportunities: OK")
         else:
             print(curated.sync_curated(db.connect(), cfg))

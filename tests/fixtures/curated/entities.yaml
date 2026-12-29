@@ -1,0 +1,16 @@
+# FICTIONAL test data. These companies do not exist.
+entities:
+  - id: zorblax
+    legal_name: "Zorblax Testowa S.A."
+    country: PL
+    krs: "0000999999"
+    identity_status: confirmed
+    source_url: https://example.invalid/register/zorblax
+    checked_at: 2026-12-28
+    names:
+      - {name: "Zorblax", type: short, auto_match: true}
+    links:
+      - {to: quuxmet, relation: parent_of, share_pct: 100}
+  - id: quuxmet
+    legal_name: "Quuxmet Fikcja sp. z o.o."
+    country: PL

@@ -24,6 +24,7 @@ import sys
 from . import commands, db, store
 from .config import all_sources, load_config, pack_for
 from .console import force_utf8
+from .curated import CuratedError, sync_curated
 from .extractor import extract_pending
 from .http import PoliteFetcher
 from .leads import build_leads, load_watchlist
@@ -103,6 +104,7 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
                 log(f"[{name}] {len(ids)} new/changed documents")
             store.record_source_health(con, name, run_id=run_id, label=label, new_documents=len(ids), enabled=enabled)
         db.CURRENT_SOURCE.clear()
+        load_curated_files(con, cfg, log)
         n_pass = prefilter_all(con, cfg)
         extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats)
     except BaseException as e:
@@ -116,6 +118,15 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
     stats.update(run_id=run_id, mode=mode, new_documents=new_docs, prefilter_pass=n_pass)
     log(json.dumps(stats, indent=2))
     return stats
+
+
+def load_curated_files(con, cfg, log) -> None:
+    """The database is not in git, so rebuild its curated part on every run. A
+    mistake in the files is reported and does not stop the run."""
+    try:
+        sync_curated(con, cfg)
+    except CuratedError as e:
+        log(f"Curated files NOT loaded; the last good version stays in the database:\n{e}")
 
 
 def finish_run(con, run_id, stats, *, new_docs=0, n_pass=0):
@@ -140,6 +151,7 @@ def run_extract(method=None, dry_run=False, log=print, recheck=False) -> dict:
     con.commit()
     n_pass, stats = 0, {}
     try:
+        load_curated_files(con, cfg, log)
         n_pass = prefilter_all(con, cfg)
         extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats,
                         recheck=recheck)

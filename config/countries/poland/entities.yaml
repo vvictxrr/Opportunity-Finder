@@ -1,0 +1,23 @@
+# Companies whose identity has been checked. Loaded by: python -m cmm.pipeline curated
+# (`curated --check` checks the files and changes nothing.)
+#
+# entities:
+#   - id: example-co                 # the watchlist id if there is one; never change it later
+#     legal_name: "Example S.A."     # as in the register
+#     country: PL
+#     krs: "0000000000"              # IN QUOTES: leading zeros matter. Leave out if not known
+#     nip: "0000000000"              # in quotes; the check digit is tested
+#     regon: "000000000"             # in quotes; 9 or 14 digits
+#     identity_status: confirmed     # confirmed | unverified | rejected
+#     source_url: https://...        # the register page. Required for confirmed
+#     checked_at: 2026-12-28         # required for confirmed
+#     notes: ""
+#     names:                         # other names documents may use
+#       - {name: "Example", type: short, auto_match: false}
+#         # type: legal | former | short | inflected | brand
+#         # auto_match true: this name alone is enough to match. Leave it out to let the
+#         # tool decide. Names shared with other companies must be false.
+#     links:
+#       - {to: other-id, relation: parent_of, share_pct: 100, source_url: https://..., as_of: 2026-12-28}
+#         # relation: parent_of | operates | owns_share | formerly | partner_of
+entities: []
