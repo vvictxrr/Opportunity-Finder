@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 
 from . import store
@@ -56,10 +57,15 @@ class CostGuard:
         return k * (usage["input"] * p["input"] + usage["cache_write"] * p["cache_write_5m"]
                     + usage["cache_read"] * p["cache_read"] + usage["output"] * p["output"]) / 1e6
 
-    def estimate(self, model: str, chars: int) -> float:
-        """Likely cost, for dry runs."""
-        return self._cost(model, {"input": int(chars / self.ai["chars_per_token"]), "cache_write": 0, "cache_read": 0,
-                                  "output": self.ai["est_output_tokens_per_call"]})
+    def estimate(self, model: str, chars: int, *, output_tokens: int | None = None, cached_chars: int = 0,
+                 first: bool = False) -> tuple[int, int, float]:
+        """Likely (input tokens, output tokens, USD) of one call, for dry runs.
+        cached_chars: the fixed part, written to the cache by the first call and read from it by later ones."""
+        n = lambda c: int(c / self.ai["chars_per_token"])                         # noqa: E731
+        out = int(self.ai["est_output_tokens_per_call"] if output_tokens is None else output_tokens)
+        usage = {"input": n(chars), "cache_write": n(cached_chars) if first else 0,
+                 "cache_read": 0 if first else n(cached_chars), "output": out}
+        return n(chars) + n(cached_chars), out, self._cost(model, usage)
 
     def worst_case(self, model: str, chars: int, max_tokens: int, server_fallback: bool = False) -> float:
         """The most this call can cost: dense text, all of it written to the
@@ -110,6 +116,11 @@ class Reply:
     error: str = ""
     cost_usd: float = 0.0
     usage: dict = field(default_factory=dict)
+
+
+def redact(text: str) -> str:
+    """An API key must never reach a log or the database, not even inside an error message."""
+    return re.sub(r"sk-ant-[\w-]*", "[API key removed]", text)
 
 
 def version_of(label: str, *parts) -> str:
@@ -204,7 +215,7 @@ def run_call(con, client, guard: CostGuard, cfg: dict, *, tier: str, request: di
     try:
         resp = _send(client, request)
     except anthropic.APIError as e:
-        reply = Reply(_error_status(e), error=f"{type(e).__name__}: {e}"[:500])
+        reply = Reply(_error_status(e), error=redact(f"{type(e).__name__}: {e}")[:500])
         if not isinstance(e, anthropic.APIStatusError):
             guard.held += worst
             reply.error += " (may have been billed; no usage came back)"

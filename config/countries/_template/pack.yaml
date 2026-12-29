@@ -32,6 +32,7 @@ select_patterns: {}
 negative_words: []
 purchase_words: []
 planned_words: []
+field_words: {}                # words some claim fields need; same names as field_words_en in config/ai.yaml
 stage_terms: {}
 country_name_forms: []
 # Name matching: see config/entities.yaml.

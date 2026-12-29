@@ -1,0 +1,21 @@
+# Converted from the first label list. The signals were labelled by hand then; quotes and values were
+# added on conversion. Only the fields under scope were looked for.
+file: 17_sec_usac_q4_production.txt
+url: "https://www.sec.gov/Archives/edgar/data/101538/000110465926135907/tm2631589d1_ex99-1.htm"
+lang: en
+split: dev
+labelled_by: "not recorded; converted 2026-12-29"
+labelled_on: ""
+note: "Antimony production guidance. The only signal is that the company buys antimony ore."
+relevant: true
+scope:
+  statuses: [asserted]
+  fields: [raising_capital, funding_gap, grant_received, seeking_offtake, seeking_feedstock, seeking_investor,
+           buys_target_commodity, production_within_24m, feasibility_study_completed, offtake_signed,
+           existing_debt_or_prepayment, development_bank_funding]
+claims:
+- entity: United States Antimony Corporation
+  aliases: [USAC, US Antimony, U.S. Antimony]
+  field: buys_target_commodity
+  status: asserted
+  quote: "The Company mines, purchases, and processes ore primarily into antimony oxide"

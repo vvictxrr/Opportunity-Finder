@@ -53,7 +53,7 @@ def test_h6_run_is_closed_with_its_cost_even_if_it_breaks(monkeypatch, tmp_path)
     with pytest.raises(RuntimeError):
         pipeline.run_extract(log=lambda *_: None)
     r = con.execute("SELECT * FROM runs").fetchone()
-    assert r["finished_at"] and r["cost_usd"] == pytest.approx(0.007) and r["ai_calls"] == 1
+    assert r["finished_at"] and r["cost_usd"] == pytest.approx(0.00703) and r["ai_calls"] == 3      # two first passes, one reading
     assert "something unexpected" in r["stopped_reason"]
 
 

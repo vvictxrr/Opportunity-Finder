@@ -70,7 +70,8 @@ def prefilter_all(con, cfg) -> int:
     return n_pass
 
 
-def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print, mode=None, pack=None) -> dict:
+def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print, mode=None, pack=None,
+             max_cost=None) -> dict:
     cfg = load_config()
     mode = "pack" if pack else (mode or cfg.get("default_mode", "global"))
     chosen = select_sources(cfg, mode=mode, pack=pack, ids=sources)
@@ -107,7 +108,8 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
         db.CURRENT_SOURCE.clear()
         load_curated_files(con, cfg, log)
         n_pass = prefilter_all(con, cfg)
-        extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats)
+        extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats,
+                        max_cost=max_cost)
     except BaseException as e:
         stats.setdefault("stopped", f"run broke off: {e!r}"[:300])
         raise
@@ -143,8 +145,8 @@ def finish_run(con, run_id, stats, *, new_docs=0, n_pass=0):
     con.commit()
 
 
-def run_extract(method=None, dry_run=False, log=print, recheck=False) -> dict:
-    """Extraction only, on documents already stored (no fetching)."""
+def run_extract(method=None, dry_run=False, log=print, recheck=False, **options) -> dict:
+    """Extraction only, on documents already stored (no fetching). options: max_cost, limit, lang, read_all."""
     cfg = load_config()
     con = db.connect()
     run_id = con.execute("INSERT INTO runs(started_at, dry_run, mode, scope) VALUES (?,?,?,?)",
@@ -155,7 +157,7 @@ def run_extract(method=None, dry_run=False, log=print, recheck=False) -> dict:
         load_curated_files(con, cfg, log)
         n_pass = prefilter_all(con, cfg)
         extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats,
-                        recheck=recheck)
+                        recheck=recheck, **options)
     except BaseException as e:
         stats.setdefault("stopped", f"run broke off: {e!r}"[:300])
         raise

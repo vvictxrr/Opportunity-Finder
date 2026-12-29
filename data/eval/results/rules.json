@@ -1,0 +1,297 @@
+{
+ "method": "rules",
+ "date": "2026-12-29",
+ "split": "all",
+ "all": {
+  "documents": 5,
+  "unread": 0,
+  "found": 1,
+  "false": 0,
+  "missed": 6,
+  "wrong_company": 0,
+  "wrong_polarity": 0,
+  "repeats": 0,
+  "not_judged": 0,
+  "held": 0,
+  "refused": 0,
+  "status_exact": 1,
+  "values_right": 0,
+  "values": 0,
+  "precision": 1.0,
+  "precision_range": [
+   0.20654329147389294,
+   1.0
+  ],
+  "recall": 0.14285714285714285,
+  "recall_range": [
+   0.02567895594897479,
+   0.5131345033190299
+  ],
+  "triage_relevant": 0,
+  "triage_kept": 0,
+  "triage_range": null,
+  "by_field": {
+   "grant_received": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "buys_target_commodity": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "production_within_24m": {
+    "found": 0,
+    "false": 0,
+    "missed": 1,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "offtake_signed": {
+    "found": 1,
+    "false": 0,
+    "missed": 0,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   },
+   "development_bank_funding": {
+    "found": 0,
+    "false": 0,
+    "missed": 3,
+    "wrong_company": 0,
+    "wrong_polarity": 0,
+    "repeats": 0,
+    "not_judged": 0,
+    "held": 0,
+    "refused": 0,
+    "status_exact": 0,
+    "values_right": 0,
+    "values": 0
+   }
+  }
+ },
+ "no_text": [],
+ "stopped": "",
+ "languages": {
+  "en": {
+   "documents": 5,
+   "unread": 0,
+   "found": 1,
+   "false": 0,
+   "missed": 6,
+   "wrong_company": 0,
+   "wrong_polarity": 0,
+   "repeats": 0,
+   "not_judged": 0,
+   "held": 0,
+   "refused": 0,
+   "status_exact": 1,
+   "values_right": 0,
+   "values": 0,
+   "precision": 1.0,
+   "precision_range": [
+    0.20654329147389294,
+    1.0
+   ],
+   "recall": 0.14285714285714285,
+   "recall_range": [
+    0.02567895594897479,
+    0.5131345033190299
+   ],
+   "triage_relevant": 0,
+   "triage_kept": 0,
+   "triage_range": null,
+   "by_field": {
+    "grant_received": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "buys_target_commodity": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "production_within_24m": {
+     "found": 0,
+     "false": 0,
+     "missed": 1,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "offtake_signed": {
+     "found": 1,
+     "false": 0,
+     "missed": 0,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    },
+    "development_bank_funding": {
+     "found": 0,
+     "false": 0,
+     "missed": 3,
+     "wrong_company": 0,
+     "wrong_polarity": 0,
+     "repeats": 0,
+     "not_judged": 0,
+     "held": 0,
+     "refused": 0,
+     "status_exact": 0,
+     "values_right": 0,
+     "values": 0
+    }
+   }
+  },
+  "pl": {
+   "documents": 0,
+   "unread": 0,
+   "found": 0,
+   "false": 0,
+   "missed": 0,
+   "wrong_company": 0,
+   "wrong_polarity": 0,
+   "repeats": 0,
+   "not_judged": 0,
+   "held": 0,
+   "refused": 0,
+   "status_exact": 0,
+   "values_right": 0,
+   "values": 0,
+   "precision": null,
+   "precision_range": null,
+   "recall": null,
+   "recall_range": null,
+   "triage_relevant": 0,
+   "triage_kept": 0,
+   "triage_range": null,
+   "by_field": {}
+  }
+ },
+ "documents": [
+  {
+   "file": "16_sec_niocorp_traxys_offtake.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 1,
+   "false": 0,
+   "missed": 0
+  },
+  {
+   "file": "17_sec_usac_q4_production.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: buys_target_commodity (asserted) for United States Antimony Corporation: 'The Company mines, purchases, and processes ore primarily into antimony oxide'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 1
+  },
+  {
+   "file": "18_exim_58m_critical_minerals.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: development_bank_funding (asserted) for Westwater Resources: 'EXIM is directing a $25M loan to Westwater Resources'",
+    "missed: development_bank_funding (asserted) for Global Advanced Metals: 'The Bank is also directing $25M to Global Advanced Metals'",
+    "missed: development_bank_funding (asserted) for 5E Advanced Materials: 'EXIM is directing an $8M loan to 5E Advanced Materials'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 3
+  },
+  {
+   "file": "19_sec_nova_quarterly.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [
+    "missed: grant_received (asserted) for Nova Minerals Corp: '$43.4 million Department of War award'",
+    "missed: production_within_24m (asserted) for Nova Minerals Corp: 'our targeted 2027 pilot-scale production timeframe'"
+   ],
+   "found": 0,
+   "false": 0,
+   "missed": 2
+  },
+  {
+   "file": "20_sec_nmg_nyse_notice.txt",
+   "lang": "en",
+   "unread": "",
+   "triage": "",
+   "details": [],
+   "found": 0,
+   "false": 0,
+   "missed": 0
+  }
+ ],
+ "rules_version": "rules-v5"
+}

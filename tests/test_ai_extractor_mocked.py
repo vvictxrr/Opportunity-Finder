@@ -97,7 +97,7 @@ def test_h5_paid_parts_survive_a_stop_and_are_not_paid_again(monkeypatch, tmp_pa
     client = m.use(monkeypatch, m.Client(m.reply(), KeyboardInterrupt()))
     with pytest.raises(KeyboardInterrupt):
         m.run(con, cfg)
-    assert con.execute("SELECT COUNT(*) FROM ai_calls WHERE status='ok'").fetchone()[0] == 1
+    assert con.execute("SELECT COUNT(*) FROM ai_calls WHERE status='ok' AND tier='extract'").fetchone()[0] == 1
     assert con.execute("SELECT cost_usd FROM runs").fetchone()[0] > 0
     assert m.run(con, cfg, dry_run=True)["would_send"] == 1
     client = m.use(monkeypatch, m.Client())

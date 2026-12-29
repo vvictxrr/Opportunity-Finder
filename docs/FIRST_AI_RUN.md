@@ -1,0 +1,88 @@
+# First AI run
+
+For a Windows PC. About five documents first, then a check of the cost, then the evaluation.
+
+**The AI has never read a real document in this project.** All tests used replies written by hand. So treat this as a trial, and read
+what comes out. Every price below is an estimate, not a measurement.
+
+Open PowerShell in the project folder. Run the commands one at a time.
+
+## 1. Add your key
+
+1. Create a key at `platform.claude.com`, under API keys. Set a monthly spending limit there too.
+2. Run `New-Item .env -ItemType File`, then `notepad .env`. Type one line and save:
+
+   ```
+   ANTHROPIC_API_KEY=your key
+   ```
+
+Do not put the key in a chat, an email or any other file. Git ignores `.env`. The tool never prints the key.
+
+## 2. Collect documents (free)
+
+```
+py -m cmm.pipeline scan --pack poland --dry-run
+```
+
+This fetches pages and shows an estimate. It does not use the AI. Skip it if you have scanned before.
+
+## 3. See the cost of five documents (free)
+
+```
+py -m cmm.pipeline extract --dry-run --limit 5
+```
+
+Look at the table: documents, tokens and USD for each step. At the end, `"ai_skipped"` must be empty. If it says "no API key",
+go back to step 1 and check that the file is called `.env` and not `.env.txt`.
+
+## 4. Read five documents (paid)
+
+```
+py -m cmm.pipeline extract --limit 5 --max-cost 0.50
+```
+
+We expect roughly USD 0.10 to 0.50. The run stops by itself before it could pass USD 0.50. If it stops early, nothing is lost:
+the same command goes on where it stopped and does not pay twice.
+
+If you see "the API key was refused", nothing was read. Check the key. If you see "API errors", send us the message.
+
+## 5. Check the cost and the result
+
+- Just above the last block in curly brackets, the tool shows the real tokens and USD for each step. Compare them with step 3, and with the usage page at
+  `platform.claude.com`.
+- If the real cost is more than twice the estimate, stop and tell us before reading more.
+- Open the dashboard with `py -m streamlit run app.py`. For each new fact, click the source and compare the quote. Look for the wrong
+  company, and for a "no" read as "yes".
+
+## 6. Run the evaluation (paid, about USD 0.25)
+
+```
+py -m cmm.pipeline eval --check
+py -m cmm.pipeline eval --method ai --dry-run
+py -m cmm.pipeline eval --method ai --max-cost 1
+```
+
+The result is in `docs/EVAL.md`. Read the ranges, not only the percentages. The five documents that come with the tool are all English,
+so they say nothing about Polish. Polish needs labelled Polish documents: see `data/eval/README.md`.
+
+## 7. Read the rest
+
+```
+py -m cmm.pipeline extract --dry-run
+py -m cmm.pipeline extract
+```
+
+The cap is USD 5 per run. To change it for one run, add `--max-cost 2`.
+
+For the first 100 documents or so, add `--read-all`. The cheap first pass then still gives its opinion, but nothing is skipped, so we
+can see what it would have missed.
+
+## 8. Before a board briefing (optional, own cap of USD 5)
+
+```
+py -m cmm.pipeline final-check
+py -m cmm.pipeline final-check --run
+```
+
+The first shows the cost only. The second asks the strongest model to argue against the top 20 leads. It can confirm, downgrade or flag
+a lead. It cannot add facts or raise a score. A person must still check every fact in the briefing.

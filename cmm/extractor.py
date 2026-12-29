@@ -21,18 +21,19 @@ import json
 import re
 from functools import lru_cache
 
-from . import ai, db, store
+from . import ai, ai_steps, db, store
 from .ai import CostCapReached, CostGuard
 from .claim_fields import SPECS
 from .config import NO_KEY_MESSAGE, api_key, load_config
 from .entities import EntityIndex, index_for, name_key, new_entity_id, resolve_in_document
-from .extract_schema import Source, commodities_in, json_schema, validate_payload
+from .extract_schema import Source, claims_to_leads, commodities_in, json_schema, validate_payload
 from .prefilter import fold
 from .quantities import guess_lang, parse_quantities, phrase_in
 
 READ_NONE = "keyword hit, not read"
 READ_RULES = "read by rules, not AI"
 READ_AI = "read by AI"
+READ_SKIPPED = "AI first pass: not relevant"
 READ_FAILED = "AI reading failed, will retry"
 READ_PERSON = "AI could not read it, needs a person"
 
@@ -49,8 +50,11 @@ Rules:
 - key_phrase, value_text, commodity_text and date_text are exact words from those sentences, in the original language. Leave them empty if the document does not say.
 - status: asserted only if it has happened or is the case now. Return negated, planned, conditional, ended and reported_by_others claims too, with that status. Do not leave them out and do not turn them into asserted.
 - The entity of a claim is the company that acts: the one that received the grant, buys the ore, signed the contract. Put the other side in counterparty_ref.
+- For a need, a search, a tender or a plan, asserted means the company states that need, search, tender or plan now.
+- Return each fact once, under the one field that fits best. If a field says to use another field instead, do so.
 - Naming a metal is not buying it. Making or selling it is not buying it.
-- An offtake that is being sought or negotiated is not a signed one. A scoping study or PEA is not a feasibility study.
+- An offtake that is being sought or negotiated is not a signed one. A letter of intent ("list intencyjny") or preliminary agreement ("umowa przedwstępna") is not a signed contract. A scoping study or PEA is not a feasibility study.
+- "dotacja" is a grant. "dofinansowanie" may be a grant or a loan: use grant_received only if the text shows it need not be repaid.
 - english: a plain translation of the cited sentences, keeping every number and every "not".
 
 Fields:
@@ -66,10 +70,13 @@ QUESTION = "Extract the entities and claims."
 
 
 def system_prompt() -> str:
-    kinds = {"country": "value_text is the country", "stage": "value_text is the wording of the stage",
-             "commodity": "value_text is the metal or mineral", "text": "value_text is the wording",
-             "quantity": "value_text is the number with its unit, required", "amount": ""}
-    lines = [f"- {f.name}: {f.description}." + (f" {kinds[f.value]}." if kinds[f.value] else "") for f in SPECS.values()]
+    kinds = {"country": "value_text: the country.", "stage": "value_text: the wording of the stage.",
+             "commodity": "value_text: the metal or mineral.", "text": "value_text: the wording.",
+             "quantity": "value_text: the number with its unit, required."}
+    lines = []
+    for f in SPECS.values():
+        hint = "" if f.signal and f.value == "text" else kinds.get(f.value, "")      # optional for a signal
+        lines.append(" ".join(x for x in (f"- {f.name}: {f.description}.", hint, f.evidence) if x))
     return SYSTEM_PROMPT.format(untrusted=ai.UNTRUSTED_RULE, fields="\n".join(lines))
 
 
@@ -134,7 +141,7 @@ class _Reader:
         return split_sentences_into_parts(source.numbered(), int(self.cfg["ai"]["max_document_chars"]))
 
     def missing_chars(self, sentences=None) -> list[int]:
-        """Sizes of the calls still to be paid for."""
+        """Sizes of the document parts still to be paid for, without the fixed prompt."""
         if sentences is None:
             return [n for p in self.parts() for n in self.missing_chars(p)]
         payload = part_payload(self.doc, sentences)
@@ -144,7 +151,7 @@ class _Reader:
         if sum(h["status"] == "truncated" for h in old) >= 2 and len(sentences) > 1:
             half = len(sentences) // 2
             return self.missing_chars(sentences[:half]) + self.missing_chars(sentences[half:])
-        return [len(json.dumps(payload, ensure_ascii=False)) + len(system_prompt()) + len(json.dumps(json_schema()))]
+        return [len(json.dumps(payload, ensure_ascii=False))]
 
     def read(self) -> dict:
         for n, p in enumerate(self.parts(), 1):
@@ -382,37 +389,101 @@ def _set_read_status(con, d: dict, status: str) -> None:
     con.commit()
 
 
-def _save_extraction(con, d: dict, method: str, model: str, raw: dict, cfg: dict, index: EntityIndex, stats: dict) -> None:
+def _save_extraction(con, d: dict, method: str, model: str, raw: dict, cfg: dict, index: EntityIndex, stats: dict, *,
+                     guard: CostGuard | None = None, client=None, run_id=None, offline: bool = False) -> Exception | None:
+    """Check, then store. Returns what broke off the meaning check, if anything did."""
     payload, notes = validate_payload(raw, d["text"], cfg, lang=d.get("lang") or "", published=d.get("published") or "")
+    versions, cost, trouble = ("", ""), (0, 0, 0.0), None
+    if method == "ai":
+        versions = (prompt_version(), schema_version())
+        if ai.tier_config(cfg, "support").get("enabled", True):
+            trouble = _meaning_check(con, client, guard, cfg, payload, notes, stats, doc=d, run_id=run_id, offline=offline)
+            if trouble:                        # not a finished reading: the next run completes it
+                versions = (f"{versions[0]}, meaning check pending", versions[1])
     counts = save_claims(con, d, payload, method, index)
     for k in ("accepted", "review", "rejected"):
         stats[f"claims_{k}"] = stats.get(f"claims_{k}", 0) + counts.get(k, 0)
-    versions, cost = ("", ""), (0, 0, 0.0)
     if method == "ai":
-        versions = (prompt_version(), schema_version())
         store.replace_document_claims(con, d["id"], "rules", [])       # the AI reading replaces the rules reading
         cost = con.execute("SELECT COALESCE(SUM(input_tokens+cache_write_tokens+cache_read_tokens),0),"
                            " COALESCE(SUM(output_tokens),0), COALESCE(SUM(cost_usd),0) FROM ai_calls WHERE document_id=?"
-                           " AND doc_sha=? AND tier='extract' AND prompt_version=? AND schema_version=?",
-                           (d["id"], d["sha256"], *versions)).fetchone()
+                           " AND doc_sha=? AND (tier IN ('triage','support') OR (tier='extract' AND prompt_version=? AND schema_version=?))",
+                           (d["id"], d["sha256"], prompt_version(), schema_version())).fetchone()
     con.execute("DELETE FROM extractions WHERE document_id=? AND method=?", (d["id"], method))
     con.execute("INSERT INTO extractions(document_id, method, model, doc_sha, created_at, payload, rejected, input_tokens,"
                 " output_tokens, cost_usd, prompt_version, schema_version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (d["id"], method, model, d["sha256"], db.now(), db.as_json(payload), db.as_json(notes), *cost, *versions))
     con.commit()
+    return trouble
+
+
+def _meaning_check(con, client, guard, cfg, payload: dict, notes: list[str], stats: dict, **kw) -> Exception | None:
+    """Run the support check on a validated payload and rebuild what depends on it."""
+    before = {id(c) for c in payload["claims"] if c["status"] == "accepted"}
+    counts, trouble = ai_steps.check_support(con, client, guard, cfg, payload["claims"], **kw)
+    for k, n in counts.items():
+        stats[f"support_{k}"] = stats.get(f"support_{k}", 0) + n
+    notes += [f"[{c['name_as_written']}] {c['field']}: review: {c['reasons'][-1]}" for c in payload["claims"]
+              if id(c) in before and c["status"] == "review"]
+    payload["leads"] = claims_to_leads({e["ref"]: e for e in payload["entities"]}, payload["claims"])
+    return trouble
+
+
+def read_with_ai(doc: dict, cfg: dict, guard: CostGuard, *, con, client, run_id=None) -> tuple[ai_steps.Triage | None, dict, list[str]]:
+    """All three scan steps on one document, saving no claims (used by the evaluation).
+    The document is read even after a clear "no", so the evaluation can see what the first pass would have lost."""
+    t = None
+    if ai.tier_config(cfg, "triage").get("enabled", True):
+        t = ai_steps.triage_document(con, client, guard, cfg, doc, run_id=run_id)
+    raw = ai_extract_document(doc, cfg, guard, con=con, run_id=run_id, client=client)
+    payload, notes = validate_payload(raw, doc["text"], cfg, lang=doc.get("lang") or "", published=doc.get("published") or "")
+    if ai.tier_config(cfg, "support").get("enabled", True):
+        trouble = _meaning_check(con, client, guard, cfg, payload, notes, {}, doc=doc, run_id=run_id)
+        if trouble:
+            raise trouble
+    return t, payload, notes
+
+
+def _add_estimate(est: ai_steps.Estimate, cfg: dict, doc: dict, missing: list[int], triage_known: bool) -> None:
+    """Likely cost of one document, as if it passes the first pass."""
+    schema = lambda s: len(json.dumps(s))                                          # noqa: E731
+    tool = schema(ai.GET_DOCUMENT_TOOL)
+    if ai.tier_config(cfg, "triage").get("enabled", True) and not triage_known:
+        for n, p in enumerate(ai_steps.triage_payloads(doc, cfg)):
+            est.add("triage", fixed_chars=len(ai_steps.triage_system()) + tool, documents=int(n == 0),
+                    chars=len(json.dumps(p, ensure_ascii=False)) + schema(ai_steps.triage_schema()))
+    for n, chars in enumerate(missing):
+        est.add("extract", fixed_chars=len(system_prompt()) + tool, chars=chars + schema(json_schema()), documents=int(n == 0))
+    support = ai.tier_config(cfg, "support")
+    if support.get("enabled", True):
+        est.add("support", fixed_chars=len(ai_steps.support_system()) + tool, chars=900,
+                calls=int(support.get("est_calls_per_document", 6)))
+
+
+def _found_before(con, d: dict) -> bool:
+    """Has any reading already found something usable here? Then a "no" from the first pass is not trusted."""
+    return any(c["origin"] in ("ai", "rules") for c in store.list_claims(con, document_id=d["id"]))
 
 
 def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, method: str | None = None,
-                    cfg: dict | None = None, log=print, stats: dict | None = None, recheck: bool = False) -> dict:
+                    cfg: dict | None = None, log=print, stats: dict | None = None, recheck: bool = False,
+                    max_cost: float | None = None, limit: int | None = None, lang: str = "", read_all: bool = False) -> dict:
     """Read every selected document that has no current result.
 
     method None: AI if a key is present, else the free English rules (if
     ai.rules_when_no_key is true). recheck: run the claim checker again on
     documents already read; saved replies are reused, so this costs nothing.
+    max_cost: cap in USD for this run instead of the one in config.
+    limit: stop after this many documents. lang: only this language.
+    read_all: read documents even if the first pass says "no".
     Pass `stats` to keep the counts even if the run breaks off."""
     cfg = cfg or load_config()
+    if max_cost is not None and not 0 < max_cost < float("inf"):
+        raise ValueError("--max-cost must be a positive number of US dollars")
+    if limit is not None and limit < 1:
+        raise ValueError("--limit must be 1 or more")
     stats = {} if stats is None else stats
-    stats.update({"method": "none", "processed": 0, "cache_hits": 0, "keyword_only": 0, "failed": 0, "would_send": 0,
+    stats.update({"method": "none", "processed": 0, "cache_hits": 0, "keyword_only": 0, "failed": 0, "triage_no": 0, "would_send": 0,
                   "est_input_tokens": 0, "ai_skipped": "", "ai_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
     have_key = api_key() is not None
     if not have_key and method != "rules":
@@ -423,27 +494,36 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
                 return stats
     use_ai = method == "ai" or (method is None and have_key) or (dry_run and method != "rules")
     name = stats["method"] = "ai" if use_ai else "rules"
-    tier = ai.tier_config(cfg, "extract")
-    model = tier["model"] if use_ai else RULES_VERSION
-    guard = CostGuard(cfg["ai"]["caps_usd"]["scan"], cfg)
+    model = ai.tier_config(cfg, "extract")["model"] if use_ai else RULES_VERSION
+    triage = ai.tier_config(cfg, "triage")
+    guard = CostGuard(cfg["ai"]["caps_usd"]["scan"] if max_cost is None else max_cost, cfg)
+    est = ai_steps.Estimate(guard, cfg)
     if use_ai:
-        guard.price(model)                     # no price: stop before any call
+        for t in ("triage", "extract", "support"):
+            guard.price(ai.tier_config(cfg, t)["model"])                     # no price: stop before any call
     if not dry_run:
         sync_watchlist_entities(con, watchlist)
     index = index_for(watchlist, con)
-    client, errors_in_a_row, any_reply = None, 0, False
-    if use_ai and not dry_run and have_key:
+    client, errors_in_a_row, any_reply, taken = None, 0, False, 0
+    if use_ai and not dry_run and not recheck and have_key:
         client = ai.make_client(api_key())
     docs = [dict(r) for r in con.execute("SELECT * FROM documents WHERE prefilter_pass=1 ORDER BY id")]
+    if lang:
+        docs = [d for d in docs if ((d.get("lang") or "").lower()[:2] or guess_lang(d["text"])) == lang.lower()[:2]]
     try:
         for d in docs:
             if _is_cached(con, d, name, model) and not recheck:
                 stats["cache_hits"] += 1
                 continue
+            if limit is not None and taken >= limit:
+                stats["limit_reached"] = limit
+                break
             if not use_ai:
-                if d.get("read_status") == READ_AI:
+                if d.get("read_status") in (READ_AI, READ_SKIPPED):
                     stats["cache_hits"] += 1
-                elif dry_run:
+                    continue
+                taken += 1
+                if dry_run:
                     stats["would_send"] += 1
                 elif not rules_can_read(d):
                     con.execute("DELETE FROM extractions WHERE document_id=? AND method='rules'", (d["id"],))
@@ -457,19 +537,44 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
                     stats["processed"] += 1
                 continue
             reader = _Reader(d, cfg, guard, con, run_id, client)
-            missing = reader.missing_chars() if dry_run or recheck else []
-            if dry_run:
-                stats["would_send"] += bool(missing)
-                stats["est_input_tokens"] += sum(int(n / cfg["ai"]["chars_per_token"]) for n in missing)
-                stats["est_cost_usd"] = round(stats.get("est_cost_usd", 0) + sum(guard.estimate(model, n) for n in missing), 4)
-                continue
-            if recheck and missing:            # nothing saved to check again
+            if recheck:
+                if dry_run or reader.missing_chars():     # nothing saved to check again
+                    continue
+                _save_extraction(con, d, "ai", model, reader.read(), cfg, index, stats, guard=guard, run_id=run_id, offline=True)
+                _set_read_status(con, d, READ_AI)
+                stats["processed"] += 1
                 continue
             try:
-                _save_extraction(con, d, "ai", model, reader.read(), cfg, index, stats)
+                known = False
+                if triage.get("enabled", True):
+                    calls = guard.calls
+                    t = ai_steps.triage_document(con, client, guard, cfg, d, run_id=run_id, offline=dry_run)
+                    known = t.relevant != "failed"
+                    any_reply = any_reply or guard.calls > calls
+                    stop = t.clear_no and triage.get("stop_on_no", True) and not read_all and not _found_before(con, d)
+                    if not dry_run:
+                        ai_steps.save_triage(con, d, t, stopped=stop, cfg=cfg)
+                    if stop:
+                        stats["triage_no"] += 1
+                        taken += guard.calls > calls               # a saved "no" does not use up the limit
+                        if not dry_run:
+                            _set_read_status(con, d, READ_SKIPPED)
+                        continue
+                taken += 1
+                if dry_run:
+                    missing = reader.missing_chars()
+                    stats["would_send"] += bool(missing)
+                    _add_estimate(est, cfg, d, missing, known)
+                    continue
+                trouble = _save_extraction(con, d, "ai", model, reader.read(), cfg, index, stats, guard=guard, client=client,
+                                           run_id=run_id)
+                _set_read_status(con, d, READ_AI)
+                stats["processed"] += 1
+                if trouble:
+                    raise trouble
             except CostCapReached as e:
                 stats["stopped"] = str(e)
-                log(f"stopped: {e}. Parts already read are saved; the rest wait for the next run.")
+                log(f"stopped: {e}. Everything already read is saved; the rest waits for the next run.")
                 break
             except PartNotRead as e:
                 any_reply, errors_in_a_row = True, 0
@@ -478,8 +583,11 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
                 log(f"not read: {d['url']}: {e}")
                 continue
             except ApiTrouble as e:
-                stats["failed"] += 1
-                _set_read_status(con, d, READ_FAILED)
+                if _has_reading(con, d):       # only the meaning check is missing; those claims wait in review
+                    stats["support_pending"] = stats.get("support_pending", 0) + 1
+                else:
+                    stats["failed"] += 1
+                    _set_read_status(con, d, READ_FAILED)
                 log(f"API error on {d['url']}: {e}")
                 errors_in_a_row += 1
                 first_is_bad = e.status == "bad_request" and not any_reply
@@ -489,11 +597,45 @@ def extract_pending(con, run_id: int, watchlist: list[dict], *, dry_run=False, m
                     break
                 continue
             any_reply, errors_in_a_row = True, 0
-            _set_read_status(con, d, READ_AI)
-            stats["processed"] += 1
     finally:
         if dry_run:
-            stats.setdefault("est_cost_usd", 0.0)
-            stats["cap_usd"] = guard.limit
+            stats.update(est_cost_usd=round(est.cost, 4), cap_usd=guard.limit, est_by_tier=est.tiers,
+                         est_input_tokens=sum(r["input_tokens"] for r in est.tiers.values()))
         stats.update(ai_calls=guard.calls, input_tokens=guard.in_tok, output_tokens=guard.out_tok, cost_usd=round(guard.spent, 4))
+    if dry_run and use_ai:
+        _log_estimate(log, est, guard.limit, len(docs), stats)
+    elif guard.calls:
+        _log_cost(log, con, run_id, guard)
     return stats
+
+
+def _has_reading(con, d: dict) -> bool:
+    """True if a reading of this text is stored, even one whose meaning check is still open."""
+    return con.execute("SELECT 1 FROM extractions WHERE document_id=? AND method='ai' AND doc_sha=? AND prompt_version LIKE ?",
+                       (d["id"], d["sha256"], prompt_version() + "%")).fetchone() is not None
+
+
+def _log_estimate(log, est: ai_steps.Estimate, cap: float, selected: int, stats: dict) -> None:
+    log("Estimate only. No AI call was made and nothing was spent.")
+    log(f"Documents that passed the keyword filter: {selected}. Already read: {stats['cache_hits']}. "
+        f"Stopped by the first pass earlier: {stats['triage_no']}.")
+    if not est.tiers:
+        log("Nothing left to pay for.")
+        return
+    for line in est.lines():
+        log(line)
+    log("This assumes that every document passes the first pass, so the real cost should be lower. Token counts are")
+    log("estimated from text length and assumed reply sizes (config/ai.yaml); they were not measured.")
+    log(f"Cap for a run: USD {cap:.2f}. " + ("The run would probably stop at the cap; the next run would go on from there."
+                                              if est.cost > cap else "The estimate is under the cap."))
+
+
+def _log_cost(log, con, run_id, guard: CostGuard) -> None:
+    log("AI cost of this run, from the token counts the API returned:")
+    for r in ai_steps.cost_by_tier(con, run_id):
+        log(f"  {r['tier']:<8} {r['model']:<20} {r['documents']} documents, {r['calls']} calls ({r['not_ok']} not usable), "
+            f"in {r['input_tokens']:,} + cache {r['cache_write_tokens']:,} written, {r['cache_read_tokens']:,} read, "
+            f"out {r['output_tokens']:,}, USD {r['cost_usd']:.4f}")
+    log(f"  total USD {guard.spent:.4f} of a USD {guard.limit:.2f} cap")
+    if guard.held:
+        log(f"  plus up to USD {guard.held:.4f} for calls that broke off. The API console shows the real figure.")

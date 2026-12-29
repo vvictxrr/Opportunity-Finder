@@ -18,7 +18,7 @@ config/global/watchlist_global_evidence.csv   one row per sourced claim behind t
 config/global/region_centroids.csv  approximate state/country centres for leads without a site location
 config/global/ne_110m_admin_0_countries.geojson   country outlines for the map (Natural Earth, public domain)
 data/inbox/                         drop folder for PDFs / pages / text you save yourself
-data/eval/                          evaluation set (labels.yaml + docs/)
+data/eval/                          evaluation set (see data/eval/README.md)
 cmm/sources/                        one module per source (see Sources below)
 cmm/http.py                         polite fetcher: robots.txt (incl. AI-agent rules), crawl-delay, rate limit, cache, block detection
 cmm/prefilter.py                    keyword filter, English plus each pack's language
@@ -208,7 +208,7 @@ Every page carries the footer and "Draft, verify before sending" until you set `
 
 ## Evaluation
 
-`data/eval/labels.yaml` lists the hand-labelled documents. Five non-Polish documents (four SEC filings and one EXIM release, captured by the global scan) are saved in `data/eval/docs/`, read in full and labelled. The 15 Polish documents are listed but not yet captured.
+Each file in `data/eval/labels/` describes one hand-labelled document; the format is in `data/eval/README.md`. So far there are five English documents (four SEC filings and one EXIM release) and no Polish ones. Results are written to `docs/EVAL.md`. First steps with a key: `docs/FIRST_AI_RUN.md`.
 
 ```bash
 python -m cmm.pipeline eval --method rules

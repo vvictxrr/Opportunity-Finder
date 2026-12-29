@@ -1,0 +1,28 @@
+# Converted from the first label list. The signals were labelled by hand then; quotes and values were
+# added on conversion. Only the fields under scope were looked for.
+file: 19_sec_nova_quarterly.txt
+url: "https://www.sec.gov/Archives/edgar/data/1852551/000149315226051534/ex99-1.htm"
+lang: en
+split: dev
+labelled_by: "not recorded; converted 2026-12-29"
+labelled_on: ""
+note: "Quarterly report. The award is from the US Department of War. Pilot-scale antimony production is targeted for 2027, within 24 months of 13 November 2026."
+relevant: true
+scope:
+  statuses: [asserted]
+  fields: [raising_capital, funding_gap, grant_received, seeking_offtake, seeking_feedstock, seeking_investor,
+           buys_target_commodity, production_within_24m, feasibility_study_completed, offtake_signed,
+           existing_debt_or_prepayment, development_bank_funding]
+claims:
+- entity: Nova Minerals Corp
+  aliases: [Nova, Nova Minerals]
+  field: grant_received
+  status: asserted
+  quote: "$43.4 million Department of War award"
+  value_text: "$43.4 million"
+- entity: Nova Minerals Corp
+  aliases: [Nova, Nova Minerals]
+  field: production_within_24m
+  status: asserted
+  quote: "our targeted 2027 pilot-scale production timeframe"
+  date_text: "2027"

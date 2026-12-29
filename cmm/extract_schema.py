@@ -82,14 +82,14 @@ COMMODITY_TERMS = {
 
 
 # ---------------------------------------------------------------- schema sent to the AI
-def _obj(props: dict) -> dict:
+def obj(props: dict) -> dict:
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
 def json_schema() -> dict:
     """Every field is required; "not stated" is an empty string."""
     text = {"type": "string"}
-    entity = _obj({
+    entity = obj({
         "ref": {**text, "description": "e1, e2, ..."},
         "name_as_written": {**text, "description": "The name exactly as the document writes it, in any grammatical case."},
         "name_nominative": {**text, "description": "The same name in its basic form. A suggestion only."},
@@ -97,7 +97,7 @@ def json_schema() -> dict:
         "krs": {**text, "description": "Only if the document prints it, else empty."},
         "nip": {**text, "description": "Only if the document prints it, else empty."},
     })
-    claim = _obj({
+    claim = obj({
         "entity_ref": text,
         "field": {"type": "string", "enum": list(SPECS)},
         "status": {"type": "string", "enum": list(ASSERTIONS)},
@@ -109,7 +109,7 @@ def json_schema() -> dict:
         "date_text": {**text, "description": "Exact words of the date or period, else empty."},
         "english": {**text, "description": "English translation of the cited sentences. Empty if they are already English."},
     })
-    return _obj({
+    return obj({
         "entities": {"type": "array", "items": entity},
         "claims": {"type": "array", "items": claim},
         "document_flags": {"type": "array", "items": {"type": "string", "enum": list(DOCUMENT_FLAGS)}},
@@ -150,6 +150,17 @@ def negation_flag(text: str, cfg: dict | None = None) -> bool:
     """True if the text contains a negative word. It says "look", not "false":
     "nie tylko kupuje chromit" (not only buys chromite) is a positive sentence."""
     return has_word(text, _cfg(cfg).get("negative_words") or [])
+
+
+def field_words(name: str, cfg: dict | None = None) -> list[str]:
+    """The word list a field needs: English from ai.yaml plus every pack's own."""
+    cfg = _cfg(cfg)
+    out = list((cfg.get("field_words_en") or {}).get(name) or [])
+    for pack in (cfg.get("packs") or {}).values():
+        out += (pack.get("field_words") or {}).get(name) or []
+    if not out:
+        raise ValueError(f"no word list '{name}' under field_words_en in config/ai.yaml")
+    return out
 
 
 def commodity_terms(name: str, cfg: dict | None = None) -> list[str]:
@@ -323,7 +334,7 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
                 review.append("stage wording not recognised")
             elif out["value_normalised"] in ("construction", "operating") and has_word(s, cfg.get("planned_words") or []):
                 review.append("sentence speaks of a plan, not a present state")
-    elif not out["value_text"] and spec.value not in ("amount", "commodity"):
+    elif not out["value_text"] and spec.value not in ("amount", "commodity") and not (spec.signal and spec.value == "text"):
         reject.append(f"{fieldname} without a value")
 
     words = get("commodity_text") or (out["value_text"] if spec.value == "commodity" else "")
@@ -342,6 +353,8 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
             review.append("not one of the target commodities")
     if spec.needs_purchase_word and not has_word(out["quote_original"], cfg.get("purchase_words") or []):
         review.append("no word for buying or using in the cited sentences")
+    if spec.needs_words and not has_word(out["quote_original"], field_words(spec.needs_words, cfg)):
+        review.append(f"no word for '{spec.label.lower()}' in the cited sentences")
 
     if out["date_text"] and not reject:
         span = parse_date(out["date_text"])
@@ -367,6 +380,9 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
             out["counterparty_name"] = cp
             if not any(phrase_in(cp, s) for s in nearby):
                 review.append("counterparty is not named in the cited sentence or the one before it")
+
+    elif spec.needs_counterparty:
+        review.append("the other company is not named")
 
     # 4. Negation. Only 'asserted' can score, so only 'asserted' needs the check.
     if assertion == "asserted" and any(negation_flag(s, cfg) for s in sentences):

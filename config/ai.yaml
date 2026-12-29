@@ -3,19 +3,27 @@
 # skipped and everything else still runs; add the key later and run
 # `python -m cmm.pipeline extract` to read the documents already stored.
 ai:
+  # est_output: output tokens assumed per call in estimates, thinking included. Assumptions: replace
+  # them with real figures after the first run (docs/FIRST_AI_RUN.md).
   tiers:
-    # Cheap first pass: is this document worth reading?
-    triage:  {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false}
+    # Cheap first pass: is this document worth reading? Only a clear "no" stops a document.
+    # stop_on_no: false reads everything anyway, to check what the first pass would have missed.
+    triage:  {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false, est_output: 400, enabled: true, stop_on_no: true, max_chars: 150000}
     # Reads the document and returns claims.
-    extract: {model: claude-sonnet-5-5, effort: medium, max_tokens: 16000, server_fallback: true}
-    # Does this quote alone support this claim?
-    support: {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false}
+    extract: {model: claude-sonnet-5-5, effort: medium, max_tokens: 16000, server_fallback: true, est_output: 3000}
+    # Does this quote alone support this claim? One call per accepted claim. Anything but "yes" goes to review.
+    support: {model: claude-haiku-5-5,  effort: low,    max_tokens: 2000,  server_fallback: false, est_output: 150, enabled: true, est_calls_per_document: 6}
     # Argues against the top leads. Off by default, and has its own cap below.
-    final:   {model: claude-opus-5-5,   effort: high,   max_tokens: 16000, server_fallback: true, top_n: 20, enabled: false}
+    # Run it with: python -m cmm.pipeline final-check --run
+    final:   {model: claude-opus-5-5,   effort: high,   max_tokens: 16000, server_fallback: true, est_output: 4000, top_n: 20, enabled: false}
 
   caps_usd:
-    scan: 5.00       # triage + extraction + support check, per run
+    scan: 5.00       # triage + extraction + support check, per run (or --max-cost)
     final: 5.00      # the top-20 check, per run
+
+  # What the final check does to a score. It can only lower one: anything above 1 counts as 1.
+  # "flag" also keeps the lead off the main list until a person has looked. These numbers are proposals.
+  final_check_factor: {confirm: 1.0, downgrade: 0.75, flag: 0.5}
 
   # USD per million tokens, checked 2026-12-28. A model without a price stops the
   # run before any call. The models a declined request can fall back to are listed too.
@@ -39,6 +47,18 @@ ai:
 # any ending. Packs add their own language (same names without _en).
 negative_words_en: [not, "no", never, without, none, "n't", cannot, denied, refused, rejected, declined, terminated, cancelled, canceled, withdrew, withdrawn, failed, lapsed, suspended, redeemed, repaid]
 purchase_words_en: [buy, buys, bought, buying, buyer, purchas*, procur*, import, imports, imported, importing, consum*, sourc*, uses, using]
+# Words a field must have in the cited sentences (FieldSpec.needs_words). None
+# found means a person looks. Packs add theirs under field_words.
+field_words_en:
+  secured: [contract*, agreement*, secured, own, owns, owned, "long-term"]
+  sale: [offtake, "off-take", buyer*, buy, buys, purchas*, sell, sells, sold, sale, sales]
+  public_lender: ["development bank", "investment bank", "export credit", "export-import bank", EXIM, EBRD, EIB, EIF, IFC, DFC, BGK, PFR, KUKE, "state fund", "development fund"]
+  supply: [supplie*, supply, supplying, deliver*, sourced, sources]
+  tender: [tender*, "call for bids", "invitation to bid", procurement, "request for proposals", "request for quotation", RFP, RFQ]
+  expansion: [expan*, "new plant", "new line", "second line", "new facility", "increase capacity", "capacity increase", "double capacity", build*, construct*, extension]
+  need: [need*, require*, seek*, "looking for", unfunded, shortfall]
+  trading: [trader*, trading, agent, agents, distribut*, marketing, "sales partner", "sales representative"]
+  insolvency: [insolven*, bankrupt*, liquidat*, receivership, administration, administrator*, restructuring, standstill, "chapter 11", "creditor protection"]
 planned_words_en: [plan, plans, planned, planning, will, expects, expected, proposed, intends]
 stage_terms_en:
   exploration: [exploration, drilling, "scoping study", PEA, "preliminary economic assessment"]

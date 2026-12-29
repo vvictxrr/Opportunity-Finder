@@ -37,17 +37,45 @@ def payload(entities, claims, flags=()):
     return {"entities": entities, "claims": claims, "document_flags": list(flags)}
 
 
-class Client:
-    """Hands out scripted replies in order, then empty ones. Exceptions are raised."""
+def triage(relevant="yes", kind="financing", reason="company_event", ids=(1,), injection=False, **kw):
+    return reply({"relevant": relevant, "opportunity_type": kind, "reason_code": reason, "sentence_ids": list(ids),
+                  "injection_suspected": injection}, model="claude-haiku-5-5", **{"use": usage(100, 10), **kw})
 
-    def __init__(self, *script):
+
+def not_relevant():
+    return triage("no", "none", "off_topic", ())
+
+
+def support(verdict="yes", **kw):
+    return reply({"supported": verdict}, model="claude-haiku-5-5", **{"use": usage(100, 10), **kw})
+
+
+def tier_of(kw):
+    keys = kw["output_config"]["format"]["schema"]["properties"]
+    return "triage" if "relevant" in keys else "support" if "supported" in keys else "final" if "verdict" in keys else "extract"
+
+
+class Client:
+    """Hands out scripted replies in order, then empty ones. Exceptions are raised.
+    `requests` holds the extraction (and final check) requests. The two small steps have their own
+    scripts, `triage` and `support`, answer "yes" by default, and are kept in `small[tier]`."""
+
+    def __init__(self, *script, triage=(), support=()):
         self.script, self.requests, self.streamed = list(script), [], 0
+        self.small_script = {"triage": list(triage), "support": list(support)}
+        self.small = {"triage": [], "support": []}
         self.messages = self
         self.beta = types.SimpleNamespace(messages=self)
 
     def create(self, **kw):
-        self.requests.append(copy.deepcopy(kw))
-        r = self.script.pop(0) if self.script else reply()
+        tier = tier_of(kw)
+        if tier in self.small:
+            self.small[tier].append(copy.deepcopy(kw))
+            script = self.small_script[tier]
+            r = script.pop(0) if script else {"triage": triage, "support": support}[tier]()
+        else:
+            self.requests.append(copy.deepcopy(kw))
+            r = self.script.pop(0) if self.script else reply()
         if isinstance(r, BaseException):
             raise r
         return r(kw) if callable(r) else r
