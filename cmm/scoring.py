@@ -211,7 +211,8 @@ class Evidence:
 
 
 def _label(name: str) -> str:
-    return SPECS[name].label.lower() if name in SPECS else name
+    label = SPECS[name].label if name in SPECS else name
+    return label[:1].lower() + label[1:]
 
 
 def _source(c: dict) -> str:
@@ -400,7 +401,7 @@ class Scorer:
                     continue
                 share = self.rub["crowding_share"][area["crowding"]] if kind == "crowding" else self.rub["edge_share"][area["edge"]]
                 words = f"{area['area']}, " + (f"crowding {area['crowding']} of 5" if kind == "crowding" else f"edge: {area['edge']}")
-                out.append(Option(share, min(own, o.factor), o.claim, f"{words}, {rating['source']}"))
+                out.append(Option(share, min(own, o.factor), o.claim, f"{words}, {rating['source']}, inferred"))
         return out
 
     def material_rule(self, business: str) -> RuleResult:
@@ -521,7 +522,7 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
         u = rub["finetech_unmeasured_cap"]
         missing = [n for n in u["inputs"] if not s._input_options(n, lambda v: (1.0, str(v), ""))[0]]
         if missing:
-            add("F-0", "Not measured", "cap", f"No measured {' or '.join(m.replace('_', ' ') for m in missing)}. The low score cannot pass {u['cap']}.",
+            add("F-0", "Not measured", "cap", f"No measured {' or '.join(u['inputs'][m] for m in missing)}. The low score cannot pass {u['cap']}.",
                 cap=u["cap"], firm=False)
     for text, ids in s.ev.conflicts:
         out.append((GateResult("conflict", "Sources disagree", "hold", None, text + ". A person must decide.", ids), True))
@@ -553,7 +554,7 @@ def _partner_gate(s: Scorer, business: str, add) -> None:
         firm = _firm(c) and s.ev.usable(c)
         names = list(dict.fromkeys(x["counterparty_name"] for x in found if x["counterparty_name"]))
         who = ", ".join(names) or "not named by the source"
-        add("trading_partner", "Existing trading partner", "cap", f"Existing trading partner: {who}. Source: {_source(c)}."
+        add("trading_partner", "Existing trading partner", "cap", f"A trading partner is already in place: {who}. Source: {_source(c)}."
             + ("" if firm else f" Not confirmed ({s.ev.why_not(c) or LEVEL_LABELS[c['evidence_level']] + ', ' + c['label']}), so only the low score is capped."),
             found, p["cap"], firm)
     elif not all_sold:
@@ -608,7 +609,8 @@ def _rule_words(r: RuleResult) -> str:
     label = r.rule["label"]
     if r.used:
         o = r.used
-        how = "" if o.claim is None else f" ({LEVEL_LABELS[o.claim['evidence_level']]}{', ' + o.claim['label'] if o.claim['label'] != 'stated' else ''})"
+        rated = any("market" in src for src in r.rule["from"])
+        how = "" if o.claim is None or rated else f" ({LEVEL_LABELS[o.claim['evidence_level']]}{', ' + o.claim['label'] if o.claim['label'] != 'stated' else ''})"
         return f"{label}: {o.text}{how}, {o.share:.0%} of its points before evidence strength" if o.share else f"{label}: {o.text}{how}, so no points"
     if r.spent_on:
         return f"{label}: not known separately, because the same event already counts under {r.spent_on.lower()}"
@@ -694,7 +696,7 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
     paragraph = why_it_fits(opp, s.ev.claims, cfg, score=best, results=best_results, evidence=s.ev)
     lost = [(weights[k] * r.rule["points"] / sum(x.rule["points"] for x in rs), r) for k, rs in best_results.items() for r in rs if not r.used]
     unknowns = list(dict.fromkeys(r.rule["ask"] for _, r in sorted(lost, key=lambda t: -t[0])))
-    unknowns += [g.reason for g in best.gates if g.key in ("sanctions",) and g.reason.startswith("Not known")]
+    unknowns += ["Has a sanctions check been done?"] * any(g.key == "sanctions" and g.reason.startswith("Not known") for g in best.gates)
     ids = sorted(set(used) | {i for g in best.gates for i in g.claim_ids})
     history = [f"{c['statement'] or c['quote_original'] or _label(c['field'])} ({_source(c)}). Out of date, not scored."
                for c in s.ev.claims if c["id"] in s.ev.expired and c["id"] not in used]

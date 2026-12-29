@@ -437,7 +437,7 @@ def test_the_paragraph_names_its_evidence_and_the_reason_against(con):
     claim(con, "want", "seeking_feedstock", statement="Zorblax seeks a chromite supplier.")
     assert "Zorblax seeks a chromite supplier (" in score(con).why_it_fits and "needs this" not in score(con).why_it_fits
     claim(con, "p", "existing_trading_partner", counterparty_name="Glencore")
-    assert "strongest reason against: Existing trading partner: Glencore" in score(con).why_it_fits
+    assert "strongest reason against: A trading partner is already in place: Glencore" in score(con).why_it_fits
 
 
 def test_the_paragraph_uses_accepted_claims_only(con):

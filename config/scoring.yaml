@@ -392,7 +392,7 @@ rubric:
     - {key: A-X3, label: "Machine only", businesses: [ast], input: wants_machine_only, values: ["yes"], cap: 25, reason: "The host wants to buy a machine only"}
     - {key: A-X4, label: "Coal closure", businesses: [ast], input: thermal_coal_closing_5y, values: ["yes"], cap: 40, reason: "An EU thermal coal site that closes within five years"}
   # "Cannot pass 50" without measured grade and size (group_criteria.md section 3). Limits the low score only.
-  finetech_unmeasured_cap: {cap: 50, inputs: [particle_p80_um, feed_grade_pct]}
+  finetech_unmeasured_cap: {cap: 50, inputs: {particle_p80_um: particle size, feed_grade_pct: grade}}
 
   # ---------------------------------------------------------------- names for the neutral partner note
   # Compared as whole names, without the legal form. A match is a prompt to check, not a finding.
