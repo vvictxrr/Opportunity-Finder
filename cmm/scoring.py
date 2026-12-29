@@ -628,11 +628,12 @@ def _register_check(s: Scorer) -> tuple[str, str]:
         x = s.con.execute("SELECT accessed_date, source_url, proceedings FROM krs_extracts WHERE entity_id=? OR krs=? ORDER BY accessed_date DESC",
                           (i, e["krs"] or None)).fetchone()
         read = _day(x["accessed_date"]) if x else None
+        entries = json.loads(x["proceedings"] or "[]") if x else []
         if read is None or read > s.today:
             missing.append(f"no court register extract of {e['legal_name']} is stored")
         elif (s.today - read).days > int(s.rub["register_check_days"]):
             missing.append(f"the KRS extract of {e['legal_name']} is old ({x['accessed_date']})")
-        elif any(not p.get("closed") or p["closed"] > s.today.isoformat() for p in (entries := json.loads(x["proceedings"] or "[]"))):
+        elif any(not p.get("closed") or p["closed"] > s.today.isoformat() for p in entries):
             return "hold", (f"The KRS extract of {x['accessed_date']} for {e['legal_name']} shows a proceedings entry with no end that is not "
                             f"settled in our claims. A person must check: {x['source_url']}.")
         else:
