@@ -1,0 +1,212 @@
+# Market settings (cmm/market). Each number has its label and source beside it.
+# Labels: "market reference" = an opened source, with its date. "illustrative" = nobody quoted it; replace it.
+#         "check" = the answer we have, but the current official text was not seen.
+# Percentages are fractions: 0.01 is 1%.
+
+market:
+  trade:
+    research_file: research/trade_data_poland.csv
+    total_mismatch_pct: 10            # warn when the two sources' totals differ by more than this
+    standing_warnings:
+      - "Comtrade shows origin, Comext shows dispatch for goods from other EU states. Do not add them together."
+      - "Small trade between EU states is partly estimated, so small Comext figures for EU partners are rough."
+    code_warnings:
+      "2610":
+        - "HS 2610 covers all chrome ore and chromite sand. Average prices mix grades, sizes and packing."
+        - "Some 'origin' countries, such as the Netherlands, are probably hubs, so South Africa's true share may be higher [inferred]."
+      "270112":
+        - "HS 270112 is all bituminous coal, not only coking coal. Coking coal is the EU code 27011210, which Comtrade does not have."
+    unusable:                         # figures that must be shown as "do not use", with no share calculated
+      - source: comtrade
+        hs_codes: ["8110", "811010"]
+        period: "2021"
+        partner: CZ
+        reason: "7,889 t at about USD 369/t is far below any antimony price, and Comext shows 57 t in total. Probably a wrong code [inferred]."
+
+  estimates:
+    # An estimate needs a capacity AND a consumption per tonne, each with opened: true, a link and an access date.
+    # If one is missing, the tool says "not estimated". Do not fill a gap from memory.
+    - buyer: JSW Koks (Przyjaźń, Radlin and Jadwiga coke plants)
+      commodity: coking coal
+      hs_codes: ["27011210", "270112", "2701"]
+      capacity:
+        low: 3200000                  # recent output, used as the low case
+        base: 3200000
+        high: 4000000                 # "almost 4 million tons", January 2014
+        unit: t of coke a year
+        opened: true
+        source_name: JSW, page on coking coal (output); JSW press release of 9 January 2014 (capacity)
+        source_url: https://www.jsw.pl/en/press-office/the-world-without-coking-coal-is-the-world-without-steel
+        second_source_url: https://www.jsw.pl/en/press-office/news/article/jsw-koks-sa-just-established
+        published_date: "output page undated; capacity 2014-01-09"
+        accessed_date: "2026-12-29"
+        quote: "about 3.2 million tons each year"
+        note: "The high case is the 2014 capacity, from https://www.jsw.pl/en/press-office/news/article/jsw-koks-sa-just-established. It is old. Current capacity was not found."
+      intensity:
+        low: 1.25                     # 5 / 4: "more than 5 million tons" of coal for "almost 4 million tons" of coke
+        base: 1.428571                # 1 / 0.70
+        high: 1.428571
+        unit: t of coking coal per t of coke
+        opened: true
+        source_name: JSW, page on coking coal (yield); JSW press release of 9 January 2014
+        source_url: https://www.jsw.pl/en/press-office/the-world-without-coking-coal-is-the-world-without-steel
+        published_date: "yield page undated; press release 2014-01-09"
+        accessed_date: "2026-12-29"
+        quote: "Each ton of coking coal yields approx. 0.70 tons of coke"
+        note: "1 / 0.70 = 1.4286. The low case is 5 / 4 from the 2014 press release, where both numbers are rounded."
+      would_change_it: "Current output by plant, the coal blend, and closure of the Jadwiga plant, which the press says may come in 2027."
+      caution: "This is total use, not open demand. JSW Koks mainly uses coal from its own group."
+
+    - buyer: Polish steel foundries (Huta Małapanew, Specodlew and others)
+      commodity: chrome ore and foundry chromite sand
+      hs_codes: ["2610"]
+      why: "No opened source gives chromite use per tonne of casting. It varies with casting size and with how much sand is reclaimed. No foundry's chromite tonnage was found."
+      next_step: "Ask Małapanew and Specodlew for yearly tonnes. Until then, total Polish imports are the only measure of the market."
+
+    - buyer: Huta Częstochowa
+      commodity: manganese and chromium alloys
+      hs_codes: ["7202", "720211", "720219", "720230", "720241", "720249"]
+      capacity:
+        low: 700000
+        base: 700000
+        high: 700000
+        unit: t of steel a year
+        opened: true
+        source_name: XYZ
+        source_url: https://xyz.pl/dzieje-sie/weglokoks-i-agencja-mienia-wojskowego-wlascicielami-huty-czestochowa-3757
+        published_date: "2026-05-18"
+        accessed_date: "2026-12-29"
+        quote: "w przypadku stalowni 700 tys. ton stali rocznie"
+      why: "The International Manganese Institute has a page on manganese per tonne of steel (https://www.manganese.org/?p=7312), but this session's network settings did not allow the site."
+      next_step: "Open that page in a browser. If it gives a figure, enter it here with its date. A world average is a poor guide to a plate mill, and capacity is not output."
+
+    - buyer: Polish special steel and plate mills
+      commodity: ferrovanadium and vanadium oxide
+      hs_codes: ["720292", "282530"]
+      why: "No opened source gives vanadium use per tonne of steel for Europe or Poland, and the mills publish no alloy purchases."
+      next_step: "Ask Cognor (HSJ) and Huta Częstochowa for yearly ferrovanadium tonnes."
+
+    - buyer: Re Alloys, Łaziska Górne
+      commodity: coal and ferrochrome
+      hs_codes: ["2701", "270112", "720241"]
+      capacity:
+        low: 80000
+        base: 80000
+        high: 80000
+        unit: t of ferrosilicon a year
+        opened: true
+        source_name: Re Alloys, about page
+        source_url: https://realloys.pl/o-nas/
+        published_date: undated
+        accessed_date: "2026-12-28"
+        quote: "do 80 000 ton"
+      why: "Its 2024 report names coal as a raw material but gives no tonnes, and no opened source gives coal per tonne of ferrosilicon."
+      next_step: "Ask Re Alloys. An EU-funded project aims to replace its coal and coke with biochar."
+
+    - buyer: Antimony users (plastics, bearing and battery alloys)
+      commodity: antimony metal and oxide
+      hs_codes: ["8110", "811010", "282580"]
+      why: "No Polish buyer was confirmed, so there is no capacity to start from."
+      next_step: "Ask Orzeł Biały and Baterpol whether they buy antimony for alloying."
+
+    - buyer: Magnesium users (die casters, aluminium alloy makers, steelworks)
+      commodity: magnesium
+      hs_codes: ["8104", "810411", "810419", "810430"]
+      why: "No Polish buyer was confirmed, so there is no capacity to start from."
+      next_step: "Identify the die casters behind the alloy ingot imports first."
+
+  netback:
+    inputs:
+      fob_usd_t:
+        value: 355.60
+        label: market reference
+        source_name: "UN Comtrade: South Africa's chrome ore exports to Poland, 2025. USD 62,230.82 FOB / 175 t"
+        source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&partnerCode=616&period=2025&cmdCode=2610&flowCode=X&motCode=0&customsCode=C00&partner2Code=0
+        as_of: "2025"
+        note: "A yearly average of only 175 t, grade unknown. Not a quote. Use a real offer."
+      export_tax_pct:
+        value: 0.0
+        label: check
+        source_name: "research/policy-funding.md, section 2 (gazette notices of October 2025 and February 2026)"
+        source_url: https://www.gov.za/sites/default/files/gcis_document/202602/54157gn7139.pdf
+        as_of: "2026-12-28"
+        note: "No tax or permit rule was found in force. Both are proposals. Ask counsel. Press reports mention 25%, so the sensitivity table tests it."
+      ocean_freight_usd_t: {value: 70.0, label: illustrative, note: "No quote found. The same figure is used for all three ports."}
+      insurance_pct: {value: 0.003, label: illustrative}
+      duty_pct:
+        value: 0.0
+        label: check
+        source_name: "research/policy-funding.md, section 3"
+        source_url: https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj
+        as_of: "2013 and 2020 editions"
+        note: "Free in the 2013 and 2020 editions of the EU tariff, by search summary. The 2026 text was not seen. Check heading 2610 at this link before quoting."
+      port_costs_eur_t: {value: 20.0, label: illustrative}
+      processing_eur_t: {value: 40.0, label: illustrative, note: "Hub material is probably already dried, sized and bagged. Set to 0 if ours arrives ready to use."}
+      inland_eur_t: {value: 30.0, label: illustrative, note: "The same figure is used for all three ports, for rail and for truck."}
+      finance_rate_pa: {value: 0.09, label: illustrative}
+      finance_days: {value: 90, label: illustrative}
+      loss_pct: {value: 0.01, label: illustrative}
+      fx_usd_per_eur:
+        value: 1.13
+        label: market reference
+        source_name: "Eurostat, average exchange rate, dataset ert_bil_eur_a"
+        source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ert_bil_eur_a?format=JSON&freq=A&statinfo=AVG&currency=USD&currency=PLN&sinceTimePeriod=2021
+        as_of: 2025 average
+        note: "Use today's rate for a real deal."
+      hub_price_eur_t:
+        value: 563.40
+        label: market reference
+        source_name: "Eurostat Comext: chrome ore sent to Poland from Germany and the Netherlands, 2025. EUR 3,130,858 / 5,557.034 t"
+        source_url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=PL&product=2610&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&sinceTimePeriod=2021
+        as_of: "2025"
+        note: "An average of all grades, not a price list. Germany EUR 571/t, Netherlands EUR 547/t."
+      hub_delivery_eur_t: {value: 15.0, label: illustrative, note: "Statistical values may already include some transport. Set to 0 if your hub price is a delivered price."}
+      other_delivery_eur_t: {value: 30.0, label: illustrative}
+    by_product: {}                    # changes for "chrome ore" or "foundry chromite sand", same layout as inputs
+    by_port: {}                       # changes for "Gdańsk", "Gdynia" or "Świnoujście", same layout as inputs
+    other_origins:
+      Pakistan:
+        value: 679.54
+        label: market reference
+        source_name: "Eurostat Comext, chrome ore into Poland, 2025. EUR 396,459 / 583.42 t"
+        source_url: &comext2610 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=PL&product=2610&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG&sinceTimePeriod=2021
+        as_of: "2025"
+      Türkiye:
+        value: 660.97
+        label: market reference
+        source_name: "Eurostat Comext, chrome ore into Poland, 2025. EUR 95,179 / 144 t"
+        source_url: *comext2610
+        as_of: "2025"
+        note: "Only 144 t."
+    sensitivity_steps:                # fixed steps for inputs that start at zero; the rest move by 10%
+      duty_pct: 0.05
+      export_tax_pct: 0.25
+    warnings:
+      - "A positive margin on the defaults is not proof of a profit. The gap between hub and FOB prices also covers grade, drying, sizing, bagging and the trader's service."
+      - "The prices are averages over mixed grades. A foundry sand with a tight specification can cost much more or less."
+      - "VAT is left out. Buyer discounts, rejected batches and stock costs in the EU are not modelled."
+      - "South African export permits, a tax and a quota are proposed. No rule was found in force on 28 December 2026."
+
+  deal_presets:
+    larvotto_pattern:
+      title: "Example: small ticket, Larvotto pattern"
+      label: example
+      note: >-
+        Copies the public shape of the December 2024 Larvotto deal: USD 4.0m at 12%, a four-year term and seven years of sales
+        rights. Tonnes, price and margin are made up. The real loan rolled up interest for up to two years, was secured on all
+        assets, came with a share fee, and was repaid after eight months. This calculator uses equal yearly repayments.
+        It is not a forecast and not the group's terms for any other deal.
+      inputs:
+        advance: {value: 4000000, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2024/12/61241120.pdf"}
+        currency: {value: USD, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2024/12/61241120.pdf"}
+        interest_rate: {value: 0.12, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2025/03/61258016-1.pdf"}
+        repayment_years: {value: 4, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2025/03/61258016-1.pdf", note: "Four-year term. Equal yearly repayments are our simplification."}
+        offtake_years: {value: 7, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2024/12/61241120.pdf"}
+        offtake_share: {value: 1.0, label: stated, source_url: "https://www.larvottoresources.com/wp-content/uploads/2024/12/61241120.pdf", note: "The sales right was exclusive."}
+        arrangement_fee: {value: 0.0, label: illustrative, note: "The real fee was paid in shares, not cash. It is left out."}
+        repayment_mode: {value: cash, label: illustrative}
+        cash_debt_service_share: {value: 0.25, label: illustrative}
+        production_tpy: {value: [5000], label: illustrative}
+        base_price_usd_t: {value: 2000, label: illustrative}
+        trading_margin_usd_t: {value: 40, label: illustrative}
+        discount_rate: {value: 0.12, label: illustrative}

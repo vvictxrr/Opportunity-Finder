@@ -193,3 +193,23 @@ def sensitivity(inp: DealInputs, shortfalls=(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
         margins = (0.0, m * 0.5, m, m * 1.5, m * 2)
     grid = [[run_deal(replace(inp, shortfall=s, trading_margin_usd_t=mg)).irr for mg in margins] for s in shortfalls]
     return {"shortfalls": list(shortfalls), "margins": list(margins), "irr": grid}
+
+
+@dataclass(frozen=True)
+class DealPreset:
+    key: str
+    title: str
+    label: str                          # "example": never the terms of a real offer
+    note: str
+    inputs: DealInputs
+    sources: dict                       # field -> {"value", "label", "source_url", "note"}
+
+
+def deal_presets(cfg: dict) -> dict[str, DealPreset]:
+    """The ready-made examples in config/market.yaml, with a label for each number."""
+    out = {}
+    for key, p in ((cfg.get("market") or {}).get("deal_presets") or {}).items():
+        values = {k: tuple(d["value"]) if isinstance(d["value"], list) else d["value"] for k, d in p["inputs"].items()}
+        out[key] = DealPreset(key=key, title=p["title"], label=p["label"], note=p["note"], inputs=DealInputs(**values),
+                              sources=p["inputs"])
+    return out
