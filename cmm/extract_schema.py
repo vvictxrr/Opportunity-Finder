@@ -261,7 +261,21 @@ def _same_name(a: str, b: str) -> bool:
     return name_key(a) == name_key(b) or phrase_in(a, b) or phrase_in(b, a)
 
 
-def subject_problem(name: str, others: list[str], ids: list[int], source: Source) -> str:
+# A capitalised word, then a legal form: a company, whether or not the AI listed it.
+_COMPANY = re.compile(r"(?:[A-ZĄĆĘŁŃÓŚŹŻ][\w&.\-]*[\"”’']?\s+){1,5}(?:S\.\s?A\.|SA\b|sp\.\s?z\s?o\.\s?o\.|sp\.\s?k\.|spółk\w+ akcyjn\w+|spółk\w+ z o\w+"
+                      r"|Ltd\b|Limited\b|plc\b|PLC\b|GmbH\b|Inc\b|Corp\b|Corporation\b|LLC\b|AG\b|B\.V\.)")
+
+
+def _unlisted_company(text: str, known: list[str]) -> str:
+    """The first company with a legal form in the text that none of the known names covers."""
+    for m in _COMPANY.finditer(text):
+        found = " ".join(m.group(0).split())
+        if not any(k and _same_name(k, found) for k in known):
+            return found
+    return ""
+
+
+def subject_problem(name: str, others: list[str], ids: list[int], source: Source, partner: str = "") -> str:
     """'' if the text makes clear that the cited sentences are about `name`:
     named there, or the last company named before them. `others` are the other
     companies the reply lists, without the counterparty."""
@@ -272,6 +286,10 @@ def subject_problem(name: str, others: list[str], ids: list[int], source: Source
     close = next(filter(None, map(other_in, cited)), "")
     if close:
         return f"the cited sentence names '{close}', not this company"
+    known = [name, partner, *others]
+    unlisted = next(filter(None, (_unlisted_company(t, known) for t in cited)), "")
+    if unlisted:
+        return f"the cited sentence names '{unlisted}', which the reply does not list"
     for i in range(ids[0] - 1, max(0, ids[0] - 1 - MAX_LOOK_BACK), -1):
         s = source.sentence(i)
         if phrase_in(name, s):
@@ -280,6 +298,8 @@ def subject_problem(name: str, others: list[str], ids: list[int], source: Source
             return ""
         if other_in(s):
             return f"'{other_in(s)}' is named closer to the cited sentence than this company"
+        if unlisted := _unlisted_company(s, known):
+            return f"'{unlisted}' is named closer to the cited sentence, and the reply does not list it"
     return "company is not named in the cited sentence or shortly before it"
 
 
@@ -349,7 +369,7 @@ def validate_claim(claim: dict, entities: dict[str, dict], source: Source, cfg: 
     partner = str((entities.get(get("counterparty_ref")) or {}).get("name_as_written") or "")
     others = [n for n in (str(e.get("name_as_written") or "").strip() for e in entities.values())
               if n and not is_generic(n) and not _same_name(n, name) and not (partner and _same_name(n, partner))]
-    problem = subject_problem(name, others, ids, source)
+    problem = subject_problem(name, others, ids, source, partner)
     if problem:
         review.append(problem)
     if fieldname in ("grant_received", "development_bank_funding") \

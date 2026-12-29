@@ -54,16 +54,20 @@ If you see "the API key was refused", nothing was read. Check the key. If you se
 - Open the dashboard with `py -m streamlit run app.py`. For each new fact, click the source and compare the quote. Look for the wrong
   company, and for a "no" read as "yes".
 
-## 6. Run the evaluation (paid, about USD 0.25)
+## 6. Run the evaluation (paid, about USD 2.20)
 
 ```
 py -m cmm.pipeline eval --check
 py -m cmm.pipeline eval --method ai --dry-run
-py -m cmm.pipeline eval --method ai --max-cost 1
+py -m cmm.pipeline eval --method ai --max-cost 5
 ```
 
-The result is in `docs/EVAL.md`. Read the ranges, not only the percentages. The five documents that come with the tool are all English,
-so they say nothing about Polish. Polish needs labelled Polish documents: see `data/eval/README.md`.
+The result is in `docs/EVAL.md`. Read the ranges, not only the percentages. The test has 51 real documents, 44 of them Polish.
+Some of their texts may not be republished, so a fresh download does not include them. The tool then says which are missing and tests
+the rest. `data/eval/README.md` says how to save them yourself.
+
+Until this has been run, nobody knows how well the AI reads. With answers written by hand, the checker let through 61% of the right
+ones and stopped 93% of the wrong ones. So expect many good facts to wait on the **Review** page.
 
 ## 7. Read the rest
 

@@ -5,7 +5,7 @@ import pytest
 
 from cmm import checker_eval, evaluate
 from cmm.config import load_config
-from cmm.extract_schema import check_translation, validate_payload
+from cmm.extract_schema import Source, check_translation, validate_payload
 
 CFG = load_config()
 
@@ -97,3 +97,15 @@ def test_report_says_first_that_the_ai_was_not_measured(tmp_path):
     text = evaluate.report({"ai": None, "rules": None, "checker": None})
     assert text.index("has not been measured") < text.index("How to read this") and "--method ai" in text
     assert "Checker test with hand-written replies" in text
+
+
+@pytest.mark.parametrize("between, expected", [
+    ("Obie strony są zadowolone.", "accepted"),
+    ("W tym czasie Gamma Metale S.A. budowała nowy zakład.", "review"),              # the reply does not list this company
+    ("Rozmowy trwały rok. Partnerem była spółka Gamma sp. z o.o.", "review")])
+def test_a_company_the_reply_does_not_list_is_still_seen(between, expected):
+    text = f"Alfa S.A. to producent stali. {between} Firma otrzymała dotację w wysokości 5 mln zł."
+    source = Source(text)
+    sentence = next(i for i in range(1, len(source.spans) + 1) if "dotację" in source.sentence(i))
+    status, why = verdict(text, [ALFA], m.claim("grant_received", [sentence], "dotację w wysokości 5 mln zł", value_text="5 mln zł"))
+    assert status == expected, why
