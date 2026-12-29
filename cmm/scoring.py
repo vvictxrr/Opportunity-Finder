@@ -807,6 +807,7 @@ _NOT_CHECKED = {"sanctions": "Sanctions: not checked. Check the company and its 
 
 
 def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored:
+    from .curated import opportunity_details
     from .fit import why_it_fits
 
     rub, s = cfg["rubric"], Scorer(con, opp, cfg, today)
@@ -838,6 +839,8 @@ def _score_one(con, opp: dict, cfg: dict, weights: dict, today: date) -> _Scored
         held.append(gate.reason)
     for x in businesses:
         x.gates.insert(1, gate)
+    if judged := " ".join(str(opportunity_details(con, opp["id"]).get("hold_reason") or "").split()):
+        held.insert(0, f"Held after review (our view): {judged}")
     if opp["not_recommended"]:
         held.append(f"Marked as not recommended: {opp['not_recommended']}")
     if opp["pipeline_status"] in ("Rejected", "Parked"):

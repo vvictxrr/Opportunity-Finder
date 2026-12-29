@@ -1,5 +1,6 @@
 """The rubric model. All companies are FICTIONAL, except the Larvotto check, which
 uses the public December 2024 facts listed in research/group_criteria.md."""
+import json
 import copy
 from datetime import date
 
@@ -758,3 +759,14 @@ def test_the_leads_command(con, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "strongest reason against" in out and "[pass] Identity confirmed" in out
     assert pipeline.main(["leads", "--weight", "nonsense=3"]) == 2
+
+
+def test_a_persons_hold_keeps_the_score_but_leaves_the_main_list(con):
+    strong(con)
+    before = score(con)
+    assert before.main_list
+    details = json.dumps({"hold_reason": "No grades are published."})
+    con.execute("INSERT OR REPLACE INTO opportunity_details(opportunity_id, details) VALUES (?,?)", (before.opportunity_id, details))
+    after = score(con)
+    assert not after.main_list and after.held_because[0] == "Held after review (our view): No grades are published."
+    assert (after.low, after.high) == (before.low, before.high)

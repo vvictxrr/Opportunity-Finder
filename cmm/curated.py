@@ -38,7 +38,8 @@ _OPPORTUNITY = {"id", "entity", "title", "country", "businesses", "summary", "fi
 # What the briefing and dashboard show next to an opportunity, beyond the shared table's columns.
 # Read back with opportunity_details().
 _DETAILS = {"type", "commodity", "region", "lat", "lon", "coordinates_source", "next_step", "questions", "risks",
-            "unknowns", "checked_at"}
+            "unknowns", "checked_at",
+            "hold_reason"}     # a person's judgement that keeps the lead off the main list. Scores do not change
 _LISTING = ("isin", "exchange", "ticker")
 _RELATIONS = ("parent_of", "operates", "owns_share", "formerly", "partner_of")
 
