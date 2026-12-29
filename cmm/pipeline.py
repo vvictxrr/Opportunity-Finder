@@ -57,18 +57,18 @@ def select_sources(cfg, *, mode="global", pack=None, ids=None) -> list[dict]:
 
 
 def prefilter_all(con, cfg) -> int:
-    n_pass = 0
+    rows = []
     for d in con.execute("SELECT id, title, text, country FROM documents").fetchall():
         ok, hits = passes(f"{d['title']}\n{d['text']}", cfg)
-        con.execute("UPDATE documents SET prefilter_pass=?, prefilter_hits=? WHERE id=?",
-                    (int(ok), json.dumps(hits, ensure_ascii=False), d["id"]))
-        if not d["country"]:
+        country = d["country"]
+        if not country:
             found = countries_mentioned(f"{d['title']}\n{d['text'][:5000]}", cfg)
-            if len(found) == 1:  # tag only when exactly one pack country is named
-                con.execute("UPDATE documents SET country=? WHERE id=?", (found[0], d["id"]))
-        n_pass += ok
+            country = found[0] if len(found) == 1 else country      # tag only when exactly one pack country is named
+        rows.append((int(ok), json.dumps(hits, ensure_ascii=False), country, d["id"]))
+    # Written in one go at the end: the database is locked for other programs from the first write.
+    con.executemany("UPDATE documents SET prefilter_pass=?, prefilter_hits=?, country=? WHERE id=?", rows)
     con.commit()
-    return n_pass
+    return sum(r[0] for r in rows)
 
 
 def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print, mode=None, pack=None,

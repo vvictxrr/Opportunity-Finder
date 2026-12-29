@@ -66,10 +66,10 @@ def command(kind: str, o: dict) -> list[str]:
         return list(o["args"])
     return {"curated": ["curated"], "score": ["score"],
             "estimate": ["extract", "--dry-run", *limit, *cap],
-            "read_ai": ["extract", "--method", "ai", *limit, *cap],
+            "read_ai": ["extract", "--method", "ai", "--yes", *limit, *cap],
             "read_rules": ["extract", "--method", "rules", *limit],
             "final_estimate": ["final-check", *cap],
-            "final_run": ["final-check", "--run", *cap]}[kind]
+            "final_run": ["final-check", "--run", "--yes", *cap]}[kind]
 
 
 def start(kind: str, options: dict | None = None) -> str:

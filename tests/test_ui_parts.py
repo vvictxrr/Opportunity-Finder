@@ -57,7 +57,7 @@ def test_a_paid_run_needs_a_cap(home):
     for kind in ("read_ai", "final_run"):
         with pytest.raises(ValueError):
             jobs.start(kind, {})
-    assert jobs.command("read_ai", {"cap": 1.5, "limit": 5}) == ["extract", "--method", "ai", "--limit", "5", "--max-cost", "1.50"]
+    assert jobs.command("read_ai", {"cap": 1.5, "limit": 5}) == ["extract", "--method", "ai", "--yes", "--limit", "5", "--max-cost", "1.50"]
     assert "--dry-run" in jobs.command("estimate", {"cap": 5}) and "--run" not in jobs.command("final_estimate", {"cap": 5})
 
 

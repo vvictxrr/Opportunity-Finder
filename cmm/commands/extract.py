@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 
+from ..spending import add_yes, paid_run
+
 
 def register(subparsers):
     x = subparsers.add_parser("extract", help="read documents already stored (no fetching)")
@@ -32,24 +34,29 @@ def register(subparsers):
 
 def _max_cost(parser):
     parser.add_argument("--max-cost", type=float, default=None, metavar="USD", help="AI spending cap for this run (default: config/ai.yaml)")
+    add_yes(parser)
 
 
 def extract(args):
     from ..pipeline import run_extract
 
-    return _plain(lambda: run_extract(method="ai" if args.recheck else args.method, dry_run=args.dry_run, recheck=args.recheck,
-                                      max_cost=args.max_cost, limit=args.limit, lang=args.lang, read_all=args.read_all))
+    with paid_run(not (args.dry_run or args.recheck) and args.method != "rules", "scan", args.max_cost, args.yes):
+        return _plain(lambda: run_extract(method="ai" if args.recheck else args.method, dry_run=args.dry_run, recheck=args.recheck,
+                                          max_cost=args.max_cost, limit=args.limit, lang=args.lang, read_all=args.read_all))
 
 
 def evaluate(args):
     from ..evaluate import main
 
-    return _plain(lambda: main(method=args.method, split=args.split, lang=args.lang, dry_run=args.dry_run, check=args.check,
-                               max_cost=args.max_cost))
+    with paid_run(args.method == "ai" and not (args.dry_run or args.check), "scan", args.max_cost, args.yes):
+        return _plain(lambda: main(method=args.method, split=args.split, lang=args.lang, dry_run=args.dry_run, check=args.check,
+                                   max_cost=args.max_cost))
 
 
 def final_check(args):
     from .. import db
+    from ..ai import tier_config
+    from ..config import load_config
     from ..final_check import run_final_check
 
     def go():
@@ -64,7 +71,8 @@ def final_check(args):
             con.execute("UPDATE runs SET finished_at=?, notes=?, stopped_reason=? WHERE id=?",
                         (db.now(), json.dumps(stats), stats.get("stopped", ""), run_id))
             con.commit()
-    return _plain(go)
+    with paid_run(args.run or bool(tier_config(load_config(), "final").get("enabled")), "final", args.max_cost, args.yes):
+        return _plain(go)
 
 
 def _plain(work):

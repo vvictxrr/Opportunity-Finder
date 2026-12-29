@@ -341,10 +341,14 @@ def _migrate(con) -> None:
         if col not in cols:
             con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
     # Text captured before snapshots existed becomes each document's first snapshot.
-    con.execute("INSERT INTO document_snapshots(document_id, sha256, title, text, fetched_at, last_seen_at)"
-                " SELECT id, COALESCE(sha256,''), COALESCE(title,''), COALESCE(text,''), COALESCE(fetched_at,''),"
-                " COALESCE(fetched_at,'') FROM documents d"
-                " WHERE NOT EXISTS (SELECT 1 FROM document_snapshots s WHERE s.document_id=d.id)")
+    # Looked up first: writing needs a lock, and every page of the dashboard connects.
+    missing = con.execute("SELECT 1 FROM documents d WHERE NOT EXISTS (SELECT 1 FROM document_snapshots s"
+                          " WHERE s.document_id=d.id) LIMIT 1").fetchone()
+    if missing:
+        con.execute("INSERT INTO document_snapshots(document_id, sha256, title, text, fetched_at, last_seen_at)"
+                    " SELECT id, COALESCE(sha256,''), COALESCE(title,''), COALESCE(text,''), COALESCE(fetched_at,''),"
+                    " COALESCE(fetched_at,'') FROM documents d"
+                    " WHERE NOT EXISTS (SELECT 1 FROM document_snapshots s WHERE s.document_id=d.id)")
     con.commit()
 
 
@@ -356,7 +360,7 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     cfg = load_config()
     db_path = resolve(path or cfg["paths"]["db"])
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(db_path)
+    con = sqlite3.connect(db_path, timeout=60)     # the dashboard and a run may write at once: wait, so a paid reply is not lost
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     for f in sorted((Path(__file__).parent / "schema").glob("*.sql")):

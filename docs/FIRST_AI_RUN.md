@@ -38,10 +38,13 @@ go back to step 1 and check that the file is called `.env` and not `.env.txt`.
 ## 4. Read five documents (paid)
 
 ```
-py -m cmm.pipeline extract --limit 5 --max-cost 0.50
+py -m cmm.pipeline extract --limit 5 --max-cost 2
 ```
 
-We expect roughly USD 0.10 to 0.50. The run stops by itself before it could pass USD 0.50. If it stops early, nothing is lost:
+It says how much it can spend. Type `yes` to go on.
+
+We expect roughly USD 0.10 to 0.50. The run stops by itself before it could pass USD 2. Do not set the limit below USD 2: before
+each document the tool checks that even the dearest possible answer would fit, and that alone can be more than USD 1. If it stops early, nothing is lost:
 the same command goes on where it stopped and does not pay twice.
 
 If you see "the API key was refused", nothing was read. Check the key. If you see "API errors", send us the message.

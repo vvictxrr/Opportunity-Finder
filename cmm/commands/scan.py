@@ -1,6 +1,8 @@
 """scan and sources."""
 from __future__ import annotations
 
+from ..spending import add_yes, paid_run
+
 
 def register(subparsers):
     s = subparsers.add_parser("scan", help="collect documents, then read them")
@@ -12,6 +14,7 @@ def register(subparsers):
     g.add_argument("--sources", help="comma-separated source ids (see `sources`)")
     s.add_argument("--method", choices=["ai", "rules"], default=None)
     s.add_argument("--max-cost", type=float, default=None, metavar="USD", help="AI spending cap for this run (default: config/ai.yaml)")
+    add_yes(s)
     s.set_defaults(func=scan)
     subparsers.add_parser("sources", help="list configured sources").set_defaults(func=sources)
 
@@ -19,9 +22,10 @@ def register(subparsers):
 def scan(args):
     from ..pipeline import run_scan
 
-    run_scan(args.sources.split(",") if args.sources else None, dry_run=args.dry_run, offline=args.offline,
-             method=args.method, mode="global" if args.global_mode else None, pack=args.pack,
-             max_cost=args.max_cost)
+    with paid_run(not args.dry_run and args.method != "rules", "scan", args.max_cost, args.yes):
+        run_scan(args.sources.split(",") if args.sources else None, dry_run=args.dry_run, offline=args.offline,
+                 method=args.method, mode="global" if args.global_mode else None, pack=args.pack,
+                 max_cost=args.max_cost)
 
 
 def sources(args):
