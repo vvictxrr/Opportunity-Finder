@@ -33,10 +33,10 @@
 opportunities:
 - id: foundry-chromite-sand
   entity: huta-malapanew
-  title: "Foundry chromite sand for Huta Małapanew and Specodlew"
+  title: "Foundry chromite sand for Huta Małapanew"
   country: PL
   businesses: [trading]
-  summary: "Huta Małapanew, a steel foundry at Ozimek, uses chromite sand in its moulds. A 2024 paper by its own staff and a university judged six of sixteen batches unacceptable. A supplier who can guarantee quality has something to offer. Specodlew, near Kraków, is a second steel foundry to ask."
+  summary: "Huta Małapanew, a steel foundry at Ozimek, uses chromite sand in its moulds. A 2024 paper by its own staff and a university judged six of sixteen batches unacceptable. A supplier who can guarantee quality has something to offer."
   first_question: "Would you try a lot of chromite sand with a guaranteed specification?"
   evidence:
   - malapanew-chromite-use-2024
@@ -45,8 +45,6 @@ opportunities:
   - malapanew-owner-2026
   - malapanew-bond-debt-2026
   - malapanew-defence-plan-2026
-  - specodlew-foundry-register
-  - specodlew-chromite-summary
   - metalodlew-bankruptcy-2026
   - pl-chrome-ore-2025
   - pl-chrome-ore-za-2025
@@ -54,11 +52,12 @@ opportunities:
     commodity: {value: ["chromite sand"], evidence: [malapanew-chromite-use-2024]}
     role: {value: buyer, evidence: [malapanew-chromite-use-2024]}
     trading_product: {value: regular, evidence: [malapanew-chromite-use-2024], note: "Sixteen batches in six months. The period studied was before October 2024."}
+    main_risk: {value: "yes", evidence: [malapanew-bond-debt-2026, malapanew-owner-2026, malapanew-defence-plan-2026]}
   details:
     type: offtake
     commodity: ["chromite sand"]
     region: opolskie
-    next_step: "Ask both foundries for yearly tonnes, present supplier and price, and send a specification with a silica limit."
+    next_step: "Ask Małapanew for yearly tonnes, present supplier and price, and send a specification with a silica limit."
     questions:
     - "How many tonnes of chromite sand do you use a year?"
     - "Who supplies it, and on what terms?"
@@ -70,13 +69,13 @@ opportunities:
     - "The foundry Metalodlew went bankrupt in August 2026, a sign of stress in the trade."
     - "Poland imports only a few thousand tonnes of chrome ore a year for all uses."
     unknowns:
-    - "Tonnes a year at either foundry"
+    - "Tonnes a year, so the size of a position is not known"
     - "Names of the two suppliers"
-    - "Whether Specodlew still buys chromite: its site could not be opened"
+    - "To check by phone: whether the foundry Specodlew at Skawina buys chromite sand too. No page that we opened says so"
     - "Whether the change of owner is in the court register"
 - id: re-alloys-ferrochrome
   entity: re-alloys
-  title: "Chromium and reductant supply to Re Alloys, and its ferrosilicon"
+  title: "Raw material supply to the ferrosilicon maker Re Alloys"
   country: PL
   businesses: [trading, xcelsior]
   summary: "Re Alloys says it makes up to 80,000 tonnes of ferrosilicon a year at Łaziska Górne. It also makes silicon-chromium alloys, so it probably buys ferrochrome or a similar input. Its own sister company, Luma Trading, already sells what it makes, so the opening is on the supply side."
@@ -89,6 +88,7 @@ opportunities:
   - realloys-crosimax-spec
   - realloys-chromium-purchase-inferred
   - realloys-suppliers-portal
+  - realloys-country
   - realloys-bgk-loan-2025
   - realloys-biochar-grant
   - realloys-coal-replacement
@@ -100,6 +100,7 @@ opportunities:
     stage: {value: operating, evidence: [realloys-capacity]}
     trading_product: {value: regular, evidence: [realloys-raw-materials], note: "Coal and other raw materials. For chromium the regular need is only inferred."}
     cofunding: {value: awarded, evidence: [realloys-plasma-grant-2026, realloys-biochar-grant]}
+    main_risk: {value: "yes", evidence: [realloys-luma-trading, realloys-coal-replacement]}
   details:
     type: supply
     commodity: [ferrochrome, ferrosilicon]
@@ -120,7 +121,7 @@ opportunities:
     - "Any stated need for money or a partner: none found"
 - id: steel-ferrovanadium-ferrochrome
   entity: cognor
-  title: "Ferrovanadium and ferrochrome for Cognor and Huta Częstochowa"
+  title: "Ferrovanadium and ferrochrome for Polish steelmakers"
   country: PL
   businesses: [trading]
   summary: "South Africa supplied about 28% of Poland’s ferrovanadium in 2022 and about 8% in 2025. Two steelmakers have fresh money: Cognor raised PLN 111 million in December 2026, and Huta Częstochowa has PLN 100 million of state working capital, partly for raw materials. That they buy these alloys is our inference."
@@ -143,6 +144,7 @@ opportunities:
   inputs:
     commodity: {value: [ferrovanadium, ferrochrome], evidence: [cognor-alloys-inferred]}
     role: {value: buyer, evidence: [cognor-alloys-inferred]}
+    main_risk: {value: "yes", evidence: [czestochowa-owners-2026, pl-fev-total-2025]}
   details:
     type: offtake
     commodity: [ferrovanadium, ferrochrome]
@@ -181,6 +183,7 @@ opportunities:
   - polvolt-no-money-paid-2026
   - polvolt-innovation-fund-2026
   - polvolt-eib-2026
+  - polvolt-country
   inputs:
     commodity: {value: [copper, "black mass"], evidence: [polvolt-copper-talks-2026, polvolt-second-stage-partner-2025]}
     role: {value: recycler, evidence: [polvolt-second-stage-partner-2025]}
@@ -188,6 +191,7 @@ opportunities:
     stated_need: {value: "yes", evidence: [polvolt-partner-2026]}
     months_to_first_sale: {value: 36, evidence: [polvolt-start-2030], note: "At least 36 months: the company says only \"2030\"."}
     cofunding: {value: awarded, evidence: [polvolt-innovation-fund-2026], note: "EU grant awarded. The separate Polish grant is on hold."}
+    main_risk: {value: "yes", evidence: [polvolt-grant-on-hold-2026, polvolt-start-2030]}
   details:
     type: financing
     commodity: [copper, "black mass"]
@@ -224,10 +228,14 @@ opportunities:
   - jsw-loss-2026
   - jsw-state-loan-2026
   - jsw-repair-plan-2026
+  - fx-pln-usd-2026-07-01
   inputs:
     commodity: {value: [magnetite], evidence: [jsw-magnetite-award-2026]}
     role: {value: buyer, evidence: [jsw-magnetite-award-2026]}
     trading_product: {value: regular, evidence: [jsw-magnetite-award-2026, jsw-magnetite-supplier-2025]}
+    position_usd_m: {value: 0.66, evidence: [jsw-magnetite-award-2026], note: "Value of the last yearly order: 1,814 tonnes for PLN 2,503,320, at PLN 3.774 to the dollar on 1 July 2026, the day the contract was signed. The rate is worked out from Eurostat euro rates (fx-pln-usd-2026-07-01). Money tied up at any time would be less."}
+    months_to_first_sale: {value: 1, evidence: [jsw-magnetite-next-2027], note: "The advance notice plans the contract to start on 11 January 2027. We have not seen the tender itself, and a new supplier may well miss this date. The next contract would then follow about a year later."}
+    main_risk: {value: "yes", evidence: [jsw-magnetite-supplier-2026, jsw-loss-2026]}
   details:
     type: offtake
     commodity: [magnetite]
@@ -246,6 +254,7 @@ opportunities:
     - "The next tender itself: only the advance notice was seen"
     - "The specification"
     - "Whether PGG has signed a new contract"
+    - "Where the group would get this grade, so the delivery route is not known"
 - id: wsg-black-mass
   entity: wastes-service-group
   title: "Black mass from Wastes Service Group"
@@ -259,10 +268,14 @@ opportunities:
   - wsg-operating-2025
   - wsg-results-2024
   - wsg-owner-2025
+  - wsg-outlook-2026
+  - wsg-feed-shortage-2025
+  - wsg-country
   inputs:
     commodity: {value: ["battery scrap"], evidence: [wsg-seeks-feed-2025], note: "The line makes black mass."}
     role: {value: recycler, evidence: [wsg-capacity-2025]}
     stage: {value: operating, evidence: [wsg-operating-2025], note: "How far the new line is used is not known."}
+    main_risk: {value: "yes", evidence: [wsg-outlook-2026, wsg-feed-shortage-2025, wsg-results-2024]}
   details:
     type: financing
     commodity: ["black mass"]
@@ -299,12 +312,19 @@ opportunities:
   - mkango-lease-end-2026
   - mkango-feed-2026
   - mkango-build-2027
+  - mkango-land-azoty
+  - mkango-parent-offtake-right-2026
+  - mkango-rare-earths-identity
+  - mkango-resources-identity
   - azoty-debt-restructured-2026
   inputs:
     commodity: {value: ["rare earths"], evidence: [mkango-capex-2026]}
     role: {value: processor, evidence: [mkango-pfs]}
     stage: {value: pfs, evidence: [mkango-pfs]}
     stated_need: {value: "yes", evidence: [mkango-financing-need-2026]}
+    funding_need_usd_m: {value: 212.4, evidence: [mkango-capex-2026], note: "The whole plant, by the estimate of its own management. No smaller part is named."}
+    offtake_status: {value: part_free, evidence: [mkango-parent-offtake-right-2026], note: "Planned, not signed: up to 25% would be reserved for the parent company."}
+    main_risk: {value: "yes", evidence: [mkango-financing-need-2026, mkango-spac-open-2026]}
   details:
     type: financing
     commodity: ["rare earths"]
@@ -316,6 +336,8 @@ opportunities:
     - "What does Grupa Azoty supply, and on what terms?"
     risks:
     - "No revenue and doubt about its future without new money (its own words)."
+    - "The merger that is to bring in money was still conditional on 11 December 2026."
+    - "Its parent is to get a right to up to 25% of output and a right of first refusal."
     - "The feed is to come from a mine in Malawi that is not built."
     - "The parent of the site owner signed a debt restructuring on 24 December 2026."
     - "The land lease can end if financing is not secured by the end of 2030."
@@ -325,7 +347,7 @@ opportunities:
     - "The sum that the group could usefully offer"
 - id: orzel-bialy-antimony
   entity: orzel-bialy
-  title: "Antimony for lead alloys: Orzeł Biały and Baterpol"
+  title: "Lead recyclers Orzeł Biały and Baterpol: do they buy antimony?"
   country: PL
   businesses: [trading]
   summary: "Orzeł Biały recycles lead. On 28 December 2026 it reported that its owner told the competition office it intends to take control of Baterpol, a second lead recycler. Terms are not agreed. Lead alloys for batteries often contain antimony, so the two could be buyers. No source we opened confirms that."
@@ -340,6 +362,7 @@ opportunities:
   inputs:
     commodity: {value: [antimony], evidence: [orzel-antimony-inferred]}
     role: {value: buyer, evidence: [orzel-antimony-inferred]}
+    main_risk: {value: "yes", evidence: [orzel-strategy-2026, orzel-baterpol-open-2026]}
   details:
     type: offtake
     commodity: [antimony]
@@ -358,7 +381,7 @@ opportunities:
     - "Whether the Baterpol deal will happen, and on what terms"
 - id: ropczyce-chromite
   entity: zm-ropczyce
-  title: "Refractory chromite for ZM Ropczyce"
+  title: "Refractory maker ZM Ropczyce: does it buy chromite?"
   country: PL
   businesses: [trading]
   summary: "ZM Ropczyce is a listed maker of refractories. Makers of heat-resistant bricks often use chromite, but no source we opened shows that this one does. Magnesia-chrome bricks are still bought in Poland: a state institute ordered them in November 2026."
@@ -372,6 +395,7 @@ opportunities:
   inputs:
     commodity: {value: [chromite], evidence: [ropczyce-chromite-inferred]}
     role: {value: buyer, evidence: [ropczyce-chromite-inferred]}
+    main_risk: {value: "yes", evidence: [ropczyce-delisting-2026]}
   details:
     type: offtake
     commodity: [chromite]
@@ -401,6 +425,7 @@ opportunities:
     sorting_material: {value: magnesite, evidence: [grochow-optical-sorting-2026]}
     role: {value: producer, evidence: [grochow-optical-sorting-2026]}
     commodity: {value: [magnesite], evidence: [grochow-optical-sorting-2026]}
+    main_risk: {value: "yes", evidence: [grochow-shutdown-2026]}
   details:
     type: supply
     commodity: [magnesite]
@@ -430,6 +455,7 @@ opportunities:
   inputs:
     role: {value: processor, evidence: [comex-mobile-sorter-grant]}
     cofunding: {value: awarded, evidence: [comex-mobile-sorter-grant]}
+    main_risk: {value: "yes", evidence: [comex-mobile-sorter-grant]}
   details:
     type: supply
     commodity: ["sorting equipment"]
@@ -447,7 +473,7 @@ opportunities:
     - "The test site and results"
 - id: alventa-chromium
   entity: alventa
-  title: "Chromium chemicals and the waste heap at Alventa"
+  title: "Alventa: does it buy sodium dichromate, and what is in the old heap?"
   country: PL
   businesses: [trading, finetech]
   summary: "Alventa, a chemicals maker at Alwernia, may be the buyer of the 420 tonnes of South African sodium dichromate that Poland imported in 2025. That is our inference. The old chromium waste heap at Alwernia is reported to be large but toxic. We could not open any paper on it."
@@ -459,15 +485,15 @@ opportunities:
   - alventa-dichromate-inferred
   - alwernia-heap-summary
   inputs:
-    commodity: {value: [chromium], evidence: [alventa-dichromate-inferred]}
+    commodity: {value: ["sodium dichromate"], evidence: [alventa-dichromate-inferred]}
     role: {value: buyer, evidence: [alventa-dichromate-inferred]}
-    target_mineral: {value: chromite, evidence: [alwernia-heap-summary], note: "Not shown to be free chromite grains. Reported as total chromium."}
+    main_risk: {value: "yes", evidence: [alventa-acid-grant-2026]}
     tonnage_t: {value: 3000000, evidence: [alwernia-heap-summary]}
     feed_grade_pct: {value: 15, evidence: [alwernia-heap-summary], note: "Reported as the upper end, not the average."}
     chromium_as_total_only: {value: "yes", evidence: [alwernia-heap-summary]}
   details:
     type: offtake
-    commodity: ["chromium chemicals"]
+    commodity: ["sodium dichromate"]
     region: "małopolskie"
     next_step: "Ask two short questions: what chromium material they buy, and whether a heap assay exists."
     questions:
@@ -482,6 +508,7 @@ opportunities:
     unknowns:
     - "Who buys the dichromate"
     - "Whether chromium is still a business line"
+    - "Which chromium mineral the heap holds"
     - "Every figure on the heap"
 - id: virtus-heaps
   entity: grupa-virtus
@@ -499,10 +526,12 @@ opportunities:
   - virtus-heap-tonnage-2026
   - virtus-heap-tonnage-conflict-2026
   - virtus-plant-order-2026
+  - virtus-country
   inputs:
     role: {value: processor, evidence: [virtus-plant-order-2026], note: "Works under agreements with heap owners."}
     stated_need: {value: "yes", evidence: [virtus-partners-2026]}
     tonnage_t: {value: 120000, evidence: [virtus-heap-tonnage-2026], note: "The chief executive also spoke of 150 tonnes a heap."}
+    main_risk: {value: "yes", evidence: [virtus-no-revenue-2026, virtus-heap-tonnage-conflict-2026, virtus-no-rights-2026]}
   details:
     type: feedstock
     commodity: ["mixed metals from waste"]
@@ -523,7 +552,7 @@ opportunities:
     - "Whether the plant was delivered by the end of December 2026"
 - id: fenix-tin
   entity: fenix-metals
-  title: "Tin supply and finance: Fenix Metals"
+  title: "Fenix Metals, a maker of tin, lead and zinc"
   country: PL
   businesses: [trading, xcelsior]
   summary: "Fenix Metals at Chmielów makes lead, zinc and tin products, according to the court register. It belongs to three foreign companies. Tin is high on the Xcelsior list. Nothing we opened shows what it needs."
@@ -531,9 +560,11 @@ opportunities:
   evidence:
   - fenix-tin-register
   - fenix-owners-register
+  - fenix-country
   inputs:
     commodity: {value: [tin], evidence: [fenix-tin-register]}
     role: {value: recycler, evidence: [fenix-tin-register], note: "The register says producer. That it recycles comes from search summaries."}
+    main_risk: {value: "yes", evidence: [fenix-owners-register]}
   details:
     type: supply
     commodity: [tin]
@@ -551,7 +582,7 @@ opportunities:
     - "Existing traders"
 - id: imn-metals
   entity: lukasiewicz-imn
-  title: "Feed and minor metals for the Łukasiewicz institute (IMN)"
+  title: "Public tenders of the Łukasiewicz metals institute (IMN)"
   country: PL
   businesses: [trading]
   summary: "This state research institute runs lead furnaces. It buys feed and refractories by public tender. It ran a tender for lead-bearing material in May 2026, and has a PLN 47.5 million EU grant for equipment to recover critical raw materials. Tungsten, molybdenum and vanadium products are only reported."
@@ -566,6 +597,7 @@ opportunities:
     role: {value: processor, evidence: [imn-lead-tender-2026]}
     trading_product: {value: one_off, evidence: [imn-lead-tender-2026]}
     cofunding: {value: awarded, evidence: [imn-crm-recycling-grant-2026]}
+    main_risk: {value: "yes", evidence: [imn-lead-tender-2026]}
   details:
     type: offtake
     commodity: [tungsten, molybdenum, vanadium]
@@ -590,6 +622,7 @@ opportunities:
   first_question: "How large is the expansion, and is the money in place?"
   evidence:
   - tdm-crma-2026
+  - tdm-country
   inputs:
     commodity: {value: [e-waste], evidence: [tdm-crma-2026]}
     role: {value: recycler, evidence: [tdm-crma-2026]}

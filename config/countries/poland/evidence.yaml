@@ -1041,7 +1041,7 @@ evidence:
   accessed_date: 2026-12-29
   commodity: "rare earths"
 - id: mkango-no-revenue-2026
-  entity: mkango-resources
+  entity: mkango-rare-earths
   field: context
   statement: "The Mkango company that is going public has little operating history and no revenue."
   label: stated
@@ -1080,7 +1080,7 @@ evidence:
   accessed_date: 2026-12-29
   commodity: "rare earths"
 - id: mkango-spac-open-2026
-  entity: mkango-resources
+  entity: mkango-rare-earths
   field: context
   statement: "The merger that is to bring Mkango money still depended on a listing and a minimum cash sum on 11 December 2026."
   label: stated
@@ -1432,7 +1432,7 @@ evidence:
   source_name: "UN Comtrade data service, year 2025 (undated reply)"
   source_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=616&period=2025&cmdCode=284130&partnerCode=710&flowCode=M
   accessed_date: 2026-12-29
-  commodity: chromium
+  commodity: "sodium dichromate"
   date_start: 2025-01-01
   date_end: 2025-12-31
 - id: alventa-dichromate-inferred
@@ -1446,7 +1446,7 @@ evidence:
   source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000049603?rejestr=P&format=json
   published_date: 2026-11-30
   accessed_date: 2026-12-29
-  commodity: chromium
+  commodity: "sodium dichromate"
 - id: alwernia-heap-summary
   entity: alwernia-chrome-heap
   field: context
@@ -1856,3 +1856,198 @@ evidence:
   commodity: ferroalloys
   date_start: 2025-11-18
   date_end: 2028-11-17
+# ---- Mkango: who is who, and what is promised
+- id: mkango-rare-earths-identity
+  entity: mkango-rare-earths
+  field: context
+  statement: "Mkango Rare Earths Limited, which files with the US SEC, is a British Virgin Islands company, number 1423524."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "was incorporated under the laws of the British Virgin Islands on August 3, 2007, as a BVI business company with company number 1423524"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+- id: mkango-resources-identity
+  entity: mkango-resources
+  field: context
+  statement: "Mkango Resources Ltd. has been called Mkango Magnetic Materials Limited since 23 September 2026. It is a company under the laws of British Columbia, Canada."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "“Mkango Magnetic Materials” means Mkango Magnetic Materials Limited (formerly Mkango Resources Ltd.), a company governed by the laws of British Columbia, Canada. [...] On September 23, 2026, Mkango Resources Ltd. changed its name to Mkango Magnetic Materials Limited."
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+- id: mkango-land-azoty
+  entity: pulawy-ree
+  field: country
+  statement: "The plant is to stand on land leased from Grupa Azoty Puławy, in a Polish special economic zone."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "a rare earth separation project to be constructed on land leased from Grupa Azoty Zaklady Azotowe Pulawy S.A. within a Polish Special Economic Zone"
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  value_text: "Polish Special Economic Zone"
+  value_normalised: "PL"
+  counterparty: grupa-azoty-pulawy
+- id: mkango-parent-offtake-right-2026
+  entity: pulawy-ree
+  field: context
+  assertion: planned
+  statement: "The parent company is to get the right to buy or place up to 25% of output, with a right of first refusal. Nobody else may be promised more than 75%. The agreement was not signed when the prospectus came out."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "the Offtake Arrangement Agreement has not been executed and exists only in agreed form [...] may not, at any time, exceed 25% of the annual production volume [...] In no event will the Company and its subsidiaries be able to agree to sell more than 75% of their annual production of the covered products to third parties."
+  quote_lang: en
+  source_name: "Mkango, SEC prospectus 424B3"
+  source_url: https://www.sec.gov/Archives/edgar/data/2052373/000121390026116017/ea0271516-18.htm
+  published_date: 2026-11-04
+  accessed_date: 2026-12-29
+  commodity: "rare earths"
+  counterparty: mkango-resources
+# ---- Exchange rate, and where the companies are
+- id: fx-pln-usd-2026-07-01
+  entity: poland-market
+  field: context
+  statement: "On 1 July 2026 one euro was PLN 4.2958 or USD 1.1383. That makes about PLN 3.774 to the dollar."
+  label: stated
+  evidence_level: full_document
+  quote_original: "\"1\":4.2958 [...] \"4\":1.1383"
+  quote_lang: en
+  source_name: "Eurostat, daily euro exchange rates"
+  source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ert_bil_eur_d?format=JSON&statinfo=AVG&unit=NAC&currency=PLN&currency=USD&sinceTimePeriod=2026-06-30&untilTimePeriod=2026-07-02
+  published_date: 2026-12-23
+  accessed_date: 2026-12-29
+  date_start: 2026-07-01
+- id: realloys-country
+  entity: re-alloys
+  field: country
+  statement: "Re Alloys has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0001270289"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001270289?rejestr=P&format=json
+  published_date: 2026-12-03
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: polvolt-country
+  entity: elemental-battery-metals
+  field: country
+  statement: "Elemental Battery Metals, the company behind Polvolt, has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0001071136"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001071136?rejestr=P&format=json
+  published_date: 2026-12-02
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: wsg-country
+  entity: wastes-service-group
+  field: country
+  statement: "Wastes Service Group has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000343625"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000343625?rejestr=P&format=json
+  published_date: 2026-12-01
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: fenix-country
+  entity: fenix-metals
+  field: country
+  statement: "Fenix Metals has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000158739"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000158739?rejestr=P&format=json
+  published_date: 2026-11-30
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: virtus-country
+  entity: grupa-virtus
+  field: country
+  statement: "Grupa Virtus has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000290409"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000290409?rejestr=P&format=json
+  published_date: 2026-12-01
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: tdm-country
+  entity: tdm-electronics
+  field: country
+  statement: "TDM Electronics has its registered seat in Poland."
+  label: stated
+  evidence_level: register_filing
+  quote_original: "\"kraj\": \"POLSKA\""
+  quote_lang: pl
+  quote_english: "country: POLAND"
+  translation_status: machine
+  source_name: "Polish court register (KRS), entry 0000421128"
+  source_url: https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000421128?rejestr=P&format=json
+  published_date: 2026-12-01
+  accessed_date: 2026-12-29
+  value_text: "POLSKA"
+  value_normalised: "PL"
+- id: wsg-feed-shortage-2025
+  entity: wastes-service-group
+  field: context
+  assertion: reported_by_others
+  statement: "Europe has more capacity to recycle batteries than it has batteries, and forecasts say this will last until 2032, according to a rival recycler."
+  label: stated
+  evidence_level: news_article
+  quote_original: "W Europie moce przerobu baterii są obecnie większe niż podaż i prognozy mówią, że ta sytuacja utrzyma się do 2032 roku."
+  quote_lang: pl
+  quote_english: "In Europe battery processing capacity is now larger than supply, and forecasts say this will last until 2032."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29
+  commodity: "battery scrap"
+- id: wsg-outlook-2026
+  entity: wastes-service-group
+  field: context
+  statement: "Wastes Service Group itself expected 2025 to be hard and 2026 to be a challenge."
+  label: stated
+  evidence_level: news_article
+  quote_original: "Ten rok będzie trudny, 2026 rok też będzie wyzwaniem."
+  quote_lang: pl
+  quote_english: "This year will be hard, and 2026 will be a challenge too."
+  translation_status: machine
+  source_name: "xyz.pl"
+  source_url: https://xyz.pl/fabryka-pod-wroclawiem-gotowa-na-recycling-elektrykow-problem-w-tym-ze-jest-ich-za-malo/
+  published_date: 2025-10-27
+  accessed_date: 2026-12-29

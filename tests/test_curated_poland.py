@@ -125,7 +125,7 @@ def test_top_leads_and_the_not_recommended_set(poland):
 
 def test_inputs_use_names_and_values_the_scoring_knows(poland):
     rub = load_config()["rubric"]
-    choices, known = {}, {"sanctions_finding", "role", "stage"}
+    choices, known = {}, {"sanctions_finding", "role", "stage", "main_risk"}
 
     def walk(x):
         if isinstance(x, dict):
@@ -149,6 +149,41 @@ def test_inputs_use_names_and_values_the_scoring_knows(poland):
                 assert set(values) <= materials, (o["id"], values)
             elif name in choices:
                 assert {str(x).lower() for x in values} <= choices[name], (o["id"], name, values)
+
+
+def test_every_ranked_lead_names_its_main_risk_from_a_page_that_was_read(poland):
+    ev = {e["id"]: e for e in poland.evidence}
+    for o in poland.opportunities:
+        if o.get("not_recommended") or o["id"] == "tdm-urban-mining":      # the reserve: no opened page states a risk
+            continue
+        refs = o["inputs"]["main_risk"]["evidence"]
+        assert refs and all(ev[r]["label"] == "stated" and r in o["evidence"] for r in refs), o["id"]
+
+
+def test_a_company_we_could_not_check_is_not_part_of_the_case(poland):
+    by = {o["id"]: o for o in poland.opportunities}
+    o = by["foundry-chromite-sand"]
+    assert "Specodlew" not in o["title"] + o["summary"] and not [e for e in o["evidence"] if "specodlew" in e]
+    assert any("phone" in u and "Specodlew" in u for u in o["details"]["unknowns"])
+    assert "position_usd_m" not in o["inputs"]                             # no opened source gives the tonnes
+    assert by["alventa-chromium"]["inputs"]["commodity"]["value"] == ["sodium dichromate"]
+    assert "target_mineral" not in by["alventa-chromium"]["inputs"]        # the heap mineral is unknown
+
+
+def test_the_magnetite_order_in_dollars_follows_from_its_sources(poland):
+    ev = {e["id"]: e for e in poland.evidence}
+    pln_eur, usd_eur = (float(x.split(":")[1]) for x in ev["fx-pln-usd-2026-07-01"]["quote_original"].split(" [...] "))
+    pln = float(ev["jsw-magnetite-award-2026"]["quote_original"].rsplit(":", 1)[1])
+    o = next(o for o in poland.opportunities if o["id"] == "coal-washing-magnetite")
+    assert o["inputs"]["position_usd_m"]["value"] == round(pln / (pln_eur / usd_eur) / 1e6, 2)
+
+
+def test_the_debt_of_grupa_azoty_reaches_the_plant_as_a_linked_fact(loaded):
+    from cmm.scoring_links import related
+
+    roles = related(loaded[0], "pulawy-ree")
+    assert roles["grupa-azoty-pulawy"][0] == roles["grupa-azoty"][0] == "partner"
+    assert roles["mkango-rare-earths"][0] == "project" and roles["mkango-resources"][0] == "parent"
 
 
 def test_details_and_listing_are_stored_and_read_back(loaded):
