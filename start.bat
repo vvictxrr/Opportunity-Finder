@@ -8,14 +8,28 @@ pushd "%~dp0"
 if errorlevel 1 goto nofolder
 set "PYTHONUTF8=1"
 
-py -3 --version >nul 2>&1
+rem The newest Python can be too new for some parts, so ask for versions that are known to work first.
+set "WANT=-3.13"
+py %WANT% --version >nul 2>&1
+if not errorlevel 1 goto withpy
+set "WANT=-3.14"
+py %WANT% --version >nul 2>&1
+if not errorlevel 1 goto withpy
+set "WANT=-3.12"
+py %WANT% --version >nul 2>&1
+if not errorlevel 1 goto withpy
+set "WANT=-3.11"
+py %WANT% --version >nul 2>&1
+if not errorlevel 1 goto withpy
+set "WANT=-3"
+py %WANT% --version >nul 2>&1
 if not errorlevel 1 goto withpy
 python --version >nul 2>&1
 if not errorlevel 1 goto withpython
 goto nopython
 
 :withpy
-py -3 -m cmm.ui.launcher %*
+py %WANT% -m cmm.ui.launcher %*
 goto done
 
 :withpython

@@ -51,6 +51,12 @@ jobs:
           Set-Location $env:TOOL
           & .venv\Scripts\python.exe -m pytest -q
           if ($LASTEXITCODE) { throw "tests failed" }
+      - name: Show the install log if something failed
+        if: failure()
+        shell: pwsh
+        run: |
+          $log = "$env:TOOL\data\ui\install.log"
+          if (Test-Path $log) { Get-Content $log -Encoding utf8 -Tail 40 }
       - name: Keep the logs if something failed
         if: failure()
         uses: actions/upload-artifact@v4

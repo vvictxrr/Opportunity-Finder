@@ -36,8 +36,10 @@ def say(text: str) -> None:
 
 
 def works(python: Path) -> bool:
+    """It starts, has pip, and is the Python version start.bat chose (an unfinished one of another version is made again)."""
     try:
-        return subprocess.run([str(python), "-c", "import sys, pip"], cwd=ROOT, capture_output=True, timeout=60).returncode == 0
+        return subprocess.run([str(python), "-c", f"import sys, pip; sys.exit(sys.version_info[:2] != {tuple(sys.version_info[:2])})"],
+                              cwd=ROOT, capture_output=True, timeout=60).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
 
@@ -73,8 +75,8 @@ def why_install_failed(log: str) -> str:
     if any(x in low for x in ("getaddrinfo", "connection", "timed out", "proxyerror", "name resolution")):
         return "The download failed. Check the internet connection and double-click start.bat again."
     if "no matching distribution" in low or "requires-python" in low:
-        return (f"One part is not available for your Python version ({sys.version.split()[0]}). Install Python 3.13 from python.org, delete the "
-                "folder .venv inside the tool's folder, and try again.")
+        return (f"One part is not available for your Python version ({sys.version.split()[0]}). Install Python 3.13 from python.org and "
+                "double-click start.bat again. You can keep the other version.")
     if "winerror 206" in low or "filename or extension is too long" in low or "long path" in low:
         return "The folder path is too long for Windows. Move the tool to a short path such as C:\\OpportunityFinder and try again."
     if "access is denied" in low or "winerror 5" in low or "permission" in low:
