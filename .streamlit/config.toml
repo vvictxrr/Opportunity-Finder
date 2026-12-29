@@ -4,3 +4,9 @@ base = "light"
 
 [browser]
 gatherUsageStats = false
+
+[server]
+# This computer only: nobody else on the network can open the dashboard.
+address = "localhost"
+# No question about an email address in the console on first use.
+showEmailPrompt = false

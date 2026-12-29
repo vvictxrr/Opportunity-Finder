@@ -1,0 +1,8 @@
+# Dashboard wording and settings (cmm/ui). What you set on the Settings page is kept in data/ui/, not here.
+app_name: "Opportunity Finder"
+
+ui:
+  country: PL                      # the map and the trade page open here
+  footer: "Independent research prepared by Wiktor Wiśniewicz, MSc Responsible Mining and Metals Finance, Imperial College London"
+  weight_max: 40                   # end of the weight sliders
+  tender_ending_months: 12         # "contract ends soon" on the Tenders page

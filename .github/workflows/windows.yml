@@ -1,0 +1,60 @@
+name: Windows check
+# Nobody who builds this tool has a Windows computer at hand, so GitHub tries it on one.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      TOOL: "Mój folder (test)\\Opportunity Finder"     # spaces, brackets and Polish letters on purpose
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Copy the tool to a difficult path
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force (Split-Path $env:TOOL) | Out-Null
+          Copy-Item -Recurse source $env:TOOL
+      - name: start.bat has Windows line endings
+        shell: pwsh
+        run: |
+          $t = [IO.File]::ReadAllText((Resolve-Path "$env:TOOL\start.bat"))
+          if ($t -match "(?<!\r)\n") { throw "start.bat has a line without CRLF" }
+      - name: Double-click start.bat (installs, starts, stops)
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          & "$env:TOOL\start.bat" --check
+          if ($LASTEXITCODE) { throw "start.bat failed with $LASTEXITCODE" }
+      - name: And a second time
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          & "$env:TOOL\start.bat" --check
+          if ($LASTEXITCODE) { throw "start.bat failed with $LASTEXITCODE" }
+      - name: Run the tests
+        shell: pwsh
+        run: |
+          Set-Location $env:TOOL
+          & .venv\Scripts\python.exe -m pytest -q
+          if ($LASTEXITCODE) { throw "tests failed" }
+      - name: Keep the logs if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: "**/data/ui/install.log"
+          if-no-files-found: ignore

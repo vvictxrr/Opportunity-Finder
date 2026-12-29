@@ -1,0 +1,2 @@
+# Windows runs batch files correctly only with Windows line endings.
+*.bat text eol=crlf
