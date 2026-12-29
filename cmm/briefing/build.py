@@ -13,20 +13,14 @@ from datetime import date
 from pathlib import Path
 
 from .. import db
+from ..claim_fields import SIGNAL_LABELS
 from ..calculator import DealInputs, breakeven_shortfall, run_deal, sensitivity
 from ..config import country_code, country_name, load_config, pack_for, resolve
 from ..extract_schema import OPPORTUNITY_LABELS, SIGNALS, STAGE_LABELS
 from ..leads import build_leads, load_policy
 
 PART_LABEL = {"financing": "Financing arm", "trading": "Trading JV", "processing": "Processing business"}
-SIGNAL_LABEL = {
-    "raising_capital": "Raising capital", "funding_gap": "Funding gap stated", "grant_received": "Grant received",
-    "seeking_offtake": "Seeking offtake / trading partner", "seeking_feedstock": "Seeking feedstock",
-    "seeking_investor": "Seeking investor / partner", "buys_target_commodity": "Buys the JV's commodities",
-    "production_within_24m": "Production within 24 months",
-    "feasibility_study_completed": "Feasibility study (PFS/DFS) completed",
-    "offtake_signed": "Offtake already signed", "existing_debt_or_prepayment": "Existing debt or prepayment",
-}
+SIGNAL_LABEL = SIGNAL_LABELS
 
 GENERIC_FIT_INTROS = {
     "financing": "Producers or future producers of metals on the financing arm's list that need capital, or will need buyers.",

@@ -4,9 +4,12 @@ import csv
 import shutil
 import urllib.robotparser
 
+import pytest
 import yaml
 
+from mock_ai import claim, entity, payload
 from cmm import extractor
+from cmm.ai import CostCapReached, CostGuard
 from cmm.config import NO_KEY_MESSAGE, ROOT, load_config, resolve
 from cmm.extract_schema import SIGNALS, STAGES, validate_payload
 from cmm.leads import load_global_watchlist, load_watchlist
@@ -84,27 +87,26 @@ def test_adding_a_pack_is_picked_up(tmp_path):
 def test_new_signals_need_quotes_and_counterparty_in_text():
     text = ("Acme Vanadium Ltd announced its definitive feasibility study is complete. The company signed a binding "
             "offtake agreement with Wogen for 50% of output.")
-    raw = {"leads": [{"company": "Acme Vanadium Ltd", "country": "AU", "stage": "dfs", "commodities": ["vanadium"],
-                      "signals": {
-                          "feasibility_study_completed": {"value": True, "quote_original": "its definitive feasibility study is complete"},
-                          "offtake_signed": {"value": True, "quote_original": "signed a binding offtake agreement with Wogen",
-                                             "counterparty": "Wogen"},
-                          "existing_debt_or_prepayment": {"value": True, "quote_original": "secured a loan from a bank"}}}]}
-    payload, rejected = validate_payload(raw, text)
-    sig = payload["leads"][0]["signals"]
+    raw = payload([entity("Acme Vanadium Ltd"), entity("Wogen", "e2")], [
+        claim("feasibility_study_completed", [1], "definitive feasibility study is complete"),
+        claim("stage", [1], "definitive feasibility study", value_text="definitive feasibility study"),
+        claim("offtake_signed", [2], "signed a binding offtake agreement", counterparty_ref="e2"),
+        claim("existing_debt_or_prepayment", [2], "secured a loan from a bank")])
+    out, notes = validate_payload(raw, text)
+    sig = out["leads"][0]["signals"]
     assert sig["feasibility_study_completed"]["value"]
     assert sig["offtake_signed"]["value"] and sig["offtake_signed"]["counterparty"] == "Wogen"
-    assert not sig.get("existing_debt_or_prepayment", {}).get("value")      # quote not in text
-    assert payload["leads"][0]["stage"] == "dfs"
-    assert rejected
+    assert not sig["existing_debt_or_prepayment"]["value"]      # words not in text
+    assert out["leads"][0]["stage"] == "dfs"
+    assert notes
 
 
 def test_counterparty_not_in_text_is_dropped():
     text = "Beta Mining signed an offtake agreement for its manganese."
-    raw = {"leads": [{"company": "Beta Mining", "signals": {"offtake_signed": {
-        "value": True, "quote_original": "signed an offtake agreement", "counterparty": "Glencore"}}}]}
-    payload, _ = validate_payload(raw, text)
-    assert payload["leads"][0]["signals"]["offtake_signed"].get("counterparty", "") == ""
+    raw = payload([entity("Beta Mining"), entity("Glencore", "e2")],
+                  [claim("offtake_signed", [1], "signed an offtake agreement", counterparty_ref="e2")])
+    out, _ = validate_payload(raw, text)
+    assert out["claims"][0]["counterparty_name"] == "" and out["claims"][0]["status"] == "review"
 
 
 def test_stage_scores_and_feasibility_weight():
@@ -140,16 +142,18 @@ def test_no_key_skips_ai_and_runs_rules(monkeypatch, tmp_path):
 
 def test_cost_guard_refuses_past_cap():
     cfg = load_config()
-    g = extractor.CostGuard(0.05, cfg)
-    assert g.can_spend(1000)
+    g = CostGuard(0.05, cfg)
+    g.reserve(g.worst_case("claude-haiku-5-5", 1000, 2000))
     g.spent = 0.04
-    assert not g.can_spend(30_000)
-    g.spent = 0.06
-    assert not g.can_spend()
+    with pytest.raises(CostCapReached):
+        g.reserve(g.worst_case("claude-haiku-5-5", 200_000, 2000))
 
 
-def test_default_cost_cap_is_five_dollars():
-    assert float(load_config()["ai"]["max_cost_per_run_usd"]) == 5.0
+def test_default_cost_caps_are_five_dollars_and_the_final_check_is_off():
+    cfg = load_config()["ai"]
+    assert cfg["caps_usd"] == {"scan": 5.0, "final": 5.0}
+    assert cfg["tiers"]["final"]["enabled"] is False
+    assert all(t["model"] in cfg["prices"] for t in cfg["tiers"].values())
 
 
 # ---------------------------------------------------------------- robots.txt AI rule

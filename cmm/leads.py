@@ -195,74 +195,89 @@ def load_policy(cfg=None, country: str | None = None) -> dict:
 
 
 # ---------------------------------------------------------------- scan results
-def _match(name: str, watchlist: list[dict]) -> dict | None:
-    f = fold(name)
-    for w in watchlist:
-        for alias in [w["name"]] + w.get("aliases", []):
-            a = fold(alias)
-            if len(a) > 3 and (a in f or f in a):
-                return w
-    return None
-
-
 def merge_extractions(con, leads: list[dict], cfg: dict | None = None) -> list[dict]:
-    """Attach validated extraction results. Prefers AI extractions when both exist."""
+    """Attach the accepted claims of every current extraction to its company.
+
+    A name is matched by entities.EntityIndex or by a person's decision, never
+    by a loose comparison. Names waiting in match_queue are left out until a
+    person decides. AI readings are preferred over rules for the same document."""
+    from .entities import index_for, new_entity_id, resolve_in_document
+    from .extractor import RULES_VERSION
+
     cfg = cfg or load_config()
+    index = index_for(leads, con)
+    by_id = {l["id"]: l for l in leads}
     rows = con.execute(
         "SELECT e.*, d.url, d.title, d.source, d.published FROM extractions e JOIN documents d ON d.id=e.document_id"
-        " ORDER BY CASE e.method WHEN 'ai' THEN 0 ELSE 1 END").fetchall()
+        " WHERE (e.method='ai' AND COALESCE(e.schema_version,'')<>'') OR (e.method='rules' AND e.model=?)"
+        " ORDER BY e.document_id, CASE e.method WHEN 'ai' THEN 0 ELSE 1 END, e.id DESC", (RULES_VERSION,)).fetchall()
     seen_docs = set()
     for r in rows:
-        if (r["document_id"], r["method"]) in seen_docs:
+        if r["document_id"] in seen_docs:
             continue
-        if r["method"] == "rules" and (r["document_id"], "ai") in seen_docs:
-            continue
-        seen_docs.add((r["document_id"], r["method"]))
+        seen_docs.add(r["document_id"])
         doc = {"url": r["url"], "title": r["title"], "source": r["source"], "published": r["published"],
-               "method": r["method"]}
+               "method": r["method"], "method_label": METHOD_LABELS[r["method"]]}
         for x in json.loads(r["payload"]).get("leads", []):
-            target = _match(x["company"], leads)
+            m = resolve_in_document(con, index, x["name_as_written"], document_id=r["document_id"], krs=x["krs"],
+                                    nip=x["nip"], queue=False)
+            if m.status != "matched" and x["company"] != x["name_as_written"] and m.reason != DECIDED_DIFFERENT:
+                m = index.match(x["company"], krs=x["krs"], nip=x["nip"])
+            if m.status == "review":
+                continue
+            eid = m.entity_id or new_entity_id(x["name_as_written"] if m.reason == DECIDED_DIFFERENT else x["company"])
+            target = by_id.get(eid)
             if target is None:
                 if r["method"] != "ai":
                     continue  # rules only attach to known companies
-                code = country_code(cfg, x.get("country", "")) if x.get("country") else ""
-                lat, lon, note = locate(code, x.get("region", ""), cfg)
-                exch, tick = x.get("exchange", ""), x.get("ticker", "")
-                target = {
-                    "id": "scan-" + fold(x["company"]).replace(" ", "-")[:40], "name": x["company"], "aliases": [],
-                    "country": code, "country_name": country_name(cfg, code) if code else "Unknown",
-                    "exchange": exch, "ticker": tick,
-                    "listing": f"{exch}: {tick}" if exch and tick else (exch or x.get("listing_status", "unknown")),
-                    "listing_confirmed": bool(exch and tick),
-                    "location": x.get("location", ""), "region": x.get("region", ""), "lat": lat, "lon": lon,
-                    "coords_note": note,
-                    "what_it_does": x.get("what_it_does", ""), "commodities": x.get("commodities", []),
-                    "feedstock": x.get("feedstock", ""), "stage": x.get("stage", "unknown"),
-                    "capacity": x.get("capacity", ""), "opportunity_types": x.get("opportunity_types", []),
-                    "context_only": "peer" in (x.get("opportunity_types") or []),
-                    "named_partner": x.get("named_trading_partner", ""), "confidence": "medium",
-                    "signals": {k: {"value": False, "evidence": []} for k in SIGNALS},
-                    "evidence": [], "risks": [], "next_step": "New from scan: review the source documents.",
-                    "origin": "scan", "documents": [], "summary": x.get("summary", ""), "pack": "scan",
-                }
+                target = by_id[eid] = _scan_lead(eid, x, cfg)
                 leads.append(target)
             target["documents"].append({**doc, "summary": x.get("summary", "")})
             if not target.get("named_partner") and x.get("named_trading_partner"):
                 target["named_partner"] = x["named_trading_partner"]
             for key, s in (x.get("signals") or {}).items():
-                if not s.get("value"):
-                    continue
-                slot = target["signals"].setdefault(key, {"value": False, "evidence": []})
-                slot["value"] = True
-                slot.setdefault("inferred", False)
-                if s.get("amount") and not slot.get("amount"):
-                    slot["amount"] = s["amount"]
-                if s.get("counterparty") and not slot.get("counterparty"):
-                    slot["counterparty"] = s["counterparty"]
-                slot["evidence"].append({"kind": "document", "method": r["method"], "quote_original": s["quote_original"],
-                                         "quote_english": s.get("quote_english", ""), "url": r["url"],
-                                         "source": r["source"], "title": r["title"], "basis": "document"})
+                if s.get("value"):
+                    _attach(target["signals"].setdefault(key, {"value": False, "evidence": []}), s, doc)
     return leads
+
+
+METHOD_LABELS = {"ai": "read by AI", "rules": "matched by rules, not AI"}
+DECIDED_DIFFERENT = "a person said this is another company"
+
+
+def _attach(slot: dict, s: dict, doc: dict) -> None:
+    """Add a document's evidence to a signal. A stated fact from a document
+    replaces an inference: the signal is no longer 'inferred', and its amount
+    and counterparty come from the document."""
+    was_inferred = slot.get("inferred") or not slot.get("value")
+    slot.update(value=True, inferred=False)
+    for k in ("amount", "counterparty"):
+        if s.get(k) and (was_inferred or not slot.get(k)):
+            slot[k] = s[k]
+    slot["evidence"].append({"kind": "document", "method": doc["method"], "method_label": doc["method_label"],
+                             "quote_original": s["quote_original"], "quote_english": s.get("quote_english", ""),
+                             "url": doc["url"], "source": doc["source"], "title": doc["title"], "basis": "document"})
+
+
+def _scan_lead(eid: str, x: dict, cfg: dict) -> dict:
+    """A company first seen in a scanned document."""
+    code = country_code(cfg, x["country"]) if x.get("country") else ""
+    lat, lon, note = locate(code, x.get("region", ""), cfg)
+    exch, tick = x.get("exchange", ""), x.get("ticker", "")
+    return {
+        "id": eid, "name": x["company"], "aliases": [],
+        "country": code, "country_name": country_name(cfg, code) if code else "Unknown",
+        "exchange": exch, "ticker": tick,
+        "listing": f"{exch}: {tick}" if exch and tick else (exch or x.get("listing_status", "unknown")),
+        "listing_confirmed": bool(exch and tick),
+        "location": x.get("location", ""), "region": x.get("region", ""), "lat": lat, "lon": lon, "coords_note": note,
+        "what_it_does": x.get("what_it_does", ""), "commodities": x.get("commodities", []),
+        "feedstock": x.get("feedstock", ""), "stage": x.get("stage", "unknown"), "capacity": x.get("capacity", ""),
+        "opportunity_types": x.get("opportunity_types", []), "context_only": "peer" in (x.get("opportunity_types") or []),
+        "named_partner": x.get("named_trading_partner", ""), "confidence": "medium",
+        "signals": {k: {"value": False, "evidence": []} for k in SIGNALS},
+        "evidence": [], "risks": [], "next_step": "New from scan: review the source documents.",
+        "origin": "scan", "documents": [], "summary": x.get("summary", ""), "pack": "scan"}
 
 
 def build_leads(con=None, cfg=None, country: str | None = None) -> list[dict]:

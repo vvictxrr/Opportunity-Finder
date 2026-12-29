@@ -10,6 +10,9 @@
     python -m cmm.pipeline leads [--top 10] [--country PL]
     python -m cmm.pipeline sources                    # list configured sources and whether they are on
     python -m cmm.pipeline eval [--method rules|ai]
+    python -m cmm.pipeline curated [--check]          # load the git-tracked country files
+
+Commands live in cmm/commands/<module>.py and are found automatically.
 """
 from __future__ import annotations
 
@@ -18,8 +21,9 @@ import importlib
 import json
 import sys
 
-from . import db
-from .config import all_sources, api_key, load_config, pack_for
+from . import commands, db, store
+from .config import all_sources, load_config, pack_for
+from .console import force_utf8
 from .extractor import extract_pending
 from .http import PoliteFetcher
 from .leads import build_leads, load_watchlist
@@ -76,28 +80,37 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
     run_id = cur.lastrowid
     con.commit()
     fetcher = PoliteFetcher(cfg, offline=offline)
-    new_docs = 0
-    for src in chosen:
-        name = src["id"]
-        db.CURRENT_SOURCE.clear()
-        db.CURRENT_SOURCE.update(id=name, country=src.get("country", "") if src["scope"] != "global" else "")
-        if not src.get("enabled", True):
-            db.log_source(con, run_id, src.get("label", name), "", "skipped_disabled", "enabled: false in config")
-            log(f"[{name}] switched off in config")
-            continue
-        log(f"[{name}] collecting ...")
-        try:
-            ids = module_for(src["module"]).collect(con, fetcher, run_id, cfg, src)
-        except Exception as e:  # one broken source must not stop the run
-            db.log_source(con, run_id, src.get("label", name), "", "error", repr(e))
-            log(f"[{name}] error: {e!r}")
+    new_docs, n_pass, stats = 0, 0, {}
+    try:
+        for src in chosen:
+            name, label = src["id"], src.get("label", src["id"])
+            db.CURRENT_SOURCE.clear()
+            db.CURRENT_SOURCE.update(id=name, country=src.get("country", "") if src["scope"] != "global" else "")
+            enabled = src.get("enabled", True)
             ids = []
-        new_docs += len(ids)
-        log(f"[{name}] {len(ids)} new/changed documents")
-    db.CURRENT_SOURCE.clear()
-    n_pass = prefilter_all(con, cfg)
-    stats = extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log)
-    finish_run(con, run_id, stats, new_docs=new_docs, n_pass=n_pass)
+            if not enabled:
+                db.log_source(con, run_id, label, "", "skipped_disabled", "enabled: false in config")
+                log(f"[{name}] switched off in config")
+            else:
+                log(f"[{name}] collecting ...")
+                try:
+                    ids = module_for(src["module"]).collect(con, fetcher, run_id, cfg, src)
+                except Exception as e:  # one broken source must not stop the run
+                    con.rollback()
+                    db.log_source(con, run_id, label, "", "error", repr(e))
+                    log(f"[{name}] error: {e!r}")
+                new_docs += len(ids)
+                log(f"[{name}] {len(ids)} new/changed documents")
+            store.record_source_health(con, name, run_id=run_id, label=label, new_documents=len(ids), enabled=enabled)
+        db.CURRENT_SOURCE.clear()
+        n_pass = prefilter_all(con, cfg)
+        extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats)
+    except BaseException as e:
+        stats.setdefault("stopped", f"run broke off: {e!r}"[:300])
+        raise
+    finally:                             # the run is closed and its cost shown whatever happened
+        db.CURRENT_SOURCE.clear()
+        finish_run(con, run_id, stats, new_docs=new_docs, n_pass=n_pass)
     status = con.execute("SELECT status, COUNT(*) n FROM source_log WHERE run_id=? GROUP BY status", (run_id,)).fetchall()
     stats["source_status"] = {r["status"]: r["n"] for r in status}
     stats.update(run_id=run_id, mode=mode, new_documents=new_docs, prefilter_pass=n_pass)
@@ -106,27 +119,35 @@ def run_scan(sources=None, dry_run=False, offline=False, method=None, log=print,
 
 
 def finish_run(con, run_id, stats, *, new_docs=0, n_pass=0):
-    con.execute("UPDATE runs SET finished_at=?, documents_new=?, documents_prefiltered=?, ai_calls=?, ai_cache_hits=?,"
-                " input_tokens=?, output_tokens=?, cost_usd=?, notes=?, extraction_method=?, documents_extracted=?,"
-                " stopped_reason=? WHERE id=?",
-                (db.now(), new_docs, n_pass, stats.get("ai_calls", 0), stats.get("cache_hits", 0),
-                 stats.get("input_tokens", 0), stats.get("output_tokens", 0), stats.get("cost_usd", 0.0),
-                 json.dumps(stats), stats.get("method", ""), stats.get("processed", 0),
+    """Close the run. AI calls, tokens and cost are already on the row: each
+    call adds its own as it is saved (store.record_ai_call)."""
+    con.rollback()
+    con.execute("UPDATE runs SET finished_at=?, documents_new=?, documents_prefiltered=?, ai_cache_hits=?, notes=?,"
+                " extraction_method=?, documents_extracted=?, stopped_reason=? WHERE id=?",
+                (db.now(), new_docs, n_pass, stats.get("cache_hits", 0), json.dumps(stats), stats.get("method", ""),
+                 stats.get("processed", 0),
                  stats.get("stopped", "") or (f"AI skipped: {stats['ai_skipped']}" if stats.get("ai_skipped") else ""),
                  run_id))
     con.commit()
 
 
-def run_extract(method=None, dry_run=False, log=print) -> dict:
+def run_extract(method=None, dry_run=False, log=print, recheck=False) -> dict:
     """Extraction only, on documents already stored (no fetching)."""
     cfg = load_config()
     con = db.connect()
     run_id = con.execute("INSERT INTO runs(started_at, dry_run, mode, scope) VALUES (?,?,?,?)",
                          (db.now(), int(dry_run), "extract", "cached documents")).lastrowid
     con.commit()
-    n_pass = prefilter_all(con, cfg)
-    stats = extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log)
-    finish_run(con, run_id, stats, n_pass=n_pass)
+    n_pass, stats = 0, {}
+    try:
+        n_pass = prefilter_all(con, cfg)
+        extract_pending(con, run_id, load_watchlist(cfg), dry_run=dry_run, method=method, cfg=cfg, log=log, stats=stats,
+                        recheck=recheck)
+    except BaseException as e:
+        stats.setdefault("stopped", f"run broke off: {e!r}"[:300])
+        raise
+    finally:
+        finish_run(con, run_id, stats, n_pass=n_pass)
     log(json.dumps(stats, indent=2))
     return stats
 
@@ -153,55 +174,11 @@ def print_sources():
 
 
 def main(argv=None):
+    force_utf8()
     ap = argparse.ArgumentParser(prog="cmm")
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("scan")
-    s.add_argument("--dry-run", action="store_true", help="collect and pre-filter, estimate AI cost, call no API")
-    s.add_argument("--offline", action="store_true", help="use cached pages only")
-    g = s.add_mutually_exclusive_group()
-    g.add_argument("--global", dest="global_mode", action="store_true", help="every enabled source and pack (default)")
-    g.add_argument("--pack", help="one country pack, e.g. poland")
-    g.add_argument("--sources", help="comma-separated source ids (see `sources`)")
-    s.add_argument("--method", choices=["ai", "rules"], default=None)
-    x = sub.add_parser("extract", help="extract from cached documents (no fetching)")
-    x.add_argument("--method", choices=["ai", "rules"], default=None)
-    x.add_argument("--dry-run", action="store_true")
-    b = sub.add_parser("brief")
-    b.add_argument("--country", default="poland", help="pack name or country code/name, e.g. poland, AU, Canada")
-    b.add_argument("--no-draft", action="store_true", help="omit the draft marking for this run")
-    t = sub.add_parser("top10")
-    t.add_argument("--no-draft", action="store_true")
-    l = sub.add_parser("leads")
-    l.add_argument("--top", type=int, default=10)
-    l.add_argument("--country", default=None)
-    sub.add_parser("sources")
-    e = sub.add_parser("eval")
-    e.add_argument("--method", choices=["ai", "rules"], default="rules")
+    commands.register_all(ap.add_subparsers(dest="cmd", required=True))
     args = ap.parse_args(argv)
-    if args.cmd == "scan":
-        run_scan(args.sources.split(",") if args.sources else None, dry_run=args.dry_run, offline=args.offline,
-                 method=args.method, mode="global" if args.global_mode else None, pack=args.pack)
-    elif args.cmd == "extract":
-        run_extract(method=args.method, dry_run=args.dry_run)
-    elif args.cmd == "leads":
-        print_leads(args.top, args.country)
-    elif args.cmd == "sources":
-        print_sources()
-    elif args.cmd == "brief":
-        from .briefing.build import generate
-
-        paths = generate(country=args.country, draft=False if args.no_draft else None)
-        print("\n".join(str(p) for p in paths))
-    elif args.cmd == "top10":
-        from .briefing.top10 import generate_top10
-
-        paths = generate_top10(draft=False if args.no_draft else None)
-        print("\n".join(str(p) for p in paths))
-    elif args.cmd == "eval":
-        from .evaluate import main as eval_main
-
-        eval_main(method=args.method)
-    return 0
+    return args.func(args) or 0
 
 
 if __name__ == "__main__":

@@ -47,9 +47,29 @@ def keyword_hits(text: str, cfg: dict | None = None) -> list[str]:
     return out
 
 
+def select_hits(text: str, cfg: dict | None = None) -> list[str]:
+    """Phrases matched by the packs' select_patterns. They only choose documents
+    worth reading. They say nothing about who did what, so they are never evidence."""
+    cfg = cfg or load_config()
+    out = []
+    for patterns in (cfg.get("select_patterns") or {}).values():
+        for p in patterns:
+            m = _select_re(p).search(text)
+            if m and m.group(0).lower() not in out:
+                out.append(m.group(0).lower())
+    return out
+
+
+@lru_cache(maxsize=4096)
+def _select_re(pattern: str) -> re.Pattern:
+    return re.compile(pattern, re.IGNORECASE)
+
+
 def passes(text: str, cfg: dict | None = None) -> tuple[bool, list[str]]:
     cfg = cfg or load_config()
     hits = keyword_hits(text, cfg)
+    stems = {fold(h)[:6] for h in hits}
+    hits += [h for h in select_hits(text, cfg) if fold(h)[:6] not in stems]
     return len(hits) >= int(cfg["prefilter"]["min_hits"]), hits
 
 

@@ -1,4 +1,5 @@
-from cmm.extract_schema import quote_in_text, validate_payload, SIGNALS
+from mock_ai import claim, entity, payload
+from cmm.extract_schema import quote_in_text, validate_payload
 from cmm.prefilter import fold, keyword_hits, mentions_poland, passes
 from cmm.extractor import rules_extract_document
 
@@ -37,15 +38,6 @@ DOC = ("Elemental Battery Metals podpisała umowę o dofinansowanie z Komisją E
        "Dotacja wynosi 150,692 mln euro i pochodzi z Funduszu Innowacyjnego. Projekt Polvolt obejmuje odzysk litu, niklu i kobaltu.")
 
 
-def _lead(**sig):
-    signals = {k: {"value": False, "quote_original": "", "quote_english": "", "amount": ""} for k in SIGNALS}
-    signals.update(sig)
-    return {"company": "Elemental Battery Metals", "location": "Zawiercie", "voivodeship": "śląskie",
-            "listing_status": "private", "what_it_does": "", "commodities": ["lithium", "nickel", "cobalt", "tungsten"],
-            "feedstock": "", "stage": "planned", "capacity": "", "named_trading_partner": "", "signals": signals,
-            "opportunity_types": ["financing", "nonsense"], "summary": ""}
-
-
 def test_quote_must_be_verbatim():
     assert quote_in_text("Dotacja wynosi 150,692 mln euro", DOC)
     assert quote_in_text("dotacja   wynosi 150,692 MLN euro", DOC)  # whitespace / case tolerant
@@ -53,32 +45,45 @@ def test_quote_must_be_verbatim():
     assert not quote_in_text("short", DOC)
 
 
+EBM = entity("Elemental Battery Metals")
+
+
 def test_validator_rejects_unsupported_signal_and_commodity():
-    good = {"value": True, "quote_original": "Dotacja wynosi 150,692 mln euro i pochodzi z Funduszu Innowacyjnego.",
-            "quote_english": "The grant is EUR 150.692m from the Innovation Fund.", "amount": "EUR 150.692m"}
-    invented = {"value": True, "quote_original": "Spółka szuka odbiorcy na całą produkcję.", "quote_english": "", "amount": ""}
-    no_quote = {"value": True, "quote_original": "", "quote_english": "", "amount": ""}
-    payload = {"leads": [_lead(grant_received=good, seeking_offtake=invented, raising_capital=no_quote)]}
-    out, rejected = validate_payload(payload, DOC)
-    s = out["leads"][0]["signals"]
-    assert s["grant_received"]["value"] is True
-    assert s["seeking_offtake"]["value"] is False
-    assert s["raising_capital"]["value"] is False
-    assert "tungsten" not in out["leads"][0]["commodities"]
-    assert set(out["leads"][0]["commodities"]) == {"lithium", "nickel", "cobalt"}
-    assert out["leads"][0]["opportunity_types"] == ["financing"]
-    assert len(rejected) == 3
+    raw = payload([EBM], [
+        claim("grant_received", [1, 2], "Dotacja wynosi", value_text="150,692 mln euro",
+              english="Elemental Battery Metals signed a grant agreement with the European Commission. "
+                      "The grant is EUR 150.692 million and comes from the Innovation Fund."),
+        claim("seeking_offtake", [2], "szuka odbiorcy na całą produkcję"),          # invented words
+        claim("raising_capital", [], ""),                                            # no sentence
+        claim("commodity", [3], "odzysk litu", value_text="litu, niklu i kobaltu"),
+        claim("commodity", [3], "odzysk litu", value_text="wolframu")])              # tungsten is not there
+    out, notes = validate_payload(raw, DOC, lang="pl")
+    assert [c["status"] for c in out["claims"]] == ["accepted", "rejected", "rejected", "review", "rejected"]
+    assert "not named in the cited sentence" in out["claims"][3]["reasons"][0]       # nobody is named near sentence 3
+    lead = out["leads"][0]
+    assert lead["signals"]["grant_received"]["value"] and lead["signals"]["grant_received"]["amount"] == "150,692 mln euro"
+    assert not lead["signals"]["seeking_offtake"]["value"] and not lead["signals"]["raising_capital"]["value"]
+    assert out["claims"][3]["commodity"] == "lithium, nickel, cobalt"
+    assert lead["opportunity_types"] == [] and len(notes) >= 4
 
 
 def test_validator_drops_company_not_in_document():
-    payload = {"leads": [dict(_lead(), company="Invented Metals Corp")]}
-    out, rejected = validate_payload(payload, DOC)
-    assert out["leads"] == [] and "not found" in rejected[0]
+    out, notes = validate_payload(payload([entity("Invented Metals Corp")], [claim("grant_received", [1], "umowę o dofinansowanie")]),
+                                  DOC, lang="pl")
+    assert out["leads"] == [] and "not found" in notes[0]
+
+
+EN_DOC = "Elemental Battery Metals received a grant of EUR 150.7 million. It will recover lithium."
 
 
 def test_rules_extractor_quotes_exact_sentence():
-    wl = [{"name": "Elemental Battery Metals", "aliases": ["Polvolt"]}]
-    raw = rules_extract_document({"text": DOC}, wl)
-    out, _ = validate_payload(raw, DOC)
+    wl = [{"id": "elemental", "name": "Elemental Battery Metals", "aliases": ["Polvolt"]}]
+    raw = rules_extract_document({"text": EN_DOC, "lang": "en"}, wl)
+    out, _ = validate_payload(raw, EN_DOC, lang="en")
     g = out["leads"][0]["signals"]["grant_received"]
-    assert g["value"] and g["quote_original"] in DOC
+    assert g["value"] and g["quote_original"] in EN_DOC and g["amount"] == "EUR 150.7 million"
+
+
+def test_rules_never_read_polish():
+    wl = [{"id": "elemental", "name": "Elemental Battery Metals", "aliases": ["Polvolt"]}]
+    assert rules_extract_document({"text": DOC}, wl)["claims"] == []

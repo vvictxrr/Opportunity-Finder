@@ -14,10 +14,10 @@ def _sig(lead: dict, key: str) -> tuple[bool, bool]:
 
 
 def _commodity_hits(lead: dict, wanted: list[str]) -> list[str]:
+    """Whole words only: "chrome" matches "chrome ore", "tin" does not match "platinum"."""
     have = {c.lower() for c in lead.get("commodities") or []}
-    wanted_l = [w.lower() for w in wanted]
-    hits = sorted({c for c in have if c in wanted_l or any(c in w or w in c for w in wanted_l)})
-    return hits
+    wanted_sets = [set(w.lower().split()) for w in wanted]
+    return sorted({c for c in have if any(set(c.split()) <= w or w <= set(c.split()) for w in wanted_sets)})
 
 
 def score_part(lead: dict, part: str, cfg: dict) -> dict:
