@@ -258,3 +258,12 @@ def test_a_second_double_click_only_opens_the_browser(monkeypatch, tmp_path):
     monkeypatch.setattr(launcher, "prepare", lambda: pytest.fail("must not install again"))
     assert launcher.main([]) == 0 and opened == ["http://localhost:8599"]
     lock.release()
+
+
+def test_an_advance_notice_is_history_once_the_tender_came():
+    from cmm.ui.tenders import followed_up
+    t = {"notice_type": "pin-rtl", "buyer_entity_id": "jsw", "buyer_name": "JSW", "commodity": "magnetite", "published_date": "2025-11-26"}
+    award = {**t, "notice_type": "can-standard", "published_date": "2026-07-17"}
+    assert followed_up(t, [t, award])
+    assert not followed_up({**t, "published_date": "2026-12-02"}, [t, award])                 # announced after that award
+    assert not followed_up(t, [t, {**award, "commodity": "coal"}, {**award, "buyer_entity_id": "pgg"}])

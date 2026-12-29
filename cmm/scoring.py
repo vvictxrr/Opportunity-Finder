@@ -578,7 +578,12 @@ def _gates(s: Scorer, business: str, final: dict | None) -> list[tuple[GateResul
     for text, ids in s.ev.conflicts:
         out.append((GateResult("conflict", "Sources disagree", "hold", None, text + ". A person must decide.", ids), True))
     if final is not None and not final["up_to_date"]:
-        add("final_check", "Final check", "not_checked", f"The evidence has changed since the final check of {final['created_at'][:10]}, so it has no effect. Run it again.")
+        if final["hold"]:            # a flag stands until a new check or a person clears it; the score is not changed
+            why = "; ".join(p["text"] for p in final["problems"]) or "no reason given"
+            add("final_check", "Final check", "hold", f"The final check of {final['created_at'][:10]} flagged this lead ({why}). The evidence has "
+                "changed since. It stays held until the check is run again.")
+        else:
+            add("final_check", "Final check", "not_checked", f"The evidence has changed since the final check of {final['created_at'][:10]}, so it has no effect. Run it again.")
     elif final is not None:
         why = "; ".join(p["text"] for p in final["problems"]) or "no problem found"
         ids = [{"id": i} for p in final["problems"] for i in p["claim_ids"]]

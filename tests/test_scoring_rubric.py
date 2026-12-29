@@ -354,10 +354,13 @@ def test_the_final_check_can_only_lower(con, monkeypatch):
     assert s.low == pytest.approx(free.low * 0.75, abs=0.1) and "one weak source" in gate(s, "final_check").reason
     verdict(monkeypatch, score_factor=1.6, verdict="confirm")
     assert score(con).low == free.low
-    verdict(monkeypatch, up_to_date=False, hold=True)
+    verdict(monkeypatch, up_to_date=False, hold=True)                   # a flag stands until it is checked again; the score is untouched
     s = score(con)
-    assert s.low == free.low and s.main_list and "no effect" in gate(s, "final_check").reason
-    assert gate(s, "final_check").outcome == "not_checked" and any("Final check" in u for u in s.unknowns)      # never shown as passed
+    assert gate(s, "final_check").outcome == "hold" and s.low == free.low and not s.main_list
+    verdict(monkeypatch, up_to_date=False)                              # an old downgrade has no effect
+    s = score(con)
+    assert gate(s, "final_check").outcome == "not_checked" and s.low == free.low and s.main_list
+    assert "no effect" in gate(s, "final_check").reason and any("Final check" in u for u in s.unknowns)          # never shown as passed
     verdict(monkeypatch, verdict="flag", hold=True, score_factor=0.5)
     assert not score(con).main_list
 

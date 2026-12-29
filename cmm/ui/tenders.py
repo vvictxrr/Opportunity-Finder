@@ -13,6 +13,13 @@ SOURCES = {"ted": "TED, the EU tender journal", "bzp": "BZP, the Polish tender b
 SHOW = 30
 
 
+def followed_up(t: dict, rows: list[dict]) -> bool:
+    """The same buyer has since published a tender or an award for the same material, so this advance notice is history."""
+    buyer = lambda x: x["buyer_entity_id"] or x["buyer_name"]          # noqa: E731
+    return any(not (x["notice_type"] or "").startswith("pin") and buyer(x) == buyer(t) and x["commodity"] == t["commodity"]
+               and x["published_date"] > t["published_date"] for x in rows)
+
+
 def render(con, cfg):
     st.title("Tenders")
     rows = store.list_tenders(con)
@@ -28,7 +35,7 @@ def render(con, cfg):
         if t["deadline"] and t["deadline"][:10] >= today:
             return "open"
         if (t["notice_type"] or "").startswith("pin") and max(t["contract_end"], t["contract_start"], t["deadline"])[:10] >= today:
-            return "planned"
+            return "past" if followed_up(t, rows) else "planned"
         return "ending" if t["contract_end"] and today <= t["contract_end"][:10] <= soon else "past"
     groups = {k: [t for t in rows if state(t) == k] for k in ("open", "planned", "ending", "past")}
     materials = sorted({c.strip() for t in rows for c in (t["commodity"] or "").split(",") if c.strip()})

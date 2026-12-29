@@ -17,7 +17,7 @@ paths:
   global_evidence: config/global/watchlist_global_evidence.csv
   region_centroids: config/global/region_centroids.csv
   world_geojson: config/global/ne_110m_admin_0_countries.geojson
-  output_dir: output
+  output_dir: private_reports          # git ignores this folder; output/ holds old version 1 files
 
 # Which packs to load. An empty list means every folder in countries_dir whose
 # pack.yaml says enabled: true.

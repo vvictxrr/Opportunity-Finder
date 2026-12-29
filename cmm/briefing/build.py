@@ -484,7 +484,7 @@ def appendix(rep: Report, notes: Notes, letter: str) -> list:
          f"{f['news_article']:.0%}, a search summary {f['search_summary']:.0%}. If we only inferred the fact, it counts {float(rub['inferred_factor']):.0%} of that."],
         ["What we do not know counts as nothing in the low score and as full marks in the high score."],
         ["A lead is held off the main list if the company is not identified in a register, if no full document was read, if no source states a commercial reason, or if "
-         "sources conflict. Insolvency or a sanctions finding stops it."],
+         "sources conflict, or if a review found a strong objection. Insolvency or a sanctions finding stops it."],
         ["“Not checked” means that nobody has looked. It is not a pass."],
         [f"Old facts expire, most after {rub['expiry']['default']['months']} months or sooner. One event counts once."],
         ["Trade figures come from official statistics. Imports by origin and by dispatch are never added together."],

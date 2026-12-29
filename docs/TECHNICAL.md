@@ -25,7 +25,7 @@ Each global source is one module and can be switched off in `config.yaml → glo
 
 ## Countries
 
-A country pack is a folder under `config/countries/`. To add one, copy `_template/` to `config/countries/<country>/`, fill in `pack.yaml` (code, name, language, keywords, selection patterns, word lists, sources, briefing text), and optionally add `watchlist.yaml` and `policy.yaml` in the Poland pack's format. Nothing in the code changes. The pack's sources join `scan --global`, and `py -m cmm.pipeline brief --country <country>` builds a short country note in `output/`. `config.yaml → packs` can restrict which packs load; empty means all.
+A country pack is a folder under `config/countries/`. To add one, copy `_template/` to `config/countries/<country>/`, fill in `pack.yaml` (code, name, language, keywords, selection patterns, word lists, sources, briefing text), and optionally add `watchlist.yaml` and `policy.yaml` in the Poland pack's format. Nothing in the code changes. The pack's sources join `scan --global`, and `py -m cmm.pipeline brief --country <country>` builds a short country note in `private_reports/`. `config.yaml → packs` can restrict which packs load; empty means all.
 
 Companies outside any pack live in the global watchlist (two CSV files, so they're easy to edit in a spreadsheet):
 
